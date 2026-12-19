@@ -10,6 +10,7 @@ import {
 import { Suspense, lazy } from 'react';
 import { OverviewMetrics } from './DailyReport';
 import { GroupAvatarControl } from './GroupAvatarControl';
+import { GroupNameTyping } from './GroupNameTyping';
 import { ReportDateBadge } from './ReportDateBadge';
 import {
   AwardsWall,
@@ -44,7 +45,8 @@ export function OverviewDashboard({
   onNavigate,
   onGroupAvatar,
   onToast,
-}: ReportViewProps) {
+  animateName = true,
+}: ReportViewProps & { animateName?: boolean }) {
   const range = !!(
     report.period.start &&
     report.period.end &&
@@ -64,7 +66,7 @@ export function OverviewDashboard({
             <span className="fusion-kicker">
               <CalendarDays size={13} /> 群聊档案
             </span>
-            <h1 className="archive-group-name">{report.group.name}</h1>
+            <GroupNameTyping key={report.group.name} name={report.group.name} animate={animateName} />
             <p>
               {range ? '这些天群里聊啥了？' : '今天群里聊啥了？'} ·{' '}
               {report.stats.activeMembers} 位群友发言

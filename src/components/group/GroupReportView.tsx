@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import type { ReportViewProps } from './OverviewDashboard';
 import { CatchphraseCard, ReportBoundary } from './ReportWidgets';
+import './ReportEntrance.css';
 import {
   AIStamp,
   Avatar,
@@ -79,19 +80,26 @@ export function GroupReportView({
           <h2>{range ? '本期' : '今天的'}关键词</h2>
           <span>AI 选词 · 次数核对原文</span>
         </div>
-        <div className="report-keyword-chips">
-          {report.hotWords.map((w, i) => (
-            <button
-              type="button"
-              className={`keyword-tag color-tag tag-color-${i % 6}`}
-              key={w.text}
-              onClick={() => onEvidence(w.evidenceIds)}
-            >
-              {w.text}
-              <small>{w.count}</small>
-            </button>
-          ))}
-          {!report.hotWords.length && <span>当前报告暂无关键词</span>}
+        <div className="keyword-train-window">
+          <div className="report-keyword-chips">
+            {report.hotWords.map((w, i) => (
+              <span
+                className="keyword-train-car"
+                key={`${report.reportId}-${report.period.label}-${w.text}`}
+                style={{ animationDelay: `${i * Math.min(90, 700 / Math.max(1, report.hotWords.length - 1))}ms` }}
+              >
+                <button
+                  type="button"
+                  className={`keyword-tag color-tag tag-color-${i % 6}`}
+                  onClick={() => onEvidence(w.evidenceIds)}
+                >
+                  {w.text}
+                  <small>{w.count}</small>
+                </button>
+              </span>
+            ))}
+            {!report.hotWords.length && <span>当前报告暂无关键词</span>}
+          </div>
         </div>
       </section>
       <div className="report-reading-layout">

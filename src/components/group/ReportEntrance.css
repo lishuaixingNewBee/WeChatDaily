@@ -1,0 +1,45 @@
+/* 文字始终占位，逐字显示时保持卡片尺寸稳定。 */
+.group-name-typing .group-name-letter { position: relative; }
+.group-name-typing .is-pending { visibility: hidden; }
+.group-name-typing .is-caret::after {
+  content: '';
+  position: absolute;
+  width: 2px;
+  height: 1em;
+  right: -3px;
+  top: .12em;
+  border-radius: 1px;
+  background: currentColor;
+  animation: group-name-caret .5s steps(2, jump-none) infinite;
+}
+@keyframes group-name-caret { 50% { opacity: 0; } }
+
+/* 车厢从卡片右侧入场，刹车时轻撞回弹；按钮保持原有 hover。 */
+.report-keywords .keyword-train-window {
+  flex: 1;
+  min-width: 0;
+  padding: 8px;
+  margin: -8px;
+  overflow: hidden;
+}
+.keyword-train-car {
+  display: inline-flex;
+  min-width: 0;
+  max-width: 100%;
+  transform-origin: left center;
+  animation: keyword-train-arrive .72s linear both;
+}
+.keyword-train-car > button { max-width: 100%; overflow-wrap: anywhere; }
+@keyframes keyword-train-arrive {
+  0% { opacity: 0; transform: translateX(100vw); }
+  8% { opacity: 1; }
+  64% { opacity: 1; transform: translateX(-8px) scaleX(.94) scaleY(1.06); }
+  79% { transform: translateX(5px) scaleX(1.03) scaleY(.97); }
+  91% { transform: translateX(-2px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .group-name-typing .is-pending { visibility: visible; }
+  .group-name-typing .is-caret::after { display: none; }
+  .keyword-train-car { animation: none; }
+}

@@ -359,7 +359,7 @@ export default function GroupAssistant({
                   <div className="g-panel g-empty-small">正在打开页面…</div>
                 }
               >
-                {view === 'daily' && <OverviewDashboard {...common} />}
+                {view === 'daily' && <OverviewDashboard {...common} animateName={!guide} />}
                 {view === 'report' && (
                   <GroupReportView {...common} onCopy={copyReport} />
                 )}
