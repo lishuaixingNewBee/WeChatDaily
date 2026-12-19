@@ -2,6 +2,8 @@
 
 React 19 + TypeScript + Vite，使用 HashRouter，支持 Service Worker 离线缓存。无需后端，所有导入和统计均在浏览器完成。
 
+在线体验：<https://lishuaixingnewbee.github.io/WeChatDaily/>
+
 ## 界面预览
 
 **群聊总览**：今日总结、今日口头禅与群聊热度趋势。
@@ -44,6 +46,8 @@ pnpm preview
 ```
 
 将 dist 整个目录部署到任意 HTTPS 静态服务器；localhost 也可运行 Service Worker。构建使用相对资源路径，可放在站点子目录。开发模式不注册离线缓存，生产构建首次联网加载完成后，可离线打开已经缓存的网页。需要通过 HTTP(S) 打开，直接双击 index.html 不会启用 Service Worker。
+
+本项目使用 GitHub Pages 发布：站点内容位于 gh-pages 分支根目录（即 dist 的构建产物）。修改源码后执行 pnpm build，再将 dist 目录同步到 gh-pages 分支并推送，即可更新线上页面。
 
 ## 地址与数据
 
