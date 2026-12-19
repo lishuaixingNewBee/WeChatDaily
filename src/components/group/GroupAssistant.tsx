@@ -1,3 +1,4 @@
+import codexLogo from '@/assets/group/codex-logo.webp';
 import {
   Dialog,
   DialogContent,
@@ -6,6 +7,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { useMemberAvatars } from '@/hooks/useMemberAvatars';
+import { useReportCollection } from '@/hooks/useReportCollection';
 import { useServiceWorker } from '@/hooks/useServiceWorker';
 import type { Skin } from '@/hooks/useSkin';
 import { useWheelNavigation } from '@/hooks/useWheelNavigation';
@@ -19,7 +21,6 @@ import {
 } from '@/lib/group/reportSchema';
 import {
   clearLegacyReportStorage,
-  loadReportSession,
   saveReportSession,
 } from '@/lib/group/reportSession';
 import {
@@ -27,7 +28,6 @@ import {
   CheckCircle2,
   Compass,
   MessageCircle,
-  ShipWheel,
   UploadCloud,
   X,
 } from 'lucide-react';
@@ -73,21 +73,17 @@ export default function GroupAssistant({
   onSkin,
 }: { initialReport: GroupReport; skin: Skin; onSkin: (skin: Skin) => void }) {
   useServiceWorker();
-  const [initialSession] = useState(() => {
-    try {
-      return loadReportSession(initialReport, window.sessionStorage);
-    } catch {
-      return loadReportSession(initialReport);
-    }
-  });
-  const [report, setReport] = useState<GroupReport>(initialSession.report);
-  const [hasImportedReport, setHasImportedReport] = useState(
-    initialSession.restored,
-  );
-  const [selectedDate, setSelectedDate] = useState<string | null>(
-    initialSession.date,
-  );
-  const [guide, setGuide] = useState(!initialSession.restored);
+  const {
+    report,
+    setReport,
+    reports,
+    latestImportedId,
+    importReport,
+    initialDate,
+    restored,
+  } = useReportCollection(initialReport);
+  const [selectedDate, setSelectedDate] = useState<string | null>(initialDate);
+  const [guide, setGuide] = useState(!restored);
   const sessionWarning = useRef(false);
   const { view, navigationView, changeView, turn } = useWheelNavigation();
   const [settingsSection, setSettingsSection] = useState('about');
@@ -125,6 +121,8 @@ export default function GroupAssistant({
 
   useEffect(() => {
     document.title = '李大本事群聊助手bata';
+    const transitionLogo = new Image();
+    transitionLogo.src = codexLogo;
     try {
       clearLegacyReportStorage(window.sessionStorage, window.localStorage);
     } catch {
@@ -151,7 +149,7 @@ export default function GroupAssistant({
     [fullReport, selectedDate],
   );
   useEffect(() => {
-    if (guide || !hasImportedReport) return;
+    if (guide || fullReport.reportId !== latestImportedId) return;
     let saved = false;
     try {
       saved = saveReportSession(
@@ -168,7 +166,7 @@ export default function GroupAssistant({
         '报告已展示，浏览器缓存不可用或空间不足；刷新前请下载 JSON 保存。',
       );
     }
-  }, [guide, hasImportedReport, fullReport, selectedDate]);
+  }, [guide, latestImportedId, fullReport, selectedDate]);
   const danmakuItems = useMemo(
     () =>
       danmaku?.view === 'daily'
@@ -213,8 +211,7 @@ export default function GroupAssistant({
   }
   function acceptReport(value: GroupReport) {
     const checked = validateReport(value);
-    setHasImportedReport(true);
-    setReport(checked);
+    importReport(checked);
     setSelectedDate(null);
     setMember(null);
     setEvidence(null);
@@ -300,7 +297,7 @@ export default function GroupAssistant({
                 <span className="mock-context-badge">内置 Mock · 虚构演示</span>
               )}
               <ReportSwitcher
-                history={[fullReport]}
+                history={reports}
                 report={fullReport}
                 date={selectedDate}
                 onSelect={(next, date) => {
@@ -348,7 +345,7 @@ export default function GroupAssistant({
                 className="page-wheel-spinner"
                 aria-hidden="true"
               >
-                <ShipWheel size={39} />
+                <img src={codexLogo} alt="" width={52} height={52} />
               </span>
             )}
             <div
@@ -479,7 +476,6 @@ export default function GroupAssistant({
         open={guide}
         onOpenChange={setGuide}
         onPreview={() => {
-          setHasImportedReport(false);
           setReport(initialReport);
           setSelectedDate(null);
           setMember(null);

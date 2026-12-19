@@ -242,7 +242,7 @@ export function ProductPlan({
           null，空内容用 []；成员性格只描述当前时段的表达风格。
         </p>
         <p>
-          bata 支持手动导入、在 sessionStorage
+          bata 支持手动导入、本次打开期间切换多份报告、在 sessionStorage
           中保存最近一次导入的报告、文本分享和 JSON
           导出。微信自动同步、语音转写、媒体内容识别与跨日画像积累留作后续版本。
         </p>

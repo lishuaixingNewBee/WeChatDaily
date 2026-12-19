@@ -2,7 +2,7 @@
 
 React 19 + TypeScript + Vite，使用 HashRouter，支持 Service Worker 离线缓存。无需后端，所有导入和统计均在浏览器完成。
 
-在线体验：<https://lishuaixingnewbee.github.io/WeChatDaily/>
+在线体验：<https://lishuaixingnewbee.github.io/WeChatDaily/dist/#/daily>
 
 ## 界面预览
 
@@ -23,6 +23,8 @@ React 19 + TypeScript + Vite，使用 HashRouter，支持 Service Worker 离线�
 ![群英榜](docs/screenshots/rankings.webp)
 
 默认使用简约风皮肤。右上角的调色板按钮可即时切换漫画风与简约风（毛玻璃）皮肤。选择保存在 localStorage，刷新后恢复；HTML 加载画面也使用选中的皮肤。
+
+页面切换使用 Codex 标志旋转；图标来自 LobeHub（https://lobehub.com/icons/codex），作为界面装饰，不代表调用 Codex 服务。素材保存为本地 WebP，随 dist 一起部署。
 
 客观与毒舌评价在屏幕中央播放约两秒的昼夜转场：旧表情沿弧线落下，新表情升起，背景从日光转为紫夜或反向变化。毒舌版使用更阴险的反派表情。页面与档案弹窗共用同一次动画，不拦截操作，连续切换会替换当前动画；系统开启减少动态效果时关闭动画。表情素材参考豆包 App 图标（https://apps.apple.com/cn/app/id6459478672），由 AI 制作成温和／腹黑两种表情，仅作为界面趣味插画。
 
@@ -47,7 +49,7 @@ pnpm preview
 
 将 dist 整个目录部署到任意 HTTPS 静态服务器；localhost 也可运行 Service Worker。构建使用相对资源路径，可放在站点子目录。开发模式不注册离线缓存，生产构建首次联网加载完成后，可离线打开已经缓存的网页。需要通过 HTTP(S) 打开，直接双击 index.html 不会启用 Service Worker。
 
-本项目使用 GitHub Pages 发布：站点内容位于 gh-pages 分支根目录（即 dist 的构建产物）。修改源码后执行 pnpm build，再将 dist 目录同步到 gh-pages 分支并推送，即可更新线上页面。
+本项目使用 GitHub Pages 发布，当前部署的是 main 分支里的 dist 目录，在线入口为 https://lishuaixingnewbee.github.io/WeChatDaily/dist/ 。修改源码后执行 pnpm build，提交并推送 main 分支即可更新线上页面。
 
 ## 地址与数据
 
@@ -56,6 +58,7 @@ pnpm preview
 - 示例包含 15 位人物、2026-12-18 单日 117 条消息（含 1 条系统消息），以及客观/毒舌画像。人物、聊天和评价为原创虚构戏仿，非电视剧原台词、真实群聊或历史记录；头像为原创 WebP 插画。
 - 导入符合 GroupChatAnalysis v2.0.0 的 JSON。AI 提炼总结和画像，网页计算统计与九类榜单。多日通过“切换报告”选择某一天或全部日期。
 - sessionStorage 只保存最近一次导入的完整 JSON 和所选日期，新导入会覆盖上一份。刷新后恢复最新文件；同一份多日 JSON 可通过“切换报告”选择日期。未导入时只显示《大明王朝1566》，预览示例不写入报告缓存。localStorage 仅保存皮肤、补充头像和修改的昵称。
+- 本次打开期间导入的多份 JSON 保留在页面内存，可通过“切换报告”切换群聊和日期。查看之前的报告不会覆盖最新导入的缓存；刷新后仅恢复最近一次导入的文件。
 - 为避免旧示例与历史缓存混入，本版清理旧版混合报告缓存，使用独立的单份报告会话缓存；旧版导入的文件需重新导入一次。
 
 ## 首次加载

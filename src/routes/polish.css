@@ -251,20 +251,20 @@
 @keyframes tab-wheel-settle { 0% { transform: rotate(-28deg) scale(.86); } 65% { transform: rotate(10deg) scale(1.12); } 100% { transform: rotate(0) scale(1); } }
 
 /* 页面如转动舵轮一般离场、归位，顶部导航保持稳定。 */
-.page-wheel-viewport { position: relative; min-width: 0; --wheel-angle: 5deg; --wheel-exit-angle: -4deg; --wheel-x: 18px; --spin-angle: 180deg; }
-.page-wheel-viewport.turn-counterclockwise { --wheel-angle: -5deg; --wheel-exit-angle: 4deg; --wheel-x: -18px; --spin-angle: -180deg; }
+.page-wheel-viewport { position: relative; min-width: 0; --wheel-angle: 5deg; --wheel-exit-angle: -4deg; --wheel-x: 18px; --spin-angle: 360deg; }
+.page-wheel-viewport.turn-counterclockwise { --wheel-angle: -5deg; --wheel-exit-angle: 4deg; --wheel-x: -18px; --spin-angle: -360deg; }
 .page-wheel-viewport[data-turning=true] { overflow: clip; }
 .page-wheel-content { min-width: 0; transform-origin: 50% 130px; }
 .page-wheel-content[data-stage=out] { animation: page-helm-out .14s ease-in both; will-change: transform, opacity; pointer-events: none; }
 .page-wheel-content[data-stage=in] { animation: page-helm-in .38s cubic-bezier(.2,.85,.3,1) both; will-change: transform, opacity; }
 .page-wheel-spinner { position: absolute; top: 45px; left: 50%; z-index: 5; display: grid; place-items: center; width: 70px; height: 70px; margin-left: -35px; pointer-events: none; color: #8365b6; background: #ffffffe6; border: 1px solid #fff; border-radius: 50%; box-shadow: 0 7px 28px #7b67a525, inset 0 1px 0 #fff; backdrop-filter: blur(15px); animation: helm-cue .54s ease both; }
-.page-wheel-spinner svg { animation: helm-spin .54s cubic-bezier(.18,.8,.25,1) both; }
+.page-wheel-spinner img { display: block; width: 52px; height: 52px; object-fit: contain; animation: codex-logo-spin .54s cubic-bezier(.18,.8,.25,1) both; will-change: transform; }
 @keyframes page-helm-out { from { transform: rotate(0) translateX(0) scale(1); opacity: 1; } to { transform: rotate(var(--wheel-exit-angle)) translateX(calc(var(--wheel-x) * -1)) scale(.97); opacity: 0; } }
 @keyframes page-helm-in { 0% { transform: rotate(var(--wheel-angle)) translateX(var(--wheel-x)) scale(.97); opacity: 0; } 72% { transform: rotate(calc(var(--wheel-angle) * -.12)) translateX(0) scale(1.002); opacity: 1; } 100% { transform: rotate(0) translateX(0) scale(1); opacity: 1; } }
 @keyframes helm-cue { 0% { opacity: 0; transform: scale(.8); } 20%, 65% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(.9); } }
-@keyframes helm-spin { from { transform: rotate(0); } to { transform: rotate(var(--spin-angle)); } }
+@keyframes codex-logo-spin { from { transform: rotate(0); } to { transform: rotate(var(--spin-angle)); } }
 @media (max-width: 760px) { .page-wheel-viewport { --wheel-angle: 3deg; --wheel-exit-angle: -3deg; --wheel-x: 10px; } .page-wheel-viewport.turn-counterclockwise { --wheel-angle: -3deg; --wheel-exit-angle: 3deg; --wheel-x: -10px; } .page-wheel-spinner { width: 60px; height: 60px; margin-left: -30px; top: 30px; } }
-@media (prefers-reduced-motion: reduce) { .primary-tab-indicator, .page-wheel-content, .page-wheel-spinner, .page-wheel-spinner svg, .top-navigation .primary-tabs button svg { animation: none !important; transition: none !important; } .page-wheel-spinner { display: none; } }
+@media (prefers-reduced-motion: reduce) { .primary-tab-indicator, .page-wheel-content, .page-wheel-spinner, .page-wheel-spinner img, .top-navigation .primary-tabs button svg { animation: none !important; transition: none !important; } .page-wheel-spinner { display: none; } }
 
 /* 更明显的磨砂玻璃层次：背景色晕透过半透明表面。 */
 .group-app {
