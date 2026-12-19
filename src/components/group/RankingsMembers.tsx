@@ -1,14 +1,12 @@
 import type { GroupMember, GroupReport } from '@/lib/group/reportSchema';
 import {
-  ArrowRight,
-  ArrowUpRight,
   LayoutGrid,
   List,
   Search,
-  Trophy,
 } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Avatar, EvidenceLink, number } from './shared';
+import { RankingOverview } from './RankingOverview';
 import './RankingMotion.css';
 const BADGES: Record<string, string> = {
   messages: '👑',
@@ -40,6 +38,7 @@ export function RankingsView({
     initialBoard && initialBoard !== 'all' ? 'detail' : 'all',
   );
   const [search, setSearch] = useState('');
+  const [dealSequence, setDealSequence] = useState(0);
   const members = useMemo(
     () => new Map(report.members.map(m => [m.id, m])),
     [report],
@@ -73,7 +72,11 @@ export function RankingsView({
           <button
             type="button"
             className={layout === 'all' ? 'active' : ''}
-            onClick={() => setLayout('all')}
+            title="查看全榜，点击重新洗牌"
+            onClick={() => {
+              setLayout('all');
+              setDealSequence(sequence => sequence + 1);
+            }}
           >
             <LayoutGrid size={14} />
             全榜概览
@@ -98,68 +101,14 @@ export function RankingsView({
         </label>
       </div>
       {layout === 'all' ? (
-        <div className="rankings-board-grid">
-          {boards.map(b => (
-            <article
-              className="g-panel compact-board"
-              key={b.id}
-              data-board-card={b.id}
-            >
-              <div className="compact-board-header">
-                <span>{BADGES[b.id] || '🏅'}</span>
-                <h2>{b.title}</h2>
-                <span className="compact-board-count">
-                  {b.entries.length} 人
-                </span>
-                <button
-                  type="button"
-                  className="g-icon-button"
-                  aria-label={`展开${b.title}`}
-                  title={b.description}
-                  onClick={() => detail(b.id)}
-                >
-                  <ArrowUpRight size={14} />
-                </button>
-              </div>
-              <ol className="compact-ranking-list">
-                {b.entries.slice(0, 6).map(e => (
-                  <li key={e.memberId}>
-                    <span className={`compact-rank rank-${e.rank}`}>
-                      {e.rank}
-                    </span>
-                    <button
-                      type="button"
-                      className="compact-ranking-person rank-member-motion"
-                      data-rank={e.rank}
-                      onClick={() => onMember(e.member)}
-                      title={e.member.name}
-                    >
-                      <Avatar member={e.member} size="small" />
-                      <span>{e.member.name}</span>
-                    </button>
-                    <strong>
-                      {number(e.value, b.id === 'long' ? 1 : 0)}
-                      <small>{b.unit}</small>
-                    </strong>
-                  </li>
-                ))}
-              </ol>
-              {!b.entries.length && (
-                <div className="compact-board-empty">
-                  <Trophy size={17} />
-                  {search ? '没有匹配的群友' : '暂无符合口径的记录'}
-                </div>
-              )}
-              <button
-                type="button"
-                className="compact-board-more"
-                onClick={() => detail(b.id)}
-              >
-                查看完整榜单与原文 <ArrowRight size={12} />
-              </button>
-            </article>
-          ))}
-        </div>
+        <RankingOverview
+          key={`${report.reportId}-${dealSequence}`}
+          boards={boards}
+          badges={BADGES}
+          onMember={onMember}
+          onDetail={detail}
+          searching={!!search}
+        />
       ) : (
         <>
           <div className="ranking-categories" aria-label="选择排行榜">
