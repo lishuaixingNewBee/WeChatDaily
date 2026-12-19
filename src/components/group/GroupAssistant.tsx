@@ -1,0 +1,502 @@
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
+import { useMemberAvatars } from '@/hooks/useMemberAvatars';
+import { useServiceWorker } from '@/hooks/useServiceWorker';
+import type { Skin } from '@/hooks/useSkin';
+import { useWheelNavigation } from '@/hooks/useWheelNavigation';
+import { reportAsText, saveFile } from '@/lib/group/ai';
+import { reportToAnalysisFile } from '@/lib/group/analysisFile';
+import { reportForDate } from '@/lib/group/reportDates';
+import {
+  type GroupMember,
+  type GroupReport,
+  validateReport,
+} from '@/lib/group/reportSchema';
+import {
+  clearLegacyReportStorage,
+  loadReportSession,
+  saveReportSession,
+} from '@/lib/group/reportSession';
+import {
+  ArrowDownToLine,
+  CheckCircle2,
+  Compass,
+  MessageCircle,
+  ShipWheel,
+  UploadCloud,
+  X,
+} from 'lucide-react';
+import {
+  Suspense,
+  lazy,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
+import { AvatarManager } from './AvatarManager';
+import { EntryGuide } from './EntryGuide';
+import { EvaluationScene, type EvaluationSceneChange } from './EvaluationScene';
+import { EvidenceDialog, MemberDialog } from './GroupDialogs';
+import { GroupFooter } from './GroupFooter';
+import { GroupHeader } from './GroupHeader';
+import { GroupReportView } from './GroupReportView';
+import { ImportDataDialog } from './ImportDataDialog';
+import type { EvaluationMode } from './MemberEvaluation';
+import { MembersView } from './MembersView';
+import { OverviewDashboard } from './OverviewDashboard';
+import { RankingsView } from './RankingsMembers';
+import { type DanmakuBurst, ReportDanmaku } from './ReportDanmaku';
+import { ReportSwitcher } from './ReportSwitcher';
+import { SkinSwitch } from './SkinSwitch';
+
+const NetworkView = lazy(() =>
+  import('./GroupCharts').then(module => ({ default: module.NetworkView })),
+);
+const StatisticsView = lazy(() =>
+  import('./GroupCharts').then(module => ({ default: module.StatisticsView })),
+);
+const WorkbenchSettings = lazy(() =>
+  import('./WorkbenchSettings').then(module => ({
+    default: module.WorkbenchSettings,
+  })),
+);
+export default function GroupAssistant({
+  initialReport,
+  skin,
+  onSkin,
+}: { initialReport: GroupReport; skin: Skin; onSkin: (skin: Skin) => void }) {
+  useServiceWorker();
+  const [initialSession] = useState(() => {
+    try {
+      return loadReportSession(initialReport, window.sessionStorage);
+    } catch {
+      return loadReportSession(initialReport);
+    }
+  });
+  const [report, setReport] = useState<GroupReport>(initialSession.report);
+  const [hasImportedReport, setHasImportedReport] = useState(
+    initialSession.restored,
+  );
+  const [selectedDate, setSelectedDate] = useState<string | null>(
+    initialSession.date,
+  );
+  const [guide, setGuide] = useState(!initialSession.restored);
+  const sessionWarning = useRef(false);
+  const { view, navigationView, changeView, turn } = useWheelNavigation();
+  const [settingsSection, setSettingsSection] = useState('about');
+  const [evaluationMode, setEvaluationMode] =
+    useState<EvaluationMode>('objective');
+  const [evaluationScene, setEvaluationScene] =
+    useState<EvaluationSceneChange | null>(null);
+  const evaluationSequence = useRef(0);
+  const finishEvaluationScene = useCallback(() => setEvaluationScene(null), []);
+  function changeEvaluationMode(next: EvaluationMode) {
+    if (next === evaluationMode) return;
+    setEvaluationScene(
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? null
+        : {
+            from: evaluationMode,
+            to: next,
+            sequence: ++evaluationSequence.current,
+          },
+    );
+    setEvaluationMode(next);
+  }
+  const [toast, setToast] = useState('');
+  const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [evidence, setEvidence] = useState<string[] | null>(null);
+  const [member, setMember] = useState<GroupMember | null>(null);
+  const [importOpen, setImportOpen] = useState(false);
+  const [avatarsOpen, setAvatarsOpen] = useState(false);
+  const [rankingBoard, setRankingBoard] = useState('all');
+  const [danmaku, setDanmaku] = useState<Pick<
+    DanmakuBurst,
+    'sequence' | 'view'
+  > | null>(null);
+  const danmakuSequence = useRef(0);
+
+  useEffect(() => {
+    document.title = '李大本事群聊助手bata';
+    try {
+      clearLegacyReportStorage(window.sessionStorage, window.localStorage);
+    } catch {
+      /* 浏览器禁用存储时仍可使用页面。 */
+    }
+    return () => {
+      if (toastTimer.current) clearTimeout(toastTimer.current);
+    };
+  }, []);
+  function notify(message: string) {
+    setToast(message);
+    if (toastTimer.current) clearTimeout(toastTimer.current);
+    toastTimer.current = setTimeout(() => setToast(''), 4500);
+  }
+  const {
+    visibleReport: fullReport,
+    overrides,
+    updateAvatar,
+    updateGroupAvatar,
+    updateNickname,
+  } = useMemberAvatars(report, notify);
+  const visibleReport = useMemo(
+    () => reportForDate(fullReport, selectedDate),
+    [fullReport, selectedDate],
+  );
+  useEffect(() => {
+    if (guide || !hasImportedReport) return;
+    let saved = false;
+    try {
+      saved = saveReportSession(
+        window.sessionStorage,
+        fullReport,
+        selectedDate,
+      );
+    } catch {
+      /* 浏览器禁用存储时仍支持当前会话。 */
+    }
+    if (!saved && !sessionWarning.current) {
+      sessionWarning.current = true;
+      setToast(
+        '报告已展示，浏览器缓存不可用或空间不足；刷新前请下载 JSON 保存。',
+      );
+    }
+  }, [guide, hasImportedReport, fullReport, selectedDate]);
+  const danmakuItems = useMemo(
+    () =>
+      danmaku?.view === 'daily'
+        ? visibleReport.topics.map(topic => topic.title)
+        : visibleReport.hotWords.map(word => word.text),
+    [danmaku?.view, visibleReport.topics, visibleReport.hotWords],
+  );
+  function navigate(target: string) {
+    const id = target.startsWith('rankings:') ? 'rankings' : target;
+    const destination = id === 'topics' ? 'report' : id;
+    if (destination === 'daily' || destination === 'report') {
+      setDanmaku({
+        sequence: ++danmakuSequence.current,
+        view: destination,
+      });
+    } else setDanmaku(null);
+    if (target.startsWith('rankings:')) setRankingBoard(target.slice(9));
+    if (id === 'import') {
+      setImportOpen(true);
+      return;
+    }
+    if (id === 'avatars') {
+      setAvatarsOpen(true);
+      return;
+    }
+    if (['protocol', 'product', 'about'].includes(id)) {
+      setSettingsSection(id);
+      changeView('settings');
+    } else {
+      changeView(id === 'topics' ? 'report' : id);
+      if (id === 'settings') setSettingsSection('about');
+    }
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    if (id === 'topics')
+      setTimeout(
+        () =>
+          document
+            .getElementById('report-topics')
+            ?.scrollIntoView({ behavior: 'smooth' }),
+        550,
+      );
+  }
+  function acceptReport(value: GroupReport) {
+    const checked = validateReport(value);
+    setHasImportedReport(true);
+    setReport(checked);
+    setSelectedDate(null);
+    setMember(null);
+    setEvidence(null);
+    navigate('daily');
+    notify('分析报告已展示，群报、画像和排行榜已更新。');
+  }
+  async function copyReport() {
+    try {
+      await navigator.clipboard.writeText(reportAsText(visibleReport));
+      notify('群聊总结已复制，可以粘贴分享。');
+    } catch {
+      saveFile(
+        `${report.group.name}-群报.txt`,
+        reportAsText(visibleReport),
+        'text/plain;charset=utf-8',
+      );
+      notify('已下载文本群报。');
+    }
+  }
+  const common = {
+    report: visibleReport,
+    onMember: setMember,
+    onEvidence: setEvidence,
+    onNavigate: navigate,
+    onGroupAvatar: updateGroupAvatar,
+    onToast: notify,
+  };
+  return (
+    <div className="group-app">
+      <div className="g-workspace">
+        <GroupHeader view={navigationView} onNavigate={navigate}>
+          <button
+            type="button"
+            className="g-secondary-button header-import-button"
+            aria-label="导入数据"
+            onClick={() => setImportOpen(true)}
+          >
+            <UploadCloud size={15} />
+            <span>导入数据</span>
+          </button>
+          <SkinSwitch skin={skin} onSkin={onSkin} />
+        </GroupHeader>
+        <main className="g-main">
+          <div className="workspace-controls">
+            <div className="report-context">
+              <span className="context-breadcrumb">
+                <MessageCircle size={13} />
+                <span className="context-group-name" title={report.group.name}>
+                  {report.group.name}
+                </span>
+                <span className="context-divider">·</span>
+                <time
+                  className="context-period"
+                  title={visibleReport.period.label}
+                >
+                  {visibleReport.period.label}
+                </time>
+              </span>
+              <button
+                type="button"
+                className="context-icon-button"
+                aria-label="下载完整报告 JSON"
+                title="下载完整报告 JSON（含群头像与成员头像）"
+                onClick={() =>
+                  saveFile(
+                    `${report.group.name}-完整报告.json`,
+                    reportToAnalysisFile(fullReport),
+                  )
+                }
+              >
+                <ArrowDownToLine size={14} />
+              </button>
+              <button
+                type="button"
+                className="context-icon-button"
+                aria-label="使用引导"
+                title="使用引导"
+                onClick={() => setGuide(true)}
+              >
+                <Compass size={14} />
+              </button>
+              {report.extensions?.demo === true && (
+                <span className="mock-context-badge">内置 Mock · 虚构演示</span>
+              )}
+              <ReportSwitcher
+                history={[fullReport]}
+                report={fullReport}
+                date={selectedDate}
+                onSelect={(next, date) => {
+                  setReport(next);
+                  setSelectedDate(date);
+                  setMember(null);
+                  setEvidence(null);
+                  if (view === 'daily' || view === 'report')
+                    setDanmaku({ sequence: ++danmakuSequence.current, view });
+                  else setDanmaku(null);
+                  window.scrollTo({ top: 0, behavior: 'instant' });
+                }}
+              />
+            </div>
+            {['daily', 'statistics', 'network'].includes(view) && (
+              <div
+                className="overview-view-tabs g-tabs"
+                aria-label="总览分析视图"
+              >
+                {[
+                  ['daily', '群聊总览'],
+                  ['statistics', '数据统计'],
+                  ['network', '互动关系'],
+                ].map(([id, title]) => (
+                  <button
+                    type="button"
+                    data-overview={id}
+                    key={id}
+                    className={view === id ? 'active' : ''}
+                    onClick={() => navigate(id)}
+                  >
+                    {title}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+          <div
+            className={`page-wheel-viewport turn-${turn.direction}`}
+            data-turning={turn.stage !== 'idle'}
+          >
+            {turn.stage !== 'idle' && (
+              <span
+                key={turn.sequence}
+                className="page-wheel-spinner"
+                aria-hidden="true"
+              >
+                <ShipWheel size={39} />
+              </span>
+            )}
+            <div
+              key={visibleReport.reportId}
+              className="page-wheel-content"
+              data-stage={turn.stage}
+              data-page={view}
+            >
+              <Suspense
+                fallback={
+                  <div className="g-panel g-empty-small">正在打开页面…</div>
+                }
+              >
+                {view === 'daily' && <OverviewDashboard {...common} />}
+                {view === 'report' && (
+                  <GroupReportView {...common} onCopy={copyReport} />
+                )}
+                {view === 'rankings' && (
+                  <RankingsView
+                    key={`${report.reportId}-${rankingBoard}`}
+                    initialBoard={rankingBoard}
+                    {...common}
+                  />
+                )}
+                {view === 'members' && (
+                  <MembersView
+                    {...common}
+                    mode={evaluationMode}
+                    onMode={changeEvaluationMode}
+                    onManageAvatars={() => setAvatarsOpen(true)}
+                  />
+                )}
+                {view === 'network' && (
+                  <NetworkView key={report.reportId} {...common} />
+                )}
+                {view === 'statistics' && (
+                  <StatisticsView report={visibleReport} />
+                )}
+                {view === 'settings' && (
+                  <WorkbenchSettings
+                    section={settingsSection}
+                    onSection={id => {
+                      setSettingsSection(id);
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                    report={fullReport}
+                    onReport={acceptReport}
+                    onNavigate={navigate}
+                  />
+                )}
+              </Suspense>
+            </div>
+          </div>
+          <GroupFooter />
+        </main>
+      </div>
+      {danmaku &&
+        danmaku.view === view &&
+        !guide &&
+        !importOpen &&
+        !member &&
+        !evidence &&
+        !avatarsOpen && (
+          <ReportDanmaku
+            key={`${visibleReport.reportId}-${danmaku.sequence}`}
+            burst={{ ...danmaku, items: danmakuItems }}
+          />
+        )}
+      {toast && (
+        <output className="g-toast">
+          <CheckCircle2 size={17} />
+          {toast}
+          <button
+            type="button"
+            aria-label="关闭通知"
+            onClick={() => setToast('')}
+          >
+            <X size={14} />
+          </button>
+        </output>
+      )}
+      {member && (
+        <MemberDialog
+          member={member}
+          celebrate={view === 'rankings'}
+          mode={evaluationMode}
+          onMode={changeEvaluationMode}
+          report={visibleReport}
+          onClose={() => setMember(null)}
+          onEvidence={setEvidence}
+        />
+      )}
+      {evidence && (
+        <EvidenceDialog
+          ids={evidence}
+          report={visibleReport}
+          onClose={() => setEvidence(null)}
+        />
+      )}
+      <ImportDataDialog
+        open={importOpen}
+        onOpenChange={setImportOpen}
+        report={fullReport}
+        onReport={acceptReport}
+        onToast={notify}
+      />
+      {avatarsOpen && (
+        <Dialog open onOpenChange={setAvatarsOpen}>
+          <DialogContent className="g-dialog member-avatars-dialog">
+            <DialogHeader>
+              <DialogTitle>管理成员信息</DialogTitle>
+              <DialogDescription>
+                修改头像或昵称，所有页面同步更新，刷新和下载 JSON 都会保留。
+              </DialogDescription>
+            </DialogHeader>
+            <div className="member-avatars-body">
+              <AvatarManager
+                report={fullReport}
+                overrides={overrides}
+                onAvatar={updateAvatar}
+                onNickname={updateNickname}
+              />
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
+      <EntryGuide
+        open={guide}
+        onOpenChange={setGuide}
+        onPreview={() => {
+          setHasImportedReport(false);
+          setReport(initialReport);
+          setSelectedDate(null);
+          setMember(null);
+          setEvidence(null);
+          navigate('daily');
+          setGuide(false);
+          notify('已加载《大明王朝1566》人物虚构群聊示例。');
+        }}
+        onImport={() => {
+          setGuide(false);
+          setImportOpen(true);
+        }}
+      />
+      <EvaluationScene
+        change={evaluationScene}
+        onComplete={finishEvaluationScene}
+      />
+    </div>
+  );
+}

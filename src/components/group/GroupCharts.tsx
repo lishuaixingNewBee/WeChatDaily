@@ -1,0 +1,449 @@
+import type { GroupMember, GroupReport } from '@/lib/group/reportSchema';
+import {
+  Activity,
+  ArrowUpRight,
+  CircleHelp,
+  MessageCircle,
+  Network,
+  Users,
+} from 'lucide-react';
+import { useMemo, useState } from 'react';
+import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  Cell,
+  Pie,
+  PieChart,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from 'recharts';
+import { OverviewMetrics } from './DailyReport';
+import { NetworkAvatar } from './NetworkAvatar';
+import { Avatar, SectionTitle, number } from './shared';
+
+const COLORS = [
+  '#e88858',
+  '#83ad98',
+  '#b1a0d0',
+  '#e7bd77',
+  '#b9cec4',
+  '#dbb7ae',
+  '#a9bdcf',
+  '#dddbd4',
+];
+export function ActivityCharts({ report }: { report: GroupReport }) {
+  const [unit, setUnit] = useState(
+    report.period.start &&
+      report.period.end &&
+      report.period.start !== report.period.end
+      ? 'day'
+      : 'hour',
+  );
+  const trend =
+    unit === 'hour'
+      ? report.activity.hourly.map(h => ({
+          label: `${String(h.hour).padStart(2, '0')}:00`,
+          count: h.messages,
+        }))
+      : report.activity.daily.map(d => ({
+          label: d.date.slice(5).replace('-', '/'),
+          count: d.messages,
+        }));
+  return (
+    <div className="statistics-columns">
+      <section className="g-panel statistics-chart">
+        <div className="g-chart-top">
+          <div>
+            <h2>群聊热度趋势</h2>
+            <span>看看热闹发生在什么时候</span>
+          </div>
+          <div className="g-tabs small">
+            <button
+              type="button"
+              className={unit === 'hour' ? 'active' : ''}
+              onClick={() => setUnit('hour')}
+            >
+              按小时
+            </button>
+            <button
+              type="button"
+              className={unit === 'day' ? 'active' : ''}
+              onClick={() => setUnit('day')}
+            >
+              按天
+            </button>
+          </div>
+        </div>
+        <div className="group-bar-chart">
+          <ResponsiveContainer width="100%" height="100%">
+            <BarChart
+              data={trend}
+              margin={{ top: 20, right: 5, bottom: 10, left: -15 }}
+            >
+              <CartesianGrid
+                vertical={false}
+                strokeDasharray="3 5"
+                stroke="#eeeae5"
+              />
+              <XAxis
+                dataKey="label"
+                axisLine={false}
+                tickLine={false}
+                tick={{ fill: '#a6a398', fontSize: 10 }}
+                minTickGap={20}
+              />
+              <YAxis
+                axisLine={false}
+                tickLine={false}
+                tick={{ fill: '#aaa497', fontSize: 10 }}
+              />
+              <Tooltip
+                cursor={{ fill: '#fbf6f0' }}
+                formatter={(v: number) => [`${number(v)} 条`, '消息']}
+                contentStyle={{
+                  border: '1px solid #eee7df',
+                  borderRadius: 12,
+                  fontSize: 12,
+                }}
+              />
+              <Bar
+                dataKey="count"
+                radius={[5, 5, 0, 0]}
+                fill="#efb48e"
+                maxBarSize={39}
+              >
+                {trend.map((p, i) => (
+                  <Cell
+                    key={p.label}
+                    fill={
+                      p.count === Math.max(...trend.map(p => p.count))
+                        ? '#e88657'
+                        : '#efbf9e'
+                    }
+                  />
+                ))}
+              </Bar>
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
+        <div className="chart-caption">
+          <Activity size={13} />以 Asia/Shanghai
+          时区统计，未提供时间的记录不计入时段分布。
+        </div>
+      </section>
+      <section className="g-panel types-chart">
+        <div className="g-chart-top">
+          <div>
+            <h2>消息类型</h2>
+            <span>每一种表达，都算数</span>
+          </div>
+        </div>
+        <div className="group-donut">
+          <ResponsiveContainer width="100%" height="100%">
+            <PieChart>
+              <Pie
+                data={report.activity.messageTypes}
+                dataKey="count"
+                nameKey="label"
+                innerRadius={48}
+                outerRadius={68}
+                paddingAngle={2}
+                stroke="#fff"
+                strokeWidth={4}
+              >
+                {report.activity.messageTypes.map((t, i) => (
+                  <Cell key={t.type} fill={COLORS[i % COLORS.length]} />
+                ))}
+              </Pie>
+              <Tooltip
+                formatter={(v: number) => `${v} 条`}
+                contentStyle={{
+                  border: '1px solid #eee7df',
+                  borderRadius: 12,
+                  fontSize: 12,
+                }}
+              />
+            </PieChart>
+          </ResponsiveContainer>
+          <div className="group-donut-center">
+            <strong>{number(report.stats.totalMessages)}</strong>
+            <span>非系统消息</span>
+          </div>
+        </div>
+        <div className="types-legend">
+          {report.activity.messageTypes.map((t, i) => (
+            <div key={t.type}>
+              <span>
+                <i style={{ background: COLORS[i % COLORS.length] }} />
+                {t.label}
+              </span>
+              <strong>
+                {t.count}
+                <small>
+                  {report.stats.totalMessages
+                    ? number((t.count / report.stats.totalMessages) * 100, 1)
+                    : 0}
+                  %
+                </small>
+              </strong>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}
+export function StatisticsView({ report }: { report: GroupReport }) {
+  return (
+    <>
+      <OverviewMetrics report={report} />
+      <ActivityCharts report={report} />
+      <SectionTitle title="数据口径，一目了然" />
+      <div className="stat-methods-grid">
+        {[
+          [
+            '原始记录',
+            `${report.stats.rawMessages} 条`,
+            '导入文件中的全部记录',
+          ],
+          [
+            '系统记录',
+            `${report.stats.systemMessages} 条`,
+            '撤回、通知等系统消息，不计入总聊天消息',
+          ],
+          [
+            '未归属成员',
+            `${report.stats.unassignedMessages} 条`,
+            '拍一拍等群事件不计入个人发言',
+          ],
+          [
+            '文字字符',
+            `${number(report.stats.textCharacters)} 字`,
+            '仅计文本和引用回复的正文字符',
+          ],
+          [
+            '活跃天数',
+            report.stats.activeDays === null
+              ? '未知'
+              : `${report.stats.activeDays} 天`,
+            '有非系统消息且有有效日期的天数',
+          ],
+          [
+            '最长间隔',
+            report.stats.longestSilenceMinutes === null
+              ? '未知'
+              : `${report.stats.longestSilenceMinutes} 分钟`,
+            '本时段相邻非系统消息的最长间隔',
+          ],
+        ].map(([title, value, description]) => (
+          <article key={title}>
+            <span>{title}</span>
+            <strong>{value}</strong>
+            <p>{description}</p>
+          </article>
+        ))}
+      </div>
+    </>
+  );
+}
+
+export function NetworkView({
+  report,
+  onMember,
+}: { report: GroupReport; onMember: (m: GroupMember) => void }) {
+  const [selected, setSelected] = useState<string | null>(null);
+  const graph = useMemo(() => {
+    const scores = new Map<string, number>();
+    for (const e of report.network.edges) {
+      scores.set(e.source, (scores.get(e.source) || 0) + e.count);
+      scores.set(e.target, (scores.get(e.target) || 0) + e.count);
+    }
+    const members = [...scores]
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 14)
+      .flatMap(([id, score], i, all) => {
+        const member = report.members.find(m => m.id === id);
+        const angle = (i / all.length) * Math.PI * 2 - Math.PI / 2;
+        return member
+          ? [
+              {
+                member,
+                score,
+                x: 350 + Math.cos(angle) * 223,
+                y: 260 + Math.sin(angle) * 191,
+              },
+            ]
+          : [];
+      });
+    const nodes = new Map(members.map(n => [n.member.id, n]));
+    const edges = report.network.edges.filter(
+      e => nodes.has(e.source) && nodes.has(e.target),
+    );
+    return { members, nodes, edges };
+  }, [report]);
+  const displayEdges = selected
+    ? report.network.edges.filter(
+        e => e.source === selected || e.target === selected,
+      )
+    : report.network.edges;
+  return (
+    <>
+      <SectionTitle
+        title="谁在和谁接话"
+        text="从明确引用中，看见群里的互动关系"
+      />
+      <div className="network-layout">
+        <section className="g-panel network-canvas">
+          <div className="g-chart-top">
+            <div>
+              <h2>群友互动网络</h2>
+              <span>显示互动最多的 {graph.members.length} 位成员</span>
+            </div>
+            <button
+              type="button"
+              className="g-text-button"
+              onClick={() => setSelected(null)}
+            >
+              显示全部
+            </button>
+          </div>
+          {graph.members.length ? (
+            <svg
+              viewBox="0 0 700 520"
+              aria-label="群友引用回复关系图"
+              role="img"
+            >
+              <defs>
+                <marker
+                  id="chat-arrow"
+                  viewBox="0 0 10 10"
+                  refX="25"
+                  refY="5"
+                  markerWidth="4"
+                  markerHeight="4"
+                  orient="auto-start-reverse"
+                >
+                  <path d="M 0 0 L 10 5 L 0 10 z" fill="#b9c8bb" />
+                </marker>
+              </defs>
+              {graph.edges.map(e => {
+                const a = graph.nodes.get(e.source)!;
+                const b = graph.nodes.get(e.target)!;
+                const focus =
+                  !selected || e.source === selected || e.target === selected;
+                return (
+                  <line
+                    key={`${e.source}-${e.target}`}
+                    x1={a.x}
+                    y1={a.y}
+                    x2={b.x}
+                    y2={b.y}
+                    stroke={focus ? '#acc2af' : '#eceee8'}
+                    strokeWidth={Math.min(3, 0.7 + e.count / 6)}
+                    opacity={focus ? 0.7 : 0.2}
+                    markerEnd="url(#chat-arrow)"
+                  />
+                );
+              })}
+              {graph.members.map((n, i) => (
+                <g
+                  key={n.member.id}
+                  transform={`translate(${n.x} ${n.y})`}
+                  className="network-node"
+                  data-selected={selected === n.member.id}
+                  // biome-ignore lint/a11y/useSemanticElements: SVG 节点支持键盘和点击操作。
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`查看${n.member.name}的互动`}
+                  onClick={() =>
+                    setSelected(selected === n.member.id ? null : n.member.id)
+                  }
+                  onKeyDown={e => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setSelected(
+                        selected === n.member.id ? null : n.member.id,
+                      );
+                    }
+                  }}
+                >
+                  <NetworkAvatar
+                    member={n.member}
+                    radius={20 + Math.min(n.score / 10, 8)}
+                    color={COLORS[i % COLORS.length]}
+                    selected={selected === n.member.id}
+                  />
+                  <foreignObject x="-66" y="34" width="132" height="26">
+                    <div className="network-node-name" title={n.member.name}>
+                      {n.member.name}
+                    </div>
+                  </foreignObject>
+                </g>
+              ))}
+            </svg>
+          ) : (
+            <div className="g-empty-small">
+              <Network size={35} />
+              暂无可识别的明确引用回复关系
+            </div>
+          )}
+          <div className="network-caption">
+            <span>
+              <i />
+              连线 = 明确引用回复
+            </span>
+            <span>
+              <i />
+              节点大小 = 互动次数
+            </span>
+          </div>
+        </section>
+        <section className="g-panel interaction-list">
+          <div className="g-chart-top">
+            <div>
+              <h2>{selected ? '与 TA 的接话' : '最活跃的互动'}</h2>
+              <span>箭头从回复者指向被回复者</span>
+            </div>
+          </div>
+          {displayEdges.slice(0, 12).map(e => {
+            const a = report.members.find(m => m.id === e.source)!;
+            const b = report.members.find(m => m.id === e.target)!;
+            return (
+              <div className="interaction-row" key={`${e.source}-${e.target}`}>
+                <button type="button" onClick={() => onMember(a)}>
+                  <Avatar member={a} size="small" />
+                  <span>{a.name}</span>
+                </button>
+                <span className="interaction-arrow">→</span>
+                <button type="button" onClick={() => onMember(b)}>
+                  <Avatar member={b} size="small" />
+                  <span>{b.name}</span>
+                </button>
+                <strong>
+                  {e.count}
+                  <small>次</small>
+                </strong>
+              </div>
+            );
+          })}
+          {!displayEdges.length && (
+            <div className="g-empty-small">暂无明确互动记录</div>
+          )}
+        </section>
+      </div>
+      <div className="ranking-method">
+        <CircleHelp size={18} />
+        <div>
+          <strong>只画有依据的关系</strong>
+          <p>
+            {report.network.method}
+            图中关系代表本次记录的接话次数，不代表群友之间的亲密程度。
+          </p>
+        </div>
+      </div>
+    </>
+  );
+}

@@ -1,0 +1,132 @@
+/* 只有正在交互的卡片播放边框光点，保持原有玻璃背景和内容布局。 */
+@property --panel-orbit-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.group-app .g-main :where(
+  .g-panel:not(.g-empty-small, .report-toc, .protocol-fields, .validator-panel),
+  .g-metrics > article,
+  .stat-methods-grid > article,
+  .task-list > article,
+  .settings-group,
+  .product-functions > button
+) {
+  --panel-orbit-color: #a08be9;
+  --panel-orbit-tail: #a08be930;
+  --panel-orbit-active: 0;
+  position: relative;
+  isolation: isolate;
+}
+
+.group-app .g-main :where(
+  .g-panel:not(.g-empty-small, .report-toc, .protocol-fields, .validator-panel),
+  .g-metrics > article,
+  .stat-methods-grid > article,
+  .task-list > article,
+  .settings-group,
+  .product-functions > button
+)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  box-sizing: border-box;
+  padding: 2px;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--panel-orbit-active);
+  background: conic-gradient(
+    from var(--panel-orbit-angle),
+    transparent 0deg 296deg,
+    var(--panel-orbit-tail) 322deg,
+    var(--panel-orbit-color) 347deg,
+    #fff 352deg 354deg,
+    var(--panel-orbit-color) 356deg,
+    transparent 359deg 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  filter: drop-shadow(0 0 3px var(--panel-orbit-color));
+  transition: opacity .22s ease;
+}
+
+/* 用不同颜色区分信息、人物与荣誉；均与现有玻璃配色一致。 */
+.group-app .g-main :is(.statistics-chart, .types-chart, .network-canvas,
+  .interaction-list, .signal-card, .report-task-list > article,
+  .g-metrics > article:nth-child(2n)) {
+  --panel-orbit-color: #63bdc6;
+  --panel-orbit-tail: #63bdc630;
+}
+.group-app .g-main :is(.compact-board, .compact-detail-board, .fusion-award,
+  .archive-header, .catchphrase-card, .g-metrics > article:nth-child(4n+1)) {
+  --panel-orbit-color: #e1b16c;
+  --panel-orbit-tail: #e1b16c30;
+}
+.group-app .g-main :is(.roast-card, .about-card) {
+  --panel-orbit-color: #d792bc;
+  --panel-orbit-tail: #d792bc30;
+}
+
+.group-app .g-main :where(
+  .g-panel:not(.g-empty-small, .report-toc, .protocol-fields, .validator-panel),
+  .g-metrics > article,
+  .stat-methods-grid > article,
+  .task-list > article,
+  .settings-group,
+  .product-functions > button
+):focus-within {
+  --panel-orbit-active: 1;
+}
+.group-app .g-main :where(
+  .g-panel:not(.g-empty-small, .report-toc, .protocol-fields, .validator-panel),
+  .g-metrics > article,
+  .stat-methods-grid > article,
+  .task-list > article,
+  .settings-group,
+  .product-functions > button
+):focus-within::after {
+  animation: panel-border-orbit 3.6s linear infinite;
+}
+@media (hover: hover) and (pointer: fine) {
+  .group-app .g-main :where(
+    .g-panel:not(.g-empty-small, .report-toc, .protocol-fields, .validator-panel),
+    .g-metrics > article,
+    .stat-methods-grid > article,
+    .task-list > article,
+    .settings-group,
+    .product-functions > button
+  ):hover {
+    --panel-orbit-active: 1;
+  }
+  .group-app .g-main :where(
+    .g-panel:not(.g-empty-small, .report-toc, .protocol-fields, .validator-panel),
+    .g-metrics > article,
+    .stat-methods-grid > article,
+    .task-list > article,
+    .settings-group,
+    .product-functions > button
+  ):hover::after {
+    animation: panel-border-orbit 3.6s linear infinite;
+  }
+}
+@keyframes panel-border-orbit {
+  to { --panel-orbit-angle: 360deg; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .group-app .g-main :is(.g-panel, .g-metrics > article,
+    .stat-methods-grid > article, .task-list > article,
+    .settings-group, .product-functions > button)::after {
+    animation: none !important;
+    transition: none !important;
+    --panel-orbit-angle: 210deg;
+  }
+}
+@media (forced-colors: active) {
+  .group-app .g-main :is(.g-panel, .g-metrics > article,
+    .stat-methods-grid > article, .task-list > article,
+    .settings-group, .product-functions > button)::after { display: none; }
+}

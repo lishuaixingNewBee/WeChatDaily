@@ -1,0 +1,33 @@
+.evaluation-stage { position: fixed; inset: 0; z-index: 1400; display: grid; place-items: center; pointer-events: none; font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif; background: #2e21422e; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); animation: evaluation-stage-in-out 1.85s ease both; }
+.evaluation-scene { width: min(350px, calc(100vw - 32px)); text-align: center; animation: evaluation-scene-in-out 1.85s cubic-bezier(.22,1,.36,1) both; }
+.evaluation-scene-sky { height: 258px; position: relative; overflow: hidden; isolation: isolate; border-radius: 175px 175px 42px 42px; border: 1px solid #ffffffa8; box-shadow: 0 24px 90px #25113e30, inset 0 1px #fff; background: #f4e9dc; }
+.evaluation-scene-day, .evaluation-scene-night { position: absolute; inset: 0; }
+.evaluation-scene-day { background: radial-gradient(ellipse at 50% 68%, #ffe7a8 0, transparent 65%), linear-gradient(180deg, #c8e8f7, #fff3d6); animation: evaluation-day-out 1.85s linear both; }
+.evaluation-scene-night { background: radial-gradient(ellipse at 50% 65%, #ac72bf88 0, transparent 65%), linear-gradient(180deg, #25163b, #765b9d); animation: evaluation-night-in 1.85s linear both; }
+.evaluation-stage[data-mode=objective] .evaluation-scene-day { animation-name: evaluation-night-in; }
+.evaluation-stage[data-mode=objective] .evaluation-scene-night { animation-name: evaluation-day-out; }
+.evaluation-scene-orbit { position: absolute; left: 10%; right: 10%; top: 48px; height: 184px; border: 1px dashed #ffffff8c; border-radius: 50%; }
+.evaluation-scene-stars { position: absolute; left: 30px; right: 30px; top: 34px; font-size: 23px; letter-spacing: 19px; color: #ffe5b1; animation: evaluation-night-in 1.85s linear both; }
+.evaluation-stage[data-mode=objective] .evaluation-scene-stars { animation-name: evaluation-day-out; }
+.evaluation-scene-glow { position: absolute; left: calc(50% - 110px); top: 36px; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, #f2cf995e, transparent 70%); animation: evaluation-glow 1.85s ease both; }
+.evaluation-scene-face { position: absolute; top: 42px; left: 50%; width: 146px; height: 174px; margin-left: -73px; background-repeat: no-repeat; background-size: 200% 100%; border-radius: 50% 50% 42% 42%; border: 2px solid #ffffffb8; box-shadow: 0 9px 24px #28143742; will-change: transform, opacity; }
+.evaluation-scene-face[data-expression=objective] { background-position: left center; }
+.evaluation-scene-face[data-expression=roast] { background-position: right center; }
+.evaluation-scene-previous { animation: evaluation-face-set 1.85s cubic-bezier(.33,0,.24,1) both; }
+.evaluation-scene-next { animation: evaluation-face-rise 1.85s cubic-bezier(.22,.8,.28,1) both; }
+.evaluation-scene-horizon { position: absolute; height: 56px; left: -5%; right: -5%; bottom: -14px; border-radius: 50% 50% 0 0; border-top: 1px solid #ffffff87; background: linear-gradient(180deg, #ffffff36, #ffffff10); backdrop-filter: blur(10px); }
+.evaluation-scene-caption { margin-top: 18px; color: #fff; text-shadow: 0 2px 14px #2a173c8a; animation: evaluation-caption-in 1.85s ease both; }
+.evaluation-scene-caption strong { display: block; font-size: 22px; font-weight: 750; letter-spacing: 2px; }
+.evaluation-scene-caption span { display: block; margin-top: 7px; font-size: 12px; letter-spacing: 1px; }
+html.comic-theme .evaluation-scene-sky { border: 2px solid var(--comic-ink); box-shadow: 5px 6px 0 var(--comic-ink); }
+html.comic-theme .evaluation-scene-face { border: 2px solid var(--comic-ink); box-shadow: 3px 4px 0 var(--comic-ink); }
+@keyframes evaluation-stage-in-out { 0% { opacity: 0; } 10%, 85% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes evaluation-scene-in-out { 0% { opacity: 0; transform: translateY(15px) scale(.9); } 12%, 86% { opacity: 1; transform: translateY(0) scale(1); } 100% { opacity: 0; transform: translateY(-10px) scale(1.03); } }
+@keyframes evaluation-day-out { 0%, 18% { opacity: 1; } 65%, 100% { opacity: 0; } }
+@keyframes evaluation-night-in { 0%, 18% { opacity: 0; } 65%, 100% { opacity: 1; } }
+@keyframes evaluation-face-set { 0% { opacity: 0; transform: translate(-90px, 150px) rotate(-18deg) scale(.85); } 18% { opacity: 1; transform: translate(-80px, 0) rotate(-8deg) scale(.85); } 36% { opacity: 1; transform: translate(-25px, -25px) rotate(2deg) scale(.9); } 53%, 100% { opacity: 0; transform: translate(40px, 158px) rotate(18deg) scale(.75); } }
+@keyframes evaluation-face-rise { 0%, 35% { opacity: 0; transform: translate(85px, 165px) rotate(16deg) scale(.8); } 53% { opacity: 1; transform: translate(55px, 25px) rotate(8deg) scale(.9); } 72%, 90% { opacity: 1; transform: translate(0, -8px) rotate(-2deg) scale(1); } 100% { opacity: 1; transform: translate(0, -8px) rotate(-2deg) scale(1); } }
+@keyframes evaluation-glow { 0% { opacity: 0; transform: scale(.6); } 45% { opacity: .5; transform: scale(1.12); } 78%, 100% { opacity: 1; transform: scale(1); } }
+@keyframes evaluation-caption-in { 0%, 40% { opacity: 0; transform: translateY(8px); } 65%, 100% { opacity: 1; transform: translateY(0); } }
+@media (max-width: 380px) { .evaluation-scene { width: min(286px, calc(100vw - 32px)); } .evaluation-scene-sky { height: 238px; } .evaluation-scene-face { top: 32px; width: 132px; height: 160px; margin-left: -66px; } }
+@media (prefers-reduced-motion: reduce) { .evaluation-stage { display: none; } }

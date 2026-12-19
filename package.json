@@ -1,0 +1,42 @@
+{
+  "name": "lidabenshi-group-assistant",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "李大本事群聊助手bata：React、Hash 路由与离线缓存",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc --noEmit && vite build && node scripts/prepareStatic.cjs",
+    "preview": "vite preview --host 0.0.0.0",
+    "test:group": "tsc src/lib/group/ai.ts src/lib/group/reportImport.ts src/lib/group/reportSession.ts src/lib/group/navigation.ts --target es2020 --module commonjs --skipLibCheck --esModuleInterop --outDir .cache/group-schema && node scripts/markTests.cjs && node tests/groupDates.test.cjs && node tests/mingDemo.test.cjs && node tests/navigation.test.cjs && node tests/serviceWorker.test.cjs && node tests/startupShell.test.cjs",
+    "demo:build": "node scripts/buildMingDemo.cjs"
+  },
+  "dependencies": {
+    "react": "19.2.1",
+    "react-dom": "19.2.1",
+    "react-router-dom": "^7.1.0",
+    "lucide-react": "^0.364.0",
+    "recharts": "^2.12.4",
+    "zod": "3.24.1",
+    "zod-to-json-schema": "3.24.1",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^2.6.0",
+    "@radix-ui/react-dialog": "^1.1.6"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.7.3",
+    "@types/node": "^22.0.0",
+    "@types/react": "~19.2.7",
+    "@types/react-dom": "~19.2.3",
+    "tailwindcss": "^3.4.16",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss-animate": "^1.0.7"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "license": "MIT"
+}

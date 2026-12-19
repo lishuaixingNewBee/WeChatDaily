@@ -1,0 +1,274 @@
+/* 漫画主题：纸张、墨线、平涂色块和贴纸阴影；业务布局与数据协议保持独立。 */
+html.comic-theme {
+  --comic-ink: #2d2935;
+  --comic-muted: #706676;
+  --comic-paper: #faf5e9;
+  --comic-white: #fffdf7;
+  --comic-yellow: #ffda6a;
+  --comic-coral: #ff9a86;
+  --comic-mint: #bee4cb;
+  --comic-lilac: #d9ccff;
+  --comic-sky: #bce1f5;
+  background: var(--comic-paper);
+}
+html.comic-theme body { background: var(--comic-paper); }
+html.comic-theme .group-app {
+  --ink: var(--comic-ink);
+  --paper: var(--comic-paper);
+  --muted: var(--comic-muted);
+  --orange: #ab6243;
+  --border: var(--comic-ink);
+  color: var(--comic-ink);
+  font-family: 'PingFang SC', 'Microsoft YaHei', -apple-system, sans-serif;
+}
+html.comic-theme .group-app:not(.import-dialog-workspace) {
+  background: radial-gradient(circle, #b5a89142 .8px, transparent 1px) 0 0 / 14px 14px, var(--comic-paper) !important;
+}
+html.comic-theme .group-app :is(h1, h2, h3, h4),
+html.comic-theme .g-dialog :is(h2, h3, h4) { color: var(--comic-ink) !important; font-weight: 800 !important; }
+html.comic-theme .group-app :is(p, .context-breadcrumb, .rank-name, .table-member,
+  .compact-ranking-person, .table-member, .ranking-table, .types-legend,
+  .member-description, .chart-caption, .network-caption, .topic-preview-bottom,
+  .report-topic-foot, .member-card-bottom, .g-footer) { color: var(--comic-muted); }
+html.comic-theme .group-app :is(button, a):focus-visible,
+html.comic-theme .g-dialog :is(button, a, input, textarea):focus-visible { outline: 3px solid #a88cdd; outline-offset: 3px; }
+html.comic-theme .group-app :where(.g-panel, .g-metrics > article,
+  .stat-methods-grid > article, .task-list > article, .settings-group,
+  .product-functions > button) {
+  border: 2px solid var(--comic-ink) !important;
+  border-radius: 13px 10px 14px 11px !important;
+  background: var(--comic-white) !important;
+  box-shadow: 3px 4px 0 var(--comic-ink) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html.comic-theme .group-app :is(.g-metrics > article, .signal-card, .compact-board,
+  .member-card, .fusion-topic-preview, .fusion-award) { transition: box-shadow .18s ease, transform .18s ease; }
+html.comic-theme .group-app .g-main { padding-bottom: 12px; }
+
+/* 悬浮导航像一本漫画的刊头。 */
+html.comic-theme .group-app .top-navigation {
+  border: 2.5px solid var(--comic-ink) !important;
+  border-radius: 16px !important;
+  background: var(--comic-white) !important;
+  box-shadow: 4px 5px 0 var(--comic-ink) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html.comic-theme .top-navigation::before,
+html.comic-theme .top-navigation::after { display: none; }
+html.comic-theme .header-brand-copy strong { color: var(--comic-ink); font-size: 18px; font-weight: 900; letter-spacing: -.5px; }
+html.comic-theme .header-brand-copy strong small { display: inline-block; margin-left: 5px; padding: 1px 4px; border: 1.5px solid var(--comic-ink); border-radius: 4px 3px 5px 3px; background: var(--comic-coral); color: var(--comic-ink); font-size: 9px; line-height: 1.2; font-weight: 800; letter-spacing: 0; box-shadow: 1px 1px 0 var(--comic-ink); transform: rotate(-5deg); vertical-align: middle; }
+html.comic-theme .header-brand-copy > span { color: var(--comic-muted); font-size: 10px; }
+html.comic-theme .header-brand-mark { border: 2px solid var(--comic-ink); border-radius: 12px 9px 12px 8px; background: var(--comic-yellow); box-shadow: 2px 2px 0 var(--comic-ink); }
+html.comic-theme .header-logo-sparkle { color: #d26347; }
+html.comic-theme .header-logo-bubble { border: 2px solid var(--comic-ink); background: var(--comic-white); color: var(--comic-ink); box-shadow: 2px 2px 0 var(--comic-ink); }
+html.comic-theme .primary-tabs { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+html.comic-theme .primary-tab-indicator { background: var(--comic-yellow) !important; border: 2px solid var(--comic-ink) !important; border-radius: 9px 7px 10px 7px; box-shadow: 2px 2px 0 var(--comic-ink) !important; }
+html.comic-theme .top-navigation .primary-tabs button { color: #716675 !important; font-weight: 650; }
+html.comic-theme .top-navigation .primary-tabs button.active { color: var(--comic-ink) !important; background: transparent !important; font-weight: 850; }
+html.comic-theme .top-navigation .primary-tabs button svg { stroke-width: 2.3; }
+
+/* 按钮、分段控件和表单采用可按下的纸片。 */
+html.comic-theme :is(.group-app, .g-dialog) :is(.g-primary-button,
+  .g-secondary-button, .report-switch-trigger, .prompt-preview-head :where(button),
+  .prompt-guide-viewer-footer :where(button), .settings-back) {
+  color: var(--comic-ink) !important;
+  border: 2px solid var(--comic-ink) !important;
+  border-radius: 8px 6px 9px 6px !important;
+  background: var(--comic-white) !important;
+  box-shadow: 2px 3px 0 var(--comic-ink) !important;
+  font-weight: 750;
+}
+html.comic-theme :is(.group-app, .g-dialog) :is(.g-primary-button, .prompt-preview-head :where(button)) { background: var(--comic-yellow) !important; }
+html.comic-theme :is(.group-app, .g-dialog) :is(.g-primary-button, .g-secondary-button,
+  .report-switch-trigger, .prompt-preview-head button):active { transform: translate(2px, 2px); box-shadow: none !important; }
+html.comic-theme :is(.group-app, .g-dialog) .g-tabs { background: #f0e8d9 !important; border: 1.5px solid var(--comic-ink) !important; border-radius: 9px; }
+html.comic-theme :is(.group-app, .g-dialog) .g-tabs button { color: var(--comic-muted) !important; }
+html.comic-theme :is(.group-app, .g-dialog) .g-tabs button.active { background: var(--comic-yellow) !important; color: var(--comic-ink) !important; border-radius: 6px; box-shadow: 1px 1px 0 var(--comic-ink) !important; font-weight: 800; }
+html.comic-theme :is(.group-app, .g-dialog) .g-tabs button.roast-active { background: var(--comic-coral) !important; }
+html.comic-theme :is(.group-app, .g-dialog) :is(.g-search, .prompt-input-shell,
+  .member-nickname-form input, .import-editor, .model-fields input) { border: 1.5px solid var(--comic-ink) !important; border-radius: 8px; background: var(--comic-white) !important; color: var(--comic-ink); box-shadow: none; }
+html.comic-theme :is(.group-app, .g-dialog) input { color: var(--comic-ink) !important; }
+html.comic-theme :is(.group-app, .g-dialog) :is(.g-text-button, .evidence-link, .compact-board-more) { color: #6d518d; font-weight: 650; }
+html.comic-theme .report-switch-current { color: var(--comic-muted); border-left-color: #ada194; }
+
+/* 总览以一格亮黄色漫画为主线，数据与日期做成贴纸。 */
+html.comic-theme .group-app .archive-header { background: #efe6ff !important; }
+html.comic-theme .group-app .archive-group-name { font-size: 28px !important; line-height: 1.35; }
+html.comic-theme .group-app .archive-header p { color: #6f5f83; }
+html.comic-theme .group-app .overview-story {
+  background: linear-gradient(110deg, #fff1ba 0 72%, #fff1ba00 100%), radial-gradient(circle, #dec16e 1px, transparent 1.2px) 0 0 / 9px 9px, #ffedac !important;
+}
+html.comic-theme .group-app .overview-story h2 { font-size: 23px; }
+html.comic-theme .group-app .overview-story > p { color: #645342; font-size: 13px; }
+html.comic-theme .group-app .overview-story-foot > span { color: #786342; }
+html.comic-theme .group-app .catchphrase-card { background: #e6f3e7 !important; }
+html.comic-theme .group-app .catchphrase-card blockquote { color: var(--comic-ink); font-weight: 750; }
+html.comic-theme .group-app .fusion-kicker { width: fit-content; color: var(--comic-ink); font-size: 10px; font-weight: 800; letter-spacing: .6px; }
+html.comic-theme .group-app .overview-story-top > .fusion-kicker { padding: 3px 8px; border: 1.5px solid var(--comic-ink); border-radius: 4px; background: var(--comic-white); transform: rotate(-2deg); }
+html.comic-theme .group-app .overview-calendar { border: 2px solid var(--comic-ink) !important; border-radius: 8px !important; background: var(--comic-white) !important; box-shadow: 2px 2px 0 var(--comic-ink) !important; color: var(--comic-ink); }
+html.comic-theme .overview-calendar > span { color: var(--comic-ink); border-bottom: 1px dashed #b8aa98; padding-bottom: 3px; }
+html.comic-theme .overview-calendar > strong { color: var(--comic-ink); font-weight: 900; }
+html.comic-theme .overview-calendar > small { color: var(--comic-muted); }
+html.comic-theme .group-app .g-metrics strong { color: var(--comic-ink); font-weight: 850; }
+html.comic-theme .group-app .g-metric-icon { border: 1.5px solid var(--comic-ink); border-radius: 7px; color: var(--comic-ink); }
+html.comic-theme .group-app :is(.peach, .sand) { background: #ffe1b3; }
+html.comic-theme .group-app .sage { background: var(--comic-mint); }
+html.comic-theme .group-app .lilac { background: var(--comic-lilac); }
+html.comic-theme .group-app .signal-card:nth-child(2n) { background: #f4edff !important; }
+html.comic-theme .group-app .signal-card strong { color: var(--comic-ink); font-weight: 850; }
+html.comic-theme .group-app .fusion-topic-preview .topic-index,
+html.comic-theme .group-app .fusion-award-symbol { border: 1.5px solid var(--comic-ink); border-radius: 6px; color: var(--comic-ink); box-shadow: 1px 1px 0 var(--comic-ink); }
+html.comic-theme .group-app .fusion-award:nth-child(3n+1) { background: #fff0c3 !important; }
+html.comic-theme .group-app .fusion-award:nth-child(3n+2) { background: #eaf6ef !important; }
+html.comic-theme .group-app .fusion-award:nth-child(3n) { background: #f0e9ff !important; }
+html.comic-theme .group-app .fusion-award-winners strong { color: var(--comic-ink); }
+
+/* 群报、画像与榜单共享漫画标签。 */
+html.comic-theme :is(.group-app, .g-dialog) :is(.color-tag, .topic-keywords > :where(span),
+  .member-traits > :where(span), .ai-stamp, .topic-label, .member-label, .report-mood) { border: 1px solid var(--comic-ink); border-radius: 5px; color: var(--comic-ink) !important; background: #ffefb9; }
+html.comic-theme :is(.group-app, .g-dialog) .tag-color-0 { background: #ffedab !important; }
+html.comic-theme :is(.group-app, .g-dialog) .tag-color-1 { background: #d8eee0 !important; }
+html.comic-theme :is(.group-app, .g-dialog) .tag-color-2 { background: #e4d9ff !important; }
+html.comic-theme :is(.group-app, .g-dialog) .tag-color-3 { background: #ffd6c9 !important; }
+html.comic-theme :is(.group-app, .g-dialog) .tag-color-4 { background: #d5eaf6 !important; }
+html.comic-theme :is(.group-app, .g-dialog) .tag-color-5 { background: #f5ddeb !important; }
+html.comic-theme .group-app .report-lead { background: #fff5d4 !important; }
+html.comic-theme .group-app :is(.report-lead > p, .report-topic > p, .member-description) { color: #6c5f70; font-size: 13px; }
+html.comic-theme .group-app .report-original-quote { background: #f0eafa; border: 1px solid #b0a0c8; border-radius: 8px; }
+html.comic-theme .group-app .report-topic:nth-child(2n) { background: #f6f1ff !important; }
+html.comic-theme .group-app .timeline-marker > span { background: var(--comic-yellow); border: 1.5px solid var(--comic-ink); color: var(--comic-ink); }
+html.comic-theme .group-app .report-task-list > article { background: #eaf5ec !important; }
+html.comic-theme .group-app .member-card.roast-card { background: #fff0e9 !important; }
+html.comic-theme .group-app .member-card-head > div > span { color: var(--comic-muted); }
+html.comic-theme :is(.group-app, .g-dialog) .member-avatar { border: 1.5px solid var(--comic-ink); box-shadow: 1px 1px 0 #2d293531; }
+html.comic-theme .group-app .member-card-metrics strong { color: var(--comic-ink); font-weight: 800; }
+html.comic-theme .group-app .compact-board-header { border-bottom: 1px dashed #bdb09e; padding-bottom: 6px; }
+html.comic-theme .group-app .compact-board-header h2 { font-size: 13px; }
+html.comic-theme .group-app .compact-board-count { color: var(--comic-muted); }
+html.comic-theme .group-app :is(.compact-ranking-list strong, .ranking-table td strong) { color: var(--comic-ink); font-weight: 800; }
+html.comic-theme .group-app .compact-ranking-list > li + li { border-top: 1px solid #efe7db; }
+html.comic-theme .group-app :is(.compact-rank, .table-rank) { color: var(--comic-muted) !important; }
+html.comic-theme .group-app :is(.compact-rank.rank-1, .table-rank.rank-1) { color: #9b6336 !important; font-weight: 900; }
+html.comic-theme .group-app .ranking-table th { background: #f2e6cc; color: var(--comic-ink); font-weight: 750; }
+html.comic-theme .group-app .ranking-table td { border-bottom-color: #e5dccd; }
+html.comic-theme .group-app .ranking-progress { background: #eee6d9; }
+html.comic-theme .group-app .ranking-progress > span { background: #e2ab56; }
+html.comic-theme .group-app .ranking-categories > button { color: var(--comic-ink); border: 1.5px solid var(--comic-ink); background: var(--comic-white); border-radius: 7px; }
+html.comic-theme .group-app .ranking-categories > button.active { background: var(--comic-yellow); box-shadow: 2px 2px 0 var(--comic-ink); }
+html.comic-theme .group-app :is(.compact-ranking-note, .report-boundary, .ranking-method) { color: var(--comic-muted); }
+html.comic-theme .group-app .report-boundary { border: 1.5px dashed #988a74; background: #f1ebdd; border-radius: 9px; }
+html.comic-theme .group-app .recharts-cartesian-axis-tick text { fill: #746978; }
+html.comic-theme .group-app .network-node-name { color: var(--comic-ink); font-weight: 700; background: var(--comic-white); border: 1px solid #b5a890; }
+
+/* 所有弹窗使用同一张纸，不改变已有的可用高度与滚动区。 */
+html.comic-theme .g-dialog.g-dialog {
+  --flow-ink: var(--comic-ink);
+  --flow-muted: var(--comic-muted);
+  --flow-accent: #725094;
+  color: var(--comic-ink);
+  background: var(--comic-white) !important;
+  border: 2.5px solid var(--comic-ink) !important;
+  border-radius: 16px 12px 17px 13px !important;
+  box-shadow: 7px 8px 0 var(--comic-ink) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html.comic-theme body:has(.g-dialog) .fixed.inset-0.z-50 { background: #44372c45 !important; backdrop-filter: blur(2px) !important; -webkit-backdrop-filter: blur(2px) !important; }
+html.comic-theme .g-dialog [id^=radix-]:first-child { color: var(--comic-ink) !important; }
+html.comic-theme .g-dialog [id^=radix-][class*=text-sm] { color: var(--comic-muted) !important; }
+html.comic-theme .g-dialog > button:last-child { border: 1.5px solid var(--comic-ink); border-radius: 6px; padding: 4px; color: var(--comic-ink); background: var(--comic-white); opacity: 1; }
+html.comic-theme .member-dialog-hero { border: 2px solid var(--comic-ink); border-radius: 10px; background: #eee5ff; }
+html.comic-theme .member-dialog-hero h2 { font-weight: 900 !important; }
+html.comic-theme .member-dialog-hero > div > span { color: #765f8c; }
+html.comic-theme .member-dialog-stats strong { color: var(--comic-ink); font-weight: 850; }
+html.comic-theme .member-dialog-scroll p { color: #65586d; }
+html.comic-theme :is(.profile-traits article, .profile-community, .evidence-record,
+  .avatar-manager-card, .report-picker-group) { background: #f9f3e6; border: 1.5px solid #b5a184; border-radius: 9px; }
+html.comic-theme .profile-community { background: #f0e8fa; }
+html.comic-theme .evidence-record.highlighted { border: 1.5px solid var(--comic-ink); background: #fff1bd; }
+html.comic-theme :is(.profile-traits strong, .evidence-record p, .avatar-manager-card strong,
+  .report-picker-heading h3) { color: var(--comic-ink); }
+html.comic-theme .report-picker-dates button { background: var(--comic-white); border: 1.5px solid #9d8c76; color: var(--comic-ink); border-radius: 6px; }
+html.comic-theme .report-picker-dates button[aria-pressed=true] { background: var(--comic-yellow); border-color: var(--comic-ink); color: var(--comic-ink); box-shadow: 1px 1px 0 var(--comic-ink); }
+
+/* 首次引导：对话气泡、网点和彩色功能贴纸。 */
+html.comic-theme .welcome-dialog .welcome-header h2 { font-size: 32px; font-weight: 900 !important; letter-spacing: -.8px; }
+html.comic-theme .welcome-dialog .entry-brand > span { color: var(--comic-ink); font-weight: 750; }
+html.comic-theme .welcome-brand-dot { background: var(--comic-coral); border: 1px solid var(--comic-ink); box-shadow: 2px 2px 0 var(--comic-ink); }
+html.comic-theme .welcome-orbit { border: 2px solid var(--comic-ink); border-radius: 46% 53% 43% 52%; background: radial-gradient(circle, #d8b047 1px, transparent 1.2px) 0 0 / 8px 8px, #ffe99a; box-shadow: 3px 3px 0 var(--comic-ink); }
+html.comic-theme .welcome-float { border: 2px solid var(--comic-ink); border-radius: 9px 6px 10px 5px; background: var(--comic-white); color: var(--comic-ink); box-shadow: 3px 3px 0 var(--comic-ink); backdrop-filter: none; }
+html.comic-theme .welcome-float-rank { background: var(--comic-coral); }
+html.comic-theme .welcome-greeting { color: var(--comic-ink); border: 1.5px solid var(--comic-ink); background: var(--comic-white); box-shadow: 2px 2px 0 var(--comic-ink); border-radius: 9px 9px 9px 2px; }
+html.comic-theme .welcome-features { border: 1.5px solid var(--comic-ink); border-radius: 10px; background: #f6efe0; }
+html.comic-theme .welcome-features > span + span { border-left: 1px dashed #b5a486; }
+html.comic-theme .welcome-features :is(svg, strong) { color: var(--comic-ink) !important; }
+html.comic-theme .welcome-features small { color: var(--comic-muted); }
+html.comic-theme .welcome-dialog .welcome-options .entry-option { border: 2px solid var(--comic-ink) !important; border-radius: 10px 7px 11px 8px; box-shadow: 3px 4px 0 var(--comic-ink) !important; background: #e7f3e9 !important; }
+html.comic-theme .welcome-dialog .welcome-options .entry-import { background: var(--comic-yellow) !important; }
+html.comic-theme .welcome-dialog .welcome-options :is(strong, svg) { color: var(--comic-ink) !important; }
+html.comic-theme .welcome-dialog .welcome-options small { color: #71604d !important; }
+html.comic-theme .welcome-options .entry-option-icon { background: var(--comic-white) !important; border: 1.5px solid var(--comic-ink); border-radius: 7px; }
+
+/* 导入流程仍以操作步骤为中心。 */
+html.comic-theme .import-dialog-workspace { background: transparent !important; }
+html.comic-theme .import-corgi { border: 1.5px solid var(--comic-ink); border-radius: 10px; background: var(--comic-yellow); box-shadow: 2px 2px 0 var(--comic-ink); }
+html.comic-theme .import-experience .import-dialog-header .import-howto { background: #fff1ba; border: 1.5px solid var(--comic-ink); border-radius: 8px; color: #665344; box-shadow: none; }
+html.comic-theme .import-howto strong { color: var(--comic-ink); }
+html.comic-theme .import-experience .import-dialog-steps > button,
+html.comic-theme .prompt-guide-viewer-steps button { border: 1.5px solid #978875; border-radius: 8px; background: #f5efe4; color: #837361; }
+html.comic-theme .import-experience .import-dialog-steps > button.active,
+html.comic-theme .prompt-guide-viewer-steps button[aria-pressed=true] { background: var(--comic-mint); border-color: var(--comic-ink); color: var(--comic-ink); box-shadow: 2px 2px 0 var(--comic-ink); }
+html.comic-theme .import-experience .active .import-step-index,
+html.comic-theme .prompt-guide-viewer-steps button[aria-pressed=true] > b { background: var(--comic-ink); color: var(--comic-white); }
+html.comic-theme .import-experience .prompt-preview { background: #f6f0e4; border: 1.5px solid #b5a184; border-radius: 8px; color: #66586c; box-shadow: none; }
+html.comic-theme :is(.prompt-guide-card, .prompt-guide-viewer-image) { border: 1.5px solid var(--comic-ink); border-radius: 8px; background: var(--comic-white); }
+html.comic-theme .prompt-guide-caption { color: var(--comic-ink); background: #f9edd0; }
+html.comic-theme .prompt-guide-caption b { color: var(--comic-ink); background: var(--comic-yellow); }
+html.comic-theme .import-experience .report-import-panel { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: transparent !important; }
+html.comic-theme .import-experience .report-dropzone { border: 2px dashed var(--comic-ink) !important; background: #f6f1e6 !important; border-radius: 10px; }
+html.comic-theme .import-experience .report-dropzone[data-status=valid] { background: #e7f3e9 !important; }
+html.comic-theme .import-experience .dropzone-symbol { color: var(--comic-ink); background: var(--comic-yellow); border: 1.5px solid var(--comic-ink); border-radius: 9px; }
+html.comic-theme .import-experience .dropzone-select { color: var(--comic-ink); background: var(--comic-yellow); border: 1.5px solid var(--comic-ink); border-radius: 6px; }
+html.comic-theme .import-experience .import-local-note { color: #6b745e; }
+
+/* 设置与关于我们：漫画的封底。 */
+html.comic-theme .settings-heading-icon { background: var(--comic-lilac); color: var(--comic-ink); border: 2px solid var(--comic-ink); border-radius: 12px; box-shadow: 3px 3px 0 var(--comic-ink); }
+html.comic-theme .settings-app-icon { border: 1.5px solid var(--comic-ink); border-radius: 8px; box-shadow: 1px 1px 0 var(--comic-ink); }
+html.comic-theme .settings-row { border-bottom-color: #d9cfbd; color: var(--comic-ink); }
+html.comic-theme .settings-row-text strong { color: var(--comic-ink); font-weight: 800; }
+html.comic-theme .settings-row:hover { background: #fff0ba; }
+html.comic-theme .settings-segments { background: #f1e8d7; border: 1.5px solid var(--comic-ink); border-radius: 8px; }
+html.comic-theme .settings-segments button { color: var(--comic-muted); }
+html.comic-theme .settings-segments button.active { background: var(--comic-yellow); color: var(--comic-ink); font-weight: 800; }
+html.comic-theme .group-app .about-card { background: #fff3d8 !important; }
+html.comic-theme .about-heart { border: 1.5px solid var(--comic-ink); background: var(--comic-coral); color: var(--comic-ink); box-shadow: 2px 2px 0 var(--comic-ink); }
+html.comic-theme .about-speech { background: var(--comic-white); color: var(--comic-ink); border: 2px solid var(--comic-ink); box-shadow: 3px 3px 0 var(--comic-ink); }
+html.comic-theme .about-speech::after { border-color: var(--comic-ink); background: var(--comic-white); }
+html.comic-theme :is(.about-github, .about-douyin) { background: var(--comic-white); border: 1.5px solid var(--comic-ink); border-radius: 10px; box-shadow: 2px 3px 0 var(--comic-ink); color: var(--comic-ink); }
+html.comic-theme :is(.about-github strong, .about-douyin strong, .about-eyebrow, .about-copy > h3) { color: var(--comic-ink); }
+html.comic-theme .group-app .g-footer { border-top: 1.5px dashed #9f8e74; color: var(--comic-muted); }
+html.comic-theme .g-toast { border: 2px solid var(--comic-ink); border-radius: 9px; background: var(--comic-yellow); color: var(--comic-ink); box-shadow: 3px 4px 0 var(--comic-ink); }
+html.comic-theme .report-danmaku-item { border: 2px solid var(--comic-ink); border-radius: 9px 6px 10px 6px; box-shadow: 3px 3px 0 var(--comic-ink); color: var(--comic-ink); backdrop-filter: none; }
+html.comic-theme .report-danmaku-item.danmaku-tone-0 { background: #e5d9ff; }
+html.comic-theme .report-danmaku-item.danmaku-tone-1 { background: #d9f0e0; }
+html.comic-theme .report-danmaku-item.danmaku-tone-2 { background: #ffe9a3; }
+html.comic-theme .report-danmaku-item.danmaku-tone-3 { background: #d5eafa; }
+html.comic-theme .report-danmaku-item.danmaku-tone-4 { background: #ffd7d0; }
+
+@media (hover: hover) and (pointer: fine) {
+  html.comic-theme .group-app :is(.g-metrics > article, .signal-card, .compact-board,
+    .member-card, .fusion-topic-preview, .fusion-award):hover { transform: translate(-1px, -1px); box-shadow: 4px 5px 0 var(--comic-ink) !important; }
+}
+@media (max-width: 600px) {
+  html.comic-theme .header-brand-copy strong { font-size: 15px; }
+  html.comic-theme .group-app .archive-group-name { font-size: 24px !important; }
+  html.comic-theme .welcome-dialog .welcome-header h2 { font-size: 26px; }
+  html.comic-theme .group-app :is(.g-panel, .g-metrics > article, .stat-methods-grid > article) { box-shadow: 2px 3px 0 var(--comic-ink) !important; }
+  html.comic-theme .g-dialog.g-dialog { box-shadow: 4px 5px 0 var(--comic-ink) !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.comic-theme .group-app :is(.g-metrics > article, .signal-card, .compact-board,
+    .member-card, .fusion-topic-preview, .fusion-award):hover { transform: none; }
+}

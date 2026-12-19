@@ -1,0 +1,55 @@
+.report-danmaku {
+  position: fixed;
+  top: 108px;
+  left: 0;
+  right: 0;
+  height: 206px;
+  overflow: hidden;
+  z-index: 40;
+  pointer-events: none;
+  contain: layout paint;
+}
+.report-danmaku-lane {
+  position: absolute;
+  left: 100%;
+  display: flex;
+  gap: 14px;
+  width: max-content;
+  animation-name: report-danmaku-pass;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+.report-danmaku-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  width: max-content;
+  flex-shrink: 0;
+  padding: 11px 19px;
+  border: 1px solid #ffffffed;
+  border-radius: 999px;
+  background: #f4eefedb;
+  color: #78619b;
+  box-shadow: 0 7px 24px #6d598823, inset 0 1px 0 #fff;
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.report-danmaku-item svg { flex-shrink: 0; opacity: .75; }
+.report-danmaku-item.danmaku-tone-1 { color: #638e79; background: #eef8f1e3; }
+.report-danmaku-item.danmaku-tone-2 { color: #aa8458; background: #fff4e3e3; }
+.report-danmaku-item.danmaku-tone-3 { color: #6888b2; background: #edf4ffe3; }
+.report-danmaku-item.danmaku-tone-4 { color: #ac7b94; background: #fceef5e3; }
+@keyframes report-danmaku-pass {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  6%, 94% { opacity: 1; }
+  100% { transform: translate3d(calc(-100vw - 100%), 0, 0); opacity: 0; }
+}
+@media (max-width: 600px) {
+  .report-danmaku { top: 123px; height: 182px; }
+  .report-danmaku-item { padding: 9px 14px; font-size: 12px; gap: 7px; }
+}
+@media (prefers-reduced-motion: reduce) { .report-danmaku { display: none; } }

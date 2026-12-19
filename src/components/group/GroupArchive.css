@@ -1,0 +1,63 @@
+/* 群聊身份卡使用专属配色，与周围的浅色统计卡区分。 */
+.group-app .g-main .archive-header {
+  background:
+    radial-gradient(ellipse at 90% 0%, #c6f7ff14, transparent 65%),
+    linear-gradient(120deg, #174f64, #24677a 62%, #315b79);
+  border-color: #a9e0e580;
+  box-shadow: 0 8px 22px #1c53601c, inset 0 1px 0 #e4ffff40;
+  color: #f6ffff;
+  --panel-orbit-color: #91e7df;
+  --panel-orbit-tail: #91e7df40;
+}
+
+.group-app .g-main .archive-header .archive-group-name {
+  color: #ffffff;
+  text-shadow: 0 1px 2px #12384b30;
+}
+
+.group-app .g-main .archive-header :is(p, .fusion-kicker, .group-avatar-label) {
+  color: #d5eef3;
+}
+
+.group-app .g-main .archive-header .group-avatar-control > button:first-child {
+  box-shadow: 0 4px 14px #082e4038;
+}
+
+.group-app .g-main .overview-intro .archive-header > .overview-calendar {
+  background: linear-gradient(145deg, #ffffff20, #bceff21a);
+  border-color: #d7ffff55;
+  box-shadow: inset 0 1px 0 #ffffff38, 0 3px 12px #14394d20;
+  color: #ffffff;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.group-app .g-main .archive-header .overview-calendar :is(span, small) {
+  color: #d5eef3;
+}
+
+.group-app .g-main .archive-header .overview-calendar strong {
+  color: #ffffff;
+}
+
+html.comic-theme .group-app .g-main .archive-header {
+  background: linear-gradient(115deg, #d7f4e7, #bee9df) !important;
+  color: var(--comic-ink);
+}
+
+html.comic-theme .group-app .g-main .archive-header .archive-group-name {
+  color: var(--comic-ink);
+  text-shadow: none;
+}
+
+html.comic-theme .group-app .g-main .archive-header :is(p, .fusion-kicker, .group-avatar-label) {
+  color: #385f59;
+}
+
+html.comic-theme .group-app .g-main .archive-header .overview-calendar {
+  background: #fff4cd !important;
+}
+
+html.comic-theme .group-app .g-main .archive-header .overview-calendar :is(span, strong, small) {
+  color: var(--comic-ink);
+}
