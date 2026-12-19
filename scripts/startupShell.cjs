@@ -9,8 +9,10 @@ function withStartupShell(html) {
         ? tag
         : tag.replace(/>$/, ` media="print" onload="this.media='all'">`),
   );
-  if (!nonBlocking.includes('id="skin-bootstrap"')) {
-    const bootstrap = `<script id="skin-bootstrap">(function(){var skin='glass';try{if(localStorage.getItem('lidabenshi-skin')==='comic')skin='comic'}catch(e){}var root=document.documentElement;root.classList.toggle('comic-theme',skin==='comic');root.dataset.skin=skin})()</script>`;
+  const bootstrap = `<script id="skin-bootstrap">(function(){var skin='glass';try{if(sessionStorage.getItem('lidabenshi-skin')==='comic')skin='comic'}catch(e){}var root=document.documentElement;root.classList.toggle('comic-theme',skin==='comic');root.dataset.skin=skin})()</script>`;
+  if (nonBlocking.includes('id="skin-bootstrap"')) {
+    nonBlocking = nonBlocking.replace(/<script\b[^>]*id=["']skin-bootstrap["'][^>]*>[\s\S]*?<\/script>/i, bootstrap);
+  } else {
     nonBlocking = nonBlocking.replace(
       /<head\b[^>]*>/i,
       tag => `${tag}${bootstrap}`,

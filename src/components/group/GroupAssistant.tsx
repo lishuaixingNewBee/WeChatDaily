@@ -124,7 +124,7 @@ export default function GroupAssistant({
     const transitionLogo = new Image();
     transitionLogo.src = codexLogo;
     try {
-      clearLegacyReportStorage(window.sessionStorage, window.localStorage);
+      clearLegacyReportStorage(window.sessionStorage);
     } catch {
       /* 浏览器禁用存储时仍可使用页面。 */
     }

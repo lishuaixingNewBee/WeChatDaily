@@ -196,8 +196,8 @@ assert.equal(
 );
 local.setItem('lidabenshi-skin', 'glass');
 session.setItem(REPORT_SESSION_KEY, 'current-marker');
-clearLegacyReportStorage(session, local);
-assert.equal(local.getItem(legacyHistoryKey), null, '清理旧 localStorage 报告');
+clearLegacyReportStorage(session);
+assert.equal(local.getItem(legacyHistoryKey), JSON.stringify(legacyReports), '旧 localStorage 不再读写');
 assert.equal(session.getItem(legacySessionKey), null, '清理旧多报告会话');
 assert.equal(local.getItem('lidabenshi-skin'), 'glass', '保留皮肤偏好');
 assert.equal(

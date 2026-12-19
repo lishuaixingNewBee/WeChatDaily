@@ -13,17 +13,11 @@ type Session = {
 
 export function clearLegacyReportStorage(
   session?: Pick<Storage, 'removeItem'>,
-  local?: Pick<Storage, 'removeItem'>,
 ) {
-  for (const [storage, key] of [
-    [session, 'lidabenshi-report-session-v1'],
-    [local, 'lidabenshi-reports-v1'],
-  ] as const) {
-    try {
-      storage?.removeItem(key);
-    } catch {
-      /* 存储禁用时不影响当前报告。 */
-    }
+  try {
+    session?.removeItem('lidabenshi-report-session-v1');
+  } catch {
+    /* 存储禁用时不影响当前报告。 */
   }
 }
 

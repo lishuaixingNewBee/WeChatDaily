@@ -8,6 +8,7 @@ assert(html.includes('id="startup-splash"'));
 assert(html.includes('data:image/webp;base64,'));
 assert(html.includes('media="print"'));
 assert.equal(withStartupShell(html), html);
+assert.equal(withStartupShell(html.replace('sessionStorage.getItem', 'localStorage.getItem')), html, '旧启动页改用会话皮肤');
 const bootstrap = html.match(
   /<script id="skin-bootstrap">([\s\S]*?)<\/script>/,
 )[1];
@@ -20,7 +21,7 @@ for (const preference of [null, 'comic', 'glass', 'unknown', 'blocked']) {
     },
   };
   vm.runInNewContext(bootstrap, {
-    localStorage: {
+    sessionStorage: {
       getItem: key => {
         assert.equal(key, 'lidabenshi-skin');
         if (preference === 'blocked') throw new Error('disabled');
@@ -28,6 +29,7 @@ for (const preference of [null, 'comic', 'glass', 'unknown', 'blocked']) {
       },
     },
     document: { documentElement: root },
+    get localStorage() { throw new Error('不得访问 localStorage'); },
   });
   assert.equal(root.dataset.skin, preference === 'comic' ? 'comic' : 'glass');
   assert.equal(classes.has('comic-theme'), preference === 'comic');

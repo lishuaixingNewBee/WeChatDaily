@@ -1,27 +1,29 @@
 import { readAvatar } from '@/lib/group/chat';
+import { loadGroupAvatars, saveGroupAvatars } from '@/lib/group/avatarSession';
 import type { GroupReport } from '@/lib/group/reportSchema';
 import { useEffect, useMemo, useState } from 'react';
 
 const STORAGE = 'lidabenshi-avatars-v1';
 const NAME_STORAGE = 'lidabenshi-member-names-v1';
-const GROUP_STORAGE = 'lidabenshi-group-avatars-v1';
 export function useMemberAvatars(
   report: GroupReport,
   notify: (text: string) => void,
 ) {
+  const reportKey = JSON.stringify([report.group.id, report.reportId]);
   const [avatarMap, setAvatarMap] = useState<
     Record<string, Record<string, string>>
   >({});
-  const [groupAvatarMap, setGroupAvatarMap] = useState<Record<string, string>>(
-    {},
-  );
+  const [groupAvatarMap, setGroupAvatarMap] = useState(() => {
+    try { return loadGroupAvatars(window.sessionStorage, reportKey); }
+    catch { return {}; }
+  });
   const [nameMap, setNameMap] = useState<
     Record<string, Record<string, string>>
   >({});
   useEffect(() => {
     try {
       const saved: unknown = JSON.parse(
-        localStorage.getItem(NAME_STORAGE) || '{}',
+        sessionStorage.getItem(NAME_STORAGE) || '{}',
       );
       if (saved && typeof saved === 'object' && !Array.isArray(saved)) {
         const clean: Record<string, Record<string, string>> = {};
@@ -46,7 +48,7 @@ export function useMemberAvatars(
   }, []);
   useEffect(() => {
     try {
-      const saved: unknown = JSON.parse(localStorage.getItem(STORAGE) || '{}');
+      const saved: unknown = JSON.parse(sessionStorage.getItem(STORAGE) || '{}');
       if (saved && typeof saved === 'object' && !Array.isArray(saved)) {
         const clean: Record<string, Record<string, string>> = {};
         for (const [groupId, items] of Object.entries(saved))
@@ -63,32 +65,13 @@ export function useMemberAvatars(
       /* 头像存储不可用时，仍支持当前会话。 */
     }
   }, []);
-  useEffect(() => {
-    try {
-      const saved: unknown = JSON.parse(
-        localStorage.getItem(GROUP_STORAGE) || '{}',
-      );
-      if (saved && typeof saved === 'object' && !Array.isArray(saved))
-        setGroupAvatarMap(
-          Object.fromEntries(
-            Object.entries(saved).flatMap(([key, value]) => {
-              const image = readAvatar(value);
-              return image ? [[key, image]] : [];
-            }),
-          ),
-        );
-    } catch {
-      /* 存储不可用时仍可在当前会话上传。 */
-    }
-  }, []);
-  const reportKey = JSON.stringify([report.group.id, report.reportId]);
   const overrides = avatarMap[reportKey] || {};
   const visibleReport = useMemo(
     () => ({
       ...report,
       group: {
         ...report.group,
-        avatar: groupAvatarMap[reportKey] || report.group.avatar,
+        avatar: groupAvatarMap[report.group.id] || report.group.avatar,
       },
       members: report.members.map(m => ({
         ...m,
@@ -115,7 +98,7 @@ export function useMemberAvatars(
     };
     setNameMap(next);
     try {
-      localStorage.setItem(NAME_STORAGE, JSON.stringify(next));
+      sessionStorage.setItem(NAME_STORAGE, JSON.stringify(next));
       notify('昵称已更新，所有页面和下载的 JSON 会同步使用。');
     } catch {
       notify('昵称已更新；浏览器缓存不可用，请下载 JSON 保存。');
@@ -133,7 +116,7 @@ export function useMemberAvatars(
     const next = { ...avatarMap, [reportKey]: items };
     setAvatarMap(next);
     try {
-      localStorage.setItem(STORAGE, JSON.stringify(next));
+      sessionStorage.setItem(STORAGE, JSON.stringify(next));
       notify(
         value ? '头像已更新，导出 JSON 时会一并保存。' : '已移除补充头像。',
       );
@@ -147,13 +130,13 @@ export function useMemberAvatars(
       notify('请选择有效的群头像图片。');
       return;
     }
-    const next = { ...groupAvatarMap, [reportKey]: image };
+    const next = { ...groupAvatarMap, [report.group.id]: image };
     setGroupAvatarMap(next);
     try {
-      localStorage.setItem(GROUP_STORAGE, JSON.stringify(next));
-      notify('群头像已更新，会随完整报告 JSON 一起下载。');
+      if (!saveGroupAvatars(window.sessionStorage, next)) throw new Error('storage unavailable');
+      notify('群头像已保存，刷新后可恢复，也会随完整报告 JSON 下载。');
     } catch {
-      notify('群头像已显示；浏览器存储空间不足，请下载 JSON 保存。');
+      notify('群头像已显示，但会话存储不可用，刷新可能丢失；请下载 JSON 保存。');
     }
   }
   return {
