@@ -1,10 +1,12 @@
 /* 外层发牌、内层 hover，互不覆盖 transform；卡背仅用于短暂的洗牌阶段。 */
 .group-app .ranking-deck-grid { position: relative; isolation: isolate; gap: 12px; padding: 9px; margin: -9px; overflow: hidden; }
 .ranking-deck-card { position: relative; display: flex; min-width: 0; }
-.group-app .deck-board {
+.deck-board {
   --board-ink: #667fab;
   --board-wash: #edf2fc;
   --board-edge: #c8d6ee;
+}
+.group-app .g-main .deck-board {
   flex: 1;
   display: flex;
   flex-direction: column;

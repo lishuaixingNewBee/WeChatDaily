@@ -66,7 +66,8 @@ export function RankingOverview({
       }).catch(() => {});
     });
     const resize = new ResizeObserver(() => {
-      if (root.clientWidth !== width) {
+      // 首次解除引导的滚动锁只改变一个滚动条的宽度，无需中断发牌。
+      if (Math.abs(root.clientWidth - width) > 24) {
         width = root.clientWidth;
         cancel();
       }
