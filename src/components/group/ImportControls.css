@@ -1,0 +1,60 @@
+.group-app .header-import-button {
+  position: relative;
+  isolation: isolate;
+}
+.group-app .header-import-button > .header-import-orbit {
+  position: absolute;
+  inset: -1px;
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
+  overflow: visible;
+  pointer-events: none;
+}
+.header-import-orbit rect {
+  width: calc(100% - 2px);
+  height: calc(100% - 2px);
+  rx: 7px;
+  fill: none;
+  stroke: #a58aee;
+  stroke-width: 2.5px;
+  stroke-linecap: round;
+  stroke-dasharray: 1 99;
+  filter: drop-shadow(0 0 3px #b79aff);
+  animation: import-border-lap 2.8s linear infinite;
+}
+html.comic-theme .header-import-orbit rect {
+  stroke: #efab27;
+  filter: drop-shadow(0 0 3px #ffd466);
+}
+@keyframes import-border-lap {
+  to { stroke-dashoffset: -100; }
+}
+.import-experience .prompt-field-date .prompt-date-control {
+  position: relative;
+  min-height: 46px;
+  cursor: pointer;
+}
+.import-experience .prompt-field-date .prompt-date-control > svg {
+  position: absolute;
+  left: 12px;
+  pointer-events: none;
+}
+.import-experience .prompt-field-date .prompt-date-control input {
+  min-height: 44px;
+  padding: 11px 0 11px 24px;
+  cursor: pointer;
+}
+.prompt-date-control input::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  padding: 6px;
+  margin: -6px;
+}
+@media (max-width: 760px) {
+  .import-experience .prompt-field-date .prompt-date-control > svg { left: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .header-import-orbit rect { animation: none; }
+}
+@media (forced-colors: active) {
+  .header-import-orbit { display: none; }
+}

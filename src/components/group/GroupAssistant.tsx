@@ -55,6 +55,7 @@ import { RankingsView } from './RankingsMembers';
 import { type DanmakuBurst, ReportDanmaku } from './ReportDanmaku';
 import { ReportSwitcher } from './ReportSwitcher';
 import { SkinSwitch } from './SkinSwitch';
+import './ImportControls.css';
 
 const NetworkView = lazy(() =>
   import('./GroupCharts').then(module => ({ default: module.NetworkView })),
@@ -246,11 +247,15 @@ export default function GroupAssistant({
           <button
             type="button"
             className="g-secondary-button header-import-button"
-            aria-label="导入数据"
+            aria-label="导入群聊"
+            title="导入群聊"
             onClick={() => setImportOpen(true)}
           >
             <UploadCloud size={15} />
-            <span>导入数据</span>
+            <span>导入群聊</span>
+            <svg className="header-import-orbit" aria-hidden="true" focusable="false">
+              <rect x="1" y="1" pathLength="100" />
+            </svg>
           </button>
           <SkinSwitch skin={skin} onSkin={onSkin} />
         </GroupHeader>

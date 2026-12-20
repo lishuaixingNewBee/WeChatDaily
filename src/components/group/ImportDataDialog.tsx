@@ -51,7 +51,7 @@ export function ImportDataDialog({
             </span>
             <div>
               <DialogTitle ref={titleRef} tabIndex={-1}>
-                导入数据
+                导入群聊
               </DialogTitle>
               <DialogDescription
                 className={step === 'prompt' ? 'import-howto' : undefined}

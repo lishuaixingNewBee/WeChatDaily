@@ -21,6 +21,20 @@ export function PromptTemplate({
   const [copied, setCopied] = React.useState(false);
   const [groupName, setGroupName] = React.useState(initialGroupName);
   const [date, setDate] = React.useState(initialDate);
+  const dateRef = React.useRef<HTMLInputElement>(null);
+  function openDatePicker(event: React.MouseEvent<HTMLSpanElement>) {
+    const input = dateRef.current;
+    if (!input) return;
+    input.focus();
+    try {
+      if (typeof input.showPicker === 'function') {
+        input.showPicker();
+        event.preventDefault();
+      }
+    } catch {
+      // 不支持弹出日历时，保留原生日期输入操作。
+    }
+  }
   let prompt = '';
   let compact = '';
   let error = '';
@@ -76,9 +90,10 @@ export function PromptTemplate({
         </label>
         <label className="prompt-field prompt-field-date">
           <span>聊天日期</span>
-          <span className="prompt-input-shell">
+          <span className="prompt-input-shell prompt-date-control" onClick={openDatePicker}>
             <CalendarDays size={15} />
             <input
+              ref={dateRef}
               aria-label="提示词聊天日期"
               type="date"
               value={date}
