@@ -130,7 +130,7 @@ export default function GroupAssistant({
   const danmakuSequence = useRef(0);
 
   useEffect(() => {
-    document.title = '李大本事群聊助手bata';
+    document.title = 'Lee大本事群聊助手';
     const transitionLogo = new Image();
     transitionLogo.src = codexLogo;
     try {
