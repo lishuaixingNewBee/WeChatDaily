@@ -14,11 +14,15 @@ import * as React from 'react';
 const jsonSteps = [
   {
     image: sendExample,
+    width: 2468,
+    height: 1146,
     title: '粘贴提示词并发送',
     description: '粘贴已复制的提示词，点击发送，等待 AI 生成 JSON 文件。',
   },
   {
     image: downloadExample,
+    width: 2458,
+    height: 1144,
     title: '下载生成的 JSON 文件',
     description: '点击 AI 生成的 JSON 文件，下载后回到这里导入。',
   },
@@ -27,6 +31,8 @@ const jsonSteps = [
 const websiteSteps = [
   {
     image: websiteExample,
+    width: 2798,
+    height: 1168,
     title: '生成并打开 AI 群报网页',
     description: '以豆包工作为例：粘贴提示词，选择模型并发送，生成后打开 HTML 文件查看群报。',
   },
@@ -35,8 +41,6 @@ const websiteSteps = [
 export function PromptGuide({ mode = 'json' }: { mode?: 'json' | 'website' }) {
   const website = mode === 'website';
   const steps = website ? websiteSteps : jsonSteps;
-  const imageWidth = website ? 2798 : 1440;
-  const imageHeight = website ? 1168 : 937;
   const [selected, setSelected] = React.useState<number | null>(null);
   const current = selected === null ? null : steps[selected];
   return (
@@ -60,8 +64,8 @@ export function PromptGuide({ mode = 'json' }: { mode?: 'json' | 'website' }) {
               <img
                 src={step.image}
                 alt={step.title}
-                width={imageWidth}
-                height={imageHeight}
+                width={step.width}
+                height={step.height}
                 decoding="async"
               />
               <Maximize2 size={12} aria-hidden="true" />
@@ -126,8 +130,8 @@ export function PromptGuide({ mode = 'json' }: { mode?: 'json' | 'website' }) {
               <img
                 src={current.image}
                 alt={current.title}
-                width={imageWidth}
-                height={imageHeight}
+                width={current.width}
+                height={current.height}
                 decoding="async"
               />
             )}
