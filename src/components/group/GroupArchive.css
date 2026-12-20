@@ -14,7 +14,7 @@
   color: #4f3b38;
 }
 
-.group-app .g-main .archive-header :is(p, .fusion-kicker, .group-avatar-label) {
+.group-app .g-main .archive-header :is(p, .fusion-kicker) {
   color: #71584f;
 }
 

@@ -38,14 +38,6 @@ export function GroupAvatarControl({
           {busy ? <Loader2 size={15} className="spin" /> : <Camera size={15} />}
         </span>
       </button>
-      <button
-        type="button"
-        className="group-avatar-label"
-        disabled={busy}
-        onClick={() => ref.current?.click()}
-      >
-        {busy ? '处理中…' : label}
-      </button>
       <input
         ref={ref}
         type="file"

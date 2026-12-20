@@ -475,7 +475,6 @@ body:has(.g-dialog) .fixed.inset-0.z-50 { background: #2d416326; backdrop-filter
 .group-avatar-control > button:first-child { position: relative; width: 60px; height: 60px; display: block; padding: 0; border-radius: 17px; }
 .group-avatar-control img { width: 60px; height: 60px; border-radius: 17px; object-fit: cover; background: #f5f8fc; box-shadow: 0 3px 12px #5f729821; }
 .group-avatar-camera { position: absolute; right: -3px; bottom: -3px; display: grid; place-items: center; width: 23px; height: 23px; border-radius: 9px; background: #f8faffd9; border: 1px solid #fff; box-shadow: 0 2px 8px #5f729824; color: #6c87b0; }
-.group-avatar-label { font-size: 9px; color: #8c9bb1; line-height: 1.5; white-space: nowrap; }
 .group-avatar-control > button:focus-visible { outline: 2px solid #a9bbdd; outline-offset: 3px; }
 
 /* 群英榜：九榜概览替代重复的大领奖台。 */
