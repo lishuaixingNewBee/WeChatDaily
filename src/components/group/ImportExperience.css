@@ -295,6 +295,10 @@
 .import-methods-dialog .prompt-guide-image img { width: 100%; height: 100%; object-fit: contain; }
 .import-methods-dialog .prompt-guide-caption { gap: 4px; padding: 0 5px; font-size: 10px; }
 .import-methods-dialog .prompt-guide-caption b { flex-shrink: 0; width: 14px; height: 14px; }
+.import-methods-dialog .import-website-method { border-top: 1px solid #ded6e480; padding-top: 12px; }
+.import-methods-dialog .prompt-guide-website { max-width: 560px; margin: 0 auto; }
+.import-methods-dialog .prompt-guide-website .prompt-guide-list { grid-template-columns: minmax(0, 1fr); }
+.import-methods-dialog .prompt-guide-website .prompt-guide-image { height: 180px; }
 .import-skill-help { display: inline-flex; align-items: center; gap: 4px; margin-top: 9px; padding: 3px 0; color: #94899e; font-size: 11px; line-height: 1.6; }
 .import-skill-help:hover { color: #70528f; text-decoration: underline; }
 .import-methods-dialog :is(button, a, summary):focus-visible { outline: 2px solid #a88cce; outline-offset: 3px; }
@@ -322,6 +326,7 @@ html.comic-theme .import-methods-dialog .import-dialog-workspace .prompt-templat
   .import-methods-dialog .prompt-input-shell input { width: 0; flex: 1; padding: 7px 0; font-size: 12px; }
   .import-methods-dialog .import-data-method { grid-template-columns: minmax(0, 1fr); gap: 10px; padding-top: 10px; }
   .import-methods-dialog .prompt-guide-image { height: 82px; }
+  .import-methods-dialog .prompt-guide-website .prompt-guide-image { height: 132px; }
   .import-methods-dialog .prompt-guide-caption { padding: 0 6px; font-size: 10px; }
   .import-methods-dialog .prompt-method-preview { height: 120px; font-size: 12px; }
   .import-methods-dialog .report-dropzone { min-height: 108px; padding: 10px; }
@@ -332,6 +337,7 @@ html.comic-theme .import-methods-dialog .import-dialog-workspace .prompt-templat
   .import-methods-dialog .import-dialog-header p { margin-top: 2px; }
   .import-methods-dialog .import-dialog-workspace .prompt-template { margin-bottom: 9px; }
   .import-methods-dialog .prompt-guide-image { height: 70px; }
+  .import-methods-dialog .prompt-guide-website .prompt-guide-image { height: 120px; }
   .import-methods-dialog .import-data-method { gap: 8px; padding-top: 9px; }
   .import-methods-dialog .prompt-guide { gap: 6px; }
 }

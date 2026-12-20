@@ -102,6 +102,7 @@ export function ImportDataDialog({
               </div>
               <PromptGuide />
             </div>
+            {mode === 'website' && <div className="import-website-method"><PromptGuide mode="website" /></div>}
             <SkillReportGuide />
           </div>
         </div>

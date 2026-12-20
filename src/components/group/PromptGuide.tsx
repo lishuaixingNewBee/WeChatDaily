@@ -1,5 +1,6 @@
 import downloadExample from '@/assets/group/prompt-guide-download.webp';
 import sendExample from '@/assets/group/prompt-guide-send.webp';
+import websiteExample from '@/assets/group/prompt-guide-website.webp';
 import {
   Dialog,
   DialogContent,
@@ -10,7 +11,7 @@ import {
 import { ArrowLeft, ArrowRight, Image, Maximize2 } from 'lucide-react';
 import * as React from 'react';
 
-const steps = [
+const jsonSteps = [
   {
     image: sendExample,
     title: '粘贴提示词并发送',
@@ -23,11 +24,23 @@ const steps = [
   },
 ];
 
-export function PromptGuide() {
+const websiteSteps = [
+  {
+    image: websiteExample,
+    title: '生成并打开 AI 群报网页',
+    description: '以豆包工作为例：粘贴提示词，选择模型并发送，生成后打开 HTML 文件查看群报。',
+  },
+];
+
+export function PromptGuide({ mode = 'json' }: { mode?: 'json' | 'website' }) {
+  const website = mode === 'website';
+  const steps = website ? websiteSteps : jsonSteps;
+  const imageWidth = website ? 2798 : 1440;
+  const imageHeight = website ? 1168 : 937;
   const [selected, setSelected] = React.useState<number | null>(null);
   const current = selected === null ? null : steps[selected];
   return (
-    <aside className="prompt-guide" aria-label="提示词操作说明">
+    <aside className={`prompt-guide${website ? ' prompt-guide-website' : ''}`} aria-label={website ? '网页生成操作说明' : '提示词操作说明'}>
       <div className="prompt-guide-heading">
         <span>
           <Image size={13} aria-hidden="true" /> 操作图解
@@ -47,8 +60,8 @@ export function PromptGuide() {
               <img
                 src={step.image}
                 alt={step.title}
-                width={1440}
-                height={937}
+                width={imageWidth}
+                height={imageHeight}
                 decoding="async"
               />
               <Maximize2 size={12} aria-hidden="true" />
@@ -70,7 +83,7 @@ export function PromptGuide() {
           className="g-dialog prompt-guide-dialog"
           onKeyDown={event => {
             if (
-              selected === null ||
+              steps.length === 1 || selected === null ||
               !['ArrowLeft', 'ArrowRight'].includes(event.key)
             )
               return;
@@ -91,7 +104,7 @@ export function PromptGuide() {
             <DialogTitle>操作说明</DialogTitle>
             <DialogDescription>{current?.description}</DialogDescription>
           </DialogHeader>
-          <nav className="prompt-guide-viewer-steps" aria-label="操作说明步骤">
+          {steps.length > 1 && <nav className="prompt-guide-viewer-steps" aria-label="操作说明步骤">
             {steps.map((step, index) => (
               <button
                 type="button"
@@ -104,7 +117,7 @@ export function PromptGuide() {
                 <span>{step.title}</span>
               </button>
             ))}
-          </nav>
+          </nav>}
           <div
             id="prompt-guide-viewer-image"
             className="prompt-guide-viewer-image"
@@ -113,13 +126,13 @@ export function PromptGuide() {
               <img
                 src={current.image}
                 alt={current.title}
-                width={1440}
-                height={937}
+                width={imageWidth}
+                height={imageHeight}
                 decoding="async"
               />
             )}
           </div>
-          <div className="prompt-guide-viewer-footer">
+          {steps.length > 1 && <div className="prompt-guide-viewer-footer">
             <button
               type="button"
               disabled={selected === null || selected === 0}
@@ -143,7 +156,7 @@ export function PromptGuide() {
             >
               下一步 <ArrowRight size={14} aria-hidden="true" />
             </button>
-          </div>
+          </div>}
         </DialogContent>
       </Dialog>
     </aside>
