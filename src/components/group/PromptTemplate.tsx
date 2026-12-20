@@ -79,10 +79,6 @@ export function PromptTemplate({
   const website = mode === 'website';
   return (
     <section className="g-panel prompt-template" aria-label={website ? '网页生成提示词' : 'JSON 生成提示词'}>
-      <div className="import-section-heading">
-        <h3>{website ? '一句提示词，生成专属群报' : '复制提示词，让 AI 生成 JSON'}</h3>
-        <p>填写群名和日期，将提示词粘贴到豆包、千问、WorkBuddy、CodeX 等你常用的 AI 工具，按工具提示完成生成。</p>
-      </div>
       <div className="prompt-parameters">
         <label className="prompt-field">
           <span>微信群</span>
@@ -104,7 +100,7 @@ export function PromptTemplate({
       {error && <p className="prompt-form-error" role="alert">{error}</p>}
       <div className="prompt-preview-wrap">
         <div className="prompt-preview-head">
-          <span className="prompt-output-note">{website ? 'HTML 网页 + 同名 JSON' : '生成可下载、可导入的 JSON 文件'}</span>
+          <span className="prompt-output-note">提示词</span>
           <button type="button" className="g-primary-button" onClick={copy} disabled={!prompt}
             aria-label={website ? '复制网页生成提示词' : '复制 JSON 生成提示词'} data-copied={copied}>
             {copied ? <Check size={15} /> : <Copy size={15} />}
@@ -114,7 +110,7 @@ export function PromptTemplate({
         {prompt && <textarea ref={previewRef} className="prompt-preview prompt-method-preview" readOnly value={prompt}
           aria-label={website ? '网页生成提示词预览' : 'JSON 生成提示词预览'} />}
         {manualCopy && <p className="prompt-form-error" role="status">请选中上方提示词，按 ⌘C / Ctrl+C 复制。</p>}
-        <p className="prompt-protocol-note">{website ? '下载 AI 生成的 HTML 文件，双击即可查看群报；同名 JSON 也可导入本站。' : '下载 AI 生成的 JSON 文件，上传到下方，即可查看你的群报。'}</p>
+        {website && <p className="prompt-protocol-note">下载 HTML，双击查看群报；同名 JSON 可导入本站。</p>}
       </div>
     </section>
   );

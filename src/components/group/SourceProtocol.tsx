@@ -18,10 +18,12 @@ export function ReportJsonImport({
   report,
   onReport,
   onToast,
+  compact = false,
 }: {
   report: GroupReport;
   onReport: (report: GroupReport) => void;
   onToast: (text: string) => void;
+  compact?: boolean;
 }) {
   const [content, setContent] = useState('');
   const [filename, setFilename] = useState('');
@@ -99,8 +101,8 @@ export function ReportJsonImport({
     <>
       <section className="g-panel report-import-panel" aria-busy={reading}>
         <div className="g-table-top import-upload-head">
-          <span>你的群报，马上就好</span>
-          <button
+          <span>{compact ? '上传 AI 生成的 JSON' : '你的群报，马上就好'}</span>
+          {!compact && <button
             type="button"
             className="g-text-button"
             onClick={() =>
@@ -112,7 +114,7 @@ export function ReportJsonImport({
           >
             <ArrowDownToLine size={14} />
             下载示例
-          </button>
+          </button>}
         </div>
         <input
           ref={fileRef}
@@ -173,9 +175,9 @@ export function ReportJsonImport({
                 ? '松开，交给本柯基！'
                 : reading
                   ? '正在校验…'
-                  : filename || '把 JSON 拖到这里'}
+                  : filename || (compact ? '拖入 JSON 或点击上传' : '把 JSON 拖到这里')}
             </strong>
-            <span className="dropzone-description">
+            {(!compact || reading || valid || error) && <span className="dropzone-description">
               {reading
                 ? '正在检查报告'
                 : valid
@@ -183,18 +185,18 @@ export function ReportJsonImport({
                   : error
                     ? '请根据下方提示重新导入'
                     : '或点击选择文件'}
-            </span>
+            </span>}
           </span>
-          <span className="dropzone-select">
+          {!compact && <span className="dropzone-select">
             {filename ? '重新选择文件' : '选择 JSON 文件'}
-          </span>
+          </span>}
           <span className="report-dropzone-meta">.json · 最大 10 MB</span>
         </button>
         <p className="import-local-note" id="report-import-local-note">
           <ShieldCheck size={13} aria-hidden="true" />
           <span>此文件仅在本地展示，不会上传至服务器</span>
         </p>
-        <details className="import-paste-details">
+        {!compact && <details className="import-paste-details">
           <summary>粘贴 JSON</summary>
           <div className="import-paste-body">
             <textarea
@@ -216,7 +218,7 @@ export function ReportJsonImport({
               </button>
             </div>
           </div>
-        </details>
+        </details>}
         {error && (
           <div className="import-error-panel" role="alert">
             <strong>这份报告还不能展示</strong>
@@ -282,7 +284,7 @@ export function ReportJsonImport({
           </output>
         )}
       </section>
-      <details className="import-faq g-panel">
+      {!compact && <details className="import-faq g-panel">
         <summary>导入遇到问题？</summary>
         <div>
           <h4>AI 返回了说明文字或输出不完整？</h4>
@@ -294,7 +296,7 @@ export function ReportJsonImport({
           <h4>头像没有显示？</h4>
           <p>可在总览上传群头像，在成员页补充成员头像。</p>
         </div>
-      </details>
+      </details>}
     </>
   );
 }

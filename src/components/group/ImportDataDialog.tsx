@@ -56,12 +56,12 @@ export function ImportDataDialog({
             <span className="import-corgi"><img src={corgi} alt="玩手机的柯基" /></span>
             <div>
               <DialogTitle ref={titleRef} tabIndex={-1}>导入群聊</DialogTitle>
-              <DialogDescription>复制提示词，交给 AI 生成群报，下载后即可查看。</DialogDescription>
+              <DialogDescription>复制提示词到豆包、千问、WorkBuddy、CodeX 等工具，生成后下载文件。</DialogDescription>
             </div>
           </div>
         </DialogHeader>
         <nav className="import-method-options" aria-label="群报生成方式">
-          {methods.map(({ mode: method, icon: Icon, title, description }, index) => (
+          {methods.map(({ mode: method, icon: Icon, title, description }) => (
             <button
               type="button"
               key={method}
@@ -71,7 +71,6 @@ export function ImportDataDialog({
             >
               <span className="import-method-icon"><Icon size={22} aria-hidden="true" /></span>
               <span className="import-method-copy">
-                <small>方式{index === 0 ? '一' : '二'}</small>
                 <strong>{title}</strong>
                 <span>{description}</span>
               </span>
@@ -83,22 +82,20 @@ export function ImportDataDialog({
             <PromptTemplate
               mode={mode}
               onToast={onToast}
-              initialGroupName={report.group.name}
               initialDate={report.period.start || undefined}
             />
             <div className="import-data-method" hidden={mode !== 'json'}>
-              <div className="import-section-heading">
-                <h3>上传 JSON，查看群报</h3>
-                <p>已有分析 JSON？直接上传即可，也支持单份多日群报。</p>
+              <div className="import-file-column">
+                <ReportJsonImport
+                  compact
+                  report={report}
+                  onReport={r => {
+                    onReport(r);
+                    onOpenChange(false);
+                  }}
+                  onToast={onToast}
+                />
               </div>
-              <ReportJsonImport
-                report={report}
-                onReport={r => {
-                  onReport(r);
-                  onOpenChange(false);
-                }}
-                onToast={onToast}
-              />
               <PromptGuide />
             </div>
             <SkillReportGuide />
