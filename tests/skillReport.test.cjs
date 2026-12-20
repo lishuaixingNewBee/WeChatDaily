@@ -3,6 +3,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
+const vm = require('node:vm');
 const skill = path.resolve(process.argv[2] || '../user_skills/wechat-daily');
 const cli = path.join(skill, 'scripts/render_report.cjs');
 assert(fs.existsSync(cli), '请先解压 Skill，传入目录：node tests/skillReport.test.cjs <Skill目录>');
@@ -18,6 +19,8 @@ try {
   const info = JSON.parse(result.stdout);
   assert.equal(info.recordCount, sample.messages.length);
   const html = fs.readFileSync(output, 'utf8');
+  const appScript = html.match(/<script id="wechat-report-app">([\s\S]*?)<\/script>/)[1];
+  assert.doesNotThrow(() => new vm.Script(appScript), '内嵌脚本须保持完整有效的 JavaScript');
   assert(!/<script[^>]*\bsrc=/i.test(html));
   assert(!/<link[^>]*rel=["']stylesheet/i.test(html.split('</head>')[0]));
   const payload = html.match(/<script id="wechat-report-data" type="application\/json">([\s\S]*?)<\/script>/)[1];

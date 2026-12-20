@@ -13,6 +13,7 @@ const shared = {
   root,
   resolve: { alias: { '@': path.join(root, 'src') } },
   logLevel: 'warn',
+  define: { 'process.env.NODE_ENV': JSON.stringify('production') },
 };
 await build({
   ...shared,
@@ -36,7 +37,9 @@ const css = fs.readdirSync(ui).filter(name => name.endsWith('.css')).map(name =>
 const icon = fs.readFileSync(path.join(root, 'public/favicon.ico')).toString('base64');
 const require = createRequire(import.meta.url);
 const { withStartupShell } = require('./startupShell.cjs');
-const html = withStartupShell(`<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Lee大本事群聊助手</title><link rel="icon" href="data:image/x-icon;base64,${icon}"><style>${css}</style></head><body><div id="root"></div><script id="wechat-report-data" type="application/json">__WECHAT_REPORT_JSON__</script><script>${script}</script></body></html>`);
+// 先处理真实 HTML 标签，再注入脚本，避免启动页的标签替换误改 JS 字符串。
+const html = withStartupShell(`<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Lee大本事群聊助手</title><link rel="icon" href="data:image/x-icon;base64,${icon}"><style>${css}</style></head><body><div id="root"></div><script id="wechat-report-data" type="application/json">__WECHAT_REPORT_JSON__</script><!--WECHAT_REPORT_APP--></body></html>`)
+  .replace('<!--WECHAT_REPORT_APP-->', () => `<script id="wechat-report-app">${script}</script>`);
 fs.mkdirSync(path.join(destination, 'assets'), { recursive: true });
 fs.mkdirSync(path.join(destination, 'scripts'), { recursive: true });
 fs.mkdirSync(path.join(destination, 'references'), { recursive: true });
