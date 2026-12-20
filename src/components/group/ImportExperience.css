@@ -236,8 +236,11 @@
 .import-methods-dialog .import-corgi { width: 46px; height: 46px; border-radius: 13px; }
 .import-methods-dialog .import-dialog-header h2 { font-size: 20px; }
 .import-methods-dialog .import-dialog-header p { margin-top: 4px; }
+.import-methods-dialog .import-dialog-header .import-instructions { margin-top: 6px; padding: 8px 11px; border-left: 3px solid #9b83bf; border-radius: 3px 10px 10px 3px; background: #ede6f6b8; color: #65537c; font-size: 13px; line-height: 1.65; }
+.import-instructions strong { font-weight: 650; }
 .import-methods-dialog .import-dialog-header,
-.import-methods-dialog .import-method-options { flex-shrink: 0; }
+.import-methods-dialog .import-method-selector { flex-shrink: 0; }
+.import-method-selector-heading { margin: 0 0 6px; color: #776a88; font-size: 12px; font-weight: 600; }
 .import-method-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .import-method-options > button { display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 64px; padding: 10px 12px; border: 1px solid #dfd9eb; border-radius: 13px; background: #ffffff75; color: #77718a; text-align: left; transition: background .2s, border-color .2s, box-shadow .2s; }
 .import-method-options > button:hover { background: #fff9; border-color: #b9a8d1; }
@@ -245,8 +248,12 @@
 .import-method-icon { display: grid; place-items: center; flex: 0 0 32px; height: 32px; border-radius: 10px; background: #eee7f6; color: #8c74b1; }
 .import-method-icon svg { width: 18px; height: 18px; }
 .import-method-options [aria-pressed=true] .import-method-icon { background: #8c75b3; color: #fff; }
-.import-method-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.import-method-copy strong { font-size: 14px; line-height: 1.5; }
+.import-method-copy { display: flex; flex: 1; flex-direction: column; gap: 3px; min-width: 0; }
+.import-method-copy strong { display: flex; align-items: baseline; flex-wrap: wrap; gap: 3px 7px; font-size: 14px; line-height: 1.5; }
+.import-method-number { flex-shrink: 0; color: #89729f; font-size: 11px; font-weight: 600; }
+.import-method-choice { display: grid; place-items: center; flex: 0 0 15px; height: 15px; border: 1px solid #c3b8cf; border-radius: 50%; }
+.import-method-options [aria-pressed=true] .import-method-choice { border-color: #8970ad; background: #8970ad; }
+.import-method-options [aria-pressed=true] .import-method-choice::after { content: ''; width: 5px; height: 5px; border-radius: 50%; background: #fff; }
 .import-method-copy > span { font-size: 11px; line-height: 1.5; color: #8c859a; }
 .import-methods-dialog .import-dialog-body { flex: 0 1 auto; min-height: 0; padding: 0 4px 2px 1px; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; scrollbar-color: #d6cce2 transparent; }
 .import-methods-dialog .import-dialog-workspace { display: block; }
@@ -294,6 +301,11 @@
 .import-methods-dialog :is(button, a, summary):focus-visible { outline: 2px solid #a88cce; outline-offset: 3px; }
 html.comic-theme .import-methods-dialog .import-method-options > button { border: 1.5px solid var(--comic-ink); background: var(--comic-white); color: var(--comic-ink); border-radius: 10px; box-shadow: 2px 2px 0 var(--comic-ink); }
 html.comic-theme .import-methods-dialog .import-method-options > button[aria-pressed=true] { background: var(--comic-mint); }
+html.comic-theme .import-methods-dialog .import-dialog-header .import-instructions { background: #f7eed3; border-color: var(--comic-ink); color: var(--comic-ink); }
+html.comic-theme .import-methods-dialog .import-method-selector-heading,
+html.comic-theme .import-methods-dialog .import-method-number { color: var(--comic-ink); }
+html.comic-theme .import-methods-dialog .import-method-choice { border-color: var(--comic-ink); }
+html.comic-theme .import-methods-dialog [aria-pressed=true] .import-method-choice { background: var(--comic-ink); }
 html.comic-theme .import-methods-dialog .import-method-icon { background: var(--comic-lilac); color: var(--comic-ink); border: 1.5px solid var(--comic-ink); border-radius: 9px; }
 html.comic-theme .import-methods-dialog .import-dialog-workspace .prompt-template { padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; }
 @media (max-width: 600px) {
@@ -302,6 +314,10 @@ html.comic-theme .import-methods-dialog .import-dialog-workspace .prompt-templat
   .import-method-options > button { min-height: 62px; padding: 9px 10px; border-radius: 11px; }
   .import-method-options > button > .import-method-icon { display: none; }
   .import-method-copy strong { font-size: 12px; }
+  .import-method-copy strong { gap: 2px 5px; }
+  .import-method-number { font-size: 10px; }
+  .import-method-options > button { gap: 6px; }
+  .import-methods-dialog .import-dialog-header .import-instructions { padding: 7px 9px; font-size: 12px; }
   .import-method-copy > span { font-size: 11px; }
   .import-methods-dialog .prompt-parameters { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 8px; }
   .import-methods-dialog .prompt-input-shell input { width: 0; flex: 1; padding: 7px 0; font-size: 12px; }

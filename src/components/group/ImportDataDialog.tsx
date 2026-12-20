@@ -56,12 +56,14 @@ export function ImportDataDialog({
             <span className="import-corgi"><img src={corgi} alt="玩手机的柯基" /></span>
             <div>
               <DialogTitle ref={titleRef} tabIndex={-1}>导入群聊</DialogTitle>
-              <DialogDescription>复制提示词到豆包、千问、WorkBuddy、CodeX 等工具，生成后下载文件。</DialogDescription>
+              <DialogDescription className="import-instructions"><strong>复制提示词</strong>到<strong>豆包、千问、WorkBuddy、CodeX</strong> 等工具，生成后下载文件。</DialogDescription>
             </div>
           </div>
         </DialogHeader>
-        <nav className="import-method-options" aria-label="群报生成方式">
-          {methods.map(({ mode: method, icon: Icon, title, description }) => (
+        <div className="import-method-selector">
+          <p className="import-method-selector-heading">选择一种方式</p>
+          <nav className="import-method-options" aria-label="群报生成方式，二选一">
+          {methods.map(({ mode: method, icon: Icon, title, description }, index) => (
             <button
               type="button"
               key={method}
@@ -71,12 +73,14 @@ export function ImportDataDialog({
             >
               <span className="import-method-icon"><Icon size={22} aria-hidden="true" /></span>
               <span className="import-method-copy">
-                <strong>{title}</strong>
+                <strong><small className="import-method-number">方式{index === 0 ? '一' : '二'}</small>{title}</strong>
                 <span>{description}</span>
               </span>
+              <span className="import-method-choice" aria-hidden="true" />
             </button>
           ))}
-        </nav>
+          </nav>
+        </div>
         <div id="import-method-content" className="import-dialog-body" ref={bodyRef}>
           <div className="group-app import-dialog-workspace">
             <PromptTemplate
