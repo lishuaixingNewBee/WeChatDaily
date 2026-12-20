@@ -11,12 +11,11 @@ import { FileJson2, Globe2 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { PromptGuide } from './PromptGuide';
 import { PromptTemplate, type ReportPromptMode } from './PromptTemplate';
-import { SkillReportGuide } from './SkillReportGuide';
 import { ReportJsonImport } from './SourceProtocol';
 
 const methods = [
-  { mode: 'json', icon: FileJson2, title: '导入群聊数据', description: '生成 JSON，在这里查看群报' },
-  { mode: 'website', icon: Globe2, title: '生成专属 AI 群报网页', description: '生成 HTML，下载后直接打开' },
+  { mode: 'json', icon: FileJson2, title: '导入 JSON 群报', description: '生成 JSON，在此上传查看' },
+  { mode: 'website', icon: Globe2, title: '生成 HTML 网页', description: '生成 HTML，直接打开查看' },
 ] as const;
 
 export function ImportDataDialog({
@@ -103,7 +102,6 @@ export function ImportDataDialog({
               <PromptGuide />
             </div>
             {mode === 'website' && <div className="import-website-method"><PromptGuide mode="website" /></div>}
-            <SkillReportGuide />
           </div>
         </div>
       </DialogContent>

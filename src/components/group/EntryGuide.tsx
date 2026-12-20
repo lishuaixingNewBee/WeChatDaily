@@ -14,7 +14,7 @@ import {
   Trophy,
   UsersRound,
 } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 
 const questions = [
   '谁是话唠王？',
@@ -36,13 +36,7 @@ export function EntryGuide({
   onImport: () => void;
 }) {
   const [greeting, setGreeting] = useState(0);
-  const [question, setQuestion] = useState(0);
-  useEffect(() => {
-    if (!open) return;
-    setQuestion(0);
-    const timer = setInterval(() => setQuestion(v => (v + 1) % questions.length), 4000);
-    return () => clearInterval(timer);
-  }, [open]);
+  const [stickerRound, setStickerRound] = useState(0);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const greetings = [
     '本事不大，理群一把好手',
@@ -73,19 +67,20 @@ export function EntryGuide({
         </DialogHeader>
         <div className="welcome-scene">
           <span className="welcome-orbit" aria-hidden="true" />
-          <span className="welcome-float welcome-float-report">
-            <MessageSquareText size={14} /> 今日群报，出炉！
-          </span>
-          <span className="welcome-float welcome-float-rank">
-            <Trophy size={14} /> {questions[question]}
-          </span>
+          <div key={stickerRound} className="welcome-stickers" aria-label="群聊趣味看点">
+            {questions.map((question, index) => (
+              <span key={question} className={`welcome-sticker welcome-sticker-${index}`}>
+                {question}
+              </span>
+            ))}
+          </div>
           <button
             type="button"
             className="welcome-mascot"
             aria-label="和柯基打个招呼"
             onClick={() => {
               setGreeting(v => (v + 1) % greetings.length);
-              setQuestion(v => (v + 1) % questions.length);
+              setStickerRound(v => v + 1);
             }}
           >
             <img src={corgi} alt="玩手机的柯基" />

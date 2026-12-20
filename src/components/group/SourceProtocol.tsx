@@ -99,7 +99,7 @@ export function ReportJsonImport({
   }
   return (
     <>
-      <section className="g-panel report-import-panel" aria-busy={reading}>
+      <section className={`g-panel report-import-panel${compact ? ' report-import-compact' : ''}`} aria-busy={reading}>
         <div className="g-table-top import-upload-head">
           <span>{compact ? '上传 AI 生成的 JSON' : '你的群报，马上就好'}</span>
           {!compact && <button
@@ -126,7 +126,7 @@ export function ReportJsonImport({
             void readFile(e.target.files?.[0]);
           }}
         />
-        <button
+        {!(compact && valid) && <button
           type="button"
           className={`report-dropzone ${dragging ? 'dragging' : ''}`}
           data-status={
@@ -191,7 +191,23 @@ export function ReportJsonImport({
             {filename ? '重新选择文件' : '选择 JSON 文件'}
           </span>}
           <span className="report-dropzone-meta">.json · 最大 10 MB</span>
-        </button>
+        </button>}
+        {compact && valid && (
+          <div className="import-compact-success">
+            <div className="import-compact-success-copy" role="status">
+              <CheckCircle2 size={24} aria-hidden="true" />
+              <div>
+                <strong>校验通过 · {valid.group.name}</strong>
+                <p>{valid.period.label} · {number(valid.stats.totalMessages)} 条消息 · {valid.stats.activeMembers} 位发言成员</p>
+                <small title={filename}>{filename}</small>
+              </div>
+            </div>
+            <div className="import-compact-success-actions">
+              <button type="button" className="g-text-button" onClick={() => fileRef.current?.click()}>重新选择</button>
+              <button type="button" className="g-primary-button" onClick={() => onReport(valid)}>查看群报 <ArrowRight size={15} /></button>
+            </div>
+          </div>
+        )}
         <p className="import-local-note" id="report-import-local-note">
           <ShieldCheck size={13} aria-hidden="true" />
           <span>此文件仅在本地展示，不会上传至服务器</span>
@@ -261,7 +277,7 @@ export function ReportJsonImport({
             )}
           </div>
         )}
-        {valid && (
+        {!compact && valid && (
           <output className="import-success-panel">
             <CheckCircle2 size={23} />
             <div>
