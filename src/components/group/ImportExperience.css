@@ -267,7 +267,7 @@
 .import-methods-dialog .prompt-preview-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0; }
 .import-methods-dialog .prompt-preview-head .prompt-output-note { font-size: 12px; line-height: 1.6; color: #94869f; }
 .import-methods-dialog .prompt-preview-head button { flex-shrink: 0; min-height: 32px; padding: 6px 11px; font-size: 12px; }
-.import-methods-dialog .prompt-method-preview { display: block; width: 100%; height: 72px; max-height: 200px; min-height: 64px; margin: 7px 0 0; padding: 10px 12px; resize: vertical; font-family: inherit; font-size: 13px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+.import-methods-dialog .prompt-method-preview { display: block; width: 100%; height: 120px; max-height: 240px; min-height: 64px; margin: 7px 0 0; padding: 10px 12px; resize: vertical; font-family: inherit; font-size: 13px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
 .prompt-protocol-note { margin: 7px 0 0; color: #948a9f; font-size: 11px; line-height: 1.6; }
 .import-methods-dialog .import-data-method { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: start; gap: 14px; border-top: 1px solid #ded6e480; padding-top: 12px; }
 .import-methods-dialog .import-file-column { min-width: 0; }
@@ -297,6 +297,9 @@
 .import-methods-dialog .prompt-guide-caption { gap: 4px; padding: 0 5px; font-size: 10px; }
 .import-methods-dialog .prompt-guide-caption b { flex-shrink: 0; width: 14px; height: 14px; }
 .import-skill-help { display: inline-flex; align-items: center; gap: 4px; margin-top: 9px; padding: 3px 0; color: #94899e; font-size: 11px; line-height: 1.6; }
+.import-skill-prerequisites { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 3px 10px; margin-top: 9px; }
+.import-skill-prerequisites p { margin: 0; color: #776a88; font-size: 11px; line-height: 1.6; }
+.import-skill-prerequisites .import-skill-help { margin-top: 0; flex-shrink: 0; }
 .import-skill-help:hover { color: #70528f; text-decoration: underline; }
 .import-methods-dialog :is(button, a, summary):focus-visible { outline: 2px solid #a88cce; outline-offset: 3px; }
 html.comic-theme .import-methods-dialog .import-method-options > button { border: 1.5px solid var(--comic-ink); background: var(--comic-white); color: var(--comic-ink); border-radius: 10px; box-shadow: 2px 2px 0 var(--comic-ink); }
@@ -324,7 +327,7 @@ html.comic-theme .import-methods-dialog .import-dialog-workspace .prompt-templat
   .import-methods-dialog .import-data-method { grid-template-columns: minmax(0, 1fr); gap: 10px; padding-top: 10px; }
   .import-methods-dialog .prompt-guide-image { height: 82px; }
   .import-methods-dialog .prompt-guide-caption { padding: 0 6px; font-size: 10px; }
-  .import-methods-dialog .prompt-method-preview { height: 84px; font-size: 12px; }
+  .import-methods-dialog .prompt-method-preview { height: 156px; font-size: 12px; }
   .import-methods-dialog .report-dropzone { min-height: 108px; padding: 10px; }
   .import-methods-dialog .import-success-panel > button { width: auto; }
 }

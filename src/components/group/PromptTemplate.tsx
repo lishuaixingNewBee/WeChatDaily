@@ -53,8 +53,10 @@ export function PromptTemplate({
       throw new Error('群名称不能包含换行或控制字符。');
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(date)) || new Date(date).toISOString().slice(0, 10) !== date)
       throw new Error('请选择有效的聊天日期。');
-    const request = `请使用 wechat-daily Skill，生成微信群【${groupName.trim()}】${date.replace(/-/g, '/')} 的`;
-    prompt = request + (mode === 'website' ? '群聊AI总结网页。' : '群聊JSON文件，用于导入 WeChatDaily。');
+    const source = 'https://github.com/lishuaixingNewBee/WeChatDaily';
+    const request = `请先从 GitHub 仓库 ${source} 获取 wechat-daily Skill，读取并遵循 .agents/skills/wechat-daily/SKILL.md 及引用文件，生成微信群【${groupName.trim()}】${date.replace(/-/g, '/')} 的`;
+    const output = mode === 'website' ? '群聊AI总结网页（可下载的 HTML 和同名 JSON）。' : '群聊JSON文件，用于导入 WeChatDaily（只交付可下载的 JSON）。';
+    prompt = request + output + '无法读取本机微信时，请让我上传原始聊天记录；无法访问仓库或运行脚本时，请明确说明缺少的能力，不要编造结果。';
   } catch (e) {
     error = e instanceof Error ? e.message : '请填写群名和聊天日期。';
   }

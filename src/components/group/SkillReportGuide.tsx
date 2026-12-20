@@ -4,9 +4,12 @@ const repository = 'https://github.com/lishuaixingNewBee/WeChatDaily';
 
 export function SkillReportGuide() {
   return (
-    <a className="import-skill-help" href={`${repository}/blob/main/docs/skill-usage.md`}
-      target="_blank" rel="noreferrer" title="提示词需在支持 wechat-daily Skill 的 AI 工具中使用">
-      提示词使用说明 <ExternalLink size={12} aria-hidden="true" />
-    </a>
+    <div className="import-skill-prerequisites">
+      <p>需支持读取仓库、运行脚本。普通聊天模式无法自动读取本机微信。</p>
+      <a className="import-skill-help" href={`${repository}/blob/main/docs/skill-usage.md`}
+        target="_blank" rel="noreferrer">
+        提示词使用说明 <ExternalLink size={12} aria-hidden="true" />
+      </a>
+    </div>
   );
 }
