@@ -14,7 +14,15 @@ import {
   Trophy,
   UsersRound,
 } from 'lucide-react';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+
+const questions = [
+  '谁是话唠王？',
+  '谁和谁偷偷处 CP？',
+  '谁是群里的舔狗？',
+  '谁又被渣男伤到了？',
+  '谁是恋爱脑？',
+];
 
 export function EntryGuide({
   open,
@@ -28,6 +36,13 @@ export function EntryGuide({
   onImport: () => void;
 }) {
   const [greeting, setGreeting] = useState(0);
+  const [question, setQuestion] = useState(0);
+  useEffect(() => {
+    if (!open) return;
+    setQuestion(0);
+    const timer = setInterval(() => setQuestion(v => (v + 1) % questions.length), 4000);
+    return () => clearInterval(timer);
+  }, [open]);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const greetings = [
     '本事不大，理群一把好手',
@@ -62,13 +77,16 @@ export function EntryGuide({
             <MessageSquareText size={14} /> 今日群报，出炉！
           </span>
           <span className="welcome-float welcome-float-rank">
-            <Trophy size={14} /> 谁是话唠王？
+            <Trophy size={14} /> {questions[question]}
           </span>
           <button
             type="button"
             className="welcome-mascot"
             aria-label="和柯基打个招呼"
-            onClick={() => setGreeting(v => (v + 1) % greetings.length)}
+            onClick={() => {
+              setGreeting(v => (v + 1) % greetings.length);
+              setQuestion(v => (v + 1) % questions.length);
+            }}
           >
             <img src={corgi} alt="玩手机的柯基" />
           </button>
