@@ -36,29 +36,27 @@ HTML 内嵌脚本、样式、头像等模板资源，也会把报告 JSON 内嵌
 
 ## 校验与生成命令
 
-Agent 生成 `temp_data/report.json` 后，可单独运行：
+Agent 生成 `temp_data/report.json` 后，可从仓库根目录单独运行（使用实际消息数、群 ID 和日期；单行命令可用于 PowerShell 或 POSIX shell）：
 
 ```bash
-node .agents/skills/wechat-daily/scripts/render_report.cjs check \
-  --input temp_data/report.json --expected-count <消息数> \
-  --group-id '<群ID>' --start '2026-12-18' --end '2026-12-18'
+node .agents/skills/wechat-daily/scripts/render_report.cjs check --input temp_data/report.json --expected-count 123 --group-id 'actual-group-id' --start '2026-12-18' --end '2026-12-18'
 
-node .agents/skills/wechat-daily/scripts/render_report.cjs render \
-  --input temp_data/report.json --output 'temp_data/相亲相爱一家人_2026-12-18.html' \
-  --expected-count <消息数> --group-id '<群ID>' --start '2026-12-18' --end '2026-12-18'
+node .agents/skills/wechat-daily/scripts/render_report.cjs render --input temp_data/report.json --output 'temp_data/相亲相爱一家人_2026-12-18.html' --expected-count 123 --group-id 'actual-group-id' --start '2026-12-18' --end '2026-12-18'
 
-node .agents/skills/wechat-daily/scripts/render_report.cjs json \
-  --input temp_data/report.json --output 'temp_data/相亲相爱一家人_2026-12-18.json' \
-  --expected-count <消息数> --group-id '<群ID>' --start '2026-12-18' --end '2026-12-18'
+node .agents/skills/wechat-daily/scripts/render_report.cjs json --input temp_data/report.json --output 'temp_data/相亲相爱一家人_2026-12-18.json' --expected-count 123 --group-id 'actual-group-id' --start '2026-12-18' --end '2026-12-18'
 ```
 
 ## 更新模板
 
-在仓库安装构建依赖后运行：
+常规前端构建会自动更新 Skill 模板、校验器、Schema 与安装包；在仓库安装构建依赖后运行：
 
 ```bash
-pnpm build:skill
+pnpm build
 pnpm test:skill
 ```
 
-`build:skill` 会重建 `.agents/skills/wechat-daily/assets/report-template.html`、`scripts/report_runtime.cjs`、`references/report-schema.json` 和示例。修改网页协议或交互后应重新构建并测试，再重新生成 `releases/wechat-daily.zip`。真实聊天记录和中间分析文件不要提交到仓库。
+只更新 Skill 资源时也可运行 `pnpm build:skill`。这两个构建入口都会重建 `.agents/skills/wechat-daily/assets/report-template.html`、`scripts/report_runtime.cjs`、`references/report-schema.json`、示例及 `releases/wechat-daily.zip`，不需要手工维护演示文件或重新打包。`references/template-version.json` 记录构建基准提交和实际产物摘要，便于核对版本。修改后运行 `pnpm test:skill` 再提交；真实聊天记录和中间分析文件不要提交到仓库。
+
+校验同时检查多日日报是否覆盖全部已知消息日期，以及最终 JSON 文件是否符合网站 10 MB 上限；接近上限时自动改用紧凑排版。时间未知的消息保留原状，并通过 `undatedCount` 提示，不补造日期。
+
+已安装的 Skill 使用安装包中的模板快照；仓库构建会更新新的安装包，其他使用者需要更新安装包后才能使用新模板。

@@ -4,6 +4,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const destination = path.resolve(process.argv[2] || path.join(root, '.agents/skills/wechat-daily'));
@@ -48,4 +50,15 @@ fs.copyFileSync(path.join(buildDir, 'runtime/report_runtime.cjs'), path.join(des
 const runtime = require(path.join(buildDir, 'runtime/report_runtime.cjs'));
 fs.writeFileSync(path.join(destination, 'references/report-schema.json'), JSON.stringify(runtime.analysisJsonSchema, null, 2));
 fs.copyFileSync(path.join(root, 'examples/大明王朝1566.json'), path.join(destination, 'references/example-report.json'));
+let sourceCommit = process.env.WECHAT_BUILD_SOURCE_COMMIT || null;
+if (!sourceCommit) {
+  try { sourceCommit = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); }
+  catch { /* 源码压缩包不一定包含 Git 历史，仍记录产物摘要。 */ }
+}
+const files = {};
+for (const name of ['assets/report-template.html', 'scripts/report_runtime.cjs', 'references/report-schema.json', 'references/example-report.json']) {
+  const content = fs.readFileSync(path.join(destination, name));
+  files[name] = { bytes: content.length, sha256: createHash('sha256').update(content).digest('hex') };
+}
+fs.writeFileSync(path.join(destination, 'references/template-version.json'), JSON.stringify({ formatVersion: 1, sourceCommit, files }, null, 2) + '\n');
 console.log(`Skill 模板与共用校验器已生成：${destination}`);

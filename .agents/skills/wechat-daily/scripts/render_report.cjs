@@ -2,7 +2,7 @@
 // 与 WeChatDaily 预编译模板配套；仅访问本地文件，不调用模型或上传报告。
 const fs = require('node:fs');
 const path = require('node:path');
-const { parseReportText, externalAIPrompt } = require('./report_runtime.cjs');
+const { parseReportText, externalAIPrompt, REPORT_FILE_LIMIT } = require('./report_runtime.cjs');
 const skillRoot = path.resolve(__dirname, '..');
 const help = `wechat-daily（需要 Node.js 20.19+）
   node scripts/render_report.cjs prompt --group 群名 --start YYYY-MM-DD [--end YYYY-MM-DD] [--source wechat-cli|file] [--output 提示词.txt]
@@ -39,6 +39,24 @@ function plainJson(text) {
   return text.replace(/^\uFEFF/, '').trim().replace(/^```(?:json)?\s*\n?([\s\S]*?)\n?```$/i, '$1').trim();
 }
 
+function serializeReport(data) {
+  const pretty = JSON.stringify(data, null, 2) + '\n';
+  if (Buffer.byteLength(pretty, 'utf8') <= REPORT_FILE_LIMIT) return pretty;
+  const compact = JSON.stringify(data);
+  if (Buffer.byteLength(compact, 'utf8') <= REPORT_FILE_LIMIT) return compact;
+  throw new Error('最终 JSON 超过网站的 10 MB 上限，请按日期拆分报告或缩小头像图片。');
+}
+
+function validateDailyCoverage(data) {
+  const dates = [...new Set(data.messages.flatMap(message => message.time ? [message.time.slice(0, 10)] : []))].sort();
+  const multiDay = dates.length > 1 || (data.period.start && data.period.end && data.period.start !== data.period.end);
+  if (!multiDay) return;
+  const provided = new Set((data.extensions?.dailyReports || []).map(day => day.date));
+  const missing = dates.filter(date => !provided.has(date));
+  if (missing.length)
+    throw new Error(`多日群报缺少以下日期的独立分析：${missing.join('、')}。请基于当天原始记录补齐 extensions.dailyReports，不要补造消息或时间。`);
+}
+
 function validate(options) {
   const text = fs.readFileSync(requireOption(options, 'input'), 'utf8');
   const report = parseReportText(text);
@@ -53,7 +71,8 @@ function validate(options) {
   for (const key of ['start', 'end']) {
     if (options[key] && data.period[key] !== options[key]) throw new Error(`报告 period.${key} 与请求日期不一致。`);
   }
-  return { report, data };
+  validateDailyCoverage(data);
+  return { report, data, json: serializeReport(data) };
 }
 
 function ensureAvailable(file, content) {
@@ -79,13 +98,12 @@ function run(argv) {
     } else process.stdout.write(text + '\n');
     return;
   }
-  const { report, data } = validate(options);
-  const info = { groupId: data.group.id, groupName: data.group.name, period: data.period, recordCount: data.messages.length, memberCount: data.members.length, schemaVersion: data.schemaVersion };
+  const { report, data, json } = validate(options);
+  const info = { groupId: data.group.id, groupName: data.group.name, period: data.period, recordCount: data.messages.length, memberCount: data.members.length, schemaVersion: data.schemaVersion, jsonBytes: Buffer.byteLength(json, 'utf8'), undatedCount: data.messages.filter(message => !message.time).length };
   if (command === 'check') { process.stdout.write(JSON.stringify({ valid: true, ...info }, null, 2) + '\n'); return; }
   if (command === 'json') {
     const output = path.resolve(requireOption(options, 'output'));
     if (path.extname(output).toLowerCase() !== '.json') throw new Error('--output 必须以 .json 结尾');
-    const json = JSON.stringify(data, null, 2) + '\n';
     ensureAvailable(output, json);
     writeFile(output, json);
     process.stdout.write(JSON.stringify({ valid: true, ...info, json: output, jsonBytes: Buffer.byteLength(json) }, null, 2) + '\n');
@@ -98,9 +116,8 @@ function run(argv) {
   const token = '__WECHAT_REPORT_JSON__';
   if (template.split(token).length !== 2) throw new Error('模板数据入口损坏，请重新获取 Skill 包。');
   // 转义 HTML 解析器识别的字符，防止聊天原文闭合 script 标签；文本仍由 React 正常显示。
-  const encoded = JSON.stringify(data).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
+  const encoded = json.trimEnd().replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
   const html = template.replace(token, () => encoded);
-  const json = JSON.stringify(data, null, 2) + '\n';
   ensureAvailable(output, html); ensureAvailable(jsonOutput, json);
   writeFile(output, html); writeFile(jsonOutput, json);
   process.stdout.write(JSON.stringify({ valid: true, ...info, html: output, json: jsonOutput, htmlBytes: Buffer.byteLength(html), calculatedMessageCount: report.stats.totalMessages }, null, 2) + '\n');

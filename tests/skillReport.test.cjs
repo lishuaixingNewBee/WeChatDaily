@@ -4,6 +4,7 @@ const os = require('node:os');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 const vm = require('node:vm');
+const { createHash } = require('node:crypto');
 const skill = path.resolve(process.argv[2] || path.join(__dirname, '../.agents/skills/wechat-daily'));
 const cli = path.join(skill, 'scripts/render_report.cjs');
 assert(fs.existsSync(cli), '请先构建 Skill，或传入目录：node tests/skillReport.test.cjs <Skill目录>');
@@ -66,5 +67,69 @@ try {
   result = call('prompt', '--group', '相亲相爱一家人', '--start', '2026-12-18', '--source', 'wechat-cli');
   assert.equal(result.status, 0, result.stderr);
   assert(result.stdout.includes('wechat-cli'));
-  console.log('Skill 检查通过：完整记录、日期与群 ID、真实证据、内嵌资源、HTML 转义和文件覆盖保护。');
+
+  const multi = structuredClone(sample);
+  multi.extensions = { ...multi.extensions };
+  delete multi.extensions.dailyReports;
+  multi.period.end = '2026-12-20';
+  multi.messages.push({ ...multi.messages[0], id: 'coverage-system', memberId: null, replyToMemberId: null, time: '2026-12-20 08:00:00', type: 'system', text: '系统提示' });
+  fs.writeFileSync(input, JSON.stringify(multi));
+  const missingJson = path.join(temp, 'missing-day.json');
+  const missingHtml = path.join(temp, 'missing-day.html');
+  for (const args of [['check'], ['json', '--output', missingJson], ['render', '--output', missingHtml]]) {
+    result = call(...args, '--input', input);
+    assert.notEqual(result.status, 0, '多日缺少日报时各交付入口都应失败');
+    assert(result.stderr.includes('2026-12-18') && result.stderr.includes('2026-12-20'));
+  }
+  assert(!fs.existsSync(missingJson) && !fs.existsSync(missingHtml));
+  const firstDay = { date: '2026-12-18', summary: sample.summary, topics: sample.topics, moments: sample.moments, tasks: sample.tasks, hotWords: sample.hotWords, memberProfiles: sample.members.flatMap(member => member.profile ? [member.profile] : []) };
+  multi.extensions = { ...multi.extensions, dailyReports: [firstDay] };
+  fs.writeFileSync(input, JSON.stringify(multi));
+  result = call('check', '--input', input);
+  assert.notEqual(result.status, 0);
+  assert(result.stderr.includes('2026-12-20'));
+  multi.extensions.dailyReports.push({ date: '2026-12-20', summary: { headline: '当天系统提示', overview: '当天只有一条系统提示。', mood: '', keyTakeaways: [] }, topics: [], moments: [], tasks: [], hotWords: [], memberProfiles: [] });
+  multi.messages.push({ ...multi.messages.at(-1), id: 'coverage-undated', time: null });
+  multi.analysis.notes.push('有一条系统消息未提供时间，未猜测日期。');
+  fs.writeFileSync(input, JSON.stringify(multi));
+  result = call('check', '--input', input);
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(JSON.parse(result.stdout).undatedCount, 1);
+  assert(!multi.extensions.dailyReports.some(day => day.date === '2026-12-19'), '没有消息的日期不需要空日报');
+  result = call('render', '--input', input, '--output', path.join(temp, 'multi.html'));
+  assert.equal(result.status, 0, result.stderr);
+
+  const { parseReportText, REPORT_FILE_LIMIT } = require(path.join(skill, 'scripts/report_runtime.cjs'));
+  assert.equal(REPORT_FILE_LIMIT, 10 * 1024 * 1024, '使用网站同一个大小限制');
+  const large = structuredClone(sample);
+  large.analysis.notes.push('');
+  const baseBytes = Buffer.byteLength(JSON.stringify(large), 'utf8');
+  large.analysis.notes[large.analysis.notes.length - 1] = '群'.repeat(Math.floor((REPORT_FILE_LIMIT - baseBytes - 128) / 3));
+  assert(Buffer.byteLength(JSON.stringify(large, null, 2), 'utf8') > REPORT_FILE_LIMIT, '覆盖格式化后超限的真实边界');
+  fs.writeFileSync(input, JSON.stringify(large));
+  result = call('check', '--input', input);
+  assert.equal(result.status, 0, result.stderr);
+  assert(JSON.parse(result.stdout).jsonBytes <= REPORT_FILE_LIMIT);
+  const largeJson = path.join(temp, 'large.json');
+  result = call('json', '--input', input, '--output', largeJson);
+  assert.equal(result.status, 0, result.stderr);
+  assert(fs.statSync(largeJson).size <= REPORT_FILE_LIMIT);
+  assert.deepEqual(JSON.parse(fs.readFileSync(largeJson, 'utf8')), large);
+  assert.doesNotThrow(() => parseReportText(fs.readFileSync(largeJson, 'utf8')));
+  result = call('render', '--input', input, '--output', path.join(temp, 'large.html'));
+  assert.equal(result.status, 0, result.stderr);
+  const largeInfo = JSON.parse(result.stdout);
+  assert(fs.statSync(largeInfo.json).size <= REPORT_FILE_LIMIT);
+  const largePayload = fs.readFileSync(largeInfo.html, 'utf8').match(/<script id="wechat-report-data" type="application\/json">([\s\S]*?)<\/script>/)[1];
+  assert.deepEqual(JSON.parse(largePayload), JSON.parse(fs.readFileSync(largeInfo.json, 'utf8')));
+
+  const version = JSON.parse(fs.readFileSync(path.join(skill, 'references/template-version.json'), 'utf8'));
+  for (const [file, expected] of Object.entries(version.files)) {
+    const bytes = fs.readFileSync(path.join(skill, file));
+    assert.equal(bytes.length, expected.bytes);
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), expected.sha256);
+  }
+  const template = fs.readFileSync(path.join(skill, 'assets/report-template.html'), 'utf8');
+  assert(!/jsx\("span",\{children:"(?:点赞|倒赞)"\}\)/.test(template), '模板须同步为纯图标按钮');
+  console.log('Skill 检查通过：完整记录、日期与群 ID、真实证据、多日日报覆盖、最终文件大小、内嵌资源、HTML 转义、模板摘要和文件覆盖保护。');
 } finally { fs.rmSync(temp, { recursive: true, force: true }); }
