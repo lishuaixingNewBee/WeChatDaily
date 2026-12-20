@@ -69,8 +69,8 @@ export function EntryGuide({
           <span className="welcome-orbit" aria-hidden="true" />
           <div key={stickerRound} className="welcome-stickers" aria-label="群聊趣味看点">
             {questions.map((question, index) => (
-              <span key={question} className={`welcome-sticker welcome-sticker-${index}`}>
-                {question}
+              <span key={question} className={`welcome-float welcome-float-rank welcome-sticker welcome-sticker-${index}`}>
+                <Trophy size={14} aria-hidden="true" /> {question}
               </span>
             ))}
           </div>

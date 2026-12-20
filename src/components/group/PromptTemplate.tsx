@@ -82,7 +82,7 @@ export function PromptTemplate({
     <section className="g-panel prompt-template" aria-label={website ? '网页生成提示词' : 'JSON 生成提示词'}>
       <div className="prompt-parameters">
         <label className="prompt-field">
-          <span>微信群</span>
+          <span>群名</span>
           <span className="prompt-input-shell">
             <UsersRound size={15} aria-hidden="true" />
             <input aria-label="提示词微信群名称" type="text" value={groupName} maxLength={100}
@@ -90,7 +90,7 @@ export function PromptTemplate({
           </span>
         </label>
         <label className="prompt-field prompt-field-date">
-          <span>聊天日期</span>
+          <span>日期</span>
           <span className="prompt-input-shell prompt-date-control" onClick={openDatePicker}>
             <CalendarDays size={15} aria-hidden="true" />
             <input ref={dateRef} aria-label="提示词聊天日期" type="date" value={date}
@@ -102,19 +102,23 @@ export function PromptTemplate({
       <div className="prompt-preview-wrap">
         <p className="import-instructions">
           将<strong>提示词复制到豆包、千问、WorkBuddy、CodeX</strong> 等工具，
-          {website ? <>生成网页后<strong>直接打开即可</strong>。</> : <>生成并下载 <strong>JSON 文件</strong>后，<strong>在此处上传</strong>。</>}
+          {website ? <>生成网页后<strong>直接打开即可</strong>。</> : <>生成并下载 <strong>JSON 文件</strong>后，<strong>回到这里上传</strong>。</>}
         </p>
-        <div className="prompt-preview-head">
-          <span className="prompt-output-note">提示词</span>
+        <div className="prompt-copy-card"><div className="prompt-preview-head">
+          <span className="prompt-output-note"><span className="import-flow-number">1</span> 复制提示词</span>
           <button type="button" className="g-primary-button" onClick={copy} disabled={!prompt}
             aria-label={website ? '复制网页生成提示词' : '复制 JSON 生成提示词'} data-copied={copied}>
             {copied ? <Check size={15} /> : <Copy size={15} />}
             {copied ? '已复制' : '复制提示词'}
           </button>
         </div>
-        {prompt && <textarea ref={previewRef} className="prompt-preview prompt-method-preview" readOnly value={prompt}
-          aria-label={website ? '网页生成提示词预览' : 'JSON 生成提示词预览'} />}
-        {manualCopy && <p className="prompt-form-error" role="status">请选中上方提示词，按 ⌘C / Ctrl+C 复制。</p>}
+        {prompt && <p className="prompt-preview prompt-method-preview" title={prompt}
+          aria-label={website ? '网页生成提示词预览' : 'JSON 生成提示词预览'}>{prompt}</p>}
+        </div>
+        {manualCopy && <div className="prompt-manual-copy" role="status">
+          <p>请选中下方提示词，按 ⌘C / Ctrl+C 复制。</p>
+          <textarea ref={previewRef} readOnly value={prompt} aria-label="手动复制完整提示词" />
+        </div>}
       </div>
     </section>
   );

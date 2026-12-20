@@ -101,7 +101,7 @@ export function ReportJsonImport({
     <>
       <section className={`g-panel report-import-panel${compact ? ' report-import-compact' : ''}`} aria-busy={reading}>
         <div className="g-table-top import-upload-head">
-          <span>{compact ? '上传 AI 生成的 JSON' : '你的群报，马上就好'}</span>
+          <span>{compact ? <><span className="import-flow-number">2</span> 上传 JSON 文件</> : '你的群报，马上就好'}</span>
           {!compact && <button
             type="button"
             className="g-text-button"
@@ -126,7 +126,7 @@ export function ReportJsonImport({
             void readFile(e.target.files?.[0]);
           }}
         />
-        {!(compact && valid) && <button
+        {!(compact && (valid || error)) && <button
           type="button"
           className={`report-dropzone ${dragging ? 'dragging' : ''}`}
           data-status={
@@ -175,7 +175,7 @@ export function ReportJsonImport({
                 ? '松开，交给本柯基！'
                 : reading
                   ? '正在校验…'
-                  : filename || (compact ? '拖入 JSON 或点击上传' : '把 JSON 拖到这里')}
+                  : filename || (compact ? '选择 JSON 文件' : '把 JSON 拖到这里')}
             </strong>
             {(!compact || reading || valid || error) && <span className="dropzone-description">
               {reading
@@ -208,6 +208,15 @@ export function ReportJsonImport({
             </div>
           </div>
         )}
+        {compact && error && <div className="import-compact-error" role="alert">
+          <strong>这份 JSON 暂时无法导入</strong>
+          <p title={error}>{error}</p>
+          <div className="import-compact-error-actions">
+            <button type="button" className="g-text-button" onClick={() => fileRef.current?.click()}>重新选择</button>
+            {content.trim() && <button type="button" className="g-text-button" onClick={copyRepair}><Copy size={13} /> 复制修正提示词</button>}
+          </div>
+          {repair && <textarea className="prompt-repair-copy" readOnly value={repair} aria-label="手动复制 JSON 修正提示词" onFocus={e => e.target.select()} />}
+        </div>}
         <p className="import-local-note" id="report-import-local-note">
           <ShieldCheck size={13} aria-hidden="true" />
           <span>此文件仅在本地展示，不会上传至服务器</span>
@@ -235,7 +244,7 @@ export function ReportJsonImport({
             </div>
           </div>
         </details>}
-        {error && (
+        {!compact && error && (
           <div className="import-error-panel" role="alert">
             <strong>这份报告还不能展示</strong>
             <pre>{error}</pre>

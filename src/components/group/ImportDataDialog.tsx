@@ -1,4 +1,3 @@
-import corgi from '@/assets/group/corgi.webp';
 import {
   Dialog,
   DialogContent,
@@ -12,10 +11,11 @@ import { useEffect, useRef, useState } from 'react';
 import { PromptGuide } from './PromptGuide';
 import { PromptTemplate, type ReportPromptMode } from './PromptTemplate';
 import { ReportJsonImport } from './SourceProtocol';
+import './ImportSimple.css';
 
 const methods = [
-  { mode: 'json', icon: FileJson2, title: '导入 JSON 群报', description: '生成 JSON，在此上传查看' },
-  { mode: 'website', icon: Globe2, title: '生成 HTML 网页', description: '生成 HTML，直接打开查看' },
+  { mode: 'json', icon: FileJson2, title: '导入 JSON' },
+  { mode: 'website', icon: Globe2, title: '生成网页' },
 ] as const;
 
 export function ImportDataDialog({
@@ -33,36 +33,28 @@ export function ImportDataDialog({
 }) {
   const [mode, setMode] = useState<ReportPromptMode>('json');
   const titleRef = useRef<HTMLHeadingElement>(null);
-  const bodyRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (open) setMode('json');
   }, [open]);
   function changeMode(next: ReportPromptMode) {
     setMode(next);
-    bodyRef.current?.scrollTo({ top: 0 });
   }
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
-        className="g-dialog import-data-dialog import-experience import-methods-dialog"
+        className="g-dialog import-data-dialog import-experience import-methods-dialog import-simple-dialog"
         onOpenAutoFocus={event => {
           event.preventDefault();
           titleRef.current?.focus();
         }}
       >
         <DialogHeader className="import-dialog-header">
-          <div className="import-dialog-title-row">
-            <span className="import-corgi"><img src={corgi} alt="玩手机的柯基" /></span>
-            <div>
-              <DialogTitle ref={titleRef} tabIndex={-1}>生成 AI 群聊报告</DialogTitle>
-              <DialogDescription className="sr-only">选择导入群聊数据或生成专属 AI 群报网页，两种方式任选一种。</DialogDescription>
-            </div>
-          </div>
+          <DialogTitle ref={titleRef} tabIndex={-1}>生成 AI 群聊报告</DialogTitle>
+          <DialogDescription className="sr-only">两种方式任选一种，复制提示词交给 AI 生成，再上传 JSON 或直接打开网页。</DialogDescription>
         </DialogHeader>
         <div className="import-method-selector">
-          <p className="import-method-selector-heading">选择一种方式</p>
           <nav className="import-method-options" aria-label="群报生成方式，二选一">
-          {methods.map(({ mode: method, icon: Icon, title, description }, index) => (
+          {methods.map(({ mode: method, icon: Icon, title }, index) => (
             <button
               type="button"
               key={method}
@@ -70,17 +62,13 @@ export function ImportDataDialog({
               aria-controls="import-method-content"
               onClick={() => changeMode(method)}
             >
-              <span className="import-method-icon"><Icon size={22} aria-hidden="true" /></span>
-              <span className="import-method-copy">
-                <strong><small className="import-method-number">方式{index === 0 ? '一' : '二'}</small>{title}</strong>
-                <span>{description}</span>
-              </span>
-              <span className="import-method-choice" aria-hidden="true" />
+              <Icon size={16} aria-hidden="true" />
+              <span>方式{index === 0 ? '一' : '二'} · {title}</span>
             </button>
           ))}
           </nav>
         </div>
-        <div id="import-method-content" className="import-dialog-body" ref={bodyRef}>
+        <div id="import-method-content" className="import-dialog-body">
           <div className="group-app import-dialog-workspace">
             <PromptTemplate
               mode={mode}
@@ -101,7 +89,11 @@ export function ImportDataDialog({
               </div>
               <PromptGuide />
             </div>
-            {mode === 'website' && <div className="import-website-method"><PromptGuide mode="website" /></div>}
+            {mode === 'website' && <div className="import-website-finish">
+              <div><h3><span className="import-flow-number">2</span> 打开生成的网页</h3>
+              <p>下载 AI 生成的 HTML 文件，直接打开即可查看群报。</p></div>
+              <PromptGuide mode="website" />
+            </div>}
           </div>
         </div>
       </DialogContent>
