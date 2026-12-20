@@ -90,27 +90,36 @@ export default function GroupAssistant({
   const [settingsSection, setSettingsSection] = useState('about');
   const [evaluationMode, setEvaluationMode] =
     useState<EvaluationMode>('objective');
+  const [dialogEvaluationMode, setDialogEvaluationMode] =
+    useState<EvaluationMode>('objective');
   const [evaluationScene, setEvaluationScene] =
     useState<EvaluationSceneChange | null>(null);
   const evaluationSequence = useRef(0);
   const finishEvaluationScene = useCallback(() => setEvaluationScene(null), []);
   function changeEvaluationMode(next: EvaluationMode) {
-    if (next === evaluationMode) return;
+    const current = member ? dialogEvaluationMode : evaluationMode;
+    if (next === current) return;
     setEvaluationScene(
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
         ? null
         : {
-            from: evaluationMode,
+            from: current,
             to: next,
             sequence: ++evaluationSequence.current,
           },
     );
-    setEvaluationMode(next);
+    if (member) setDialogEvaluationMode(next);
+    else setEvaluationMode(next);
   }
   const [toast, setToast] = useState('');
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [evidence, setEvidence] = useState<string[] | null>(null);
   const [member, setMember] = useState<GroupMember | null>(null);
+  function openMember(next: GroupMember) {
+    setDialogEvaluationMode('objective');
+    setEvaluationScene(null);
+    setMember(next);
+  }
   const [importOpen, setImportOpen] = useState(false);
   const [avatarsOpen, setAvatarsOpen] = useState(false);
   const [rankingBoard, setRankingBoard] = useState('all');
@@ -234,7 +243,7 @@ export default function GroupAssistant({
   }
   const common = {
     report: visibleReport,
-    onMember: setMember,
+    onMember: openMember,
     onEvidence: setEvidence,
     onNavigate: navigate,
     onGroupAvatar: updateGroupAvatar,
@@ -436,7 +445,7 @@ export default function GroupAssistant({
         <MemberDialog
           member={member}
           celebrate={view === 'rankings'}
-          mode={evaluationMode}
+          mode={dialogEvaluationMode}
           onMode={changeEvaluationMode}
           report={visibleReport}
           onClose={() => setMember(null)}
