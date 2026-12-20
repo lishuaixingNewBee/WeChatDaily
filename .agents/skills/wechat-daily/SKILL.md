@@ -1,6 +1,6 @@
 ---
 name: wechat-daily
-description: 为指定微信群的单日或日期区间生成 AI 群聊报告。通过 wechat-cli 读取记录，或分析用户上传的聊天记录；默认交付基于 WeChatDaily 模板的离线 HTML 群报和同名 JSON，HTML 内嵌同一份 JSON；用户只需要数据时，交付可下载、可直接导入 WeChatDaily 的 JSON 文件。适用于微信群日报、群聊总结、话题分析、成员画像、趣味榜单和群聊报告 JSON 导出。
+description: 为指定微信群的单日或日期区间生成 AI 群聊报告。通过 wechat-cli（https://github.com/huohuoer/wechat-cli）读取本地微信聊天记录，或分析用户的聊天记录；默认交付基于 WeChatDaily 模板的离线 HTML 群报和同名 JSON，HTML 内嵌同一份 JSON；用户只需要数据时，交付可下载、可直接导入 WeChatDaily 的 JSON 文件。适用于微信群日报、群聊总结、话题分析、成员画像、趣味榜单和群聊报告 JSON 导出。
 license: MIT
 ---
 
