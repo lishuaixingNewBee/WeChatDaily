@@ -28,7 +28,7 @@ wechat-cli init   # 保持微信运行，必要时用有足够权限的终端
 
 > 请使用 wechat-daily Skill，生成微信群【相亲相爱一家人】2026/12/18 的群聊JSON文件，用于导入 WeChatDaily。
 
-前者输出可直接打开的 HTML 群报和同名 JSON；后者只输出可下载、可导入 WeChatDaily 的 `GroupChatAnalysis v2.0.0` JSON 文件。
+前者输出可直接打开的 HTML 群报和同名 JSON；后者只输出可下载、可导入 WeChatDaily 的 `GroupChatAnalysis v2.0.0` JSON 文件。JSON 模式必须交付可下载的文件，不能只在对话中输出文本。
 
 Skill 会先查看本机 `wechat-cli` 的帮助，按其实际用法取回指定群的全部记录，并由 Agent 根据实际输出自行解析、生成 `GroupChatAnalysis v2.0.0` JSON；随后用网站同款校验器校验，输出 HTML 或 JSON。
 
