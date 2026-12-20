@@ -13,6 +13,15 @@ license: MIT
 
 未明确提到 JSON 时，默认输出 HTML 群报。
 
+## 0. 获取最新 Skill 资源
+
+资源来源为 [WeChatDaily GitHub 仓库](https://github.com/lishuaixingNewBee/WeChatDaily) 的 `main` 分支，入口为 `.agents/skills/wechat-daily/SKILL.md`。
+
+- 生成前获取 `main` 当前的完整 `.agents/skills/wechat-daily/` 目录，并重新读取其中的 SKILL.md；已有仓库副本先拉取更新，没有副本时可浅克隆到临时目录。保护已有工作区改动，必要时另用临时副本。
+- 模板、生成脚本、校验器及 references 一起获取，在该目录执行后续命令。只更新 SKILL.md 或继续使用旧安装目录，会生成旧版网页。
+- 网页由 `scripts/render_report.cjs render` 填充最新 `assets/report-template.html`，沿用 WeChatDaily 的界面；不复用历史 HTML，也不自行重写一版页面。
+- 无法获取最新资源时，说明正在使用本地模板及其版本，不能声称已使用最新版。
+
 ## 1. 用 wechat-cli 获取完整聊天记录
 
 - 从请求中读取微信群名、可选群 ID 和日期。日期按北京时间（Asia/Shanghai）理解；单日 start=end，多日写清起止日期。
@@ -103,4 +112,4 @@ JSON 模式下必须把生成的 `.json` 文件作为可直接下载的文件交
 - 简短说明群名、日期、实际消息数和重要限制。
 - 默认不上传真实聊天数据；不要把工作流说明或示例截图当成该群的真实报告。
 
-模板随安装包提供，构建来源及资源摘要见 [template-version.json](references/template-version.json)。网页源码更新后，仓库构建会同步重建模板与安装包；已经安装的旧 Skill 需要更新安装包后才会使用新模板。
+构建来源及资源摘要见 [template-version.json](references/template-version.json)。生成脚本核对模板摘要，并在命令结果及 HTML 元信息中记录模板版本。网页源码更新后，仓库构建会同步重建模板与安装包；生成时使用第 0 节获取的最新资源。

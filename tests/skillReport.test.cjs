@@ -20,6 +20,10 @@ try {
   const info = JSON.parse(result.stdout);
   assert.equal(info.recordCount, sample.messages.length);
   const html = fs.readFileSync(output, 'utf8');
+  const manifest = JSON.parse(fs.readFileSync(path.join(skill, 'references/template-version.json'), 'utf8'));
+  assert.deepEqual(info.templateVersion, { sourceCommit: manifest.sourceCommit, sha256: manifest.files['assets/report-template.html'].sha256 });
+  assert(html.includes(`<meta name="wechat-template-source-commit" content="${manifest.sourceCommit || 'unknown'}">`));
+  assert(html.includes(`<meta name="wechat-template-sha256" content="${info.templateVersion.sha256}">`));
   const appScript = html.match(/<script id="wechat-report-app">([\s\S]*?)<\/script>/)[1];
   assert.doesNotThrow(() => new vm.Script(appScript), '内嵌脚本须保持完整有效的 JavaScript');
   assert(!/<script[^>]*\bsrc=/i.test(html));
@@ -131,5 +135,14 @@ try {
   }
   const template = fs.readFileSync(path.join(skill, 'assets/report-template.html'), 'utf8');
   assert(!/jsx\("span",\{children:"(?:点赞|倒赞)"\}\)/.test(template), '模板须同步为纯图标按钮');
+  const damagedSkill = path.join(temp, 'damaged-skill');
+  fs.cpSync(skill, damagedSkill, { recursive: true });
+  fs.appendFileSync(path.join(damagedSkill, 'assets/report-template.html'), '<!-- mismatched template -->');
+  fs.writeFileSync(input, JSON.stringify(sample));
+  const damagedOutput = path.join(temp, 'damaged.html');
+  result = spawnSync(process.execPath, [path.join(damagedSkill, 'scripts/render_report.cjs'), 'render', '--input', input, '--output', damagedOutput], { encoding: 'utf8' });
+  assert.notEqual(result.status, 0, '混用模板和版本清单时须拒绝生成');
+  assert(result.stderr.includes('模板与版本清单不一致'));
+  assert(!fs.existsSync(damagedOutput) && !fs.existsSync(damagedOutput.replace(/\.html$/, '.json')));
   console.log('Skill 检查通过：完整记录、日期与群 ID、真实证据、多日日报覆盖、最终文件大小、内嵌资源、HTML 转义、模板摘要和文件覆盖保护。');
 } finally { fs.rmSync(temp, { recursive: true, force: true }); }

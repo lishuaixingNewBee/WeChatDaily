@@ -56,7 +56,7 @@ export function ImportDataDialog({
             <span className="import-corgi"><img src={corgi} alt="玩手机的柯基" /></span>
             <div>
               <DialogTitle ref={titleRef} tabIndex={-1}>导入群聊</DialogTitle>
-              <DialogDescription className="import-instructions"><strong>复制提示词</strong>到<strong>豆包工作、Codex</strong> 等支持 Skill 的工具，按提示生成并下载文件。</DialogDescription>
+              <DialogDescription className="import-instructions"><strong>复制提示词</strong>到<strong>豆包、千问、WorkBuddy、CodeX</strong> 等工具，生成后下载文件。</DialogDescription>
             </div>
           </div>
         </DialogHeader>

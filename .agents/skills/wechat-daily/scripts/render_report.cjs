@@ -2,6 +2,7 @@
 // 与 WeChatDaily 预编译模板配套；仅访问本地文件，不调用模型或上传报告。
 const fs = require('node:fs');
 const path = require('node:path');
+const { createHash } = require('node:crypto');
 const { parseReportText, externalAIPrompt, REPORT_FILE_LIMIT } = require('./report_runtime.cjs');
 const skillRoot = path.resolve(__dirname, '..');
 const help = `wechat-daily（需要 Node.js 20.19+）
@@ -85,6 +86,18 @@ function writeFile(file, content) {
   fs.writeFileSync(file, content, 'utf8');
 }
 
+function readTemplate() {
+  const version = JSON.parse(fs.readFileSync(path.join(skillRoot, 'references/template-version.json'), 'utf8'));
+  const bytes = fs.readFileSync(path.join(skillRoot, 'assets/report-template.html'));
+  const sha256 = createHash('sha256').update(bytes).digest('hex');
+  const expected = version.files?.['assets/report-template.html'];
+  if (version.formatVersion !== 1 || expected?.sha256 !== sha256 || expected?.bytes !== bytes.length)
+    throw new Error('模板与版本清单不一致，请从 GitHub main 重新获取完整 Skill 目录。');
+  if (version.sourceCommit !== null && !/^[a-f0-9]{40}$/.test(version.sourceCommit))
+    throw new Error('模板来源提交无效，请重新获取完整 Skill 目录。');
+  return { content: bytes.toString('utf8'), version: { sourceCommit: version.sourceCommit, sha256 } };
+}
+
 function run(argv) {
   const { command, options } = parseArgs(argv);
   if (command === 'help') { process.stdout.write(help); return; }
@@ -112,15 +125,16 @@ function run(argv) {
   const output = path.resolve(requireOption(options, 'output'));
   if (path.extname(output).toLowerCase() !== '.html') throw new Error('--output 必须以 .html 结尾');
   const jsonOutput = output.slice(0, -5) + '.json';
-  const template = fs.readFileSync(path.join(skillRoot, 'assets/report-template.html'), 'utf8');
+  const { content: template, version: templateVersion } = readTemplate();
   const token = '__WECHAT_REPORT_JSON__';
   if (template.split(token).length !== 2) throw new Error('模板数据入口损坏，请重新获取 Skill 包。');
   // 转义 HTML 解析器识别的字符，防止聊天原文闭合 script 标签；文本仍由 React 正常显示。
   const encoded = json.trimEnd().replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
-  const html = template.replace(token, () => encoded);
+  const metadata = `<meta name="wechat-template-source-commit" content="${templateVersion.sourceCommit || 'unknown'}"><meta name="wechat-template-sha256" content="${templateVersion.sha256}">`;
+  const html = template.replace(token, () => encoded).replace('</head>', () => metadata + '</head>');
   ensureAvailable(output, html); ensureAvailable(jsonOutput, json);
   writeFile(output, html); writeFile(jsonOutput, json);
-  process.stdout.write(JSON.stringify({ valid: true, ...info, html: output, json: jsonOutput, htmlBytes: Buffer.byteLength(html), calculatedMessageCount: report.stats.totalMessages }, null, 2) + '\n');
+  process.stdout.write(JSON.stringify({ valid: true, ...info, html: output, json: jsonOutput, htmlBytes: Buffer.byteLength(html), calculatedMessageCount: report.stats.totalMessages, templateVersion }, null, 2) + '\n');
 }
 
 try { run(process.argv.slice(2)); }

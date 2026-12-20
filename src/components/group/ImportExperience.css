@@ -297,9 +297,6 @@
 .import-methods-dialog .prompt-guide-caption { gap: 4px; padding: 0 5px; font-size: 10px; }
 .import-methods-dialog .prompt-guide-caption b { flex-shrink: 0; width: 14px; height: 14px; }
 .import-skill-help { display: inline-flex; align-items: center; gap: 4px; margin-top: 9px; padding: 3px 0; color: #94899e; font-size: 11px; line-height: 1.6; }
-.import-skill-prerequisites { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 3px 10px; margin-top: 9px; }
-.import-skill-prerequisites p { margin: 0; color: #776a88; font-size: 11px; line-height: 1.6; }
-.import-skill-prerequisites .import-skill-help { margin-top: 0; flex-shrink: 0; }
 .import-skill-help:hover { color: #70528f; text-decoration: underline; }
 .import-methods-dialog :is(button, a, summary):focus-visible { outline: 2px solid #a88cce; outline-offset: 3px; }
 html.comic-theme .import-methods-dialog .import-method-options > button { border: 1.5px solid var(--comic-ink); background: var(--comic-white); color: var(--comic-ink); border-radius: 10px; box-shadow: 2px 2px 0 var(--comic-ink); }
