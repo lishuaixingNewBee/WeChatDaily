@@ -4,13 +4,17 @@
 
 `wechat-daily` 是本项目提供的自定义 Skill，AI 工具不会仅凭名称自动找到它。第一次使用时，在支持读取仓库、文件读写和脚本执行的工具中发送带仓库地址的提示词，例如豆包工作的工作任务模式，或本机 Codex：
 
-> 请先从 GitHub 仓库 https://github.com/lishuaixingNewBee/WeChatDaily 获取 wechat-daily Skill，读取并遵循 .agents/skills/wechat-daily/SKILL.md 及引用文件，生成微信群【相亲相爱一家人】2026/12/18 的群聊AI总结网页（可下载的 HTML 和同名 JSON）。无法读取本机微信时，请让我上传原始聊天记录；无法访问仓库或运行脚本时，请明确说明缺少的能力，不要编造结果。
+> 请使用 wechat-daily Skill(https://github.com/lishuaixingNewBee/WeChatDaily)，生成微信群【相亲相爱一家人】2026/12/18 的群聊AI总结网页。
 
-只需要导入本站时，将输出要求替换为“群聊JSON文件，用于导入 WeChatDaily（只交付可下载的 JSON）”。网页中的“复制提示词”已包含仓库地址与 Skill 路径。
+只需要导入本站时使用：
+
+> 请使用 wechat-daily Skill(https://github.com/lishuaixingNewBee/WeChatDaily)，生成微信群【相亲相爱一家人】2026/12/18 的群聊JSON文件，用于导入 WeChatDaily。
+
+网页中的“复制提示词”已包含 GitHub 仓库地址，工具可以据此获取本项目的 Skill。
 
 提示词提供资源位置，不会自动赋予联网、微信访问或脚本执行能力。普通豆包聊天入口不等同于豆包工作；如果当前模式不能运行脚本，无法直接完成本 Skill 的校验与网页生成。远端或云端 Codex 也无法直接读取你电脑上的微信，需要提供原始聊天记录。
 
-如果工具提示“找不到 Skill”，先确认它能获取仓库并读取上述路径及引用文件。Codex 可在已获取的 WeChatDaily 项目目录中打开任务；若尚未自动发现 Skill，可明确要求读取该文件。如果工具要求先添加自定义技能，可使用仓库里的完整 Skill 目录，并按客户端提示启用；不需要只靠名称反复重试。
+如果工具提示“找不到 Skill”，先确认它能获取仓库并读取 `.agents/skills/wechat-daily/SKILL.md` 及引用文件。Codex 可在已获取的 WeChatDaily 项目目录中打开任务；若尚未自动发现 Skill，可明确要求读取该文件。如果工具要求先添加自定义技能，可使用仓库里的完整 Skill 目录，并按客户端提示启用；不需要只靠名称反复重试。
 
 客户端的功能与入口可参考 [Codex Skill 说明](https://developers.openai.com/codex/skills) 和 [豆包工作技能说明](https://www.doubao.com/work/docs/zh-cn/articles/081010973544-skills)。
 
