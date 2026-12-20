@@ -1,8 +1,7 @@
 import { useEffect } from 'react';
 
-export function useServiceWorker(enabled = true) {
+export function useServiceWorker() {
   useEffect(() => {
-    if (!enabled) return;
     if (process.env.NODE_ENV !== 'production') return;
     if (!('serviceWorker' in navigator) || !window.isSecureContext) return;
     const base = new URL('./', window.location.href);
@@ -12,5 +11,5 @@ export function useServiceWorker(enabled = true) {
       .catch(() => {
         /* 离线缓存不可用时继续使用普通网页。 */
       });
-  }, [enabled]);
+  }, []);
 }

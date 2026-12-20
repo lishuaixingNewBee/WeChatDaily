@@ -1,7 +1,7 @@
 /* 构建时填充本地资源列表和版本；仅缓存本站静态文件，不缓存用户 JSON 或接口。 */
-const VERSION = 'a8f83ba67c52';
+const VERSION = '7e13d9265b78';
 const CACHE = `lidabenshi-static-${VERSION}`;
-const ASSETS = ["./assets/GroupCharts-33y0AK_0.js","./assets/GroupCharts-Bk20EgHf.css","./assets/WorkbenchSettings-BgHc3ANl.css","./assets/WorkbenchSettings-Dln0vmhd.js","./assets/codex-logo-bPU1Loyj.webp","./assets/corgi-DqvA9pGa.webp","./assets/corgi-support-B46YYF-S.webp","./assets/doubao-expressions-CiHb3VcQ.webp","./assets/douyin-follow-BdRCgVja.webp","./assets/index-C9rcDATe.js","./assets/index-DRTAQIlB.css","./assets/prompt-guide-download-Cb9daNQv.webp","./assets/prompt-guide-send-DWKTWDMv.webp","./corgi-favicon.ico","./favicon.ico","./index.html","./大明王朝1566.json"];
+const ASSETS = ["./assets/GroupCharts-Bk20EgHf.css","./assets/GroupCharts-C-bfEGUD.js","./assets/WorkbenchSettings-BgHc3ANl.css","./assets/WorkbenchSettings-C5t7Vyq7.js","./assets/codex-logo-bPU1Loyj.webp","./assets/corgi-DqvA9pGa.webp","./assets/corgi-support-B46YYF-S.webp","./assets/doubao-expressions-CiHb3VcQ.webp","./assets/douyin-follow-BdRCgVja.webp","./assets/index-DRTAQIlB.css","./assets/index-Dkj9iTf3.js","./assets/prompt-guide-download-Cb9daNQv.webp","./assets/prompt-guide-send-DWKTWDMv.webp","./corgi-favicon.ico","./favicon.ico","./index.html","./大明王朝1566.json"];
 const BASE = new URL('./', self.registration.scope);
 const assetUrls = new Set(ASSETS.map(path => new URL(path, BASE).href));
 const home = new URL('index.html', BASE).href;
