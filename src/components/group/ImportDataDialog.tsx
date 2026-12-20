@@ -16,7 +16,7 @@ import { ReportJsonImport } from './SourceProtocol';
 
 const methods = [
   { mode: 'json', icon: FileJson2, title: '导入群聊数据', description: '生成 JSON，在这里查看群报' },
-  { mode: 'website', icon: Globe2, title: '生成专属 AI 群报网页', description: '使用 Skill，获得独立报告网页' },
+  { mode: 'website', icon: Globe2, title: '生成专属 AI 群报网页', description: '生成 HTML，下载后直接打开' },
 ] as const;
 
 export function ImportDataDialog({
@@ -56,7 +56,7 @@ export function ImportDataDialog({
             <span className="import-corgi"><img src={corgi} alt="玩手机的柯基" /></span>
             <div>
               <DialogTitle ref={titleRef} tabIndex={-1}>导入群聊</DialogTitle>
-              <DialogDescription>把群聊变成 AI 群报，选择适合你的方式。</DialogDescription>
+              <DialogDescription>复制提示词，交给 AI 生成群报，下载后即可查看。</DialogDescription>
             </div>
           </div>
         </DialogHeader>
@@ -80,7 +80,6 @@ export function ImportDataDialog({
         </nav>
         <div id="import-method-content" className="import-dialog-body" ref={bodyRef}>
           <div className="group-app import-dialog-workspace">
-            <SkillReportGuide mode={mode} />
             <PromptTemplate
               mode={mode}
               onToast={onToast}
@@ -102,6 +101,7 @@ export function ImportDataDialog({
               />
               <PromptGuide />
             </div>
+            <SkillReportGuide />
           </div>
         </div>
       </DialogContent>

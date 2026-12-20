@@ -81,7 +81,7 @@ export function PromptTemplate({
     <section className="g-panel prompt-template" aria-label={website ? '网页生成提示词' : 'JSON 生成提示词'}>
       <div className="import-section-heading">
         <h3>{website ? '一句提示词，生成专属群报' : '复制提示词，让 AI 生成 JSON'}</h3>
-        <p>填写群名和日期，粘贴到已启用 wechat-daily 的 AI 工具中。</p>
+        <p>填写群名和日期，将提示词粘贴到豆包、千问、WorkBuddy、CodeX 等你常用的 AI 工具，按工具提示完成生成。</p>
       </div>
       <div className="prompt-parameters">
         <label className="prompt-field">
@@ -114,7 +114,7 @@ export function PromptTemplate({
         {prompt && <textarea ref={previewRef} className="prompt-preview prompt-method-preview" readOnly value={prompt}
           aria-label={website ? '网页生成提示词预览' : 'JSON 生成提示词预览'} />}
         {manualCopy && <p className="prompt-form-error" role="status">请选中上方提示词，按 ⌘C / Ctrl+C 复制。</p>}
-        <p className="prompt-protocol-note">{website ? 'Skill 使用 WeChatDaily 模板生成网页，HTML 内嵌同一份 JSON，可离线打开。' : 'JSON 格式、客观与毒舌评价、本人证据限制由 Skill 统一处理。下载生成的分析 JSON 后，在下方上传。'}</p>
+        <p className="prompt-protocol-note">{website ? '下载 AI 生成的 HTML 文件，双击即可查看群报；同名 JSON 也可导入本站。' : '下载 AI 生成的 JSON 文件，上传到下方，即可查看你的群报。'}</p>
       </div>
     </section>
   );
