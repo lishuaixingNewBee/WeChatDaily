@@ -30,31 +30,25 @@ license: MIT
 - 以下命令中的相对路径均相对于本 Skill 根目录。中间文件和结果放在 `temp_data/` 或宿主临时目录，不要修改模板文件。
 - 模板、校验器、Schema 与分析要求来自同一源码版本，来源见 [source-and-license.md](references/source-and-license.md)。
 
-## 1. 获取完整聊天记录
+## 1. 用 wechat-cli 获取完整聊天记录
 
-优先运行自带取数脚本（它调用 `wechat-cli contacts / members / history`）：
+微信数据在本机。先确认 `wechat-cli --version` 可运行；未安装或未初始化时，请用户完成安装和 `wechat-cli init`（Windows 可用 `pip install wechat-cli`；macOS 可用 pip 或 npm；详见 https://github.com/huohuoer/wechat-cli）。无法使用时，请用户上传原始聊天记录 JSON；不要编造记录，也不要用内置示例代替。
 
-```bash
-node scripts/fetch_wechat_cli.cjs fetch \
-  --group '实际群名' --start '2026-12-18' --end '2026-12-18' \
-  --output temp_data/wechat-source.json
-```
+先运行 `wechat-cli --help` 和相关子命令的 `--help`，按当前安装版本的实际用法自行完成：找到目标群（同名群可能不止一个，必要时向用户确认群 ID）、获取群成员、获取指定日期（按北京时间）的全部消息。`sessions`、`contacts`、`members`、`history` 可作为入口，但命令参数、分页方式和输出字段以实际帮助和实际输出为准。
 
-脚本会输出 JSON 摘要（群 ID、群名、日期、messageCount、memberCount、warnings），并把规范化数据写入 `temp_data/wechat-source.json`：`group`、`period`、`members[]`、`messages[]`、`warnings[]`。先读摘要和 warnings，再完整阅读 source 中的每条消息。
+- 读取全部分页/全部记录；注意默认条数可能截断，核对总数，确认没有遗漏
+- 把 wechat-cli 的原始输出保存到 `temp_data/`，由你完整阅读并根据实际输出解析发言人、时间、消息类型和回复关系
+- 确认实际群 ID、日期和消息总数（包括系统消息）
+- 无法确定的引用对象、同名成员等限制写进 `analysis.notes`，不要编造
+- 超过 20000 条消息时，按更小日期区间拆分后分别生成，不能抽样或丢失
 
-- 出现多个同名群时，先向用户确认，再带上 `--group-id '<群 ID>'` 重新运行。
-- 找不到群时核对群名；仍找不到就请用户确认，或运行 `wechat-cli sessions --format json` 查看。
-- 无法安装、初始化或调用 wechat-cli 时，明确告诉用户：请上传微信群【实际群名】实际日期的原始聊天记录 JSON，然后用同样的分析流程处理。不要用《大明王朝1566》示例冒充真实群报，不要编造记录。
-- 用户已经上传聊天记录时，直接读取附件并确认消息数组、群名、日期和成员信息；仅有分析摘要、缺页或区间外消息时说明缺口。
-- `wechat-cli history` 的 `messages` 是格式化文本；取数脚本将其解析为 `memberId / time / type / text`。时间只有分钟精度（秒补 `00`），消息 id 按顺序生成。`warnings` 中会记录引用回复、同名成员、无法识别的发送者等限制，必须读并在分析中如实处理。
-- source 的 `messages` 可能包含额外字段 `sender`（显示名）；最终协议的 evidence 只允许 `id / memberId / time / type / text / replyToMemberId`，不要照抄多余字段。
-- 如果 messageCount 超过 20000 或输出提示消息过多，按更小日期区间拆分后分别生成，不能抽样或丢消息。
+用户已直接上传聊天记录时，也按同样的分析流程处理。
 
 ## 2. 生成群聊分析 JSON
 
-读取 `temp_data/wechat-source.json` 中的全部消息，生成 `GroupChatAnalysis v2.0.0` JSON 并写入 `temp_data/report.json`。按照下面这套分析要求完成：
+读取通过 wechat-cli 获取并保存的完整聊天记录，生成 `GroupChatAnalysis v2.0.0` JSON 并写入 `temp_data/report.json`。按照下面这套分析要求完成：
 
-原始记录是消息数组。请直接读取 `messages` 数组，不以已有摘要代替分析；以实际群名、日期为准。`group`、`period`、`members`、`messages` 和证据 ID 必须沿用 source；`messages` 中的 `sender` 等额外字段不要带入最终 evidence。
+原始记录以 wechat-cli 的实际输出为准，字段名和层级可能不同，请自行识别发言人、昵称、时间、内容和引用关系；同名不要合并，缺少群、成员或消息 ID 时生成稳定且唯一的 ID。时间统一写成北京时间 YYYY-MM-DD HH:mm:ss，缺失填 null。完整保留所有消息（包括系统消息）；头像有真实 URL 或 data URL 就填，否则 null；未知群人数填 null。
 
 消息类型按内容判断，不看原字段：
 - text：普通文字；普通文字里带 Emoji 字符仍算 text。
@@ -92,7 +86,7 @@ messages.id 必须真实有效；严格按样例字段层级填充真实数据�
 
 ## 3. 校验与生成
 
-先校验（把参数替换为 source 摘要里的真实值）：
+先校验（把参数替换为实际确认的群 ID、消息数和日期）：
 
 ```bash
 node scripts/render_report.cjs check \
