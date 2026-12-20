@@ -100,6 +100,10 @@ export function PromptTemplate({
       </div>
       {error && <p className="prompt-form-error" role="alert">{error}</p>}
       <div className="prompt-preview-wrap">
+        <p className="import-instructions">
+          将<strong>提示词复制到豆包、千问、WorkBuddy、CodeX</strong> 等工具，
+          {website ? <>生成网页后<strong>直接打开即可</strong>。</> : <>生成并下载 <strong>JSON 文件</strong>后，<strong>在此处上传</strong>。</>}
+        </p>
         <div className="prompt-preview-head">
           <span className="prompt-output-note">提示词</span>
           <button type="button" className="g-primary-button" onClick={copy} disabled={!prompt}
@@ -111,7 +115,6 @@ export function PromptTemplate({
         {prompt && <textarea ref={previewRef} className="prompt-preview prompt-method-preview" readOnly value={prompt}
           aria-label={website ? '网页生成提示词预览' : 'JSON 生成提示词预览'} />}
         {manualCopy && <p className="prompt-form-error" role="status">请选中上方提示词，按 ⌘C / Ctrl+C 复制。</p>}
-        {website && <p className="prompt-protocol-note">下载 HTML，双击查看群报；同名 JSON 可导入本站。</p>}
       </div>
     </section>
   );

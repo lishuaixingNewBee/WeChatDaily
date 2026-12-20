@@ -55,8 +55,8 @@ export function ImportDataDialog({
           <div className="import-dialog-title-row">
             <span className="import-corgi"><img src={corgi} alt="玩手机的柯基" /></span>
             <div>
-              <DialogTitle ref={titleRef} tabIndex={-1}>导入群聊</DialogTitle>
-              <DialogDescription className="import-instructions"><strong>复制提示词</strong>到<strong>豆包、千问、WorkBuddy、CodeX</strong> 等工具，生成后下载文件。</DialogDescription>
+              <DialogTitle ref={titleRef} tabIndex={-1}>生成 AI 群聊报告</DialogTitle>
+              <DialogDescription className="sr-only">选择导入群聊数据或生成专属 AI 群报网页，两种方式任选一种。</DialogDescription>
             </div>
           </div>
         </DialogHeader>
