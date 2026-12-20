@@ -24,9 +24,9 @@ wechat-cli init   # 保持微信运行，必要时用有足够权限的终端
 
 复制以下提示词到 AI 工具，两种方式任选一种：
 
-> 请使用 wechat-daily Skill(https://github.com/lishuaixingNewBee/WeChatDaily)，生成微信群【相亲相爱一家人】2026/12/18 的群聊AI总结网页。
+> 请使用 wechat-daily Skill(地址：https://github.com/lishuaixingNewBee/WeChatDaily )，生成微信群【相亲相爱一家人】2026/12/18 的群聊AI总结网页。
 
-> 请使用 wechat-daily Skill(https://github.com/lishuaixingNewBee/WeChatDaily)，生成微信群【相亲相爱一家人】2026/12/18 的群聊JSON文件，用于导入 WeChatDaily。
+> 请使用 wechat-daily Skill(地址：https://github.com/lishuaixingNewBee/WeChatDaily )，生成微信群【相亲相爱一家人】2026/12/18 的群聊JSON文件，用于导入 WeChatDaily。
 
 前者输出可直接打开的 HTML 群报和同名 JSON；后者只输出可下载、可导入 WeChatDaily 的 `GroupChatAnalysis v2.0.0` JSON 文件。JSON 模式必须交付可下载的文件，不能只在对话中输出文本。
 

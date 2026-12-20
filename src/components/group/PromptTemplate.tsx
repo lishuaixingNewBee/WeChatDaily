@@ -54,7 +54,7 @@ export function PromptTemplate({
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(date)) || new Date(date).toISOString().slice(0, 10) !== date)
       throw new Error('请选择有效的聊天日期。');
     const source = 'https://github.com/lishuaixingNewBee/WeChatDaily';
-    const request = `请使用 wechat-daily Skill(${source})，生成微信群【${groupName.trim()}】${date.replace(/-/g, '/')} 的`;
+    const request = `请使用 wechat-daily Skill(地址：${source} )，生成微信群【${groupName.trim()}】${date.replace(/-/g, '/')} 的`;
     prompt = request + (mode === 'website' ? '群聊AI总结网页。' : '群聊JSON文件，用于导入 WeChatDaily。');
   } catch (e) {
     error = e instanceof Error ? e.message : '请填写群名和聊天日期。';
