@@ -57,11 +57,11 @@ pnpm preview
 
 > 请使用 wechat-daily Skill，生成微信群【相亲相爱一家人】2026/12/18 的群聊AI总结。
 
-也可以只生成可导入 WeChatDaily 的 JSON：
+也可以只生成可下载、可导入 WeChatDaily 的 JSON 文件：
 
 > 请使用 wechat-daily Skill，生成微信群【相亲相爱一家人】2026/12/18 的群聊JSON文件，用于导入 WeChatDaily。
 
-Skill 会通过 wechat-cli 读取本机聊天记录，按协议生成分析，并输出可离线打开的 HTML 群报和 JSON。需要 Node.js 20.19+ 与已初始化的 wechat-cli，说明见 [docs/skill-usage.md](docs/skill-usage.md)。
+Skill 会通过 wechat-cli 读取本机聊天记录，按协议生成分析，并输出可离线打开的单文件 HTML 群报（内嵌 JSON）或可下载的 JSON。需要 Node.js 20.19+ 与已初始化的 wechat-cli，说明见 [docs/skill-usage.md](docs/skill-usage.md)。
 
 ## 地址与数据
 
