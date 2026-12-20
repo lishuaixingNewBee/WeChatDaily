@@ -43,13 +43,13 @@ export function PromptTemplate({
       groupName,
       date,
       endDate: date,
-      source: 'wx-cli',
+      source: 'wechat-cli',
     });
     compact = externalAIPrompt({
       groupName,
       date,
       endDate: date,
-      source: 'wx-cli',
+      source: 'wechat-cli',
       format: 'compact',
     });
   } catch (e) {

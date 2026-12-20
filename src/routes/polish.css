@@ -587,7 +587,7 @@ body:has(.g-dialog) .fixed.inset-0.z-50 { background: #2d416326; backdrop-filter
   .import-prompt-step .import-dialog-next > span { font-size: 10px; }
 }
 
-/* 导入数据：单一路径，固定使用 wx-cli 生成分析 JSON。 */
+/* 导入数据：单一路径，固定使用 wechat-cli 生成分析 JSON。 */
 .g-dialog.import-data-dialog {
   width: calc(100vw - 32px);
   max-width: 980px !important;

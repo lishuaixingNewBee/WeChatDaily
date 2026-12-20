@@ -26,7 +26,7 @@ export type ExternalPromptOptions = {
   groupName?: string;
   date?: string;
   endDate?: string;
-  source?: 'file' | 'wx-cli';
+  source?: 'file' | 'wechat-cli';
   format?: 'pretty' | 'compact';
 };
 export const DEFAULT_PROMPT_GROUP = '相亲相爱一家人';
@@ -99,8 +99,8 @@ export function externalAIPrompt(options: ExternalPromptOptions = {}) {
   const reportLabel = range ? '群聊汇总报告' : '群聊日报';
   const filename = `${groupName.replace(/[<>:"/\\|?*]/g, '_')}.json`;
   const opening =
-    options.source === 'wx-cli'
-      ? `请使用 wx-cli 获取微信群【${groupName}】${dateLabel} 的全部聊天记录，读取${range ? '区间内每天' : '当天'}所有分页并确认群ID和记录数，然后基于所有群聊消息分析总结，最后生成可直接下载JSON文件，如 ${filename}。`
+    options.source === 'wechat-cli'
+      ? `请使用 wechat-cli 获取微信群【${groupName}】${dateLabel} 的全部聊天记录，读取${range ? '区间内每天' : '当天'}所有记录并确认群ID和记录数，然后基于所有群聊消息分析总结，最后生成可直接下载JSON文件，如 ${filename}。`
       : `请阅读我上传的微信群【${groupName}】${dateLabel} 的全部聊天记录，基于所有消息写一份${reportLabel}，并生成可直接下载的 ${filename} JSON 文件。请直接读取附件中的消息数组，不以已有摘要代替 AI 分析；以实际群名、日期为准。`;
   const prompt = `${opening}
 
