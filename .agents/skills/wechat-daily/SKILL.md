@@ -1,46 +1,28 @@
 ---
 name: wechat-daily
-description: 使用 Lee大本事群聊助手现成网页模板生成微信群 AI 总结和成员画像。用 wechat-cli 读取本机指定微信群某天（或日期区间）的全部聊天记录，完整分析并校验真实消息证据。支持两种输出：生成可直接打开的 HTML 群报，或只生成可导入 WeChatDaily 的群聊分析 JSON。适用于“请使用 wechat-daily 生成微信群【相亲相爱一家人】2026/12/18 的群聊AI总结”、“生成微信群【相亲相爱一家人】2026/12/18 的群聊JSON文件，用于导入 WeChatDaily”、微信群 AI 日报、多日群报及聊天记录分析。
+description: 把指定微信群某天（或日期区间）的聊天记录，用 wechat-cli 读取后分析成 GroupChatAnalysis v2.0.0 群聊报告。用户要“群聊 AI 总结 / 网页报告 / 群报”时，输出可直接打开的 HTML 群报和同名 JSON；用户要“群聊 JSON 文件 / 用于导入 WeChatDaily”时，只输出可导入 WeChatDaily 的 JSON。适用于给出微信群名和日期、想要群聊总结、话题、成员画像、趣味排行榜或 WeChatDaily 导入数据的请求。
 license: MIT
 ---
 
-# 微信群 AI 日报
+# wechat-daily
 
-用现成的 Lee大本事群聊助手模板，把微信群聊记录做成可直接打开的 HTML 群报。AI 负责语义分析，脚本负责取数、校验协议和装配模板。沿用模板全部页面与交互，不重新编写网页。
+把指定微信群某天（或日期区间）的聊天记录，生成为 WeChatDaily 可用的群聊分析报告。
 
-两种使用方式（按用户请求自动判断，前两步共用）：
+- 用户说「生成…群聊AI总结 / 网页报告 / 群报」→ 输出可直接打开的 HTML 群报和同名 JSON。
+- 用户说「生成…群聊JSON文件，用于导入 WeChatDaily」→ 只输出可导入 WeChatDaily 的 `GroupChatAnalysis v2.0.0` JSON。
 
-- **网页报告**（默认）：生成可直接打开的 HTML 群报和同名 JSON。
-  > 请使用 wechat-daily Skill，生成微信群【相亲相爱一家人】2026/12/18 的群聊AI总结。
-- **JSON 导入**：只生成符合协议、可导入 WeChatDaily 的 JSON，不生成 HTML。
-  > 请使用 wechat-daily Skill，生成微信群【相亲相爱一家人】2026/12/18 的群聊JSON文件，用于导入 WeChatDaily。
-
-用户明确提到 JSON / 导入 WeChatDaily 时走 JSON 模式；只提到 AI 总结、网页报告或群报时走网页报告模式。未说明时按网页报告模式处理。
-
-## 输入与环境
-
-- 从请求中读取微信群名、可选群 ID，以及日期。日期按北京时间（Asia/Shanghai）理解；单日时 start=end，多日时明确起止日期。只追问缺失且无法从上下文确认的信息。
-- 需要能够读写文件并运行命令，Node.js 20.19 或以上。先运行 `node --version` 检查。缺少执行能力时说明无法生成文件，不要声称已经完成。
-- 第一步需要本机可用的 wechat-cli，并已完成初始化。它只读取微信本地数据库，不发送或修改消息。Windows 可用 pip 安装：
-  ```bash
-  pip install wechat-cli
-  wechat-cli init
-  ```
-  macOS 可用 `pip install wechat-cli` 或 `npm install -g @canghe_ai/wechat-cli`。`init` 通常需要足够权限，并保持微信处于运行状态。工具说明见 https://github.com/huohuoer/wechat-cli
-- 以下命令中的相对路径均相对于本 Skill 根目录。中间文件和结果放在 `temp_data/` 或宿主临时目录，不要修改模板文件。
-- 模板、校验器、Schema 与分析要求来自同一源码版本，来源见 [source-and-license.md](references/source-and-license.md)。
+未明确提到 JSON 时，默认输出 HTML 群报。
 
 ## 1. 用 wechat-cli 获取完整聊天记录
 
-微信数据在本机。先确认 `wechat-cli --version` 可运行；未安装或未初始化时，请用户完成安装和 `wechat-cli init`（Windows 可用 `pip install wechat-cli`；macOS 可用 pip 或 npm；详见 https://github.com/huohuoer/wechat-cli）。无法使用时，请用户上传原始聊天记录 JSON；不要编造记录，也不要用内置示例代替。
-
-先运行 `wechat-cli --help` 和相关子命令的 `--help`，按当前安装版本的实际用法自行完成：找到目标群（同名群可能不止一个，必要时向用户确认群 ID）、获取群成员、获取指定日期（按北京时间）的全部消息。`sessions`、`contacts`、`members`、`history` 可作为入口，但命令参数、分页方式和输出字段以实际帮助和实际输出为准。
-
-- 读取全部分页/全部记录；注意默认条数可能截断，核对总数，确认没有遗漏
-- 把 wechat-cli 的原始输出保存到 `temp_data/`，由你完整阅读并根据实际输出解析发言人、时间、消息类型和回复关系
-- 确认实际群 ID、日期和消息总数（包括系统消息）
-- 无法确定的引用对象、同名成员等限制写进 `analysis.notes`，不要编造
-- 超过 20000 条消息时，按更小日期区间拆分后分别生成，不能抽样或丢失
+- 从请求中读取微信群名、可选群 ID 和日期。日期按北京时间（Asia/Shanghai）理解；单日 start=end，多日写清起止日期。
+- 需要 Node.js 20.19+ 和命令执行能力，先检查 `node --version`。缺少执行能力时说明无法完成。
+- 先确认 `wechat-cli --version` 可运行；未安装或未初始化时，请用户完成安装并运行 `wechat-cli init`（Windows 可用 `pip install wechat-cli`，macOS 也可用 npm；见 https://github.com/huohuoer/wechat-cli）。无法使用时，请用户上传原始聊天记录 JSON；不要编造记录，也不要用内置示例代替。
+- 先运行 `wechat-cli --help` 和相关子命令的 `--help`，按当前安装版本的实际用法自行完成：找到目标群、获取群成员、获取指定日期（按北京时间）的全部消息。`sessions`、`contacts`、`members`、`history` 可作为入口，但命令参数、分页方式和输出字段以实际帮助和输出为准。
+- 读取全部分页和全部记录，核对总数；注意默认条数可能截断，不能抽样或遗漏。
+- 把 wechat-cli 的原始输出保存到 `temp_data/`，由你完整阅读并根据实际输出解析发言人、时间、消息类型和回复关系。
+- 同名群先向用户确认；无法确定的引用对象、同名成员等限制写进 `analysis.notes`。
+- 超过 20000 条消息时，按更小日期区间拆分后分别生成。
 
 用户已直接上传聊天记录时，也按同样的分析流程处理。
 
@@ -84,9 +66,9 @@ messages.id 必须真实有效；严格按样例字段层级填充真实数据�
 
 完整精简 JSON 样例见 [analysis-prompt-example.txt](references/analysis-prompt-example.txt) 和 [example-report.json](references/example-report.json)。样例只展示 text / reply / system，其他类型同结构；头像 A 是短占位，正式输出用真实 URL / data URL 或 null。统计、榜单、互动网络由网页程序计算，不要填写派生字段。最终 JSON 必须通过下一节与网页共用的校验器。
 
-## 3. 校验与生成
+## 3. 校验与输出
 
-先校验（把参数替换为实际确认的群 ID、消息数和日期）：
+先校验（参数用实际确认的群 ID、消息数和日期）：
 
 ```bash
 node scripts/render_report.cjs check \
@@ -94,7 +76,7 @@ node scripts/render_report.cjs check \
   --group-id '<groupId>' --start '2026-12-18' --end '2026-12-18'
 ```
 
-网页报告模式：通过后生成 HTML 和同名 JSON：
+网页报告模式输出 HTML 和同名 JSON：
 
 ```bash
 node scripts/render_report.cjs render \
@@ -104,9 +86,7 @@ node scripts/render_report.cjs render \
   --start '2026-12-18' --end '2026-12-18'
 ```
 
-脚本用 [report_runtime.cjs](scripts/report_runtime.cjs) 的共用校验器检查字段、ID、证据、画像、热词与日期，再把数据填入 [report-template.html](assets/report-template.html)。不需要安装 npm 依赖，不调用模型，不联网。
-
-JSON 模式：通过 check 后只导出可导入 WeChatDaily 的 JSON：
+JSON 模式只输出可导入 WeChatDaily 的 JSON：
 
 ```bash
 node scripts/render_report.cjs json \
@@ -116,12 +96,11 @@ node scripts/render_report.cjs json \
   --start '2026-12-18' --end '2026-12-18'
 ```
 
-校验失败时阅读具体错误并回到原始记录修正；不能捏造消息、改动实际记录数或更换群 ID 规避校验。只有命令退出成功且文件存在时才能说已生成。网页报告模式交付 HTML 和同名 JSON；JSON 模式只交付 JSON（不要顺带生成 HTML）。
+校验失败时按报错回到原始记录修正，不能捏造消息、改记录数或换群 ID。命令成功且文件存在后才能说已生成。
 
 ## 4. 交付
 
-- 网页报告模式交付 HTML 作为主报告，同名 JSON 可再次导入网站；HTML 的样式、脚本、图片和数据全部内嵌，可本地双击打开，无需导入操作。
-- JSON 模式只交付一个符合 GroupChatAnalysis v2.0.0 的群聊分析 JSON，可直接通过 WeChatDaily 的“导入数据 → 导入 JSON”查看。
-- 简短说明群名、日期、实际消息数和重要限制（例如同名成员、引用不足、时间精度）。
-- 默认不上传真实聊天数据。只有用户明确要求在线预览时，才使用宿主的分享能力。
-- 尚未取得记录时只请求原始聊天记录 JSON；不要把工作流说明、示例页面或截图说成该群实际报告。
+- 网页报告：交付 HTML 和同名 JSON；HTML 内嵌全部资源，可本地双击打开。
+- JSON 模式：只交付 `GroupChatAnalysis v2.0.0` JSON（不要再生成 HTML）。
+- 简短说明群名、日期、实际消息数和重要限制。
+- 默认不上传真实聊天数据；不要把工作流说明或示例截图当成该群的真实报告。
