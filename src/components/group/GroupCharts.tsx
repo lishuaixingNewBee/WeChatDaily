@@ -5,6 +5,8 @@ import {
   CircleHelp,
   MessageCircle,
   Network,
+  Pause,
+  Play,
   Users,
 } from 'lucide-react';
 import { useMemo, useState } from 'react';
@@ -21,7 +23,7 @@ import {
   YAxis,
 } from 'recharts';
 import { OverviewMetrics } from './DailyReport';
-import { NetworkAvatar } from './NetworkAvatar';
+import { InteractionNetwork } from './InteractionNetwork';
 import { Avatar, SectionTitle, number } from './shared';
 
 const COLORS = [
@@ -255,6 +257,8 @@ export function NetworkView({
   onMember,
 }: { report: GroupReport; onMember: (m: GroupMember) => void }) {
   const [selected, setSelected] = useState<string | null>(null);
+  const [hovered, setHovered] = useState<string | null>(null);
+  const [paused, setPaused] = useState(false);
   const graph = useMemo(() => {
     const scores = new Map<string, number>();
     for (const e of report.network.edges) {
@@ -302,88 +306,17 @@ export function NetworkView({
               <h2>群友互动网络</h2>
               <span>显示互动最多的 {graph.members.length} 位成员</span>
             </div>
-            <button
-              type="button"
-              className="g-text-button"
-              onClick={() => setSelected(null)}
-            >
-              显示全部
-            </button>
+            <div className="network-chart-actions">
+              <button type="button" className="network-motion-toggle" aria-pressed={paused} onClick={() => setPaused(!paused)}>
+                {paused ? <Play size={12} /> : <Pause size={12} />}
+                {paused ? '播放动效' : '暂停动效'}
+              </button>
+              <button type="button" className="g-text-button" onClick={() => { setSelected(null); setHovered(null); }}>显示全部</button>
+            </div>
           </div>
           {graph.members.length ? (
-            <svg
-              viewBox="0 0 700 520"
-              aria-label="群友引用回复关系图"
-              role="img"
-            >
-              <defs>
-                <marker
-                  id="chat-arrow"
-                  viewBox="0 0 10 10"
-                  refX="25"
-                  refY="5"
-                  markerWidth="4"
-                  markerHeight="4"
-                  orient="auto-start-reverse"
-                >
-                  <path d="M 0 0 L 10 5 L 0 10 z" fill="#b9c8bb" />
-                </marker>
-              </defs>
-              {graph.edges.map(e => {
-                const a = graph.nodes.get(e.source)!;
-                const b = graph.nodes.get(e.target)!;
-                const focus =
-                  !selected || e.source === selected || e.target === selected;
-                return (
-                  <line
-                    key={`${e.source}-${e.target}`}
-                    x1={a.x}
-                    y1={a.y}
-                    x2={b.x}
-                    y2={b.y}
-                    stroke={focus ? '#acc2af' : '#eceee8'}
-                    strokeWidth={Math.min(3, 0.7 + e.count / 6)}
-                    opacity={focus ? 0.7 : 0.2}
-                    markerEnd="url(#chat-arrow)"
-                  />
-                );
-              })}
-              {graph.members.map((n, i) => (
-                <g
-                  key={n.member.id}
-                  transform={`translate(${n.x} ${n.y})`}
-                  className="network-node"
-                  data-selected={selected === n.member.id}
-                  // biome-ignore lint/a11y/useSemanticElements: SVG 节点支持键盘和点击操作。
-                  role="button"
-                  tabIndex={0}
-                  aria-label={`查看${n.member.name}的互动`}
-                  onClick={() =>
-                    setSelected(selected === n.member.id ? null : n.member.id)
-                  }
-                  onKeyDown={e => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      setSelected(
-                        selected === n.member.id ? null : n.member.id,
-                      );
-                    }
-                  }}
-                >
-                  <NetworkAvatar
-                    member={n.member}
-                    radius={20 + Math.min(n.score / 10, 8)}
-                    color={COLORS[i % COLORS.length]}
-                    selected={selected === n.member.id}
-                  />
-                  <foreignObject x="-66" y="34" width="132" height="26">
-                    <div className="network-node-name" title={n.member.name}>
-                      {n.member.name}
-                    </div>
-                  </foreignObject>
-                </g>
-              ))}
-            </svg>
+            <InteractionNetwork graph={graph} selected={selected} hovered={hovered} paused={paused}
+              onSelect={setSelected} onHover={setHovered} />
           ) : (
             <div className="g-empty-small">
               <Network size={35} />
@@ -399,6 +332,7 @@ export function NetworkView({
               <i />
               节点大小 = 互动次数
             </span>
+            <span>光点沿引用方向流动</span>
           </div>
         </section>
         <section className="g-panel interaction-list">
@@ -412,7 +346,8 @@ export function NetworkView({
             const a = report.members.find(m => m.id === e.source)!;
             const b = report.members.find(m => m.id === e.target)!;
             return (
-              <div className="interaction-row" key={`${e.source}-${e.target}`}>
+              <div className="interaction-row" key={`${e.source}-${e.target}`}
+                data-highlighted={!!(hovered || selected) && (e.source === (hovered || selected) || e.target === (hovered || selected))}>
                 <button type="button" onClick={() => onMember(a)}>
                   <Avatar member={a} size="small" />
                   <span>{a.name}</span>
