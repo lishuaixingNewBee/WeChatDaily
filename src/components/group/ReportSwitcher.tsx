@@ -12,7 +12,7 @@ import {
   reportDates,
 } from '@/lib/group/reportDates';
 import type { GroupReport } from '@/lib/group/reportSchema';
-import { CalendarDays, Check, ChevronDown } from 'lucide-react';
+import { CalendarDays, Check, ChevronDown, ChevronRight } from 'lucide-react';
 import * as React from 'react';
 import './ReportSwitcher.css';
 
@@ -72,20 +72,28 @@ export function ReportSwitcher({
                 className="report-picker-group"
                 key={r.reportId}
                 aria-label={r.group.name}
+                data-current={r.reportId === report.reportId}
               >
-                <div className="report-picker-heading">
+                <button
+                  type="button"
+                  className="report-picker-heading"
+                  aria-label={`查看${r.group.name}，${multiDay ? '全部日期' : r.period.label}`}
+                  aria-pressed={r.reportId === report.reportId && date === null}
+                  onClick={() => select(r, null)}
+                >
                   <span className="report-picker-icon">
                     <CalendarDays size={16} aria-hidden="true" />
                   </span>
-                  <div>
-                    <h3>{r.group.name}</h3>
-                    <p>{r.period.label}</p>
-                  </div>
+                  <span className="report-picker-title">
+                    <strong>{r.group.name}</strong>
+                    <small>{r.period.label}</small>
+                  </span>
                   {r.reportId === report.reportId && (
                     <span className="report-picker-badge">当前群报</span>
                   )}
-                </div>
-                <div className="report-picker-dates">
+                  <ChevronRight className="report-picker-arrow" size={16} aria-hidden="true" />
+                </button>
+                {multiDay && <div className="report-picker-dates">
                   {choices.map(choice => {
                     const active =
                       r.reportId === report.reportId && choice.day === date;
@@ -101,7 +109,7 @@ export function ReportSwitcher({
                       </button>
                     );
                   })}
-                </div>
+                </div>}
               </section>
             );
           })}

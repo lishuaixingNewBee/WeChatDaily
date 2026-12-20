@@ -4,7 +4,7 @@
 .context-breadcrumb > .context-group-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .context-breadcrumb > .context-period { flex-shrink: 0; max-width: 55%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .workspace-controls .context-icon-button { flex-shrink: 0; }
-.group-app .report-switch-trigger { display: inline-flex; align-items: center; min-width: 0; max-width: min(280px, 100%); gap: 7px; margin-left: auto; padding: 8px 10px; border: 1px solid #dfd6e9; border-radius: 11px; background: #ffffffad; color: #847097; box-shadow: inset 0 1px 0 #fff, 0 2px 8px #69598e08; transition: background .2s, border-color .2s; }
+.group-app .report-switch-trigger { display: inline-flex; align-items: center; min-width: 0; min-height: 44px; max-width: min(280px, 100%); gap: 7px; margin-left: auto; padding: 10px 14px; border: 1px solid #dfd6e9; border-radius: 11px; background: #ffffffad; color: #847097; box-shadow: inset 0 1px 0 #fff, 0 2px 8px #69598e08; transition: background .2s, border-color .2s; }
 .report-switch-trigger:hover { background: #f6f0ff; border-color: #bcabd2; }
 .report-switch-trigger:focus-visible { outline: 2px solid #b39acd; outline-offset: 3px; }
 .report-switch-trigger > svg, .report-switch-label { flex-shrink: 0; }
@@ -15,15 +15,20 @@
 .report-picker-dialog h2 { font-size: 20px; color: #57496c; }
 .report-picker-dialog > div:first-child p { font-size: 12px; color: #91859f; }
 .report-picker-list { display: flex; flex-direction: column; min-height: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; gap: 10px; padding: 2px 5px 2px 2px; scrollbar-width: thin; scrollbar-color: #c8b9dd transparent; }
-.report-picker-group { min-width: 0; padding: 14px; border: 1px solid #e8e1ef; border-radius: 16px; background: #ffffffad; }
-.report-picker-heading { display: flex; align-items: flex-start; gap: 9px; min-width: 0; }
+.report-picker-group { min-width: 0; padding: 0; border: 1px solid #e8e1ef; border-radius: 16px; background: #ffffffad; }
+.report-picker-group[data-current=true] { border-color: #c3afd9; background: #faf7ff; }
+.report-picker-heading { display: flex; align-items: center; gap: 10px; min-width: 0; width: 100%; min-height: 76px; padding: 14px; border-radius: 15px; text-align: left; transition: background .18s, box-shadow .18s; cursor: pointer; }
+.report-picker-heading:hover { background: #f0e9fa; box-shadow: inset 0 0 0 1px #d3c2e6; }
+.report-picker-heading:focus-visible { outline: 2px solid #ad96c8; outline-offset: -3px; }
+.report-picker-heading:active { background: #e9def6; }
 .report-picker-icon { display: grid; place-items: center; flex-shrink: 0; width: 32px; height: 32px; border-radius: 10px; color: #9c82bb; background: #f1eaf9; }
-.report-picker-heading > div { flex: 1; min-width: 0; }
-.report-picker-heading h3 { margin: 0; color: #675674; font-size: 13px; font-weight: 650; line-height: 1.6; overflow-wrap: anywhere; }
-.report-picker-heading p { margin: 3px 0 0; color: #a293ad; font-size: 10px; line-height: 1.5; overflow-wrap: anywhere; }
+.report-picker-title { display: grid; gap: 3px; flex: 1; min-width: 0; }
+.report-picker-title strong { color: #675674; font-size: 14px; font-weight: 650; line-height: 1.6; overflow-wrap: anywhere; }
+.report-picker-title small { color: #a293ad; font-size: 11px; line-height: 1.5; overflow-wrap: anywhere; }
+.report-picker-arrow { flex-shrink: 0; color: #ac98bf; }
 .report-picker-badge { flex-shrink: 0; padding: 4px 6px; border-radius: 6px; background: #eae5f4; color: #937eac; font-size: 9px; }
-.report-picker-dates { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
-.report-picker-dates button { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-width: 0; max-width: 100%; padding: 7px 10px; border: 1px solid #e8e0f0; border-radius: 9px; background: #fcfaff; color: #9a89a8; font-size: 11px; line-height: 1.5; text-align: left; }
+.report-picker-dates { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(135px, 100%), 1fr)); gap: 9px; margin: 0 14px 14px; }
+.report-picker-dates button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-width: 0; width: 100%; min-height: 46px; max-width: 100%; padding: 12px; border: 1px solid #e8e0f0; border-radius: 11px; background: #fcfaff; color: #9a89a8; font-size: 12px; line-height: 1.5; text-align: left; }
 .report-picker-dates button > span { min-width: 0; overflow-wrap: anywhere; }
 .report-picker-dates button > svg { flex-shrink: 0; }
 .report-picker-dates button:hover { border-color: #c3b0db; background: #f4edf9; }
@@ -34,6 +39,7 @@
   .group-app .report-switch-trigger { flex-basis: 100%; max-width: 100%; justify-content: flex-start; }
   .report-switch-current { flex: 1; text-align: right; }
   .g-dialog.report-picker-dialog { padding: 20px 16px !important; gap: 13px; }
-  .report-picker-group { padding: 12px; }
+  .report-picker-heading { padding: 12px; }
+  .report-picker-dates { margin: 0 12px 12px; }
 }
 @media (prefers-reduced-motion: reduce) { .report-switch-trigger { transition: none; } }
