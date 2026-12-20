@@ -265,6 +265,7 @@ export default function GroupAssistant({
             <svg className="header-import-orbit" aria-hidden="true" focusable="false">
               <rect x="1" y="1" pathLength="100" />
             </svg>
+            <i className="header-import-star" aria-hidden="true"><span>✦</span></i>
           </button>
           <SkinSwitch skin={skin} onSkin={onSkin} />
         </GroupHeader>

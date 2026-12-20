@@ -14,8 +14,9 @@ import {
   Settings2,
   Sparkles,
 } from 'lucide-react';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { MemberCelebration } from './MemberCelebration';
+import { MemberReactions } from './MemberReactions';
 import {
   type EvaluationMode,
   EvaluationSwitch,
@@ -127,6 +128,7 @@ export function MemberDialog({
   onEvidence: (ids: string[]) => void;
 }) {
   const p = m.profile;
+  const avatarRef = useRef<HTMLSpanElement>(null);
   const evaluation = memberEvaluation(m, mode);
   const own = report.evidence.filter(e => e.memberId === m.id);
   return (
@@ -146,14 +148,16 @@ export function MemberDialog({
         {celebrate && <MemberCelebration key={m.id} />}
         <EvaluationSwitch mode={mode} onMode={onMode} />
         <div className="member-dialog-hero">
-          <Avatar member={m} size="large" />
+          <span className="member-reaction-avatar" ref={avatarRef}>
+            <Avatar member={m} size="large" />
+          </span>
           <div>
             <h2 title={m.name}>{m.name}</h2>
             <span className="evaluation-label" data-mode={mode} key={mode}>
               {p?.status === 'ready' ? evaluation.label : '当前文本资料不足'}
             </span>
           </div>
-          <Sparkles size={23} />
+          <MemberReactions key={m.id} name={m.name} avatarRef={avatarRef} />
         </div>
         <div className="member-dialog-stats">
           {[

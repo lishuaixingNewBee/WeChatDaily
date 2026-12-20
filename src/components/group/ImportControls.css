@@ -22,6 +22,29 @@
   filter: drop-shadow(0 0 3px #b79aff);
   animation: import-border-lap 2.8s linear infinite;
 }
+.header-import-star {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  font-style: normal;
+  font-size: 17px;
+  line-height: 1;
+  color: #fff8da;
+  text-shadow: 0 0 3px #b293ec, 0 0 7px #caaaff, 0 0 10px #e6d5ff;
+  offset-path: inset(0 round 7px);
+  offset-distance: 0%;
+  offset-rotate: 0deg;
+  pointer-events: none;
+  animation: import-star-lap 2.8s linear infinite;
+}
+.header-import-star > span { animation: import-star-shine .8s ease-in-out infinite alternate; }
+html.comic-theme .header-import-star { color: #fff1a4; text-shadow: 0 0 3px #e4a11b, 0 0 7px #ffd667; }
+@keyframes import-star-lap { to { offset-distance: 100%; } }
+@keyframes import-star-shine { from { opacity: .65; transform: scale(.75) rotate(-12deg); } to { opacity: 1; transform: scale(1.2) rotate(18deg); } }
 html.comic-theme .header-import-orbit rect {
   stroke: #efab27;
   filter: drop-shadow(0 0 3px #ffd466);
@@ -53,8 +76,8 @@ html.comic-theme .header-import-orbit rect {
   .import-experience .prompt-field-date .prompt-date-control > svg { left: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .header-import-orbit rect { animation: none; }
+  .header-import-orbit rect, .header-import-star, .header-import-star > span { animation: none; }
 }
 @media (forced-colors: active) {
-  .header-import-orbit { display: none; }
+  .header-import-orbit, .header-import-star { display: none; }
 }

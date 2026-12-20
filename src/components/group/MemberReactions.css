@@ -1,0 +1,31 @@
+.member-reaction-avatar { display: inline-flex; flex-shrink: 0; transform-origin: 50% 65%; }
+.member-dialog-hero > .member-reaction-actions { display: grid; grid-template-columns: repeat(2, 40px); gap: 5px; margin-left: auto; flex-shrink: 0; }
+.member-reaction-actions > button { display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 3px; min-height: 44px; border: 1px solid #dcd5ee; border-radius: 10px; color: #7d64a7; background: #f4efffeb; transition: transform .18s, box-shadow .18s, background .18s; }
+.member-reaction-actions > .member-reaction-egg { color: #829147; border-color: #dce1c6; background: #f3f6e7; }
+.member-reaction-actions > button > span { font-size: 10px; line-height: 1.2; white-space: nowrap; }
+.member-reaction-actions > button:hover { transform: translateY(-2px) rotate(-3deg); box-shadow: 0 4px 10px #816aa62b; }
+.member-reaction-actions > button:active { transform: scale(.94); }
+.member-reaction-actions > button:focus-visible { outline: 2px solid #9b80cd; outline-offset: 2px; }
+.member-reaction-actions > .member-reaction-sound { grid-column: 1 / -1; flex-direction: row; min-height: 28px; gap: 4px; background: transparent; border-color: transparent; color: #8c8699; }
+.member-reaction-stage { position: fixed; inset: 0; z-index: 1500; pointer-events: none; overflow: hidden; font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+.member-reaction-stage > canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.member-reaction-stage[data-reaction=like] { display: grid; place-items: center; background: radial-gradient(ellipse at center, #fff2bb55, #c2a6ff22 45%, transparent 80%); animation: reaction-stage-fade 2.8s ease both; }
+.member-reaction-hype { position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; width: min(620px, calc(100vw - 40px)); text-align: center; transform: rotate(-7deg); animation: reaction-hype-boom 2.8s cubic-bezier(.16,.9,.28,1.3) both; }
+.member-reaction-hype > small { max-width: 100%; padding: 7px 16px; border: 2px solid #543750; border-radius: 999px; background: #fff6dd; color: #543750; font-size: clamp(12px, 2.5vw, 18px); font-weight: 700; overflow-wrap: anywhere; }
+.member-reaction-hype > strong { color: #ffdd62; font-size: clamp(60px, 12vw, 142px); line-height: 1.16; font-weight: 950; white-space: nowrap; -webkit-text-stroke: 2px #543750; paint-order: stroke fill; text-shadow: 4px 5px 0 #543750, 7px 8px 0 #ff91b5, 0 12px 35px #854a7d38; }
+.member-reaction-hype > span:last-child { padding: 6px 13px; border-radius: 7px; background: #543750; color: #fff3c1; font-size: clamp(12px, 2vw, 16px); letter-spacing: 2px; }
+.reaction-hype-star { position: absolute; color: #ffda69; -webkit-text-stroke: 1px #543750; text-shadow: 2px 2px #543750; font-size: clamp(30px, 6vw, 75px); }
+.reaction-hype-star.star-left { left: 2%; top: 28%; transform: rotate(15deg); }
+.reaction-hype-star.star-right { right: 0; top: -10%; transform: rotate(-20deg); }
+.member-reaction-egg-caption { position: absolute; bottom: max(36px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px); padding: 11px 18px; border: 1px solid #a8b065; border-radius: 999px; background: #f6f7dedf; box-shadow: 0 5px 22px #5f6d3a20; color: #65722e; font-size: 13px; text-align: center; animation: reaction-stage-fade 2.8s ease both; }
+html.comic-theme .member-reaction-actions > button { border: 2px solid var(--comic-ink); box-shadow: 2px 2px 0 var(--comic-ink); }
+html.comic-theme .member-reaction-actions > .member-reaction-sound { border: 0; box-shadow: none; }
+@keyframes reaction-stage-fade { 0% { opacity: 0; } 8%, 82% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes reaction-hype-boom { 0% { opacity: 0; transform: scale(.3) rotate(-20deg); } 14% { opacity: 1; transform: scale(1.08) rotate(-5deg); } 24%, 80% { opacity: 1; transform: scale(1) rotate(-7deg); } 100% { opacity: 0; transform: scale(1.12) rotate(-4deg); } }
+@media (max-width: 420px) { .member-dialog-hero { gap: 9px; } .member-reaction-hype > strong { -webkit-text-stroke-width: 1.5px; text-shadow: 3px 4px 0 #543750, 5px 6px 0 #ff91b5; } }
+@media (prefers-reduced-motion: reduce) {
+  .member-reaction-stage > canvas { display: none; }
+  .member-reaction-stage[data-reaction=like], .member-reaction-hype, .member-reaction-egg-caption { animation: none; }
+  .member-reaction-actions > button { transition: none; }
+  .member-reaction-actions > button:hover { transform: none; }
+}
