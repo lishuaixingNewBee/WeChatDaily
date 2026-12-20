@@ -1,6 +1,6 @@
 ---
 name: wechat-daily
-description: 把指定微信群某天（或日期区间）的聊天记录，用 wechat-cli 读取后分析成 GroupChatAnalysis v2.0.0 群聊报告。用户要“群聊 AI 总结 / 网页报告 / 群报”时，输出可直接打开的 HTML 群报和同名 JSON；用户要“群聊 JSON 文件 / 用于导入 WeChatDaily”时，只输出可导入 WeChatDaily 的 JSON。适用于给出微信群名和日期、想要群聊总结、话题、成员画像、趣味排行榜或 WeChatDaily 导入数据的请求。
+description: 把指定微信群某天（或日期区间）的聊天记录，用 wechat-cli 读取后分析成 GroupChatAnalysis v2.0.0 群聊报告。用户要“群聊 AI 总结 / 网页报告 / 群报”时，输出可直接打开的 HTML 群报和同名 JSON；用户要“群聊 JSON 文件 / 用于导入 WeChatDaily”时，只输出可下载、可导入 WeChatDaily 的 JSON 文件。适用于给出微信群名和日期、想要群聊总结、话题、成员画像、趣味排行榜或 WeChatDaily 导入数据的请求。
 license: MIT
 ---
 
@@ -9,7 +9,7 @@ license: MIT
 把指定微信群某天（或日期区间）的聊天记录，生成为 WeChatDaily 可用的群聊分析报告。
 
 - 用户说「生成…群聊AI总结 / 网页报告 / 群报」→ 输出可直接打开的 HTML 群报和同名 JSON。
-- 用户说「生成…群聊JSON文件，用于导入 WeChatDaily」→ 只输出可导入 WeChatDaily 的 `GroupChatAnalysis v2.0.0` JSON。
+- 用户说「生成…群聊JSON文件，用于导入 WeChatDaily」→ 只输出可下载、可导入 WeChatDaily 的 `GroupChatAnalysis v2.0.0` JSON 文件。
 
 未明确提到 JSON 时，默认输出 HTML 群报。
 
@@ -88,7 +88,7 @@ node scripts/render_report.cjs render \
 
 `render` 读取并校验 `temp_data/report.json` 后，会把同一份 JSON 内嵌到 HTML 的 `<script id="wechat-report-data" type="application/json">` 中，同时写出同名 `.json`。HTML 打开时直接使用内嵌数据渲染，不会再读取外部 JSON。
 
-JSON 模式只输出可导入 WeChatDaily 的 JSON：
+JSON 模式只输出可下载、可导入 WeChatDaily 的 JSON 文件：
 
 ```bash
 node scripts/render_report.cjs json \
@@ -103,6 +103,6 @@ node scripts/render_report.cjs json \
 ## 4. 交付
 
 - 网页报告：交付 HTML 和同名 JSON；HTML 内嵌全部资源，可本地双击打开。
-- JSON 模式：只交付 `GroupChatAnalysis v2.0.0` JSON（不要再生成 HTML）。
+- JSON 模式：输出并交付可下载的群聊分析 JSON 文件（如 `实际群名_2026-12-18.json`），可直接导入 WeChatDaily；不要生成 HTML。
 - 简短说明群名、日期、实际消息数和重要限制。
 - 默认不上传真实聊天数据；不要把工作流说明或示例截图当成该群的真实报告。
