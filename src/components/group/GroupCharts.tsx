@@ -9,7 +9,7 @@ import {
   Play,
   Users,
 } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Bar,
   BarChart,
@@ -259,6 +259,18 @@ export function NetworkView({
   const [selected, setSelected] = useState<string | null>(null);
   const [hovered, setHovered] = useState<string | null>(null);
   const [paused, setPaused] = useState(false);
+  const networkRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (selected === null) return;
+    const clearOnOutsideClick = (event: MouseEvent) => {
+      const target = event.target;
+      if (target instanceof Element && networkRef.current?.contains(target) && target.closest('.network-node')) return;
+      setSelected(null);
+      setHovered(null);
+    };
+    document.addEventListener('click', clearOnOutsideClick, true);
+    return () => document.removeEventListener('click', clearOnOutsideClick, true);
+  }, [selected]);
   const graph = useMemo(() => {
     const scores = new Map<string, number>();
     for (const e of report.network.edges) {
@@ -299,7 +311,7 @@ export function NetworkView({
         title="谁在和谁接话"
         text="从明确引用中，看见群里的互动关系"
       />
-      <div className="network-layout">
+      <div className="network-layout" ref={networkRef}>
         <section className="g-panel network-canvas">
           <div className="g-chart-top">
             <div>
