@@ -50,9 +50,9 @@ node scripts/fetch_wechat_cli.cjs fetch \
 - source 的 `messages` 可能包含额外字段 `sender`（显示名）；最终协议的 evidence 只允许 `id / memberId / time / type / text / replyToMemberId`，不要照抄多余字段。
 - 如果 messageCount 超过 20000 或输出提示消息过多，按更小日期区间拆分后分别生成，不能抽样或丢消息。
 
-## 2. 完整分析：使用网页原有提示词
+## 2. AI 生成群聊分析 JSON
 
-网页「导入群聊 → 复制提示词」使用的提示词由 `externalAIPrompt()` 生成；Skill 的 `report_runtime.cjs` 打包的是同一个函数。用实际群名和日期运行：
+使用之前已经设计好的群聊分析提示词，不另写分析规则。用实际群名和日期运行：
 
 ```bash
 node scripts/render_report.cjs prompt \
@@ -60,7 +60,7 @@ node scripts/render_report.cjs prompt \
   --source file --output temp_data/analysis-prompt.txt
 ```
 
-`temp_data/analysis-prompt.txt` 就是这段完整提示词（完整示例见 [analysis-prompt-example.txt](references/analysis-prompt-example.txt)）。**必须把提示词原文提供给模型并严格按它执行，不改写、不压缩成另一套规则；本文件其它说明不能替代提示词。**
+`temp_data/analysis-prompt.txt` 就是原来的群聊分析提示词（完整示例见 [analysis-prompt-example.txt](references/analysis-prompt-example.txt)）。**必须把提示词原文提供给模型并严格按它执行，不改写、不压缩成另一套规则；本文件其它说明不能替代提示词。**
 
 把 `temp_data/analysis-prompt.txt` 和 `temp_data/wechat-source.json` 一起交给模型，按提示词输出完整的 `GroupChatAnalysis v2.0.0` JSON 并写入 `temp_data/report.json`。source 的 group / period / members / messages 和证据 ID 必须原样使用；`messages` 中的 `sender` 等额外字段不要带入最终 evidence。统计、榜单、互动网络由网页程序计算，不要填写派生字段。最终 JSON 必须通过下一节与网页共用的校验器。
 
