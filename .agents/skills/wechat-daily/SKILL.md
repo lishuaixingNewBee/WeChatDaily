@@ -1,0 +1,108 @@
+---
+name: wechat-daily
+description: 把指定微信群某天（或日期区间）的聊天记录，用 wechat-cli 读取后分析成 GroupChatAnalysis v2.0.0 群聊报告。用户要“群聊 AI 总结 / 网页报告 / 群报”时，输出可直接打开的 HTML 群报和同名 JSON；用户要“群聊 JSON 文件 / 用于导入 WeChatDaily”时，只输出可下载、可导入 WeChatDaily 的 JSON 文件。适用于给出微信群名和日期、想要群聊总结、话题、成员画像、趣味排行榜或 WeChatDaily 导入数据的请求。
+license: MIT
+---
+
+# wechat-daily
+
+把指定微信群某天（或日期区间）的聊天记录，生成为 WeChatDaily 可用的群聊分析报告。
+
+- 用户说「生成…群聊AI总结 / 网页报告 / 群报」→ 输出可直接打开的 HTML 群报和同名 JSON。
+- 用户说「生成…群聊JSON文件，用于导入 WeChatDaily」→ 只输出可下载、可导入 WeChatDaily 的 `GroupChatAnalysis v2.0.0` JSON 文件。
+
+未明确提到 JSON 时，默认输出 HTML 群报。
+
+## 1. 用 wechat-cli 获取完整聊天记录
+
+- 从请求中读取微信群名、可选群 ID 和日期。日期按北京时间（Asia/Shanghai）理解；单日 start=end，多日写清起止日期。
+- 需要 Node.js 20.19+ 和命令执行能力，先检查 `node --version`。缺少执行能力时说明无法完成。
+- 先确认 `wechat-cli --version` 可运行；未安装或未初始化时，请用户完成安装并运行 `wechat-cli init`（Windows 可用 `pip install wechat-cli`，macOS 也可用 npm；见 https://github.com/huohuoer/wechat-cli）。无法使用时，请用户上传原始聊天记录 JSON；不要编造记录，也不要用内置示例代替。
+- 先运行 `wechat-cli --help` 和相关子命令的 `--help`，按当前安装版本的实际用法自行完成：找到目标群、获取群成员、获取指定日期（按北京时间）的全部消息。`sessions`、`contacts`、`members`、`history` 可作为入口，但命令参数、分页方式和输出字段以实际帮助和输出为准。
+- 读取全部分页和全部记录，核对总数；注意默认条数可能截断，不能抽样或遗漏。
+- 把 wechat-cli 的原始输出保存到 `temp_data/`，由你完整阅读并根据实际输出解析发言人、时间、消息类型和回复关系。
+- 同名群先向用户确认；无法确定的引用对象、同名成员等限制写进 `analysis.notes`。
+- 超过 20000 条消息时，按更小日期区间拆分后分别生成。
+
+用户已直接上传聊天记录时，也按同样的分析流程处理。
+
+## 2. 生成群聊分析 JSON
+
+读取通过 wechat-cli 获取并保存的完整聊天记录，生成 `GroupChatAnalysis v2.0.0` JSON 并写入 `temp_data/report.json`。按照下面这套分析要求完成：
+
+原始记录以 wechat-cli 的实际输出为准，字段名和层级可能不同，请自行识别发言人、昵称、时间、内容和引用关系；同名不要合并，缺少群、成员或消息 ID 时生成稳定且唯一的 ID。时间统一写成北京时间 YYYY-MM-DD HH:mm:ss，缺失填 null。完整保留所有消息（包括系统消息）；头像有真实 URL 或 data URL 就填，否则 null；未知群人数填 null。
+
+消息类型按内容判断，不看原字段：
+- text：普通文字；普通文字里带 Emoji 字符仍算 text。
+- reply：明确引用或回复某条消息，text 填回复内容（没有文字时写 [引用回复] 或 [引用图片]）；能识别被回复成员就填 replyToMemberId，否则填 null。
+- emoji：独立表情包或表情消息，不是文字里的 Emoji 字符。
+- image / video：图片、视频消息。
+- share：链接、小程序或分享卡片，text 保留分享标题或写 [分享]。
+- location：位置消息。
+- pat：拍一拍，memberId 填 null。
+- system：系统提示、撤回、入群等系统消息，memberId 填 null。
+- other：以上都不是时的兜底类型，如语音、文件、红包或转账，text 写 [语音] 等短占位。
+每条消息只填一个 type；引用与媒体同现时优先 reply。图片、视频、表情、位置和拍一拍的 text 用短占位；不复制 XML、密钥或猜测内容。
+
+需要分析（通常范围，可少写，不凑数）：
+1. 群聊总结（summary）：headline 用 20 字内点出当天主线；overview 180 字内概括聊了什么、氛围和结论；mood 用几个词写氛围；keyTakeaways 写最值得记住的结论，通常 2—4 条。
+2. 话题（topics）：按实际讨论整理，通常 3—6 个；每个写 20 字内标题、60 字内 summary、2—4 个 keywords 和参与成员。
+3. 高光（moments）：提取金句、事件或明确决定，通常 2—5 条；kind 用 quote / event / decision，description 60 字内说明为什么值得记住。
+4. 约定（tasks）：只提取明确约定，写清做什么、谁负责、是否确认；无负责人填 null，无约定用空数组。
+5. 今日热词（hotWords）：从 text / reply 消息中选原文连续出现、有意义的短词，通常 5—10 个；不要改写或重复，evidenceIds 至少包含一条含该词的 text / reply 原文。
+6. 成员画像（members[].profile）：基于每位群成员的聊天记录，参考 MBTI 思路，生成客观、毒舌两种风格的短标签与描述。至少 5 条文字发言或引用回复且证据充足才生成，status 设为 ready；不满足则 profile 为 null。
+   - 客观版：label 为 MBTI 式短标签，如“氛围组组长”；description ≤120 字，先概括发言内容，再客观评价性格与沟通方式；traits 2—4 条；profile.evidenceIds、traits[].evidenceIds 仅引用本人消息；interests 填兴趣，communicationStyle 填表达习惯。
+   - 毒舌版：
+     roast.label 为对该成员的辛辣调侃称号，如“精致利己主义者”“又当又立”等，需简短、有梗、有攻击性。
+     roast.description ≤80 字，必须依托本人原话，提炼其发言中暴露出的矛盾、双标、装腔、甩锅、反复横跳或行为模式，用犀利、讽刺、带攻击性的语言做一针见血的评价；要有明确落点，避免空泛阴阳怪气。
+     roast.evidenceIds 仅可引用该成员本人消息。
+     不捏造事实，不照搬客观版，不使用低级辱骂或无依据人身攻击。
+   - communityView 仅存放其他成员明确给出的评价，无则 null；有内容时 communityEvidenceIds 非空，且只能引用其他成员消息。
+   - members 包含全部发言人；profile.memberId 和成员 ID 一致；confidence 为 high / medium / low，代表判断置信度。
+
+多日时：顶层分析整个区间；在 extensions.dailyReports 中为每个有消息的日期分别生成 date、summary、topics、moments、tasks、hotWords、memberProfiles，结构见样例。每份日报只分析当天消息，证据只引用当天的 messages.id；memberProfiles 只收录当天至少 5 条文字发言或引用回复、证据充足的成员，结构同 profile。messages 只在顶层完整保存一次。“当天/今日”在多日时按整个日期区间理解。
+
+messages.id 必须真实有效；严格按样例字段层级填充真实数据，字段不增不减。固定值：schemaVersion="2.0.0"，timezone="Asia/Shanghai"，generatedAt 为带时区 ISO 时间；reportId 唯一；period.start/end 格式 YYYY-MM-DD；analysis.model 填实际模型；notes 写分析限制；messages.type 仅限指定值；tasks.status 只能是 proposed / confirmed；所有 ID 唯一。最终输出只包含完整 JSON，不要 markdown 或解释。
+
+完整精简 JSON 样例见 [analysis-prompt-example.txt](references/analysis-prompt-example.txt) 和 [example-report.json](references/example-report.json)。样例只展示 text / reply / system，其他类型同结构；头像 A 是短占位，正式输出用真实 URL / data URL 或 null。统计、榜单、互动网络由网页程序计算，不要填写派生字段。最终 JSON 必须通过下一节与网页共用的校验器。
+
+## 3. 校验与输出
+
+先校验（参数用实际确认的群 ID、消息数和日期）：
+
+```bash
+node scripts/render_report.cjs check \
+  --input temp_data/report.json --expected-count <messageCount> \
+  --group-id '<groupId>' --start '2026-12-18' --end '2026-12-18'
+```
+
+网页报告模式输出 HTML 和同名 JSON：
+
+```bash
+node scripts/render_report.cjs render \
+  --input temp_data/report.json \
+  --output 'temp_data/实际群名_2026-12-18.html' \
+  --expected-count <messageCount> --group-id '<groupId>' \
+  --start '2026-12-18' --end '2026-12-18'
+```
+
+`render` 读取并校验 `temp_data/report.json` 后，会把同一份 JSON 内嵌到 HTML 的 `<script id="wechat-report-data" type="application/json">` 中，同时写出同名 `.json`。HTML 打开时直接使用内嵌数据渲染，不会再读取外部 JSON。
+
+JSON 模式只输出可下载、可导入 WeChatDaily 的 JSON 文件：
+
+```bash
+node scripts/render_report.cjs json \
+  --input temp_data/report.json \
+  --output 'temp_data/实际群名_2026-12-18.json' \
+  --expected-count <messageCount> --group-id '<groupId>' \
+  --start '2026-12-18' --end '2026-12-18'
+```
+
+校验失败时按报错回到原始记录修正，不能捏造消息、改记录数或换群 ID。命令成功且文件存在后才能说已生成。
+
+## 4. 交付
+
+- 网页报告：交付 HTML 和同名 JSON；HTML 内嵌全部资源，可本地双击打开。
+- JSON 模式：输出并交付可下载的群聊分析 JSON 文件（如 `实际群名_2026-12-18.json`），可直接导入 WeChatDaily；不要生成 HTML。
+- 简短说明群名、日期、实际消息数和重要限制。
+- 默认不上传真实聊天数据；不要把工作流说明或示例截图当成该群的真实报告。

@@ -72,8 +72,9 @@ export default function GroupAssistant({
   initialReport,
   skin,
   onSkin,
-}: { initialReport: GroupReport; skin: Skin; onSkin: (skin: Skin) => void }) {
-  useServiceWorker();
+  embedded = false,
+}: { initialReport: GroupReport; skin: Skin; onSkin: (skin: Skin) => void; embedded?: boolean }) {
+  useServiceWorker(!embedded);
   const {
     report,
     setReport,
@@ -82,9 +83,9 @@ export default function GroupAssistant({
     importReport,
     initialDate,
     restored,
-  } = useReportCollection(initialReport);
+  } = useReportCollection(initialReport, embedded);
   const [selectedDate, setSelectedDate] = useState<string | null>(initialDate);
-  const [guide, setGuide] = useState(!restored);
+  const [guide, setGuide] = useState(!restored && !embedded);
   const sessionWarning = useRef(false);
   const { view, navigationView, changeView, turn } = useWheelNavigation();
   const [settingsSection, setSettingsSection] = useState('about');

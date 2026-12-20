@@ -317,7 +317,7 @@ const prompt = externalAIPrompt({
   groupName: '吉安老表在深圳',
   date: '2026-12-18',
   endDate: '2026-12-20',
-  source: 'wx-cli',
+  source: 'wechat-cli',
 });
 assert.ok(
   prompt.includes('最后生成可直接下载JSON文件，如 吉安老表在深圳.json。'),

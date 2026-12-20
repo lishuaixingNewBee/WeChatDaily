@@ -2,8 +2,9 @@ import type { GroupReport } from '@/lib/group/reportSchema';
 import { loadReportSession } from '@/lib/group/reportSession';
 import { useState } from 'react';
 
-export function useReportCollection(initialReport: GroupReport) {
+export function useReportCollection(initialReport: GroupReport, embedded = false) {
   const [initialSession] = useState(() => {
+    if (embedded) return loadReportSession(initialReport);
     try {
       return loadReportSession(initialReport, window.sessionStorage);
     } catch {
