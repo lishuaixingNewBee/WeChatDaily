@@ -8,13 +8,14 @@ const help = `wechat-daily（需要 Node.js 20.19+）
   node scripts/render_report.cjs prompt --group 群名 --start YYYY-MM-DD [--end YYYY-MM-DD] [--source wechat-cli|file] [--output 提示词.txt]
   node scripts/render_report.cjs check --input 报告.json [--expected-count N] [--group-id ID] [--start YYYY-MM-DD] [--end YYYY-MM-DD]
   node scripts/render_report.cjs render --input 报告.json --output 报告.html [--expected-count N] [--group-id ID] [--start YYYY-MM-DD] [--end YYYY-MM-DD]
-render 同时输出同名 .json；已有不同内容的文件不会被覆盖。
+  node scripts/render_report.cjs json --input 报告.json --output 报告.json [--expected-count N] [--group-id ID] [--start YYYY-MM-DD] [--end YYYY-MM-DD]
+render 同时输出同名 .json；json 只输出可导入 WeChatDaily 的 JSON；已有不同内容的文件不会被覆盖。
 `;
 
 function parseArgs(argv) {
   const [command, ...args] = argv;
   if (!command || command === '--help' || command === '-h') return { command: 'help', options: {} };
-  if (!['prompt', 'check', 'render'].includes(command)) throw new Error(`未知命令：${command}`);
+  if (!['prompt', 'check', 'render', 'json'].includes(command)) throw new Error(`未知命令：${command}`);
   const allowed = new Set(command === 'prompt'
     ? ['group', 'start', 'end', 'source', 'output']
     : ['input', 'output', 'expected-count', 'group-id', 'start', 'end']);
@@ -81,6 +82,15 @@ function run(argv) {
   const { report, data } = validate(options);
   const info = { groupId: data.group.id, groupName: data.group.name, period: data.period, recordCount: data.messages.length, memberCount: data.members.length, schemaVersion: data.schemaVersion };
   if (command === 'check') { process.stdout.write(JSON.stringify({ valid: true, ...info }, null, 2) + '\n'); return; }
+  if (command === 'json') {
+    const output = path.resolve(requireOption(options, 'output'));
+    if (path.extname(output).toLowerCase() !== '.json') throw new Error('--output 必须以 .json 结尾');
+    const json = JSON.stringify(data, null, 2) + '\n';
+    ensureAvailable(output, json);
+    writeFile(output, json);
+    process.stdout.write(JSON.stringify({ valid: true, ...info, json: output, jsonBytes: Buffer.byteLength(json) }, null, 2) + '\n');
+    return;
+  }
   const output = path.resolve(requireOption(options, 'output'));
   if (path.extname(output).toLowerCase() !== '.html') throw new Error('--output 必须以 .html 结尾');
   const jsonOutput = output.slice(0, -5) + '.json';

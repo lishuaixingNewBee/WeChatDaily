@@ -23,9 +23,13 @@ pip install wechat-cli
 wechat-cli init   # 保持微信运行，必要时用有足够权限的终端
 ```
 
-安装后输入：
+安装后有两种用法：
 
-> 请使用 wechat-daily 帮我生成微信群【相亲相爱一家人】2026/12/18 的群聊AI总结。
+> 请使用 wechat-daily Skill，生成微信群【相亲相爱一家人】2026/12/18 的群聊AI总结。
+
+> 请使用 wechat-daily Skill，生成微信群【相亲相爱一家人】2026/12/18 的群聊JSON文件，用于导入 WeChatDaily。
+
+前者输出可直接打开的 HTML 群报和同名 JSON；后者只输出可导入 WeChatDaily 的 `GroupChatAnalysis v2.0.0` JSON。
 
 Skill 会通过 `wechat-cli` 的 `contacts / members / history` 获取指定群聊在指定日期的完整记录（或无法取数时请求上传聊天记录 JSON），完整分析后沿用网站协议校验，并生成可直接打开的 HTML 报告与可导入的 JSON。取数脚本会保留 wechat-cli 的警告（例如同名成员、引用回复无法确定等）。
 

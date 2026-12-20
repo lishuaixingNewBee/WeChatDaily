@@ -53,9 +53,13 @@ pnpm preview
 
 ## Agent Skill
 
-仓库内置 `wechat-daily` Skill（`.agents/skills/wechat-daily/`）。在支持 Agent Skills 的 AI 工具里直接输入：
+仓库内置 `wechat-daily` Skill（`.agents/skills/wechat-daily/`）。在支持 Agent Skills 的 AI 工具里可以直接输入：
 
-> 请使用 wechat-daily 帮我生成微信群【相亲相爱一家人】2026/12/18 的群聊AI总结。
+> 请使用 wechat-daily Skill，生成微信群【相亲相爱一家人】2026/12/18 的群聊AI总结。
+
+也可以只生成可导入 WeChatDaily 的 JSON：
+
+> 请使用 wechat-daily Skill，生成微信群【相亲相爱一家人】2026/12/18 的群聊JSON文件，用于导入 WeChatDaily。
 
 Skill 会通过 wechat-cli 读取本机聊天记录，按协议生成分析，并输出可离线打开的 HTML 群报和 JSON。需要 Node.js 20.19+ 与已初始化的 wechat-cli，说明见 [docs/skill-usage.md](docs/skill-usage.md)。
 

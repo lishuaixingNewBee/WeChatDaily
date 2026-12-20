@@ -26,6 +26,13 @@ try {
   const payload = html.match(/<script id="wechat-report-data" type="application\/json">([\s\S]*?)<\/script>/)[1];
   assert.deepEqual(JSON.parse(payload), sample);
   assert.deepEqual(JSON.parse(fs.readFileSync(info.json, 'utf8')), sample);
+  const jsonOnly = path.join(temp, 'import-to-wechatdaily.json');
+  result = call('json', '--input', input, '--output', jsonOnly, '--expected-count', String(sample.messages.length), '--group-id', sample.group.id, '--start', sample.period.start, '--end', sample.period.end);
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(JSON.parse(result.stdout).valid, true);
+  assert.deepEqual(JSON.parse(fs.readFileSync(jsonOnly, 'utf8')), sample);
+  assert(!fs.existsSync(jsonOnly.replace(/\.json$/, '.html')));
+  assert.notEqual(call('json', '--input', input, '--output', path.join(temp, 'wrong.html')).status, 0);
   for (const args of [
     ['--expected-count', String(sample.messages.length - 1)],
     ['--group-id', 'wrong-group'],
