@@ -18,7 +18,7 @@
 .network-graph .network-node[data-highlighted=true] .network-avatar { filter: drop-shadow(0 0 6px #9a86c266); }
 .network-graph .network-node[data-selected=true] .network-node-halo { stroke-width: 2.5; }
 .network-graph .network-node:focus-visible .network-node-halo { stroke: #7660a2; stroke-width: 3; opacity: 1; }
-.network-center-card { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; height: 100%; padding: 4px 10px; color: #827195; text-align: center; }
+.network-center-card { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; height: 100%; padding: 4px 10px; border: 1px solid #ffffffd9; border-radius: 18px; background: #f8f6fff0; box-shadow: 0 5px 20px #9684b71a; color: #827195; text-align: center; }
 .network-center-card > span { font-size: 10px; letter-spacing: 1px; color: #a299b2; }
 .network-center-card > strong { max-width: 100%; font-size: 13px; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .network-center-card > small { font-size: 9px; color: #a095b1; }
@@ -30,6 +30,7 @@
 .network-canvas .network-caption { flex-wrap: wrap; gap: 8px 14px; }
 html.comic-theme .network-graph { --network-line: #af947c; --network-beam: #e6a542; --network-orbit: #b09b7b; }
 html.comic-theme .network-center-card > strong { color: var(--comic-ink); }
+html.comic-theme .network-center-card { border-color: #d6c7aa; background: #fff9eaf5; box-shadow: 2px 3px 0 #ccb99738; }
 html.comic-theme .interaction-list .interaction-row[data-highlighted=true] { background: #fff2cd; box-shadow: inset 3px 0 0 #dba64f; }
 @keyframes network-node-spread { from { opacity: 0; transform: translate(var(--node-dx), var(--node-dy)) scale(.35); } to { opacity: 1; transform: translate(0, 0) scale(1); } }
 @keyframes network-link-draw { from { stroke-dashoffset: 100; opacity: 0; } to { stroke-dashoffset: 0; opacity: .65; } }
