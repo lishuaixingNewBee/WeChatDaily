@@ -86,6 +86,8 @@ node scripts/render_report.cjs render \
   --start '2026-12-18' --end '2026-12-18'
 ```
 
+`render` 读取并校验 `temp_data/report.json` 后，会把同一份 JSON 内嵌到 HTML 的 `<script id="wechat-report-data" type="application/json">` 中，同时写出同名 `.json`。HTML 打开时直接使用内嵌数据渲染，不会再读取外部 JSON。
+
 JSON 模式只输出可导入 WeChatDaily 的 JSON：
 
 ```bash
