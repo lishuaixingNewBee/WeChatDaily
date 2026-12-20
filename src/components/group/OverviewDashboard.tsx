@@ -81,7 +81,7 @@ export function OverviewDashboard({
           </button>
           <ReportDateBadge period={report.period} />
         </section>
-        <OverviewMetrics report={report} />
+        <OverviewMetrics report={report} animate={animateName} />
       </div>
       <div className="overview-story-grid">
         <section className="g-panel overview-story">

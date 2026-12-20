@@ -1,0 +1,7 @@
+.animated-count {
+  display: inline-grid;
+  font-variant-numeric: tabular-nums;
+}
+.animated-count-display,
+.animated-count-reserve { grid-area: 1 / 1; }
+.animated-count-reserve { visibility: hidden; }

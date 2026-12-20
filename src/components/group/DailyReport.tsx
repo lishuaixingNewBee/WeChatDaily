@@ -22,6 +22,7 @@ import {
   number,
   resolveMembers,
 } from './shared';
+import { AnimatedCount } from './AnimatedCount';
 
 type Props = {
   report: GroupReport;
@@ -83,11 +84,11 @@ export function GroupHero({
     </section>
   );
 }
-export function OverviewMetrics({ report }: { report: GroupReport }) {
+export function OverviewMetrics({ report, animate = false }: { report: GroupReport; animate?: boolean }) {
   const cards = [
     {
       title: '聊天消息',
-      value: number(report.stats.totalMessages),
+      value: <AnimatedCount value={report.stats.totalMessages} animate={animate} />,
       unit: '条',
       text: `已排除 ${report.stats.systemMessages} 条系统消息`,
       icon: MessageCircle,
@@ -95,7 +96,7 @@ export function OverviewMetrics({ report }: { report: GroupReport }) {
     },
     {
       title: '发言群友',
-      value: number(report.stats.activeMembers),
+      value: <AnimatedCount value={report.stats.activeMembers} animate={animate} />,
       unit: '位',
       text:
         report.group.memberCount === null
@@ -128,7 +129,7 @@ export function OverviewMetrics({ report }: { report: GroupReport }) {
   return (
     <div className="g-metrics">
       {cards.map(c => (
-        <article key={c.title}>
+        <article key={`${report.reportId}:${report.period.start}:${report.period.end}:${c.title}`}>
           <div>
             <span>{c.title}</span>
             <span className={`g-metric-icon ${c.color}`}>
