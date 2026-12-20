@@ -38,10 +38,10 @@ export function MemberReactions({ name, avatarRef }: {
     <>
       <aside className="member-reaction-actions" aria-label="小档案互动">
         <button type="button" className="member-reaction-like" aria-label={`点赞：${name}`} title="点赞，夯爆了！" onClick={() => react('like')}>
-          <ThumbsUp size={18} /><span>点赞</span>
+          <ThumbsUp size={18} aria-hidden="true" />
         </button>
         <button type="button" className="member-reaction-egg" aria-label={`倒赞：${name}`} title="倒赞，投出臭鸡蛋" onClick={() => react('egg')}>
-          <ThumbsDown size={18} /><span>倒赞</span>
+          <ThumbsDown size={18} aria-hidden="true" />
         </button>
         <button type="button" className="member-reaction-sound" aria-label={muted ? '开启互动音效' : '关闭互动音效'} aria-pressed={!muted} title={muted ? '开启音效' : '关闭音效'} onClick={toggleMuted}>
           {muted ? <VolumeX size={14} /> : <Volume2 size={14} />}<span>{muted ? '已静音' : '音效开'}</span>
