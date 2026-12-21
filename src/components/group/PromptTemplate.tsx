@@ -103,12 +103,14 @@ export function PromptTemplate({
       </div>
       {error && <p className="prompt-form-error" role="alert">{error}</p>}
       <div className="prompt-preview-wrap">
-        <p className="import-instructions">
-          将<strong>提示词复制到豆包、千问、WorkBuddy、CodeX</strong> 等工具，
-          {website ? <>生成网页后<strong>直接打开即可</strong>。</> : <>生成并下载 <strong>JSON 文件</strong>后，<strong>回到这里上传</strong>。</>}
-        </p>
         <div className="prompt-copy-card"><div className="prompt-preview-head">
-          <span className="prompt-output-note"><span className="import-flow-number">1</span> 复制提示词</span>
+          <span className="prompt-output-note">
+            <span className="import-flow-number">1</span>
+            <span className="prompt-step-copy">
+              复制提示词到豆包、千问、WorkBuddy、CodeX 等工具，
+              {website ? '生成网页后直接打开即可' : '生成并下载 JSON 文件'}
+            </span>
+          </span>
           <button type="button" className="g-primary-button" onClick={copy} disabled={!prompt}
             aria-label={website ? '复制网页生成提示词' : '复制 JSON 生成提示词'} data-copied={copied}>
             {copied ? <Check size={15} /> : <Copy size={15} />}

@@ -22,8 +22,9 @@
 .import-simple-dialog.import-simple-dialog .prompt-preview-wrap .import-instructions { margin: 0 0 12px; padding: 0; border: 0; border-radius: 0; background: transparent; color: #737b8c; font-size: 12px; line-height: 20px; }
 .import-simple-dialog.import-simple-dialog .import-instructions strong { color: #454c5d; font-weight: 550; }
 .import-simple-dialog.import-simple-dialog .prompt-copy-card { padding: 12px; border: 1px solid #e5deed; border-radius: 10px; background: #ffffff80; }
-.import-simple-dialog.import-simple-dialog .prompt-preview-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0; }
-.import-simple-dialog.import-simple-dialog .prompt-preview-head .prompt-output-note { display: inline-flex; align-items: center; gap: 7px; color: #454c5d; font-size: 12px; font-weight: 550; }
+.import-simple-dialog.import-simple-dialog .prompt-preview-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 0; }
+.import-simple-dialog.import-simple-dialog .prompt-preview-head .prompt-output-note { display: inline-flex; align-items: flex-start; min-width: 0; gap: 7px; color: #454c5d; font-size: 12px; font-weight: 550; }
+.import-simple-dialog.import-simple-dialog .prompt-step-copy { min-width: 0; overflow-wrap: anywhere; }
 .import-simple-dialog.import-simple-dialog .import-flow-number { display: inline-grid; place-items: center; flex: 0 0 18px; width: 18px; height: 18px; margin: 0; border-radius: 50%; background: #eee8f7; color: #8d78b1; font-size: 10px; font-weight: 650; }
 .import-simple-dialog.import-simple-dialog .g-primary-button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 32px; padding: 6px 12px; border: 0 !important; border-radius: 8px; background: linear-gradient(135deg, #8c78b9, #7665a5) !important; color: #fff !important; box-shadow: 0 3px 10px #806eaf1a !important; font-size: 12px; line-height: 20px; }
 .import-simple-dialog.import-simple-dialog .prompt-preview-head button { flex-shrink: 0; }
