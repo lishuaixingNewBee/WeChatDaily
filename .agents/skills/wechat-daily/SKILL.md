@@ -75,7 +75,7 @@ license: MIT
      roast.label 为对该成员的辛辣调侃称号，如“精致利己主义者”“又当又立”等，需简短、有梗、有攻击性。
      roast.description ≤80 字，必须依托本人原话，提炼其发言中暴露出的矛盾、双标、装腔、甩锅、反复横跳或行为模式，用犀利、讽刺、带攻击性的语言做一针见血的评价；要有明确落点，避免空泛阴阳怪气。
      roast.evidenceIds 仅可引用该成员本人消息。
-     不捏造事实，不照搬客观版，不使用低级辱骂或无依据人身攻击。
+     不捏造事实，不照搬客观版，不使用辱骂脏话。
    - communityView 仅存放其他成员明确给出的评价，无则 null；有内容时 communityEvidenceIds 非空，且只能引用其他成员消息。
    - members 包含全部发言人；profile.memberId 和成员 ID 一致；confidence 为 high / medium / low，代表判断置信度。
 
