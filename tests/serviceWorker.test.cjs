@@ -25,6 +25,7 @@ async function main() {
     },
   };
   let claimed = false;
+  let skipped = 0;
   const script = fs
     .readFileSync('public/sw.js', 'utf8')
     .replace('__BUILD_VERSION__', 'test')
@@ -43,7 +44,7 @@ async function main() {
       addEventListener: (name, callback) => {
         listeners[name] = callback;
       },
-      skipWaiting: async () => {},
+      skipWaiting: async () => { skipped++; },
       clients: {
         claim: async () => {
           claimed = true;
@@ -61,6 +62,12 @@ async function main() {
     await pending;
   };
   await lifecycle('install');
+  assert.equal(skipped, 0, '安装后等待用户选择，不提前启用新版');
+  listeners.message({ data: { type: 'IGNORED' }, waitUntil: () => assert.fail('无关消息') });
+  let requested;
+  listeners.message({ data: { type: 'SKIP_WAITING' }, waitUntil: value => { requested = value; } });
+  await requested;
+  assert.equal(skipped, 1, '点击刷新后启用新版');
   await lifecycle('activate');
   assert(claimed);
   assert(!stores.has('lidabenshi-static-old'));

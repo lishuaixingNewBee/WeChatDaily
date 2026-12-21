@@ -1,0 +1,10 @@
+.group-app .service-worker-notice { position: fixed; z-index: 45; right: max(20px,env(safe-area-inset-right)); bottom: max(20px,env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 20px; max-width: calc(100vw - 32px); padding: 14px 16px; border: 1px solid #ffffffbd; border-radius: 16px; background: #f5f7ffdb; backdrop-filter: blur(20px) saturate(1.2); -webkit-backdrop-filter: blur(20px) saturate(1.2); box-shadow: 0 8px 32px #52617e20; }
+.service-worker-notice-copy { display: flex; align-items: center; gap: 10px; color: #8b77ad; }
+.service-worker-notice-copy strong { font-size: 12px; font-weight: 600; }
+.service-worker-notice-copy p { margin: 3px 0 0 !important; color: #8390a4; font-size: 10px; line-height: 1.5; }
+.service-worker-notice-actions { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.service-worker-notice-actions > button { font-size: 11px; color: #8390a4; }
+.group-app .service-worker-notice-actions > .g-primary-button { padding: 7px 10px; font-size: 11px; white-space: nowrap; }
+.service-worker-notice-actions > button:disabled { cursor: wait; opacity: .65; }
+html.comic-theme .group-app .service-worker-notice { border: 2px solid var(--comic-ink); background: #fffbefed; box-shadow: 3px 4px 0 #2d293533; }
+@media(max-width:480px) { .group-app .service-worker-notice { left: 16px; right: 16px; bottom: max(16px,env(safe-area-inset-bottom)); flex-wrap: wrap; gap: 10px; } .service-worker-notice-actions { margin-left: auto; } }

@@ -56,6 +56,7 @@ import { type DanmakuBurst, ReportDanmaku } from './ReportDanmaku';
 import { ReportSwitcher } from './ReportSwitcher';
 import { SkinSwitch } from './SkinSwitch';
 import './ImportControls.css';
+import { ServiceWorkerNotice } from './ServiceWorkerNotice';
 
 const NetworkView = lazy(() =>
   import('./GroupCharts').then(module => ({ default: module.NetworkView })),
@@ -74,7 +75,7 @@ export default function GroupAssistant({
   onSkin,
   embedded = false,
 }: { initialReport: GroupReport; skin: Skin; onSkin: (skin: Skin) => void; embedded?: boolean }) {
-  useServiceWorker(!embedded);
+  const serviceWorker = useServiceWorker(!embedded);
   const {
     report,
     setReport,
@@ -250,8 +251,22 @@ export default function GroupAssistant({
     onGroupAvatar: updateGroupAvatar,
     onToast: notify,
   };
+  function refreshForUpdate() {
+    let saved = false;
+    try { saved = saveReportSession(window.sessionStorage, fullReport, selectedDate); }
+    catch { /* 存储不可用时保留当前页面。 */ }
+    if (!saved) {
+      notify('当前报告暂时无法保存，请先下载完整报告 JSON 再刷新。');
+      return;
+    }
+    serviceWorker.refresh();
+  }
   return (
     <div className="group-app">
+      {serviceWorker.available && <ServiceWorkerNotice
+        refreshing={serviceWorker.refreshing} error={serviceWorker.error}
+        onRefresh={refreshForUpdate} onLater={serviceWorker.dismiss}
+      />}
       <div className="g-workspace">
         <GroupHeader view={navigationView} onNavigate={navigate}>
           <button
