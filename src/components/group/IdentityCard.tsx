@@ -2,16 +2,32 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import type { GroupMember, GroupReport } from '@/lib/group/reportSchema';
 import { buildNetworkInsights } from '@/lib/group/networkInsights';
 import { Download, Fingerprint } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { EvaluationSwitch, memberEvaluation, type EvaluationMode } from './MemberEvaluation';
 import { Avatar } from './shared';
 import './GroupPlay.css';
+import './IdentityCard.css';
 
 export function IdentityCard({ report, member, onClose }: { report: GroupReport; member: GroupMember; onClose: () => void }) {
   const [mode, setMode] = useState<EvaluationMode>('objective');
   const [chosen, setChosen] = useState('');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
+  const [viewport, setViewport] = useState<HTMLDivElement | null>(null);
+  const previewRef = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const preview = previewRef.current;
+    if (!viewport || !preview) return;
+    const fit = () => {
+      if (!preview.offsetWidth || !preview.offsetHeight) return;
+      const scale = Math.min(1, viewport.clientWidth / preview.offsetWidth, viewport.clientHeight / preview.offsetHeight);
+      preview.style.setProperty('--identity-scale', String(Math.max(0, scale)));
+    };
+    const observer = new ResizeObserver(fit);
+    observer.observe(viewport); observer.observe(preview);
+    fit();
+    return () => observer.disconnect();
+  }, [viewport]);
   const labels = useMemo(() => buildNetworkInsights(report).memberLabels.get(member.id) || [], [report, member.id]);
   const evaluation = memberEvaluation(member, mode);
   const titles = [...new Set([...labels.map(l => `${l.icon} ${l.title}`), ...(evaluation.label ? [evaluation.label] : [])])];
@@ -40,13 +56,15 @@ export function IdentityCard({ report, member, onClose }: { report: GroupReport;
       <EvaluationSwitch mode={mode} onMode={setMode} />
       {!!titles.length && <label className="play-card-label">展示称号<select value={title} onChange={e => setChosen(e.target.value)}>
         {titles.map(t => <option key={t} value={t}>{t}</option>)}</select></label>}
-      <div className="play-identity-preview" data-mode={mode}>
+      <div className="play-identity-viewport" ref={setViewport}>
+      <div className="play-identity-preview" data-mode={mode} ref={previewRef}>
         <div className="play-identity-top"><span>群聊身份证</span><Fingerprint size={24} /></div>
         <div className="play-identity-person"><Avatar member={member} size="large" /><div><h3>{member.name}</h3><small>{report.group.name} · {report.period.label}</small></div></div>
         <strong className="play-identity-title">{title}</strong><p>{description}</p>
         {quoteText && <blockquote>“{quoteText}”</blockquote>}
         <div className="play-identity-stats"><span><strong>{member.stats.messages}</strong>条发言</span><span><strong>{member.stats.replies}</strong>次引用</span><span><strong>{member.stats.receivedReplies}</strong>次被回复</span></div>
         <footer>Lee大本事 · {mode === 'roast' ? '毒舌版' : '客观版'} · 本次群聊限定</footer>
+      </div>
       </div>
       {error && <p role="alert" className="g-error">{error}</p>}
       <button type="button" className="g-primary-button" disabled={saving} onClick={save}><Download size={15} />{saving ? '正在生成图片…' : '保存人设卡 PNG'}</button>

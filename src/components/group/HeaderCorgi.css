@@ -1,0 +1,5 @@
+.group-app .top-navigation .header-corgi-turn { display: block; width: 100%; height: 100%; pointer-events: none; transform-origin: 50% 72%; transform: perspective(140px) translate(var(--corgi-x,0px),var(--corgi-y,0px)) rotateX(var(--corgi-pitch,0deg)) rotateY(var(--corgi-yaw,0deg)) rotateZ(var(--corgi-roll,0deg)); transition: transform .18s ease-out; }
+.group-app .top-navigation .header-corgi-turn > img { display: block; width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; transform-origin: 50% 86%; animation: corgi-breathe 5.8s ease-in-out infinite; }
+@media(hover:hover) { .group-app .top-navigation .g-brand:hover .header-corgi-turn > img { animation: corgi-hello .7s ease both; } }
+.group-app .top-navigation .header-brand-mark[data-greeting=true] .header-corgi-turn > img { animation: corgi-boing .72s cubic-bezier(.22,.8,.3,1) both; }
+@media(prefers-reduced-motion:reduce) { .group-app .top-navigation .header-corgi-turn { transform: none !important; transition: none; } .group-app .top-navigation .header-corgi-turn > img { animation: none !important; transform: none !important; } }

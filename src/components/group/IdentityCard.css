@@ -1,0 +1,19 @@
+.g-dialog.play-dialog.identity-dialog { display: flex; flex-direction: column; width: min(470px,calc(100vw - 24px)) !important; height: min(690px,calc(100dvh - 24px)); max-height: calc(100dvh - 24px) !important; overflow: hidden !important; padding: 18px !important; gap: 10px !important; }
+.identity-dialog > :not(.play-identity-viewport) { flex-shrink: 0; }
+.identity-dialog > div:first-child { gap: 3px; }
+.identity-dialog h2 { font-size: 16px; line-height: 1.4; }
+.identity-dialog .evaluation-control { width: fit-content; }
+.identity-dialog .evaluation-switch button { padding: 6px 9px; font-size: 11px; }
+.identity-dialog .play-card-label select { min-width: 0; max-width: 76%; padding: 5px 7px; font-size: 11px; }
+.identity-dialog .play-identity-viewport { position: relative; flex: 1; min-height: 0; width: 100%; overflow: hidden; }
+.identity-dialog .play-identity-preview { position: absolute; top: 50%; left: 50%; width: 100%; max-width: 420px; box-sizing: border-box; padding: 16px; transform: translate(-50%,-50%) scale(var(--identity-scale,1)); transform-origin: center; }
+.identity-dialog .play-identity-person { margin: 12px 0; gap: 10px; }
+.identity-dialog .play-identity-person .member-avatar.large { width: 48px; height: 48px; }
+.identity-dialog .play-identity-person h3 { font-size: 18px; }
+.identity-dialog .play-identity-title { font-size: 16px; }
+.identity-dialog .play-identity-preview > p { margin: 9px 0; line-height: 1.65; }
+.identity-dialog .play-identity-preview blockquote { margin: 9px 0; padding: 8px 10px; }
+.identity-dialog .play-identity-stats { padding-top: 9px; }
+.identity-dialog .play-identity-preview footer { margin-top: 10px; }
+.identity-dialog > .g-primary-button { width: 100%; padding: 8px 12px; }
+@media(max-height:600px) { .g-dialog.play-dialog.identity-dialog { padding: 12px !important; gap: 6px !important; } .identity-dialog > div:first-child p { display: none; } }

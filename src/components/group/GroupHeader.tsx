@@ -14,6 +14,7 @@ import {
   useRef,
   useState,
 } from 'react';
+import './HeaderCorgi.css';
 
 const NAV = [
   { id: 'daily', title: '群聊总览', icon: LayoutDashboard },
@@ -32,6 +33,50 @@ export function GroupHeader({
   children: ReactNode;
 }) {
   const tabsRef = useRef<HTMLElement>(null);
+  const corgiRef = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let frame = 0;
+    let pointer = { x: 0, y: 0 };
+    const reset = () => {
+      cancelAnimationFrame(frame); frame = 0;
+      corgiRef.current?.removeAttribute('style');
+    };
+    const turn = () => {
+      frame = 0;
+      const corgi = corgiRef.current;
+      const box = corgi?.parentElement?.getBoundingClientRect();
+      if (!corgi || !box || motion.matches) return;
+      const dx = pointer.x - box.x - box.width / 2;
+      const dy = pointer.y - box.y - box.height / 2;
+      const distance = Math.max(Math.hypot(dx, dy), 90);
+      const x = dx / distance, y = dy / distance;
+      corgi.style.setProperty('--corgi-yaw', `${x * 18}deg`);
+      corgi.style.setProperty('--corgi-pitch', `${-y * 10}deg`);
+      corgi.style.setProperty('--corgi-roll', `${x * 4}deg`);
+      corgi.style.setProperty('--corgi-x', `${x * 2}px`);
+      corgi.style.setProperty('--corgi-y', `${y * 1.2}px`);
+    };
+    const follow = (event: PointerEvent) => {
+      if (motion.matches || event.pointerType === 'touch') return;
+      pointer = { x: event.clientX, y: event.clientY };
+      if (!frame) frame = requestAnimationFrame(turn);
+    };
+    const leave = (event: PointerEvent) => { if (!event.relatedTarget) reset(); };
+    window.addEventListener('pointermove', follow, { passive: true });
+    window.addEventListener('pointerout', leave, { passive: true });
+    window.addEventListener('blur', reset);
+    document.addEventListener('visibilitychange', reset);
+    motion.addEventListener('change', reset);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('pointermove', follow);
+      window.removeEventListener('pointerout', leave);
+      window.removeEventListener('blur', reset);
+      document.removeEventListener('visibilitychange', reset);
+      motion.removeEventListener('change', reset);
+    };
+  }, []);
   const [greeting, setGreeting] = useState(false);
   const [greetingSequence, setGreetingSequence] = useState(0);
   const greetingTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -94,7 +139,9 @@ export function GroupHeader({
             className="header-brand-mark"
             data-greeting={greeting}
           >
-            <img src={corgi} alt="玩手机的柯基 Logo" />
+            <span className="header-corgi-turn" ref={corgiRef}>
+              <img src={corgi} alt="玩手机的柯基 Logo" />
+            </span>
             <Sparkles
               className="header-logo-sparkle"
               size={13}
