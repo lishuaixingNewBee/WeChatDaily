@@ -7,7 +7,6 @@ import {
   CalendarDays,
   Sparkles,
 } from 'lucide-react';
-import { Suspense, lazy } from 'react';
 import { OverviewMetrics } from './DailyReport';
 import { GroupAvatarControl } from './GroupAvatarControl';
 import { GroupNameTyping } from './GroupNameTyping';
@@ -26,6 +25,7 @@ import {
   resolveMembers,
 } from './shared';
 import './GroupArchive.css';
+import { QuoteQuiz } from './QuoteQuiz';
 
 export type ReportViewProps = {
   report: GroupReport;
@@ -35,9 +35,6 @@ export type ReportViewProps = {
   onGroupAvatar: (value: string) => void;
   onToast: (text: string) => void;
 };
-const ActivityCharts = lazy(() =>
-  import('./GroupCharts').then(module => ({ default: module.ActivityCharts })),
-);
 export function OverviewDashboard({
   report,
   onMember,
@@ -113,13 +110,7 @@ export function OverviewDashboard({
           <CatchphraseCard report={report} onEvidence={onEvidence} />
         </div>
       </div>
-      <Suspense
-        fallback={
-          <div className="g-panel g-empty-small">正在加载聊天趋势…</div>
-        }
-      >
-        <ActivityCharts key={report.reportId} report={report} />
-      </Suspense>
+      <QuoteQuiz key={`${report.reportId}-${report.period.label}`} report={report} />
       <SectionTitle
         title={`${range ? '这些天' : '今天'}，群聊围着这些事转`}
         text="挑一个话题，回到聊天现场"

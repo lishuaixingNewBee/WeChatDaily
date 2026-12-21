@@ -9,6 +9,7 @@ import type { ChatModelConfig } from '@/lib/group/ai';
 import type { GroupMember, GroupReport } from '@/lib/group/reportSchema';
 import {
   Braces,
+  Fingerprint,
   CheckCircle2,
   MessageCircle,
   Settings2,
@@ -23,6 +24,8 @@ import {
   memberEvaluation,
 } from './MemberEvaluation';
 import { Avatar, EvidenceLink, number } from './shared';
+import { MemberConnections } from './MemberConnections';
+import { IdentityCard } from './IdentityCard';
 
 export function EvidenceDialog({
   ids,
@@ -128,11 +131,12 @@ export function MemberDialog({
   onEvidence: (ids: string[]) => void;
 }) {
   const p = m.profile;
+  const [cardOpen, setCardOpen] = useState(false);
   const avatarRef = useRef<HTMLSpanElement>(null);
   const evaluation = memberEvaluation(m, mode);
   const own = report.evidence.filter(e => e.memberId === m.id);
   return (
-    <Dialog
+    <><Dialog
       open
       onOpenChange={open => {
         if (!open) onClose();
@@ -181,6 +185,10 @@ export function MemberDialog({
           tabIndex={0}
           aria-label="群友画像与原文内容"
         >
+          <button type="button" className="g-secondary-button play-identity-entry" onClick={() => setCardOpen(true)}>
+            <Fingerprint size={15} />生成我的群聊身份证
+          </button>
+          <MemberConnections key={m.id} report={report} memberId={m.id} onEvidence={onEvidence} />
           {p?.status === 'ready' ? (
             <>
               <section
@@ -291,6 +299,8 @@ export function MemberDialog({
         </div>
       </DialogContent>
     </Dialog>
+    {cardOpen && <IdentityCard key={m.id} member={m} report={report} onClose={() => setCardOpen(false)} />}
+    </>
   );
 }
 function UsersIcon() {

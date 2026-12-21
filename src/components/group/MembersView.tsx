@@ -3,9 +3,9 @@ import { buildNetworkInsights } from '@/lib/group/networkInsights';
 import {
   ArrowRight,
   ArrowUpRight,
+  ChevronDown,
   Search,
   Sparkles,
-  Users,
 } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { ReportQuote } from './GroupReportView';
@@ -15,8 +15,9 @@ import {
   EvaluationSwitch,
   memberEvaluation,
 } from './MemberEvaluation';
-import { AIStamp, SectionTitle } from './shared';
+import { SectionTitle } from './shared';
 import { NetworkMemberAvatar } from './NetworkBubble';
+import './MembersView.css';
 type Props = {
   report: GroupReport;
   onMember: (m: GroupMember) => void;
@@ -33,35 +34,29 @@ export function MembersView({
   onManageAvatars,
 }: Props) {
   const [search, setSearch] = useState('');
-  const [filter, setFilter] = useState('featured');
+  const [expanded, setExpanded] = useState(false);
   const insights = useMemo(() => buildNetworkInsights(report), [report]);
-  const members = useMemo(
+  const profiles = useMemo(
     () =>
       report.members
         .filter(
-          m =>
-            m.name.toLowerCase().includes(search.toLowerCase()) &&
-            (filter === 'insufficient'
-              ? !m.profile || m.profile.status === 'insufficient'
-              : m.profile?.status === 'ready'),
+          m => m.profile?.status === 'ready' && !!m.profile.description.trim(),
         )
         .sort(
           (a, b) =>
-            (filter === 'featured'
-              ? (b.profile?.traits.length || 0) -
-                (a.profile?.traits.length || 0)
-              : 0) || b.stats.messages - a.stats.messages,
+            (b.profile?.traits.length || 0) - (a.profile?.traits.length || 0) ||
+            b.stats.messages - a.stats.messages,
         ),
-    [report, search, filter],
+    [report],
   );
-  const ready = report.members.filter(
-    m => m.profile?.status === 'ready',
-  ).length;
+  const members = profiles.filter(m => m.name.toLowerCase().includes(search.toLowerCase()));
+  const visible = expanded || search ? members : members.slice(0, 6);
+  const ready = profiles.length;
   return (
     <>
       <SectionTitle
         title="群里的他们，今天是什么角色？"
-        text={`${ready} 位群友已有画像 · 依据当天原话，点击打开完整档案`}
+        text={ready ? `${ready} 位群友已有画像 · 点击打开完整档案` : '群友的发言和互动，都能在下方查看'}
         action={
           <button
             type="button"
@@ -74,23 +69,7 @@ export function MembersView({
       />
       <div className="member-controls">
         <div className="members-toolbar">
-          <div className="g-tabs">
-            {[
-              ['featured', '精选画像'],
-              ['ready', '全部画像'],
-              ['insufficient', '资料较少'],
-            ].map(([id, title]) => (
-              <button
-                type="button"
-                key={id}
-                className={filter === id ? 'active' : ''}
-                onClick={() => setFilter(id)}
-              >
-                {title}
-                {id === 'ready' && <span>{ready}</span>}
-              </button>
-            ))}
-          </div>
+          <span className="member-list-count">{search ? `找到 ${members.length} 位有画像的群友` : `成员画像 · ${ready} 位`}</span>
           <label className="g-search">
             <Search size={14} />
             <input
@@ -101,12 +80,12 @@ export function MembersView({
             />
           </label>
         </div>
-        <div className="member-evaluation-toolbar">
+        {!!ready && <div className="member-evaluation-toolbar">
           <EvaluationSwitch mode={mode} onMode={onMode} />
-        </div>
+        </div>}
       </div>
-      <div className="member-grid">
-        {(filter === 'featured' && !search ? members.slice(0, 6) : members).map(
+      {!!visible.length && <div className="member-grid">
+        {visible.map(
           m => {
             const evaluation = memberEvaluation(m, mode);
             return (
@@ -180,29 +159,20 @@ export function MembersView({
                       <span>{evaluation.evidenceIds.length} 条原文依据</span>
                     </div>
                   </>
-                ) : (
-                  <>
-                    <span className="personality-label insufficient">
-                      今天的故事还不够多
-                    </span>
-                    <p className="member-description" key={`${m.id}-${mode}`}>
-                      当前文本较少，暂不形成性格判断。发言和互动统计仍可查看。
-                    </p>
-                    <div className="member-card-bottom">
-                      <button type="button" onClick={() => onMember(m)}>
-                        看看 TA 的发言 <ArrowRight size={12} />
-                      </button>
-                      <span>待更多文本</span>
-                    </div>
-                  </>
-                )}
+                ) : null}
               </article>
             );
           },
         )}
-      </div>
+      </div>}
+      {!search && members.length > 6 && <button type="button" className="full-width-link member-profiles-expand"
+        aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
+        {expanded ? '收起更多画像' : `展开更多画像 · 还有 ${members.length - 6} 位`}
+        <ChevronDown size={14} className={expanded ? 'rotated' : ''} />
+      </button>}
+      {!!search && !members.length && report.members.some(m => m.name.toLowerCase().includes(search.toLowerCase())) &&
+        <p className="member-list-note">匹配的群友暂无画像，可在下方查看发言和互动。</p>}
       <MemberDirectory report={report} search={search} onMember={onMember} />
-      {!members.length && <div className="g-empty-small">没有匹配的群友</div>}
     </>
   );
 }

@@ -12,6 +12,7 @@ import {
 import type { ReportViewProps } from './OverviewDashboard';
 import { CatchphraseCard, ReportBoundary } from './ReportWidgets';
 import './ReportEntrance.css';
+import { ReportKeywords } from './ReportKeywords';
 import {
   AIStamp,
   Avatar,
@@ -75,33 +76,7 @@ export function GroupReportView({
           <Copy size={14} /> 复制群报
         </button>
       </div>
-      <section className="g-panel report-keywords" id="report-keywords">
-        <div>
-          <h2>{range ? '本期' : '今天的'}关键词</h2>
-          <span>AI 选词 · 次数核对原文</span>
-        </div>
-        <div className="keyword-train-window">
-          <div className="report-keyword-chips">
-            {report.hotWords.map((w, i) => (
-              <span
-                className="keyword-train-car"
-                key={`${report.reportId}-${report.period.label}-${w.text}`}
-                style={{ animationDelay: `${i * Math.min(90, 700 / Math.max(1, report.hotWords.length - 1))}ms` }}
-              >
-                <button
-                  type="button"
-                  className={`keyword-tag color-tag tag-color-${i % 6}`}
-                  onClick={() => onEvidence(w.evidenceIds)}
-                >
-                  {w.text}
-                  <small>{w.count}</small>
-                </button>
-              </span>
-            ))}
-            {!report.hotWords.length && <span>当前报告暂无关键词</span>}
-          </div>
-        </div>
-      </section>
+      <ReportKeywords key={`${report.reportId}-${report.period.label}`} report={report} onEvidence={onEvidence} />
       <div className="report-reading-layout">
         <aside className="report-reading-aside">
           <section className="g-panel report-toc">

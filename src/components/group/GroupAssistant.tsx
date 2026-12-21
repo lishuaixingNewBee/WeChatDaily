@@ -388,6 +388,7 @@ export default function GroupAssistant({
                 )}
                 {view === 'members' && (
                   <MembersView
+                    key={`${visibleReport.reportId}-${visibleReport.period.label}`}
                     {...common}
                     mode={evaluationMode}
                     onMode={changeEvaluationMode}

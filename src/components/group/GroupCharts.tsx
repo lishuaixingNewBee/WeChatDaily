@@ -27,6 +27,8 @@ import { OverviewMetrics } from './DailyReport';
 import { InteractionNetwork } from './InteractionNetwork';
 import { NetworkInsights } from './NetworkInsights';
 import { NetworkBubble, useNetworkBubble } from './NetworkBubble';
+import { cleanEdges, connectionEdges, type ConnectionMode } from '@/lib/group/groupPlay';
+import { ConnectionTabs, MemberConnections } from './MemberConnections';
 import { Avatar, SectionTitle, number } from './shared';
 
 const COLORS = [
@@ -258,10 +260,15 @@ export function StatisticsView({ report }: { report: GroupReport }) {
 export function NetworkView({
   report,
   onMember,
-}: { report: GroupReport; onMember: (m: GroupMember) => void }) {
+  onEvidence,
+}: { report: GroupReport; onMember: (m: GroupMember) => void; onEvidence: (ids: string[]) => void }) {
   const [selected, setSelected] = useState<string | null>(null);
   const [hovered, setHovered] = useState<string | null>(null);
   const [paused, setPaused] = useState(false);
+  const [direction, setDirection] = useState<ConnectionMode>('outgoing');
+  const allEdges = useMemo(() => cleanEdges(report), [report]);
+  const displayEdges = useMemo(() => (selected ? connectionEdges(report, selected, direction) : allEdges)
+    .sort((a, b) => b.count - a.count), [report, selected, direction, allEdges]);
   const insights = useMemo(() => buildNetworkInsights(report), [report]);
   const bubble = useNetworkBubble();
   const networkRef = useRef<HTMLDivElement>(null);
@@ -269,7 +276,7 @@ export function NetworkView({
     if (selected === null) return;
     const clearOnOutsideClick = (event: MouseEvent) => {
       const target = event.target;
-      if (target instanceof Element && networkRef.current?.contains(target) && target.closest('.network-node')) return;
+      if (target instanceof Element && networkRef.current?.contains(target) && target.closest('.network-node, .play-connection-tabs, .play-member-select, .play-connections')) return;
       setSelected(null);
       setHovered(null);
     };
@@ -278,13 +285,16 @@ export function NetworkView({
   }, [selected]);
   const graph = useMemo(() => {
     const scores = new Map<string, number>();
-    for (const e of report.network.edges) {
+    for (const e of allEdges) {
       scores.set(e.source, (scores.get(e.source) || 0) + e.count);
       scores.set(e.target, (scores.get(e.target) || 0) + e.count);
     }
-    const members = [...scores]
-      .sort((a, b) => b[1] - a[1])
-      .slice(0, 14)
+    const top = [...scores].sort((a, b) => b[1] - a[1]).slice(0, 14);
+    if (selected && !top.some(([id]) => id === selected)) {
+      if (top.length === 14) top.pop();
+      top.push([selected, scores.get(selected) || 0]);
+    }
+    const members = top
       .flatMap(([id, score], i, all) => {
         const member = report.members.find(m => m.id === id);
         const angle = (i / all.length) * Math.PI * 2 - Math.PI / 2;
@@ -300,21 +310,16 @@ export function NetworkView({
           : [];
       });
     const nodes = new Map(members.map(n => [n.member.id, n]));
-    const edges = report.network.edges.filter(
+    const edges = displayEdges.filter(
       e => nodes.has(e.source) && nodes.has(e.target),
     );
     return { members, nodes, edges };
-  }, [report]);
-  const displayEdges = (selected
-    ? report.network.edges.filter(
-        e => e.source === selected || e.target === selected,
-      )
-    : [...report.network.edges]).sort((a, b) => b.count - a.count);
+  }, [report, allEdges, displayEdges, selected]);
   return (
     <>
       <SectionTitle
-        title="谁在和谁接话"
-        text="从明确引用中，看见群里的互动关系"
+        title="互动吃瓜台"
+        text="点一个群友，看看接话是单向营业还是双向奔赴"
       />
       <div className="network-layout" ref={networkRef}>
         <section className="g-panel network-canvas">
@@ -331,6 +336,15 @@ export function NetworkView({
               <button type="button" className="g-text-button" onClick={() => { setSelected(null); setHovered(null); }}>显示全部</button>
             </div>
           </div>
+          <div className="play-network-controls">
+            <ConnectionTabs mode={direction} onMode={setDirection} />
+            <select className="play-member-select" aria-label="选择吃瓜群友" value={selected || ''}
+              onChange={event => { setSelected(event.target.value || null); setHovered(null); }}>
+              <option value="">选择群友 · 显示全部</option>
+              {report.members.map(m => <option key={m.id} value={m.id}>{m.name}</option>)}
+            </select>
+          </div>
+          <p className="play-network-hint">{selected ? `正在查看${report.members.find(m => m.id === selected)?.name}的接话关系` : '先点击头像或选择群友，再切换互动方向。'}</p>
           {graph.members.length ? (
             <InteractionNetwork graph={graph} selected={selected} hovered={hovered} paused={paused}
               labels={insights.memberLabels}
@@ -357,11 +371,12 @@ export function NetworkView({
         <section className="g-panel interaction-list">
           <div className="g-chart-top">
             <div>
-              <h2>{selected ? '与 TA 的接话' : '最活跃的互动'}</h2>
+              <h2>{selected ? `${report.members.find(m => m.id === selected)?.name}的接话圈` : '最活跃的互动'}</h2>
               <span>箭头从回复者指向被回复者</span>
             </div>
           </div>
-          {displayEdges.slice(0, 12).map((e, index) => {
+          {selected ? <MemberConnections report={report} memberId={selected} onEvidence={onEvidence}
+            mode={direction} onMode={setDirection} hideTabs /> : displayEdges.slice(0, 12).map((e, index) => {
             const a = report.members.find(m => m.id === e.source)!;
             const b = report.members.find(m => m.id === e.target)!;
             const pairKey = interactionPairKey(e.source, e.target);
@@ -399,7 +414,7 @@ export function NetworkView({
               </div>
             );
           })}
-          {!displayEdges.length && (
+          {!selected && !displayEdges.length && (
             <div className="g-empty-small">暂无明确互动记录</div>
           )}
         </section>

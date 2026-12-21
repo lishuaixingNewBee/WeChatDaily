@@ -1,0 +1,5 @@
+.member-list-count { color: #8392a8; font-size: 11px; }
+.member-controls .members-toolbar { justify-content: space-between; }
+.member-profiles-expand { margin-top: 12px; padding: 10px; border: 1px solid #ffffffa6; border-radius: 10px; background: #ffffff45; color: #8e78aa; }
+.member-profiles-expand:hover { background: #ffffff70; }
+.member-list-note { margin: 12px 0; color: #8392a8; font-size: 11px; line-height: 1.7; }
