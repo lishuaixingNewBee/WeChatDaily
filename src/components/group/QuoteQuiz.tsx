@@ -1,7 +1,7 @@
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import type { GroupReport } from '@/lib/group/reportSchema';
 import { buildQuiz, quizCandidates } from '@/lib/group/groupPlay';
-import { ArrowRight, Gamepad2, RotateCcw } from 'lucide-react';
+import { ArrowRight, RotateCcw } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Avatar } from './shared';
 import './GroupPlay.css';
@@ -12,12 +12,34 @@ export function QuoteQuiz({ report }: { report: GroupReport }) {
   if (!available) return null;
   return <>
     <button type="button" className="g-panel play-quiz-entry" onClick={() => setOpen(true)}>
-      <span className="play-entry-icon"><Gamepad2 size={22} /></span>
-      <span><strong>这句话谁说的？</strong><small>认得头像，还认得群友的嘴吗？来猜一局。</small></span>
-      <span className="play-entry-action">开始挑战 <ArrowRight size={15} /></span>
+      <QuizMascot />
+      <span className="play-entry-copy"><small className="play-entry-kicker">柯基出题了</small><strong>这句话谁说的？</strong><small>群友一开口，你认得出吗？</small></span>
+      <span className="play-entry-action">猜一局 <ArrowRight size={13} /></span>
     </button>
     {open && <QuizDialog key={report.reportId} report={report} onClose={() => setOpen(false)} />}
   </>;
+}
+function QuizMascot() {
+  return <svg className="quiz-mascot" viewBox="0 0 100 100" aria-hidden="true">
+    <ellipse cx="45" cy="91" rx="30" ry="4" fill="#b8a0d6" opacity=".18" />
+    <g className="quiz-corgi">
+      <path className="quiz-corgi-tail" d="M67 73Q93 60 84 45Q96 67 76 81" fill="#e9bf91" stroke="#b79579" strokeWidth="2" strokeLinejoin="round" />
+      <ellipse cx="48" cy="73" rx="25" ry="18" fill="#ebc69e" stroke="#b79579" strokeWidth="2" />
+      <ellipse cx="47" cy="77" rx="16" ry="12" fill="#fff6ea" />
+      <path d="M24 45Q12 10 25 13L40 32M58 31L73 12Q85 12 75 46" fill="#ebc69e" stroke="#b79579" strokeWidth="2.5" strokeLinejoin="round" />
+      <path d="M25 30L24 20L32 33M67 32L74 21L72 36" fill="#e8a3ad" />
+      <path d="M23 44Q23 28 48 28Q74 28 76 46Q80 67 48 70Q17 68 23 44" fill="#ebc69e" stroke="#b79579" strokeWidth="2.5" />
+      <path d="M48 30L57 49Q69 50 67 61Q48 78 29 61Q28 50 40 49Z" fill="#fff8ed" />
+      <g className="quiz-corgi-eyes" fill="#705479"><ellipse cx="35" cy="47" rx="3" ry="4" /><ellipse cx="61" cy="47" rx="3" ry="4" /></g>
+      <ellipse cx="28" cy="55" rx="5" ry="3" fill="#e8a3ad" opacity=".65" /><ellipse cx="69" cy="55" rx="5" ry="3" fill="#e8a3ad" opacity=".65" />
+      <path d="M44 54Q48 51 52 54Q52 57 48 59Q44 57 44 54" fill="#705479" />
+      <path d="M48 59V62M42 61Q48 67 54 61" fill="none" stroke="#705479" strokeWidth="2" strokeLinecap="round" />
+      <path d="M27 81Q19 86 26 90H37M60 85Q69 92 75 86" fill="#fff6ea" stroke="#b79579" strokeWidth="2" strokeLinecap="round" />
+      <path d="M43 72L63 79L50 92Z" fill="#e9a4b0" stroke="#8dad96" strokeWidth="3" strokeLinejoin="round" />
+      <path d="M49 78L50 80M55 81L56 83" stroke="#705479" strokeWidth="1.5" strokeLinecap="round" />
+    </g>
+    <g className="quiz-mascot-question"><path d="M80 7Q98 7 96 23Q95 34 84 33L77 39L78 30Q67 27 68 18Q68 7 80 7" fill="#ede3fb" stroke="#ccb8e3" strokeWidth="1.5" /><text x="82" y="26" textAnchor="middle" fill="#9675b3" fontSize="20" fontWeight="700">?</text></g>
+  </svg>;
 }
 function QuizDialog({ report, onClose }: { report: GroupReport; onClose: () => void }) {
   const [questions, setQuestions] = useState(() => buildQuiz(report));

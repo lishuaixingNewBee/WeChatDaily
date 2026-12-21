@@ -1,0 +1,56 @@
+.g-dialog.member-dialog.member-dialog { display: flex; flex-direction: column; width: min(820px,calc(100vw - 32px)) !important; height: auto; max-width: 820px !important; max-height: min(760px,calc(100dvh - 40px)) !important; padding: 20px !important; gap: 12px !important; }
+.member-dialog-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-right: 18px; }
+.member-dialog-heading > div { min-width: 0; gap: 2px; text-align: left; }
+.member-dialog-heading h2 { font-size: 16px; line-height: 1.4; }
+.member-dialog-heading p { line-height: 1.5; }
+.member-dialog .member-identity-action { flex-shrink: 0; padding: 6px 9px; font-size: 10px; }
+.member-dialog .member-dialog-hero { padding: 12px 14px; gap: 12px; border-radius: 12px; }
+.member-dialog .member-dialog-hero .member-avatar.large { width: 52px; height: 52px; }
+.member-dialog .member-dialog-hero h2 { margin: 0; font-size: 18px; line-height: 1.4; }
+.member-dialog .member-dialog-hero .evaluation-label { font-size: 11px; line-height: 1.5; }
+.member-dialog .member-dialog-hero .evaluation-control { margin-top: 6px; width: fit-content; }
+.member-dialog .evaluation-switch button { padding: 5px 9px; font-size: 10px; gap: 5px; }
+.member-dialog .member-reaction-actions { grid-template-columns: repeat(2,32px); gap: 3px; }
+.member-dialog .member-reaction-actions > button { min-height: 32px; border-radius: 8px; }
+.member-dialog .member-reaction-actions > .member-reaction-sound { min-height: 23px; }
+.member-dialog .member-dialog-stats { padding: 0 0 10px; flex-shrink: 0; }
+.member-dialog .member-dialog-stats > div { display: flex; align-items: baseline; justify-content: center; gap: 7px; }
+.member-dialog .member-dialog-stats strong { font-size: 20px; line-height: 1.4; }
+.member-dialog .member-dialog-stats small { margin-left: 2px; }
+.member-dialog .member-dialog-stats span { font-size: 10px; }
+.g-dialog.member-dialog.member-dialog .member-dialog-scroll { display: grid; grid-template-columns: minmax(0,1.4fr) minmax(0,1fr); align-items: start; gap: 18px; flex: 0 1 auto; min-height: 0; max-height: min(510px,calc(100dvh - 253px)); padding-right: 4px; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.member-profile-main, .member-profile-side { display: grid; gap: 14px; min-width: 0; }
+.member-profile-side { padding-left: 16px; border-left: 1px solid #ded4ec70; }
+.member-dialog .member-dialog-scroll h3 { font-size: 12px; margin: 0 0 6px; line-height: 1.5; }
+.member-dialog .member-dialog-scroll h3 small { font-size: 9px; white-space: nowrap; }
+.member-dialog .member-dialog-scroll p { font-size: 12px; line-height: 1.7; }
+.member-dialog .profile-traits { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; }
+.member-dialog .profile-traits > h3 { grid-column: 1 / -1; margin-bottom: 0; }
+.member-dialog .profile-traits article { padding: 9px 10px; }
+.member-dialog .profile-traits p { font-size: 11px; margin-top: 3px !important; }
+.member-dialog .profile-tags { gap: 10px; }
+.member-dialog .profile-tags span { padding: 2px 6px; }
+.member-dialog .profile-community { padding: 10px 12px; }
+.member-dialog .play-connections { padding: 0; border-top: 0; }
+.member-dialog .play-connection-tabs { gap: 2px; padding: 3px; width: 100%; }
+.member-dialog .play-connection-tabs button { flex: 1; padding: 5px 3px; font-size: 10px; }
+.member-dialog .play-connection-list { margin-top: 4px; }
+.member-dialog .play-connection-row { gap: 6px; padding: 7px 0; }
+.member-dialog .play-connection-row > div { gap: 2px; }
+.member-dialog .play-muted { font-size: 9px; line-height: 1.55; margin-top: 6px; }
+.member-dialog .profile-recent article { padding: 7px 0; gap: 7px; }
+.member-dialog .profile-recent article p { font-size: 11px; }
+.member-dialog .profile-recent h3 button { font-size: 10px; }
+.member-dialog .dialog-footnote { font-size: 9px; padding-top: 7px; line-height: 1.5; flex-shrink: 0; }
+@media(max-width:700px) {
+  .g-dialog.member-dialog.member-dialog { width: calc(100vw - 24px) !important; padding: 16px !important; gap: 10px !important; }
+  .g-dialog.member-dialog.member-dialog .member-dialog-scroll { grid-template-columns: 1fr; gap: 14px; max-height: calc(100dvh - 254px); }
+  .member-profile-side { border-left: 0; border-top: 1px solid #ded4ec70; padding: 12px 0 0; }
+  .member-dialog-heading { gap: 8px; padding-right: 16px; }
+  .member-dialog-heading p { font-size: 10px !important; }
+  .member-dialog .member-identity-action { padding: 5px 7px; }
+  .member-dialog .member-dialog-hero { padding: 10px; gap: 8px; }
+  .member-dialog .member-dialog-stats > div { gap: 3px; flex-direction: column; align-items: center; }
+  .member-dialog .member-dialog-stats { padding-bottom: 7px; }
+}
+@media(max-width:380px) { .member-dialog .member-identity-action svg { display: none; } .member-dialog .evaluation-switch button { padding: 4px 5px; } .member-dialog .member-dialog-hero .member-avatar.large { width: 42px; height: 42px; } }

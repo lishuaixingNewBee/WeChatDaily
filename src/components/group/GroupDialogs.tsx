@@ -26,6 +26,7 @@ import {
 import { Avatar, EvidenceLink, number } from './shared';
 import { MemberConnections } from './MemberConnections';
 import { IdentityCard } from './IdentityCard';
+import './MemberDialog.css';
 
 export function EvidenceDialog({
   ids,
@@ -143,14 +144,17 @@ export function MemberDialog({
       }}
     >
       <DialogContent className="g-dialog member-dialog">
-        <DialogHeader>
+        <div className="member-dialog-heading"><DialogHeader>
           <DialogTitle>群友小档案</DialogTitle>
           <DialogDescription>
             仅依据 {report.period.label} 的群聊表达和互动
           </DialogDescription>
         </DialogHeader>
+          <button type="button" className="g-secondary-button member-identity-action" onClick={() => setCardOpen(true)}>
+            <Fingerprint size={14} />群聊身份证
+          </button>
+        </div>
         {celebrate && <MemberCelebration key={m.id} />}
-        <EvaluationSwitch mode={mode} onMode={onMode} />
         <div className="member-dialog-hero">
           <span className="member-reaction-avatar" ref={avatarRef}>
             <Avatar member={m} size="large" />
@@ -160,6 +164,7 @@ export function MemberDialog({
             <span className="evaluation-label" data-mode={mode} key={mode}>
               {p?.status === 'ready' ? evaluation.label : '当前文本资料不足'}
             </span>
+            <EvaluationSwitch mode={mode} onMode={onMode} />
           </div>
           <MemberReactions key={m.id} name={m.name} avatarRef={avatarRef} />
         </div>
@@ -185,10 +190,7 @@ export function MemberDialog({
           tabIndex={0}
           aria-label="群友画像与原文内容"
         >
-          <button type="button" className="g-secondary-button play-identity-entry" onClick={() => setCardOpen(true)}>
-            <Fingerprint size={15} />生成我的群聊身份证
-          </button>
-          <MemberConnections key={m.id} report={report} memberId={m.id} onEvidence={onEvidence} />
+          <div className="member-profile-main">
           {p?.status === 'ready' ? (
             <>
               <section
@@ -273,6 +275,9 @@ export function MemberDialog({
               </p>
             </div>
           )}
+          </div>
+          <aside className="member-profile-side" aria-label="群友互动与最近发言">
+          <MemberConnections key={m.id} report={report} memberId={m.id} onEvidence={onEvidence} />
           <section className="profile-recent">
             <h3>
               最近的群聊发言{' '}
@@ -292,6 +297,7 @@ export function MemberDialog({
               </article>
             ))}
           </section>
+          </aside>
         </section>
         <div className="dialog-footnote">
           <CheckCircle2 size={12} />

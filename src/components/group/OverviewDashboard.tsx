@@ -108,9 +108,9 @@ export function OverviewDashboard({
         </section>
         <div className="overview-story-side">
           <CatchphraseCard report={report} onEvidence={onEvidence} />
+          <QuoteQuiz key={`${report.reportId}-${report.period.label}`} report={report} />
         </div>
       </div>
-      <QuoteQuiz key={`${report.reportId}-${report.period.label}`} report={report} />
       <SectionTitle
         title={`${range ? '这些天' : '今天'}，群聊围着这些事转`}
         text="挑一个话题，回到聊天现场"
