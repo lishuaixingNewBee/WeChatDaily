@@ -14,7 +14,7 @@ import { ReportJsonImport } from './SourceProtocol';
 import './ImportSimple.css';
 
 const methods = [
-  { mode: 'json', icon: FileJson2, title: '导入 JSON' },
+  { mode: 'json', icon: FileJson2, title: '导入群聊文件' },
   { mode: 'website', icon: Globe2, title: '生成网页' },
 ] as const;
 
@@ -63,7 +63,7 @@ export function ImportDataDialog({
               onClick={() => changeMode(method)}
             >
               <Icon size={16} aria-hidden="true" />
-              <span>方式{index === 0 ? '一' : '二'} · {title}</span>
+              <span>{index === 0 ? '方式一：' : '方式二 · '}{title}</span>
             </button>
           ))}
           </nav>
