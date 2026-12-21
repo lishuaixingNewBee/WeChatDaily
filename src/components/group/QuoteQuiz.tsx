@@ -1,7 +1,7 @@
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import type { GroupReport } from '@/lib/group/reportSchema';
 import { buildQuiz, quizCandidates } from '@/lib/group/groupPlay';
-import { ArrowRight, RotateCcw } from 'lucide-react';
+import { ArrowRight, CheckCircle2, RotateCcw, XCircle } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Avatar } from './shared';
 import './GroupPlay.css';
@@ -96,6 +96,13 @@ function QuizDialog({ report, onClose }: { report: GroupReport; onClose: () => v
   const finished = index >= questions.length;
   const question = questions[index];
   const answered = answers[index] !== undefined;
+  const correct = answered && answers[index] === question?.answer;
+  const author = question?.options.find(member => member.id === question.answer);
+  const selected = question?.options.find(member => member.id === answers[index]);
+  const feedbackRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (answered) feedbackRef.current?.scrollIntoView({ block: 'nearest' });
+  }, [answered, index]);
   const score = questions.filter((q, i) => answers[i] === q.answer).length;
   const percent = Math.round(score / Math.max(1, questions.length) * 100);
   const verdict = percent >= 80 ? '群聊十级学者' : percent >= 40 ? '半熟群友' : '潜水资格认证';
@@ -110,17 +117,22 @@ function QuizDialog({ report, onClose }: { report: GroupReport; onClose: () => v
       </div> : <>
         <div className="play-quiz-progress"><span>第 {index + 1} / {questions.length} 题</span><span>已答对 {score} 题</span></div>
         <blockquote className="play-quiz-quote">“{question.evidence.text}”</blockquote>
+        <div ref={feedbackRef} className="play-quiz-answer" data-result={answered ? correct ? 'correct' : 'wrong' : undefined}
+          role="status" aria-live="polite" aria-atomic="true">{answered ? <>
+          <strong>{correct ? <CheckCircle2 size={19} aria-hidden="true" /> : <XCircle size={19} aria-hidden="true" />}
+            {correct ? '答对了！' : '答错了'}</strong>
+          <p>{!correct && <>你选了「{selected?.name}」。</>}正确答案：<b>{author?.name}</b></p>
+          {question.evidence.time && <small>原话时间：{question.evidence.time}</small>}
+        </> : <span>选一个群友，马上揭晓对错和正确答案。</span>}</div>
         <div className="play-quiz-options">
           {question.options.map(option => <button type="button" key={option.id} disabled={answered}
             data-result={answered ? option.id === question.answer ? 'correct' : option.id === answers[index] ? 'wrong' : undefined : undefined}
-            onClick={() => setAnswers([...answers, option.id])}>
-            <Avatar member={option} /><span>{option.name}</span>
+            onClick={() => setAnswers(previous => previous[index] !== undefined ? previous : [...previous, option.id])}>
+            <Avatar member={option} /><span className="play-quiz-option-name">{option.name}</span>
+            {answered && (option.id === question.answer ? <span className="play-quiz-option-result"><CheckCircle2 size={14} aria-hidden="true" />正确答案</span> :
+              option.id === answers[index] && <span className="play-quiz-option-result"><XCircle size={14} aria-hidden="true" />你选的</span>)}
           </button>)}
         </div>
-        <div className="play-quiz-answer" aria-live="polite">{answered ? <>
-          <strong>{answers[index] === question.answer ? '猜中了，群友没白处。' : `没想到吧，是${question.options.find(m => m.id === question.answer)?.name}说的。`}</strong>
-          {question.evidence.time && <small>原话时间：{question.evidence.time}</small>}
-        </> : <span>选一个头像，揭晓答案。</span>}</div>
         <button type="button" className="g-primary-button" disabled={!answered} onClick={() => setIndex(index + 1)}>
           {index + 1 === questions.length ? '看看熟人指数' : '下一题'}<ArrowRight size={14} />
         </button>

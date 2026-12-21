@@ -30,12 +30,6 @@ React 19 + TypeScript + Vite，使用 HashRouter，支持 Service Worker 离线�
 
 ![群英榜](docs/screenshots/rankings.webp)
 
-默认使用简约风皮肤。右上角的调色板按钮可即时切换漫画风与简约风（毛玻璃）皮肤。选择保存在 localStorage，重新打开后仍可恢复；HTML 加载画面也使用选中的皮肤。
-
-页面切换使用 Codex 标志旋转；图标来自 LobeHub（https://lobehub.com/icons/codex），作为界面装饰，不代表调用 Codex 服务。素材保存为本地 WebP，随 dist 一起部署。
-
-客观与毒舌评价在屏幕中央播放约两秒的昼夜转场：旧表情沿弧线落下，新表情升起，背景从日光转为紫夜或反向变化。毒舌版使用更阴险的反派表情。页面与档案弹窗共用同一次动画，不拦截操作，连续切换会替换当前动画；系统开启减少动态效果时关闭动画。表情素材参考豆包 App 图标（https://apps.apple.com/cn/app/id6459478672），由 AI 制作成温和／腹黑两种表情，仅作为界面趣味插画。
-
 ## 运行
 
 需要 Node.js 20.19+ 或 22.12+。
