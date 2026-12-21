@@ -3,7 +3,8 @@
 .member-profiles-expand { margin-top: 12px; padding: 10px; border: 1px solid #ffffffa6; border-radius: 10px; background: #ffffff45; color: #8e78aa; }
 .member-profiles-expand:hover { background: #ffffff70; }
 .member-list-note { margin: 12px 0; color: #8392a8; font-size: 11px; line-height: 1.7; }
-.group-app .member-grid .member-card { padding: 14px 16px; }
+.group-app .member-grid .member-card { padding: 14px 16px; cursor: pointer; }
+.group-app .member-grid .member-card:focus-within { outline: 2px solid #b597ce; outline-offset: 3px; }
 .group-app .member-grid .member-card-head { margin-bottom: 8px; }
 .group-app .member-grid .member-card-head .member-avatar.large { width: 40px; height: 40px; }
 .group-app .member-grid .personality-label { padding: 3px 7px; line-height: 1.5; }

@@ -93,6 +93,14 @@ export function MembersView({
               <article
                 className={`g-panel member-card ${mode === 'roast' ? 'roast-card' : ''}`}
                 key={m.id}
+                onClick={event => {
+                  if (event.defaultPrevented || !event.currentTarget.contains(event.target as Node) || (event.target as Element).closest(
+                    'button, a, input, select, textarea, [role="button"], [role="link"]',
+                  )) return;
+                  const selection = window.getSelection();
+                  if (selection?.toString() && event.currentTarget.contains(selection.anchorNode)) return;
+                  onMember(m);
+                }}
               >
                 <div className="member-card-head">
                   <NetworkMemberAvatar member={m} labels={insights.memberLabels.get(m.id) || []} onClick={() => onMember(m)} />
