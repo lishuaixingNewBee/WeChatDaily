@@ -1,4 +1,5 @@
 import type { GroupMember, GroupReport } from '@/lib/group/reportSchema';
+import { buildNetworkInsights, interactionPairKey } from '@/lib/group/networkInsights';
 import {
   Activity,
   ArrowUpRight,
@@ -24,6 +25,7 @@ import {
 } from 'recharts';
 import { OverviewMetrics } from './DailyReport';
 import { InteractionNetwork } from './InteractionNetwork';
+import { NetworkInsights } from './NetworkInsights';
 import { Avatar, SectionTitle, number } from './shared';
 
 const COLORS = [
@@ -259,6 +261,7 @@ export function NetworkView({
   const [selected, setSelected] = useState<string | null>(null);
   const [hovered, setHovered] = useState<string | null>(null);
   const [paused, setPaused] = useState(false);
+  const insights = useMemo(() => buildNetworkInsights(report), [report]);
   const networkRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (selected === null) return;
@@ -300,11 +303,11 @@ export function NetworkView({
     );
     return { members, nodes, edges };
   }, [report]);
-  const displayEdges = selected
+  const displayEdges = (selected
     ? report.network.edges.filter(
         e => e.source === selected || e.target === selected,
       )
-    : report.network.edges;
+    : [...report.network.edges]).sort((a, b) => b.count - a.count);
   return (
     <>
       <SectionTitle
@@ -328,6 +331,7 @@ export function NetworkView({
           </div>
           {graph.members.length ? (
             <InteractionNetwork graph={graph} selected={selected} hovered={hovered} paused={paused}
+              labels={insights.memberLabels}
               onSelect={setSelected} onHover={setHovered} />
           ) : (
             <div className="g-empty-small">
@@ -346,6 +350,7 @@ export function NetworkView({
             </span>
             <span>光点沿引用方向流动</span>
           </div>
+          <NetworkInsights insights={insights} report={report} active={hovered || selected} />
         </section>
         <section className="g-panel interaction-list">
           <div className="g-chart-top">
@@ -354,11 +359,15 @@ export function NetworkView({
               <span>箭头从回复者指向被回复者</span>
             </div>
           </div>
-          {displayEdges.slice(0, 12).map(e => {
+          {displayEdges.slice(0, 12).map((e, index) => {
             const a = report.members.find(m => m.id === e.source)!;
             const b = report.members.find(m => m.id === e.target)!;
+            const pairKey = interactionPairKey(e.source, e.target);
+            const pairLabel = insights.pairLabels.get(pairKey);
+            const firstPair = displayEdges.findIndex(edge => interactionPairKey(edge.source, edge.target) === pairKey) === index;
             return (
-              <div className="interaction-row" key={`${e.source}-${e.target}`}
+              <div className="interaction-entry" key={`${e.source}-${e.target}`}>
+              <div className="interaction-row"
                 data-highlighted={!!(hovered || selected) && (e.source === (hovered || selected) || e.target === (hovered || selected))}>
                 <button type="button" onClick={() => onMember(a)}>
                   <Avatar member={a} size="small" />
@@ -374,6 +383,12 @@ export function NetworkView({
                   <small>次</small>
                 </strong>
               </div>
+              {pairLabel && firstPair && <details className="network-pair-insight">
+                <summary><span aria-hidden="true">{pairLabel.icon}</span>{pairLabel.title}</summary>
+                <p>{pairLabel.description}</p>
+                <small>{pairLabel.evidence}</small>
+              </details>}
+              </div>
             );
           })}
           {!displayEdges.length && (
@@ -388,6 +403,7 @@ export function NetworkView({
           <p>
             {report.network.method}
             图中关系代表本次记录的接话次数，不代表群友之间的亲密程度。
+            趣味标签按本次引用回复的频率、方向和分布生成。
           </p>
         </div>
       </div>

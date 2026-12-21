@@ -1,4 +1,5 @@
 import type { GroupMember, GroupReport } from '@/lib/group/reportSchema';
+import type { NetworkLabel } from '@/lib/group/networkInsights';
 import { type CSSProperties, useEffect, useId, useRef, useState } from 'react';
 import { NetworkAvatar } from './NetworkAvatar';
 import './InteractionNetwork.css';
@@ -27,11 +28,12 @@ function edgePath(a: GraphNode, b: GraphNode) {
   return `M ${a.x + ux * (radius(a) + 3)} ${a.y + uy * (radius(a) + 3)} Q ${(a.x + b.x) / 2 - uy * bend} ${(a.y + b.y) / 2 + ux * bend} ${b.x - ux * (radius(b) + 7)} ${b.y - uy * (radius(b) + 7)}`;
 }
 
-export function InteractionNetwork({ graph, selected, hovered, paused, onSelect, onHover }: {
+export function InteractionNetwork({ graph, selected, hovered, paused, labels, onSelect, onHover }: {
   graph: InteractionGraph;
   selected: string | null;
   hovered: string | null;
   paused: boolean;
+  labels: Map<string, NetworkLabel[]>;
   onSelect: (id: string | null) => void;
   onHover: (id: string | null) => void;
 }) {
@@ -66,7 +68,7 @@ export function InteractionNetwork({ graph, selected, hovered, paused, onSelect,
     }
   }
   return (
-    <svg ref={svgRef} className="network-graph" viewBox="0 0 700 520" role="group"
+    <svg ref={svgRef} className="network-graph" viewBox="0 0 700 540" role="group"
       aria-label="群友引用回复关系图，点击节点筛选互动" data-playing={visible && !paused} data-focused={!!active}>
       <defs>
         <marker id={markerId} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
@@ -105,13 +107,14 @@ export function InteractionNetwork({ graph, selected, hovered, paused, onSelect,
         const connected = !active || related.has(node.member.id);
         const highlighted = active === node.member.id;
         const color = COLORS[index % COLORS.length];
+        const label = labels.get(node.member.id)?.[0];
         return (
           <g key={node.member.id} transform={`translate(${node.x} ${node.y})`} className="network-node"
             data-selected={selected === node.member.id} data-highlighted={highlighted} data-connected={connected}
             style={{ '--node-dx': `${350 - node.x}px`, '--node-dy': `${260 - node.y}px`, '--node-delay': `${index * 35}ms`, '--node-color': color } as CSSProperties}
             // biome-ignore lint/a11y/useSemanticElements: SVG 节点提供按钮语义、键盘操作和选中状态。
             role="button" tabIndex={0} aria-pressed={selected === node.member.id}
-            aria-label={`查看${node.member.name}的互动，${node.score}次互动`}
+            aria-label={`查看${node.member.name}的互动，${node.score}次互动${label ? `，${label.title}` : ''}`}
             onMouseEnter={() => onHover(node.member.id)} onMouseLeave={() => onHover(null)}
             onFocus={() => onHover(node.member.id)} onBlur={() => onHover(null)}
             onClick={() => onSelect(selected === node.member.id ? null : node.member.id)}
@@ -128,6 +131,11 @@ export function InteractionNetwork({ graph, selected, hovered, paused, onSelect,
               <foreignObject x="-66" y="34" width="132" height="26">
                 <div className="network-node-name" title={node.member.name}>{node.member.name}</div>
               </foreignObject>
+              {label && <foreignObject x="-66" y="52" width="132" height="22">
+                <div className="network-node-tag-wrap">
+                  <span className="network-node-tag" title={`${label.description} ${label.evidence}`}>{label.title}</span>
+                </div>
+              </foreignObject>}
             </g>
           </g>
         );
