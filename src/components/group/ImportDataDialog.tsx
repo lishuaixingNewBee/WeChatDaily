@@ -63,7 +63,7 @@ export function ImportDataDialog({
               onClick={() => changeMode(method)}
             >
               <Icon size={16} aria-hidden="true" />
-              <span>{index === 0 ? '方式一：' : '方式二 · '}{title}</span>
+              <span>{index === 0 ? '方法一：' : '方式二 · '}{title}</span>
             </button>
           ))}
           </nav>
