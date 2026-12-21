@@ -1,7 +1,9 @@
 import type { GroupMember, GroupReport } from '@/lib/group/reportSchema';
+import { buildNetworkInsights } from '@/lib/group/networkInsights';
 import { ArrowUpRight, ChevronDown } from 'lucide-react';
-import { useState } from 'react';
-import { Avatar, number } from './shared';
+import { useMemo, useState } from 'react';
+import { number } from './shared';
+import { memberBubble, NetworkAvatarBadge, NetworkBubble, useNetworkBubble } from './NetworkBubble';
 
 export function MemberDirectory({
   report,
@@ -13,12 +15,14 @@ export function MemberDirectory({
   onMember: (m: GroupMember) => void;
 }) {
   const [expanded, setExpanded] = useState(false);
+  const insights = useMemo(() => buildNetworkInsights(report), [report]);
+  const bubble = useNetworkBubble();
   const members = report.members
     .filter(m => m.name.toLowerCase().includes(search.toLowerCase()))
     .sort((a, b) => b.stats.messages - a.stats.messages);
   const visible = expanded || search ? members : members.slice(0, 12);
   const max = Math.max(1, ...report.members.map(m => m.stats.messages));
-  return (
+  return (<>
     <section className="g-panel member-directory">
       <div className="g-table-top">
         <div>
@@ -36,9 +40,13 @@ export function MemberDirectory({
             type="button"
             className="member-directory-row"
             key={m.id}
-            onClick={() => onMember(m)}
+            aria-describedby={bubble.data?.key === m.id ? bubble.id : undefined}
+            onMouseEnter={event => bubble.show(memberBubble(m, insights.memberLabels.get(m.id)), event.currentTarget.querySelector('.member-avatar') || event.currentTarget)}
+            onMouseLeave={bubble.hide}
+            onFocus={event => bubble.show(memberBubble(m, insights.memberLabels.get(m.id)), event.currentTarget.querySelector('.member-avatar') || event.currentTarget)} onBlur={bubble.hide}
+            onClick={() => { bubble.close(); onMember(m); }}
           >
-            <Avatar member={m} />
+            <NetworkAvatarBadge member={m} labels={insights.memberLabels.get(m.id) || []} />
             <div>
               <strong>{m.name}</strong>
               <span>
@@ -68,5 +76,6 @@ export function MemberDirectory({
         </button>
       )}
     </section>
-  );
+    <NetworkBubble {...bubble} />
+  </>);
 }

@@ -26,6 +26,7 @@ import {
 import { OverviewMetrics } from './DailyReport';
 import { InteractionNetwork } from './InteractionNetwork';
 import { NetworkInsights } from './NetworkInsights';
+import { NetworkBubble, useNetworkBubble } from './NetworkBubble';
 import { Avatar, SectionTitle, number } from './shared';
 
 const COLORS = [
@@ -262,6 +263,7 @@ export function NetworkView({
   const [hovered, setHovered] = useState<string | null>(null);
   const [paused, setPaused] = useState(false);
   const insights = useMemo(() => buildNetworkInsights(report), [report]);
+  const bubble = useNetworkBubble();
   const networkRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (selected === null) return;
@@ -384,7 +386,13 @@ export function NetworkView({
                 </strong>
               </div>
               {pairLabel && firstPair && <details className="network-pair-insight">
-                <summary><span aria-hidden="true">{pairLabel.icon}</span>{pairLabel.title}</summary>
+                <summary aria-describedby={bubble.data?.key === pairLabel.id ? bubble.id : undefined}
+                  onMouseEnter={event => bubble.show({ key: pairLabel.id, name: pairLabel.memberIds.map(id => report.members.find(member => member.id === id)?.name).join(' × '), labels: [pairLabel] }, event.currentTarget)}
+                  onMouseLeave={bubble.hide}
+                  onFocus={event => bubble.show({ key: pairLabel.id, name: pairLabel.memberIds.map(id => report.members.find(member => member.id === id)?.name).join(' × '), labels: [pairLabel] }, event.currentTarget)}
+                  onBlur={bubble.hide} onClick={bubble.close}>
+                  <span className="network-fun-tag network-shiny-tag"><span aria-hidden="true">{pairLabel.icon}</span>{pairLabel.title}</span>
+                </summary>
                 <p>{pairLabel.description}</p>
                 <small>{pairLabel.evidence}</small>
               </details>}
@@ -407,6 +415,7 @@ export function NetworkView({
           </p>
         </div>
       </div>
+      <NetworkBubble {...bubble} />
     </>
   );
 }

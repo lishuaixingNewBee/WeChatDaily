@@ -2,6 +2,7 @@ import type { GroupMember, GroupReport } from '@/lib/group/reportSchema';
 import type { NetworkLabel } from '@/lib/group/networkInsights';
 import { type CSSProperties, useEffect, useId, useRef, useState } from 'react';
 import { NetworkAvatar } from './NetworkAvatar';
+import { memberBubble, NetworkBubble, useNetworkBubble } from './NetworkBubble';
 import './InteractionNetwork.css';
 
 type GraphNode = { member: GroupMember; score: number; x: number; y: number };
@@ -40,6 +41,7 @@ export function InteractionNetwork({ graph, selected, hovered, paused, labels, o
   const markerId = `network-arrow-${useId().replaceAll(':', '')}`;
   const svgRef = useRef<SVGSVGElement>(null);
   const [visible, setVisible] = useState(true);
+  const bubble = useNetworkBubble();
   useEffect(() => {
     let onScreen = true;
     const update = () => setVisible(onScreen && !document.hidden);
@@ -67,7 +69,7 @@ export function InteractionNetwork({ graph, selected, hovered, paused, labels, o
       }
     }
   }
-  return (
+  return (<>
     <svg ref={svgRef} className="network-graph" viewBox="0 0 700 540" role="group"
       aria-label="群友引用回复关系图，点击节点筛选互动" data-playing={visible && !paused} data-focused={!!active}>
       <defs>
@@ -115,9 +117,12 @@ export function InteractionNetwork({ graph, selected, hovered, paused, labels, o
             // biome-ignore lint/a11y/useSemanticElements: SVG 节点提供按钮语义、键盘操作和选中状态。
             role="button" tabIndex={0} aria-pressed={selected === node.member.id}
             aria-label={`查看${node.member.name}的互动，${node.score}次互动${label ? `，${label.title}` : ''}`}
-            onMouseEnter={() => onHover(node.member.id)} onMouseLeave={() => onHover(null)}
-            onFocus={() => onHover(node.member.id)} onBlur={() => onHover(null)}
-            onClick={() => onSelect(selected === node.member.id ? null : node.member.id)}
+            aria-describedby={bubble.data?.key === node.member.id ? bubble.id : undefined}
+            onMouseEnter={event => { onHover(node.member.id); bubble.show(memberBubble(node.member, labels.get(node.member.id)), event.currentTarget); }}
+            onMouseLeave={() => { onHover(null); bubble.hide(); }}
+            onFocus={event => { onHover(node.member.id); bubble.show(memberBubble(node.member, labels.get(node.member.id)), event.currentTarget); }}
+            onBlur={() => { onHover(null); bubble.hide(); }}
+            onClick={() => { bubble.close(); onSelect(selected === node.member.id ? null : node.member.id); }}
             onKeyDown={event => {
               if (event.key === 'Enter' || event.key === ' ') {
                 event.preventDefault();
@@ -133,7 +138,7 @@ export function InteractionNetwork({ graph, selected, hovered, paused, labels, o
               </foreignObject>
               {label && <foreignObject x="-66" y="52" width="132" height="22">
                 <div className="network-node-tag-wrap">
-                  <span className="network-node-tag" title={`${label.description} ${label.evidence}`}>{label.title}</span>
+                  <span className="network-node-tag network-shiny-tag">{label.title}</span>
                 </div>
               </foreignObject>}
             </g>
@@ -141,5 +146,6 @@ export function InteractionNetwork({ graph, selected, hovered, paused, labels, o
         );
       })}
     </svg>
-  );
+    <NetworkBubble {...bubble} />
+  </>);
 }

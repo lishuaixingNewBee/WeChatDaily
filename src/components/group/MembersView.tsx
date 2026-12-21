@@ -1,4 +1,5 @@
 import type { GroupMember, GroupReport } from '@/lib/group/reportSchema';
+import { buildNetworkInsights } from '@/lib/group/networkInsights';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -14,7 +15,8 @@ import {
   EvaluationSwitch,
   memberEvaluation,
 } from './MemberEvaluation';
-import { AIStamp, Avatar, SectionTitle } from './shared';
+import { AIStamp, SectionTitle } from './shared';
+import { NetworkMemberAvatar } from './NetworkBubble';
 type Props = {
   report: GroupReport;
   onMember: (m: GroupMember) => void;
@@ -32,6 +34,7 @@ export function MembersView({
 }: Props) {
   const [search, setSearch] = useState('');
   const [filter, setFilter] = useState('featured');
+  const insights = useMemo(() => buildNetworkInsights(report), [report]);
   const members = useMemo(
     () =>
       report.members
@@ -112,7 +115,7 @@ export function MembersView({
                 key={m.id}
               >
                 <div className="member-card-head">
-                  <Avatar member={m} size="large" />
+                  <NetworkMemberAvatar member={m} labels={insights.memberLabels.get(m.id) || []} onClick={() => onMember(m)} />
                   <div>
                     <h3>{m.name}</h3>
                     <span>

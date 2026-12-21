@@ -102,11 +102,11 @@ export function buildNetworkInsights(data: NetworkData): NetworkInsights {
     }
     if (mutual.length >= 3 && outTotal + inTotal >= 24) {
       label('mutual', [member.id], `与 ${mutual.length} 位群友均有至少 3 次双向引用回复。`, mutual.length);
-    } else if (frequentOut.length >= 3 && outTotal >= 15) {
+    } else if (frequentOut.length >= 3 && outTotal >= 6) {
       label('sea', [member.id], `主动引用回复 ${outTotal} 次，向 ${frequentOut.length} 位群友各回复至少 3 次。`, frequentOut.length);
     }
     const admirers = [...received.values()].filter(count => count >= 2).length;
-    if (admirers >= 3 && inTotal >= 10) {
+    if (admirers >= 3 && inTotal >= 6) {
       label('popular', [member.id], `收到 ${inTotal} 次引用回复，${admirers} 位群友各回应至少 2 次。`, inTotal);
     }
     if (partners.size >= Math.max(5, Math.ceil(activeCount * 0.4)) && outTotal + inTotal >= 20) {

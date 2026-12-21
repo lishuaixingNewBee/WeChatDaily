@@ -42,12 +42,18 @@ assert.ok(!kinds(skewed, 'a').some(kind => kind === 'cp' || kind === 'exclusive'
 // 多个方向都有足够记录时再区分广泛主动和广泛双向互动。
 const sea = buildNetworkInsights(data([edge('a', 'b', 5), edge('a', 'c', 5), edge('a', 'd', 5)]));
 assert.ok(kinds(sea, 'a').includes('sea'));
+const smallerSea = buildNetworkInsights(data([edge('a', 'b', 3), edge('a', 'c', 3), edge('a', 'd', 3)]));
+assert.ok(kinds(smallerSea, 'a').includes('sea'), '三人各三次，无需累计十五次');
+assert.ok(!kinds(buildNetworkInsights(data([edge('a', 'b', 3), edge('a', 'c', 3)])), 'a').includes('sea'), '仍须三位不同对象');
 const mutual = buildNetworkInsights(data(['b', 'c', 'd'].flatMap(id => [edge('a', id, 4), edge(id, 'a', 4)])));
 assert.ok(kinds(mutual, 'a').includes('mutual'));
 assert.ok(!kinds(mutual, 'a').includes('sea'), '同一人不同时贴海王和中央空调');
 const popular = buildNetworkInsights(data(['b', 'c', 'd'].map(id => edge(id, 'a', 4))));
 assert.ok(kinds(popular, 'a').includes('popular'));
 assert.ok(!kinds(popular, 'a').includes('sea'));
+const smallerPopular = buildNetworkInsights(data(['b', 'c', 'd'].map(id => edge(id, 'a', 2))));
+assert.ok(kinds(smallerPopular, 'a').includes('popular'), '收到三人各两次，累计六次即可');
+assert.ok(!kinds(buildNetworkInsights(data([edge('b', 'a', 3), edge('c', 'a', 3)])), 'a').includes('popular'), '仍须三位不同回应者');
 const social = buildNetworkInsights(data(['b', 'c', 'd', 'e', 'f'].map(id => edge('a', id, 4))));
 assert.ok(kinds(social, 'a').includes('social'));
 
