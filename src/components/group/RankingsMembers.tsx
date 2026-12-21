@@ -8,6 +8,7 @@ import { useMemo, useState } from 'react';
 import { Avatar, EvidenceLink, number } from './shared';
 import { RankingOverview } from './RankingOverview';
 import './RankingMotion.css';
+import { AuthorWatermark } from './AuthorWatermark';
 const BADGES: Record<string, string> = {
   messages: '👑',
   emoji: '😆',
@@ -205,6 +206,7 @@ export function RankingsView({
             {!board?.entries.length && (
               <div className="compact-board-empty">暂无符合口径的群友</div>
             )}
+            <AuthorWatermark />
           </section>
         </>
       )}

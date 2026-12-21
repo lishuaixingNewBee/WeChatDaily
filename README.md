@@ -4,6 +4,14 @@ React 19 + TypeScript + Vite，使用 HashRouter，支持 Service Worker 离线�
 
 在线体验：<https://lishuaixingnewbee.github.io/WeChatDaily/dist/#/daily>
 
+## 一键接入
+
+复制提示词到豆包、千问、WorkBuddy、CodeX 等工具，生成网页后直接打开即可：
+
+```text
+请使用 wechat-daily Skill(地址：https://github.com/lishuaixingNewBee/WeChatDaily )，生成微信群【相亲相爱一家人】2026/12/21 的群聊AI总结网页。
+```
+
 ## 界面预览
 
 **群聊总览**：今日总结、今日口头禅与群聊热度趋势。

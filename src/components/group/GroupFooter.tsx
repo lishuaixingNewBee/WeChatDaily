@@ -10,8 +10,7 @@ export function GroupFooter() {
       </span>
       <span>
         <CheckCircle2 size={12} />
-        原文可查 · 数据可导出 <i />
-        GroupChatAnalysis v2.0.0
+        网络乞讨· 技术开源{'   '}Author:李胖醒
       </span>
     </footer>
   );

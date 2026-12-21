@@ -27,6 +27,7 @@ import { Avatar, EvidenceLink, number } from './shared';
 import { MemberConnections } from './MemberConnections';
 import { IdentityCard } from './IdentityCard';
 import './MemberDialog.css';
+import { AuthorWatermark } from './AuthorWatermark';
 
 export function EvidenceDialog({
   ids,
@@ -303,6 +304,7 @@ export function MemberDialog({
           <CheckCircle2 size={12} />
           画像反映当前时段的表达风格，证据越充分，分析越具体。
         </div>
+        <AuthorWatermark />
       </DialogContent>
     </Dialog>
     {cardOpen && <IdentityCard key={m.id} member={m} report={report} onClose={() => setCardOpen(false)} />}

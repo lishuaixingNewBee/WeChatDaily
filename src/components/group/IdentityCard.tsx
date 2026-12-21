@@ -7,6 +7,7 @@ import { EvaluationSwitch, memberEvaluation, type EvaluationMode } from './Membe
 import { Avatar } from './shared';
 import './GroupPlay.css';
 import './IdentityCard.css';
+import { AUTHOR_WATERMARK, AuthorWatermark } from './AuthorWatermark';
 
 export function IdentityCard({ report, member, onClose }: { report: GroupReport; member: GroupMember; onClose: () => void }) {
   const [mode, setMode] = useState<EvaluationMode>('objective');
@@ -64,6 +65,7 @@ export function IdentityCard({ report, member, onClose }: { report: GroupReport;
         {quoteText && <blockquote>“{quoteText}”</blockquote>}
         <div className="play-identity-stats"><span><strong>{member.stats.messages}</strong>条发言</span><span><strong>{member.stats.replies}</strong>次引用</span><span><strong>{member.stats.receivedReplies}</strong>次被回复</span></div>
         <footer>Lee大本事 · {mode === 'roast' ? '毒舌版' : '客观版'} · 本次群聊限定</footer>
+        <AuthorWatermark />
       </div>
       </div>
       {error && <p role="alert" className="g-error">{error}</p>}
@@ -122,5 +124,7 @@ async function renderIdentity(data: CardData) {
     ctx.fillStyle = '#9c8aad'; font(18); ctx.fillText(['条发言', '次引用', '次被回复'][i], 62 + i * 200, y + 29);
   }
   ctx.fillStyle = '#a293b1'; font(17); ctx.fillText(`${data.mode === 'roast' ? '毒舌版' : '客观版'} · 本次群聊限定`, 62, canvas.height - 56);
+  ctx.fillStyle = 'rgba(121,130,146,.4)'; font(15); ctx.textAlign = 'right';
+  ctx.fillText(AUTHOR_WATERMARK, 658, canvas.height - 42);
   return canvas;
 }

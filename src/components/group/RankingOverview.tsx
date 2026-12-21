@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight, Trophy } from 'lucide-react';
 import { useLayoutEffect, useRef } from 'react';
 import { Avatar, number } from './shared';
 import './RankingDeck.css';
+import { AuthorWatermark } from './AuthorWatermark';
 
 type Ranking = GroupReport['rankings'][number];
 export type OverviewBoard = Omit<Ranking, 'entries'> & {
@@ -122,9 +123,11 @@ export function RankingOverview({
               <span>{board.entries.length} 位上榜</span>
               <span>完整榜单<ArrowRight size={12} /></span>
             </button>
+            <AuthorWatermark />
           </article>
           <span className="ranking-card-back" aria-hidden="true">
             <span className="ranking-card-back-mark"><Trophy size={30} /><strong>群英榜</strong><small>群里的本事，都在这儿</small></span>
+            <AuthorWatermark />
           </span>
         </div>
       ))}

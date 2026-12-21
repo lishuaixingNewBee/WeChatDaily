@@ -26,6 +26,7 @@ import {
 } from './shared';
 import './GroupArchive.css';
 import { QuoteQuiz } from './QuoteQuiz';
+import { AuthorWatermark } from './AuthorWatermark';
 
 export type ReportViewProps = {
   report: GroupReport;
@@ -105,6 +106,7 @@ export function OverviewDashboard({
               <BookOpen size={15} /> 翻开{scope}群报 <ArrowRight size={14} />
             </button>
           </div>
+          <AuthorWatermark />
         </section>
         <div className="overview-story-side">
           <CatchphraseCard report={report} onEvidence={onEvidence} />

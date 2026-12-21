@@ -30,6 +30,7 @@ import { NetworkBubble, useNetworkBubble } from './NetworkBubble';
 import { cleanEdges, connectionEdges, type ConnectionMode } from '@/lib/group/groupPlay';
 import { ConnectionTabs, MemberConnections } from './MemberConnections';
 import { Avatar, SectionTitle, number } from './shared';
+import { AuthorWatermark } from './AuthorWatermark';
 
 const COLORS = [
   '#e88858',
@@ -323,6 +324,7 @@ export function NetworkView({
       />
       <div className="network-layout" ref={networkRef}>
         <section className="g-panel network-canvas">
+          <AuthorWatermark />
           <div className="g-chart-top">
             <div>
               <h2>群友互动网络</h2>

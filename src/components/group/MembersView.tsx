@@ -18,6 +18,7 @@ import {
 import { SectionTitle } from './shared';
 import { NetworkMemberAvatar } from './NetworkBubble';
 import './MembersView.css';
+import { AuthorWatermark } from './AuthorWatermark';
 type Props = {
   report: GroupReport;
   onMember: (m: GroupMember) => void;
@@ -160,6 +161,7 @@ export function MembersView({
                     </div>
                   </>
                 ) : null}
+                <AuthorWatermark />
               </article>
             );
           },

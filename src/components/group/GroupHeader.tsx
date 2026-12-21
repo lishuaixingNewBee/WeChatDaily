@@ -15,6 +15,7 @@ import {
   useState,
 } from 'react';
 import './HeaderCorgi.css';
+import { AuthorWatermark } from './AuthorWatermark';
 
 const NAV = [
   { id: 'daily', title: '群聊总览', icon: LayoutDashboard },
@@ -156,6 +157,7 @@ export function GroupHeader({
               Lee大本事群聊助手<small>beta</small>
             </strong>
             <span>本事不大，理群一把好手</span>
+            <AuthorWatermark />
           </span>
         </button>
         <nav ref={tabsRef} className="primary-tabs" aria-label="主要导航">
