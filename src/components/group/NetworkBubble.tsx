@@ -1,6 +1,5 @@
 import type { NetworkLabel } from '@/lib/group/networkInsights';
 import type { GroupMember } from '@/lib/group/reportSchema';
-import { Sparkles } from 'lucide-react';
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Avatar } from './shared';
@@ -73,18 +72,19 @@ export function NetworkBubble({ id, data, keep, hide, close }: ReturnType<typeof
   }, [data, close]);
   if (!data) return null;
   return createPortal(
-    <div ref={ref} id={id} role="tooltip" className="network-label-bubble" data-above={position.above}
+    <div ref={ref} id={id} role="tooltip" aria-label={data.name} className="network-label-bubble" data-above={position.above}
       style={{ left: position.left, top: position.top, '--bubble-arrow': `${position.arrow}px` } as React.CSSProperties}
       onMouseEnter={keep} onMouseLeave={hide}>
-      <div className="network-bubble-heading"><span><Sparkles size={15} /></span>
-        <div><strong>{data.name}</strong><small>群聊里的隐藏角色</small></div></div>
       <div className="network-bubble-body">
-        {data.labels.slice(0, 2).map(label => <div className="network-bubble-item" key={label.id}>
-          <span className="network-fun-tag network-shiny-tag"><span aria-hidden="true">{label.icon}</span>{label.title}</span>
+        {data.labels.slice(0, 2).map((label, index) => <div className="network-bubble-item" key={label.id}>
+          <div className="network-bubble-title">
+            <span className="network-fun-tag network-shiny-tag"><span aria-hidden="true">{label.icon}</span>{label.title}</span>
+            {index === 0 && <span className="network-bubble-name">{data.name}</span>}
+          </div>
           <p>{label.description.replaceAll('你俩', '这两位').replaceAll('你', 'TA')}</p>
           <small>{label.evidence}</small>
         </div>)}
-        {!data.labels.length && <div className="network-bubble-empty"><strong>今日接话记录</strong>
+        {!data.labels.length && <div className="network-bubble-empty"><strong>{data.name}</strong>
           <p>{data.stats || '本次互动还没有命中趣味标签。'}</p></div>}
       </div>
     </div>, document.body,
