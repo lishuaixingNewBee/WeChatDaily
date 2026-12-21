@@ -73,7 +73,6 @@ export function ImportDataDialog({
             <PromptTemplate
               mode={mode}
               onToast={onToast}
-              initialDate={report.period.start || undefined}
             />
             <div className="import-data-method" hidden={mode !== 'json'}>
               <div className="import-file-column">

@@ -1,5 +1,4 @@
 import {
-  DEFAULT_PROMPT_DATE,
   DEFAULT_PROMPT_GROUP,
   compactAIPrompt,
 } from '@/lib/group/ai';
@@ -12,7 +11,7 @@ export function PromptTemplate({
   mode = 'json',
   onToast,
   initialGroupName = DEFAULT_PROMPT_GROUP,
-  initialDate = DEFAULT_PROMPT_DATE,
+  initialDate,
 }: {
   mode?: ReportPromptMode;
   onToast: (text: string) => void;
@@ -22,7 +21,11 @@ export function PromptTemplate({
   const [copied, setCopied] = React.useState(false);
   const [manualCopy, setManualCopy] = React.useState(false);
   const [groupName, setGroupName] = React.useState(initialGroupName);
-  const [date, setDate] = React.useState(initialDate);
+  const [date, setDate] = React.useState(() => {
+    if (initialDate) return initialDate;
+    const today = new Date();
+    return `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+  });
   const dateRef = React.useRef<HTMLInputElement>(null);
   const previewRef = React.useRef<HTMLTextAreaElement>(null);
   const copyRequest = React.useRef(0);
