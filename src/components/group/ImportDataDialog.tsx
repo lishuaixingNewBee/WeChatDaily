@@ -60,10 +60,11 @@ export function ImportDataDialog({
               key={method}
               aria-pressed={mode === method}
               aria-controls="import-method-content"
+              title={method === 'website' ? '生成专属群聊报告网页，可离线打开，也可部署后分享给群友。' : undefined}
               onClick={() => changeMode(method)}
             >
               <Icon size={16} aria-hidden="true" />
-              <span>{index === 0 ? '方法一：' : '方式二 · '}{title}</span>
+              <span>方法{index === 0 ? '一' : '二'}：{title}</span>
             </button>
           ))}
           </nav>
