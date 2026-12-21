@@ -7,7 +7,7 @@ import {
 } from '@/components/ui/dialog';
 import type { GroupReport } from '@/lib/group/reportSchema';
 import { FileJson2, Globe2 } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { PromptGuide } from './PromptGuide';
 import { PromptTemplate, type ReportPromptMode } from './PromptTemplate';
 import { ReportJsonImport } from './SourceProtocol';
@@ -32,17 +32,27 @@ export function ImportDataDialog({
   onToast: (text: string) => void;
 }) {
   const [mode, setMode] = useState<ReportPromptMode>('json');
+  const [websiteTipOpen, setWebsiteTipOpen] = useState(false);
+  const websiteTipId = useId();
   const titleRef = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     if (open) setMode('json');
+    setWebsiteTipOpen(false);
   }, [open]);
   function changeMode(next: ReportPromptMode) {
     setMode(next);
+    setWebsiteTipOpen(false);
   }
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         className="g-dialog import-data-dialog import-experience import-methods-dialog import-simple-dialog"
+        onEscapeKeyDown={event => {
+          if (websiteTipOpen) {
+            event.preventDefault();
+            setWebsiteTipOpen(false);
+          }
+        }}
         onOpenAutoFocus={event => {
           event.preventDefault();
           titleRef.current?.focus();
@@ -60,11 +70,23 @@ export function ImportDataDialog({
               key={method}
               aria-pressed={mode === method}
               aria-controls="import-method-content"
-              title={method === 'website' ? '生成专属群聊报告网页，可离线打开，也可部署后分享给群友。' : undefined}
+              aria-label={`方法${index === 0 ? '一' : '二'}：${title}${method === 'website' ? '（推荐）' : ''}`}
+              aria-describedby={method === 'website' ? websiteTipId : undefined}
+              data-recommended={method === 'website' || undefined}
+              onMouseEnter={() => { if (method === 'website') setWebsiteTipOpen(true); }}
+              onMouseLeave={() => setWebsiteTipOpen(false)}
+              onFocus={() => { if (method === 'website') setWebsiteTipOpen(true); }}
+              onBlur={() => setWebsiteTipOpen(false)}
               onClick={() => changeMode(method)}
             >
               <Icon size={16} aria-hidden="true" />
               <span>方法{index === 0 ? '一' : '二'}：{title}</span>
+              {method === 'website' && <>
+                <span className="import-method-recommended">推荐</span>
+                <span id={websiteTipId} className="import-method-tooltip" role="tooltip" hidden={!websiteTipOpen}>
+                  生成专属群聊报告网页，可离线打开，也可部署后分享给群友。
+                </span>
+              </>}
             </button>
           ))}
           </nav>
