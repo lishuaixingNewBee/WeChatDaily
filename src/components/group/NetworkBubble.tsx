@@ -5,13 +5,12 @@ import { createPortal } from 'react-dom';
 import { Avatar } from './shared';
 import './NetworkBubble.css';
 
-type BubbleContent = { key: string; name: string; labels: NetworkLabel[]; stats?: string };
+type BubbleContent = { key: string; name: string; labels: NetworkLabel[]; description?: string };
 type BubbleData = BubbleContent & { anchor: DOMRect };
 const bubbleShowEvent = 'wechat-network-bubble-show';
 
 export function memberBubble(member: GroupMember, labels: NetworkLabel[] = []): BubbleContent {
-  return { key: member.id, name: member.name, labels,
-    stats: `${member.stats.messages} 条发言 · ${member.stats.replies} 次主动引用 · ${member.stats.receivedReplies} 次被回复` };
+  return { key: member.id, name: member.name, labels, description: member.profile?.description || '' };
 }
 
 export function useNetworkBubble() {
@@ -27,8 +26,9 @@ export function useNetworkBubble() {
   const show = useCallback((content: BubbleContent, target: Element) => {
     keep();
     window.dispatchEvent(new CustomEvent(bubbleShowEvent, { detail: id }));
+    if (!content.labels.length && !content.description?.trim()) { close(); return; }
     setData({ ...content, anchor: target.getBoundingClientRect() });
-  }, [id, keep]);
+  }, [id, keep, close]);
   useEffect(() => {
     const dismissOther = (event: Event) => {
       if ((event as CustomEvent<string>).detail !== id) close();
@@ -72,20 +72,14 @@ export function NetworkBubble({ id, data, keep, hide, close }: ReturnType<typeof
   }, [data, close]);
   if (!data) return null;
   return createPortal(
-    <div ref={ref} id={id} role="tooltip" aria-label={data.name} className="network-label-bubble" data-above={position.above}
+    <div ref={ref} id={id} role="tooltip" className="network-label-bubble" data-above={position.above}
       style={{ left: position.left, top: position.top, '--bubble-arrow': `${position.arrow}px` } as React.CSSProperties}
       onMouseEnter={keep} onMouseLeave={hide}>
       <div className="network-bubble-body">
-        {data.labels.slice(0, 2).map((label, index) => <div className="network-bubble-item" key={label.id}>
-          <div className="network-bubble-title">
-            <span className="network-fun-tag network-shiny-tag"><span aria-hidden="true">{label.icon}</span>{label.title}</span>
-            {index === 0 && <span className="network-bubble-name">{data.name}</span>}
-          </div>
-          <p>{label.description.replaceAll('你俩', '这两位').replaceAll('你', 'TA')}</p>
-          <small>{label.evidence}</small>
-        </div>)}
-        {!data.labels.length && <div className="network-bubble-empty"><strong>{data.name}</strong>
-          <p>{data.stats || '本次互动还没有命中趣味标签。'}</p></div>}
+        {data.labels.slice(0, 2).map(label => <p key={label.id}>
+          {label.description.replaceAll('你俩', '这两位').replaceAll('你', 'TA')}
+        </p>)}
+        {!data.labels.length && <p>{data.description}</p>}
       </div>
     </div>, document.body,
   );
