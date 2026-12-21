@@ -1,14 +1,16 @@
 .author-watermark.author-watermark { position: absolute; display: block; width: max-content; max-width: calc(100% - 24px); color: rgba(121,130,146,.4) !important; font-size: 9px !important; font-weight: 400 !important; line-height: 1.2 !important; letter-spacing: 0 !important; white-space: nowrap; text-shadow: none; pointer-events: none; user-select: none; }
 .group-app .member-card, .group-app .overview-story, .group-app .network-canvas, .group-app .compact-detail-board, .group-app .g-main .deck-board { position: relative; }
-.member-card > .author-watermark { right: 16px; bottom: 2px; }
+.member-card > .author-watermark { display: flex; align-items: center; justify-content: center; right: 0; top: 50%; bottom: auto; width: 14px; max-width: none; writing-mode: vertical-rl; text-orientation: mixed; text-align: center; transform: translateY(-50%); }
 .member-dialog > .author-watermark { right: 20px; bottom: 5px; }
 .play-identity-preview > .author-watermark { right: 16px; bottom: 3px; }
 .overview-story > .author-watermark { left: 20px; bottom: 3px; }
 .network-canvas > .author-watermark { right: 20px; top: 5px; }
-.group-app .g-main .deck-board.deck-board { padding-bottom: 18px; }
-.deck-board > .author-watermark { left: 12px; bottom: 3px; }
+.group-app .g-main .deck-board-footer { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 25px; margin-top: 6px; padding-top: 4px; border-top: 1px solid var(--board-edge); }
+.deck-board-footer > .author-watermark { position: static; flex-shrink: 0; max-width: none; }
+.group-app .g-main .deck-board-footer > .deck-board-more { width: auto; min-height: 0; margin: 0; padding: 0; border: 0; gap: 5px; white-space: nowrap; }
 .ranking-card-back > .author-watermark { left: 12px; bottom: 3px; }
 .group-app .compact-detail-board { padding-bottom: 18px; }
 .compact-detail-board > .author-watermark { left: 18px; bottom: 3px; }
 .header-brand-copy { position: relative; }
 .header-brand-copy > .author-watermark { position: static; max-width: 100%; margin: 2px 0 0 !important; }
+@media(max-width:480px) { .group-app .rankings-board-grid { grid-template-columns: minmax(0,1fr); } }

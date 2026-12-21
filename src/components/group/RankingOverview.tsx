@@ -119,11 +119,13 @@ export function RankingOverview({
             {!board.entries.length && (
               <div className="compact-board-empty"><Trophy size={17} />{searching ? '没有匹配的群友' : '暂无符合口径的记录'}</div>
             )}
-            <button type="button" className="compact-board-more deck-board-more" onClick={() => onDetail(board.id)}>
-              <span>{board.entries.length} 位上榜</span>
-              <span>完整榜单<ArrowRight size={12} /></span>
-            </button>
-            <AuthorWatermark />
+            <footer className="deck-board-footer">
+              <AuthorWatermark />
+              <button type="button" className="compact-board-more deck-board-more" onClick={() => onDetail(board.id)}>
+                <span>{board.entries.length} 位上榜</span>
+                <span>完整榜单<ArrowRight size={12} /></span>
+              </button>
+            </footer>
           </article>
           <span className="ranking-card-back" aria-hidden="true">
             <span className="ranking-card-back-mark"><Trophy size={30} /><strong>群英榜</strong><small>群里的本事，都在这儿</small></span>
