@@ -58,7 +58,9 @@ export function PromptTemplate({
       throw new Error('请选择有效的聊天日期。');
     const source = 'https://github.com/lishuaixingNewBee/WeChatDaily';
     const request = `请使用 wechat-daily Skill(地址：${source} )，生成微信群【${groupName.trim()}】${date.replace(/-/g, '/')} 的`;
-    prompt = request + (mode === 'website' ? '群聊AI总结网页。' : '群聊JSON文件，用于导入 WeChatDaily。');
+    prompt = mode === 'website'
+      ? `请使用 github.com/lishuaixingNewBee/WeChatDaily 对应skill，为微信群【${groupName.trim()}】生成 ${date} 的 AI 群聊总结网页。`
+      : request + '群聊JSON文件，用于导入 WeChatDaily。';
   } catch (e) {
     error = e instanceof Error ? e.message : '请填写群名和聊天日期。';
   }
