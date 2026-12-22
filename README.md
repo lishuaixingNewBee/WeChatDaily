@@ -9,7 +9,7 @@ React 19 + TypeScript + Vite，使用 HashRouter，支持 Service Worker 离线�
 复制提示词到豆包、千问、WorkBuddy、CodeX 等工具，生成网页后直接打开即可：
 
 ```text
-请使用 wechat-daily Skill(地址：https://github.com/lishuaixingNewBee/WeChatDaily )，生成微信群【相亲相爱一家人】2026/12/21 的群聊AI总结网页。
+请使用 github.com/lishuaixingNewBee/WeChatDaily 对应skill，为微信群【相亲相爱一家人】生成 2026-12-21 的 AI 群聊总结网页。
 ```
 
 ## 界面预览
@@ -57,11 +57,11 @@ pnpm preview
 
 仓库内置 `wechat-daily` Skill（`.agents/skills/wechat-daily/`）。在支持 Agent Skills 的 AI 工具里可以直接输入：
 
-> 请使用 wechat-daily Skill(地址：https://github.com/lishuaixingNewBee/WeChatDaily )，生成微信群【相亲相爱一家人】2026/12/18 的群聊AI总结网页。
+> 请使用 github.com/lishuaixingNewBee/WeChatDaily 对应skill，为微信群【相亲相爱一家人】生成 2026-12-21 的 AI 群聊总结网页。
 
 也可以只生成可下载、可导入 WeChatDaily 的 JSON 文件：
 
-> 请使用 wechat-daily Skill(地址：https://github.com/lishuaixingNewBee/WeChatDaily )，生成微信群【相亲相爱一家人】2026/12/18 的群聊JSON文件，用于导入 WeChatDaily。
+> 请使用 github.com/lishuaixingNewBee/WeChatDaily 对应skill，为微信群【相亲相爱一家人】生成 2026-12-21 的群聊 JSON 文件，用于导入 WeChatDaily。
 
 Skill 会通过 wechat-cli 读取本机聊天记录，按协议生成分析，并输出可离线打开的单文件 HTML 群报（内嵌 JSON）或可下载的 JSON。需要 Node.js 20.19+ 与已初始化的 wechat-cli，说明见 [docs/skill-usage.md](docs/skill-usage.md)。报告交付后，如果本机已安装并登录 GitHub CLI（github.com），还会尝试给 WeChatDaily 点一次 Star；失败或超时不影响报告。
 
