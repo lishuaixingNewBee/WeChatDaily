@@ -10,6 +10,7 @@ import {
 } from '@/components/ui/dialog';
 import { ArrowUpRight, Github, Heart, ScanLine, Sparkles } from 'lucide-react';
 import { useState } from 'react';
+import { ProjectSiteLink } from './ProjectSiteLink';
 import './AboutCompact.css';
 
 export function AboutView() {
@@ -25,6 +26,9 @@ export function AboutView() {
           <h1>关于我们</h1>
           <p>一点本事，一点热爱。</p>
         </div>
+        <ProjectSiteLink className="g-secondary-button about-latest-version">
+          获取最新版本 <ArrowUpRight size={14} aria-hidden="true" />
+        </ProjectSiteLink>
       </div>
       <div className="g-panel about-card">
         <div className="about-copy">

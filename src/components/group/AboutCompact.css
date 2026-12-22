@@ -1,6 +1,7 @@
 .group-app .settings-detail[data-setting-section=about] .settings-detail-bar { margin-bottom: 10px; }
 .group-app .about-view { max-width: 1040px; }
 .group-app .about-view .about-heading { margin: 0 0 10px; gap: 10px; }
+.about-heading .about-latest-version { margin-inline-start: auto; flex-shrink: 0; }
 .group-app .about-view .about-heading h1 { font-size: 21px; }
 .group-app .about-view .about-heart { width: 34px; height: 34px; border-radius: 11px; flex-shrink: 0; }
 .group-app .about-view .about-card { grid-template-columns: minmax(0, 1fr) 206px; grid-template-rows: auto auto auto; align-items: center; gap: 12px 24px; padding: 18px 24px; }
