@@ -20,7 +20,7 @@ React 19 + TypeScript + Vite，使用 HashRouter，支持 Service Worker 离线�
 
 **群聊总览**：群聊档案旁的颁奖台默认展示话痨王，发言数并列时可逐位查看。AI 若从本人原话中找到充分依据，会增设「本群最装 B 的人」特别奖，附颁奖理由和原文。点击获奖头像可打开群友小档案。聊天消息和发言群友合并统计，群聊氛围随今日总结展示。
 
-![群聊总览](docs/screenshots/family-overview.webp)
+![群聊总览：群聊档案、颁奖台和活跃度统计](docs/screenshots/family-awards-overview.webp)
 
 **AI 群报**：今日关键词、三句话读懂今天与话题脉络。
 
