@@ -1,6 +1,6 @@
 {
   "schemaVersion": "2.0.0",
-  "reportId": "family-together-20261221-demo-v2",
+  "reportId": "family-together-20261221-demo-v3",
   "generatedAt": "2026-12-21T23:30:00+08:00",
   "timezone": "Asia/Shanghai",
   "group": {
@@ -17,8 +17,8 @@
   "analysis": {
     "model": "ChatGPT（虚构群聊示例）",
     "notes": [
-      "20 位成员均借用《马大帅》系列角色名。“我”是王彬，“我妈”是玉芬。亲属关系、当日对白和点评均为本示例创作，不代表电视剧剧情或演员本人。",
-      "群头像与“我”（王彬）的头像保留用户指定的图片。其余 19 张头像裁自《马大帅》系列真人剧照。聊天和点评指向虚构家人，与剧中人物和演员无关。每张剧照的出处和原图链接见 extensions.avatarCredits。",
+      "“我”是李胖醒，其余 19 位家人借用《马大帅》系列角色名。“我妈”是玉芬。亲属关系、当日对白和点评均为本示例创作，不代表电视剧剧情或演员本人。",
+      "群头像与“我”（李胖醒）的头像保留用户指定的图片。其余 19 张头像裁自《马大帅》系列真人剧照。聊天和点评指向虚构家人，与剧中人物和演员无关。每张剧照的出处和原图链接见 extensions.avatarCredits。",
       "画像只使用当天本人的文字和明确回复；发言不足五条或证据不足不画像。群友评价单列并引用评价人的原话。",
       "图片消息仅保留类型占位，不推断画面内容；统计和榜单由网页根据对白计算。"
     ]
@@ -26,7 +26,7 @@
   "members": [
     {
       "id": "family_pang",
-      "name": "王彬",
+      "name": "李胖醒",
       "avatar": "data:image/webp;base64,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",
       "profile": {
         "memberId": "family_pang",
@@ -121,7 +121,7 @@
           "追问一句准话",
           "答应的事当面收口"
         ],
-        "communityView": "马大帅认为桂英问得急，是怕王彬以后没人照应。",
+        "communityView": "马大帅认为桂英问得急，是怕李胖醒以后没人照应。",
         "communityEvidenceIds": [
           "family_20261221_0021"
         ],
@@ -178,7 +178,7 @@
           "先讲过来人的经验",
           "被问住后肯改口"
         ],
-        "communityView": "王彬说大舅送盆比发楼盘链接有用，认可他解决漏水的实际帮助。",
+        "communityView": "李胖醒说大舅送盆比发楼盘链接有用，认可他解决漏水的实际帮助。",
         "communityEvidenceIds": [
           "family_20261221_0098"
         ],
@@ -1006,7 +1006,7 @@
       "memberId": null,
       "time": "2026-12-21 00:01:00",
       "type": "system",
-      "text": "群公告：此群聊、人物关系和点评为虚构演示；大家借用《马大帅》里的角色名演一家人，亲属称呼按本群设定，对白不是电视剧台词。",
+      "text": "群公告：此群聊、人物关系和点评为虚构演示；李胖醒和借用《马大帅》角色名的亲戚们演一家人，亲属称呼按本群设定，对白不是电视剧台词。",
       "replyToMemberId": null
     },
     {
@@ -1246,7 +1246,7 @@
       "memberId": "family_yulan",
       "time": "2026-12-21 07:43:09",
       "type": "text",
-      "text": "先吃饭。王彬昨晚一点还在线，白天脑袋不得发木。",
+      "text": "先吃饭。李胖醒昨晚一点还在线，白天脑袋不得发木。",
       "replyToMemberId": null
     },
     {
@@ -1622,7 +1622,7 @@
       "memberId": "family_jianguo",
       "time": "2026-12-21 16:14:00",
       "type": "text",
-      "text": "附近那楼盘降了一点。王彬你要不看看？能买总比一直交房租稳。",
+      "text": "附近那楼盘降了一点。李胖醒你要不看看？能买总比一直交房租稳。",
       "replyToMemberId": null
     },
     {
@@ -2006,7 +2006,7 @@
       "memberId": "family_xiuqin",
       "time": "2026-12-21 21:17:02",
       "type": "reply",
-      "text": "王彬的位子旁边不留“神秘嘉宾”了吧？我想把冷菜摆那边。",
+      "text": "李胖醒的位子旁边不留“神秘嘉宾”了吧？我想把冷菜摆那边。",
       "replyToMemberId": "family_guifen"
     },
     {
@@ -2022,7 +2022,7 @@
       "memberId": "family_zhiqiang",
       "time": "2026-12-21 21:18:27",
       "type": "reply",
-      "text": "那我坐王彬边上。谁还问对象，我给他夹块拔丝地瓜，先让他忙会儿。",
+      "text": "那我坐李胖醒边上。谁还问对象，我给他夹块拔丝地瓜，先让他忙会儿。",
       "replyToMemberId": "family_guifen"
     },
     {
@@ -2228,12 +2228,12 @@
   ],
   "summary": {
     "headline": "喜事归谁，谁有发言权",
-    "overview": "王彬一早点头想订婚，玉芬给媒人打的那通电话却带回了女方的意思。钢子提了十六万八的车，范德彪差点替他报成二十来万；马大帅劝买房，才发现自己只看过客厅，没问过外甥在哪儿上班。晚上小翠没让试卷进群，桂英也撤了饭桌上的相亲追问。周六谁买肉、谁接人，倒是人人给了准话。",
+    "overview": "李胖醒一早点头想订婚，玉芬给媒人打的那通电话却带回了女方的意思。钢子提了十六万八的车，范德彪差点替他报成二十来万；马大帅劝买房，才发现自己只看过客厅，没问过外甥在哪儿上班。晚上小翠没让试卷进群，桂英也撤了饭桌上的相亲追问。周六谁买肉、谁接人，倒是人人给了准话。",
     "mood": "起哄、较劲、自嘲、体谅",
     "keyTakeaways": [
       {
         "title": "一桌人愿意，也替不了姑娘点头",
-        "content": "王彬的“合适”问的是家里人的意见；玉芬转述的才是当事人的答复。桂英最后把饭桌上的追问收了回去。",
+        "content": "李胖醒的“合适”问的是家里人的意见；玉芬转述的才是当事人的答复。桂英最后把饭桌上的追问收了回去。",
         "evidenceIds": [
           "family_20261221_0013",
           "family_20261221_0014",
@@ -2253,7 +2253,7 @@
       },
       {
         "title": "接水的盆比看房链接管用",
-        "content": "马大帅从问买不买改成问在哪儿上班，王彬真正接下的是水盆。小翠也说得清要什么：帮她看题，别把卷子传一圈。",
+        "content": "马大帅从问买不买改成问在哪儿上班，李胖醒真正接下的是水盆。小翠也说得清要什么：帮她看题，别把卷子传一圈。",
         "evidenceIds": [
           "family_20261221_0087",
           "family_20261221_0097",
@@ -2268,7 +2268,7 @@
     {
       "id": "family_topic_matchmaking",
       "title": "刚提订婚，妈妈带来媒人的回话",
-      "summary": "王彬答应考虑订婚，玉芬转述姑娘没看上他。桂英还想问对象，最后答应不再去找媒人。",
+      "summary": "李胖醒答应考虑订婚，玉芬转述姑娘没看上他。桂英还想问对象，最后答应不再去找媒人。",
       "keywords": [
         "相亲",
         "媒人",
@@ -2492,7 +2492,7 @@
     {
       "id": "family_moment_score",
       "title": "分数是学习的截屏",
-      "description": "小翠不愿晒卷子，王彬用一句话把考试结果和人的价值拆开。",
+      "description": "小翠不愿晒卷子，李胖醒用一句话把考试结果和人的价值拆开。",
       "kind": "quote",
       "evidenceIds": [
         "family_20261221_0104",
@@ -2526,8 +2526,8 @@
     },
     {
       "id": "family_task_basin",
-      "title": "给王彬带接水盆",
-      "description": "马大帅周六带过去，王彬回复说正需要。",
+      "title": "给李胖醒带接水盆",
+      "description": "马大帅周六带过去，李胖醒回复说正需要。",
       "ownerId": "family_jianguo",
       "status": "confirmed",
       "evidenceIds": [
@@ -2853,7 +2853,7 @@
       "family_guifen": "大姨",
       "family_jianguo": "大舅",
       "family_jianmin": "二舅",
-      "family_xiuqin": "王彬的妈妈",
+      "family_xiuqin": "李胖醒的妈妈",
       "family_chunmei": "大姨家的妯娌",
       "family_zhiqiang": "大姨夫",
       "family_yulan": "大舅妈",
@@ -2875,12 +2875,12 @@
         "date": "2026-12-21",
         "summary": {
           "headline": "喜事归谁，谁有发言权",
-          "overview": "王彬一早点头想订婚，玉芬给媒人打的那通电话却带回了女方的意思。钢子提了十六万八的车，范德彪差点替他报成二十来万；马大帅劝买房，才发现自己只看过客厅，没问过外甥在哪儿上班。晚上小翠没让试卷进群，桂英也撤了饭桌上的相亲追问。周六谁买肉、谁接人，倒是人人给了准话。",
+          "overview": "李胖醒一早点头想订婚，玉芬给媒人打的那通电话却带回了女方的意思。钢子提了十六万八的车，范德彪差点替他报成二十来万；马大帅劝买房，才发现自己只看过客厅，没问过外甥在哪儿上班。晚上小翠没让试卷进群，桂英也撤了饭桌上的相亲追问。周六谁买肉、谁接人，倒是人人给了准话。",
           "mood": "起哄、较劲、自嘲、体谅",
           "keyTakeaways": [
             {
               "title": "一桌人愿意，也替不了姑娘点头",
-              "content": "王彬的“合适”问的是家里人的意见；玉芬转述的才是当事人的答复。桂英最后把饭桌上的追问收了回去。",
+              "content": "李胖醒的“合适”问的是家里人的意见；玉芬转述的才是当事人的答复。桂英最后把饭桌上的追问收了回去。",
               "evidenceIds": [
                 "family_20261221_0013",
                 "family_20261221_0014",
@@ -2900,7 +2900,7 @@
             },
             {
               "title": "接水的盆比看房链接管用",
-              "content": "马大帅从问买不买改成问在哪儿上班，王彬真正接下的是水盆。小翠也说得清要什么：帮她看题，别把卷子传一圈。",
+              "content": "马大帅从问买不买改成问在哪儿上班，李胖醒真正接下的是水盆。小翠也说得清要什么：帮她看题，别把卷子传一圈。",
               "evidenceIds": [
                 "family_20261221_0087",
                 "family_20261221_0097",
@@ -2915,7 +2915,7 @@
           {
             "id": "family_topic_matchmaking",
             "title": "刚提订婚，妈妈带来媒人的回话",
-            "summary": "王彬答应考虑订婚，玉芬转述姑娘没看上他。桂英还想问对象，最后答应不再去找媒人。",
+            "summary": "李胖醒答应考虑订婚，玉芬转述姑娘没看上他。桂英还想问对象，最后答应不再去找媒人。",
             "keywords": [
               "相亲",
               "媒人",
@@ -3139,7 +3139,7 @@
           {
             "id": "family_moment_score",
             "title": "分数是学习的截屏",
-            "description": "小翠不愿晒卷子，王彬用一句话把考试结果和人的价值拆开。",
+            "description": "小翠不愿晒卷子，李胖醒用一句话把考试结果和人的价值拆开。",
             "kind": "quote",
             "evidenceIds": [
               "family_20261221_0104",
@@ -3173,8 +3173,8 @@
           },
           {
             "id": "family_task_basin",
-            "title": "给王彬带接水盆",
-            "description": "马大帅周六带过去，王彬回复说正需要。",
+            "title": "给李胖醒带接水盆",
+            "description": "马大帅周六带过去，李胖醒回复说正需要。",
             "ownerId": "family_jianguo",
             "status": "confirmed",
             "evidenceIds": [
@@ -3416,7 +3416,7 @@
               "追问一句准话",
               "答应的事当面收口"
             ],
-            "communityView": "马大帅认为桂英问得急，是怕王彬以后没人照应。",
+            "communityView": "马大帅认为桂英问得急，是怕李胖醒以后没人照应。",
             "communityEvidenceIds": [
               "family_20261221_0021"
             ],
@@ -3468,7 +3468,7 @@
               "先讲过来人的经验",
               "被问住后肯改口"
             ],
-            "communityView": "王彬说大舅送盆比发楼盘链接有用，认可他解决漏水的实际帮助。",
+            "communityView": "李胖醒说大舅送盆比发楼盘链接有用，认可他解决漏水的实际帮助。",
             "communityEvidenceIds": [
               "family_20261221_0098"
             ],

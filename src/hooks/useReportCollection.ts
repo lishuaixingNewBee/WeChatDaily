@@ -1,24 +1,28 @@
 import type { GroupReport } from '@/lib/group/reportSchema';
-import { loadReportSession } from '@/lib/group/reportSession';
+import { loadReportView, rememberReportView } from '@/lib/group/reportSession';
 import { useState } from 'react';
 
 export function useReportCollection(initialReport: GroupReport, embedded = false) {
-  const [initialSession] = useState(() => {
-    if (embedded) return loadReportSession(initialReport);
+  const [view] = useState(() => {
+    if (embedded) return loadReportView(initialReport);
     try {
-      return loadReportSession(initialReport, window.sessionStorage);
+      return loadReportView(initialReport, window.sessionStorage);
     } catch {
-      return loadReportSession(initialReport);
+      return loadReportView(initialReport);
     }
   });
-  const [report, setReport] = useState(initialSession.report);
-  // 本次打开导入的报告留在内存；刷新只恢复最后导入的文件。
+  const initialSession = view.imported;
+  const [report, setActive] = useState(view.report);
+  function setReport(next: GroupReport) {
+    setActive(next);
+    if (!embedded) {
+      try { rememberReportView(window.sessionStorage, next === initialReport); }
+      catch { /* 存储禁用时仅在当前页面切换。 */ }
+    }
+  }
+  // 导入文件可以与内置示例同 ID，两个来源仍可分别选择。
   const [reports, setReports] = useState(() =>
-    [initialSession.report, initialReport].filter(
-      (item, index, all) =>
-        all.findIndex(previous => previous.reportId === item.reportId) ===
-        index,
-    ),
+    initialSession.restored ? [initialSession.report, initialReport] : [initialReport],
   );
   const [latestImportedId, setLatestImportedId] = useState<string | null>(
     initialSession.restored ? initialSession.report.reportId : null,
@@ -26,7 +30,7 @@ export function useReportCollection(initialReport: GroupReport, embedded = false
   function importReport(next: GroupReport) {
     setReports(previous => [
       next,
-      ...previous.filter(item => item.reportId !== next.reportId),
+      ...previous.filter(item => item === initialReport || item.reportId !== next.reportId),
     ]);
     setLatestImportedId(next.reportId);
     setReport(next);
@@ -37,7 +41,7 @@ export function useReportCollection(initialReport: GroupReport, embedded = false
     reports,
     latestImportedId,
     importReport,
-    initialDate: initialSession.date,
-    restored: initialSession.restored,
+    initialDate: view.date,
+    skipGuide: view.skipGuide,
   };
 }

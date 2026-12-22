@@ -15,6 +15,8 @@ const {
 const {
   clearLegacyReportStorage,
   loadReportSession,
+  loadReportView,
+  rememberReportView,
   saveReportSession,
   REPORT_SESSION_KEY,
 } = require('../.cache/group-schema/reportSession.js');
@@ -312,6 +314,26 @@ assert.equal(
   null,
   '最新文件保存失败时清除过时文件，避免刷新倒退',
 );
+
+// 同 ID 的手工导入也按文件保留；预览升级应读取本版本的头像。
+const tab = storage();
+assert.equal(loadReportView(initial, tab).skipGuide, false);
+const edited = read({ ...analysisExample('我的导入报告'), reportId: initial.reportId });
+saveReportSession(tab, edited, null);
+const storedImport = tab.getItem(REPORT_SESSION_KEY);
+rememberReportView(tab, true);
+const nextDemo = { ...initial, group: { ...initial.group, name: '新版内置示例' } };
+const afterUpdate = loadReportView(nextDemo, tab);
+assert.equal(afterUpdate.report, nextDemo);
+assert.equal(afterUpdate.skipGuide, true);
+assert.equal(afterUpdate.imported.report.group.name, edited.group.name);
+assert.equal(tab.getItem(REPORT_SESSION_KEY), storedImport);
+rememberReportView(tab, false);
+assert.equal(loadReportView(nextDemo, tab).report.group.name, edited.group.name);
+const previewOnly = storage();
+rememberReportView(previewOnly, true);
+assert.equal(loadReportView(nextDemo, previewOnly).report, nextDemo);
+assert.equal(previewOnly.getItem(REPORT_SESSION_KEY), null);
 
 const prompt = externalAIPrompt({
   groupName: '吉安老表在深圳',

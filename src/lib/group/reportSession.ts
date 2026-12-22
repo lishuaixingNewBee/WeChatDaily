@@ -5,6 +5,8 @@ import type { GroupReport } from './reportSchema';
 
 // 与旧版混合历史隔离，只保存最近一次导入的完整文件。
 export const REPORT_SESSION_KEY = 'lidabenshi-report-session-v2';
+// 只记录当前选的是内置示例；示例内容始终随发布版本加载。
+const PREVIEW_KEY = 'lidabenshi-built-in-preview';
 type Session = {
   report: GroupReport;
   date: string | null;
@@ -41,6 +43,27 @@ export function loadReportSession(
     /* 无可用会话时加载默认报告。 */
   }
   return { report: initial, date: null, restored: false };
+}
+
+export function loadReportView(initial: GroupReport, storage?: Pick<Storage, 'getItem'>) {
+  const imported = loadReportSession(initial, storage);
+  let preview = false;
+  try { preview = storage?.getItem(PREVIEW_KEY) === '1'; }
+  catch { /* 存储不可用时仍可预览。 */ }
+  return {
+    imported,
+    report: preview ? initial : imported.report,
+    date: preview ? null : imported.date,
+    skipGuide: preview || imported.restored,
+  };
+}
+
+export function rememberReportView(
+  storage: Pick<Storage, 'setItem' | 'removeItem'>,
+  preview: boolean,
+) {
+  if (preview) storage.setItem(PREVIEW_KEY, '1');
+  else storage.removeItem(PREVIEW_KEY);
 }
 
 export function saveReportSession(

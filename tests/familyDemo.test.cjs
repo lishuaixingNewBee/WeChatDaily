@@ -13,8 +13,8 @@ assert.equal(report.group.name, name);
 assert.equal(file.extensions.demo, true);
 assert.equal(report.group.memberCount, 20);
 assert.equal(report.members.length, 20);
-const protagonist = report.members.find(m => m.name === '王彬');
-assert.ok(protagonist);
+const protagonist = report.members.find(m => m.id === 'family_pang');
+assert.equal(protagonist?.name, '李胖醒', '主人公的名称要与指定头像和母子对话对应');
 const dataUri = key => 'data:image/webp;base64,' +
   fs.readFileSync('src/assets/family/' + key + '.webp').toString('base64');
 assert.equal(report.group.avatar, dataUri('group'));

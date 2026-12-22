@@ -18,11 +18,13 @@ import './ReportSwitcher.css';
 
 export function ReportSwitcher({
   history,
+  initialReport,
   report,
   date,
   onSelect,
 }: {
   history: GroupReport[];
+  initialReport: GroupReport;
   report: GroupReport;
   date: string | null;
   onSelect: (report: GroupReport, date: string | null) => void;
@@ -58,6 +60,8 @@ export function ReportSwitcher({
         </DialogHeader>
         <div className="report-picker-list">
           {history.map(r => {
+            const sameId = history.some(other => other !== r && other.reportId === r.reportId);
+            const source = sameId ? (r === initialReport ? ' · 内置报告' : ' · 导入报告') : '';
             const multiDay = isMultiDayReport(r);
             const days = multiDay ? reportDates(r) : [];
             const choices = [
@@ -70,15 +74,15 @@ export function ReportSwitcher({
             return (
               <section
                 className="report-picker-group"
-                key={r.reportId}
+                key={r === initialReport ? 'initial' : 'import:' + r.reportId}
                 aria-label={r.group.name}
-                data-current={r.reportId === report.reportId}
+                data-current={r === report}
               >
                 <button
                   type="button"
                   className="report-picker-heading"
-                  aria-label={`查看${r.group.name}，${multiDay ? '全部日期' : r.period.label}`}
-                  aria-pressed={r.reportId === report.reportId && date === null}
+                  aria-label={`查看${r.group.name}${source}，${multiDay ? '全部日期' : r.period.label}`}
+                  aria-pressed={r === report && date === null}
                   onClick={() => select(r, null)}
                 >
                   <span className="report-picker-icon">
@@ -86,9 +90,9 @@ export function ReportSwitcher({
                   </span>
                   <span className="report-picker-title">
                     <strong>{r.group.name}</strong>
-                    <small>{r.period.label}</small>
+                    <small>{r.period.label}{source}</small>
                   </span>
-                  {r.reportId === report.reportId && (
+                  {r === report && (
                     <span className="report-picker-badge">当前群报</span>
                   )}
                   <ChevronRight className="report-picker-arrow" size={16} aria-hidden="true" />
@@ -96,7 +100,7 @@ export function ReportSwitcher({
                 {multiDay && <div className="report-picker-dates">
                   {choices.map(choice => {
                     const active =
-                      r.reportId === report.reportId && choice.day === date;
+                      r === report && choice.day === date;
                     return (
                       <button
                         type="button"

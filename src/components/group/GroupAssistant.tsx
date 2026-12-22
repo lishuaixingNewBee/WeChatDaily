@@ -83,10 +83,10 @@ export default function GroupAssistant({
     latestImportedId,
     importReport,
     initialDate,
-    restored,
+    skipGuide,
   } = useReportCollection(initialReport, embedded);
   const [selectedDate, setSelectedDate] = useState<string | null>(initialDate);
-  const [guide, setGuide] = useState(!restored && !embedded);
+  const [guide, setGuide] = useState(!skipGuide && !embedded);
   const sessionWarning = useRef(false);
   const { view, navigationView, changeView, turn } = useWheelNavigation();
   const [settingsSection, setSettingsSection] = useState('about');
@@ -161,7 +161,7 @@ export default function GroupAssistant({
     [fullReport, selectedDate],
   );
   useEffect(() => {
-    if (guide || fullReport.reportId !== latestImportedId) return;
+    if (guide || report === initialReport || fullReport.reportId !== latestImportedId) return;
     let saved = false;
     try {
       saved = saveReportSession(
@@ -178,7 +178,7 @@ export default function GroupAssistant({
         '报告已展示，浏览器缓存不可用或空间不足；刷新前请下载 JSON 保存。',
       );
     }
-  }, [guide, latestImportedId, fullReport, selectedDate]);
+  }, [guide, report, initialReport, latestImportedId, fullReport, selectedDate]);
   const danmakuItems = useMemo(
     () =>
       danmaku?.view === 'daily'
@@ -252,6 +252,11 @@ export default function GroupAssistant({
     onToast: notify,
   };
   function refreshForUpdate() {
+    // 内置示例由新版本提供，不用旧快照覆盖用户导入的文件。
+    if (report === initialReport) {
+      serviceWorker.refresh();
+      return;
+    }
     let saved = false;
     try { saved = saveReportSession(window.sessionStorage, fullReport, selectedDate); }
     catch { /* 存储不可用时保留当前页面。 */ }
@@ -329,7 +334,8 @@ export default function GroupAssistant({
               )}
               <ReportSwitcher
                 history={reports}
-                report={fullReport}
+                initialReport={initialReport}
+                report={report}
                 date={selectedDate}
                 onSelect={(next, date) => {
                   setReport(next);
