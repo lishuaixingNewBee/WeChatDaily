@@ -26,18 +26,24 @@ export function AboutView() {
           <h1>关于我们</h1>
           <p>一点本事，一点热爱。</p>
         </div>
-        <ProjectSiteLink className="g-secondary-button about-latest-version">
-          获取最新版本 <ArrowUpRight size={14} aria-hidden="true" />
-        </ProjectSiteLink>
       </div>
       <div className="g-panel about-card">
         <div className="about-copy">
           <span className="about-eyebrow">
             <Sparkles size={14} /> 群聊有本事
           </span>
-          <h2>
-            李大本事群聊助手<span>bata</span>
-          </h2>
+          <div className="about-product-title">
+            <h2>李大本事群聊助手</h2>
+            <div className="about-title-tags">
+              <span className="about-bata">bata</span>
+              <ProjectSiteLink className="about-latest-version">
+                <span className="release-charm">
+                  <Sparkles size={13} aria-hidden="true" />
+                  获取最新版本 <ArrowUpRight size={11} aria-hidden="true" />
+                </span>
+              </ProjectSiteLink>
+            </div>
+          </div>
           <h3>本事不大，理群一把好手</h3>
           <p>
             消息太多，来不及爬楼？让本事帮你捡起话题、记住高光，看看今天谁又把群聊整活了。
