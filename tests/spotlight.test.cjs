@@ -6,20 +6,31 @@ const { spotlightFor } = require('../.cache/group-schema/spotlight.js');
 const sample = require('../examples/相亲相爱一家人.json');
 const read = data => parseReportText(JSON.stringify(data));
 const report = read(sample);
-const badge = spotlightFor(report);
-assert.deepEqual(badge.leaders.map(l => [l.member.name, l.count]), [['范德彪', 23]]);
-assert.equal(badge.special.member.name, '范德彪');
-assert.equal(spotlightFor(read(reportToAnalysisFile(report))).special.reason, badge.special.reason);
+const chosen = spotlightFor(report);
+assert.equal(chosen.kind, 'showoff');
+assert.equal(chosen.member.name, '范德彪');
+assert.equal(spotlightFor(read(reportToAnalysisFile(report))).reason, chosen.reason);
+
+function assertTalker(entry, name, count) {
+  assert.equal(entry.kind,'talkers');
+  assert.deepEqual(entry.members.map(m => m.name), [name]);
+  assert.equal(entry.count,count);
+}
 const old = structuredClone(sample);
 delete old.summary.showoffAward;
-assert.equal(spotlightFor(read(old)).special, null);
+assertTalker(spotlightFor(read(old)), '范德彪', 23);
 const row = report.summary.showoffAward;
 const check = award => spotlightFor(read({...sample, summary:{...sample.summary,showoffAward:award}}));
+// 造一个候选人和统计冠军不同的用例，防止示例两者同名掩盖优先级回归。
+const other=sample.members.find(m=>m.id==='family_jianguo');
+const evidenceIds=sample.messages.filter(m=>m.memberId===other.id && ['text','reply'].includes(m.type)).slice(0,2).map(m=>m.id);
+const alternative=check({...row,memberId:other.id,evidenceIds});
+assert.equal(alternative.kind, 'showoff');
+assert.equal(alternative.member.id,other.id);
 for (const invalid of [null, {}, {...row, memberId:'nobody'}, {...row,evidenceIds:[row.evidenceIds[0],row.evidenceIds[0]]},
   {...row,evidenceIds:[row.evidenceIds[0],sample.messages.find(m=>m.memberId==='family_pang').id]},
   {...row,evidenceIds:[row.evidenceIds[0],'missing-message']}]) {
-  assert.equal(check(invalid).special, null);
-  assert.equal(check(invalid).leaders[0].count, 23);
+  assertTalker(check(invalid), '范德彪', 23);
 }
 const firstDay=sample.period.start;
 const multi=structuredClone(sample);
@@ -27,12 +38,11 @@ multi.period.end='2026-12-22';
 multi.messages.push({...sample.messages.find(m=>m.memberId==='family_pang'), id:'next-day',time:'2026-12-22 09:00:00'});
 multi.extensions.dailyReports.push({date:multi.period.end, summary:{headline:'次日',overview:'',mood:'',keyTakeaways:[]},topics:[],moments:[],tasks:[],hotWords:[],memberProfiles:[]});
 const aggregate=read(multi);
-assert.equal(spotlightFor(reportForDate(aggregate,firstDay)).special.member.id, row.memberId);
+assert.equal(spotlightFor(reportForDate(aggregate,firstDay)).member.id, row.memberId);
 const second=spotlightFor(reportForDate(aggregate,multi.period.end));
-assert.equal(second.special,null);
-assert.deepEqual(second.leaders.map(l=>[l.member.name,l.count]),[['李胖醒',1]]);
-assert.equal(spotlightFor(reportForDate(aggregate,'2026-12-23')).leaders.length,0);
+assertTalker(second,'李胖醒',1);
+assert.equal(spotlightFor(reportForDate(aggregate,'2026-12-23')).kind,'empty');
 const tied=structuredClone(multi);
 tied.messages.push({...tied.messages.at(-1),memberId:'family_jianguo',id:'tie'});
-assert.deepEqual(spotlightFor(reportForDate(read(tied), multi.period.end)).leaders.map(l=>l.member.name).sort(),['李胖醒','马大帅'].sort());
-console.log('颁奖验证通过：原文归属、旧报告回退、并列、分日、空榜及导出再导入。');
+assert.deepEqual(spotlightFor(reportForDate(read(tied), multi.period.end)).members.map(m=>m.name).sort(),['李胖醒','马大帅'].sort());
+console.log('人物卡验证通过：原文归属、旧报告回退、并列、分日、空榜及导出再导入。');

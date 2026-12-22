@@ -54,7 +54,7 @@ export function OverviewDashboard({
   const scope = range ? '本期' : '今日';
   return (
     <>
-      <div className="overview-intro overview-awards-row">
+      <div className="overview-intro overview-spotlight-row">
         <section className="g-panel archive-header">
           <GroupAvatarControl
             avatar={report.group.avatar}

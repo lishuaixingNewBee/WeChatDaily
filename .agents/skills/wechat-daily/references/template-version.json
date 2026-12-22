@@ -1,14 +1,14 @@
 {
   "formatVersion": 1,
-  "sourceCommit": "fed8830cf65ce53e6740eb03e582144f3efd4183",
+  "sourceCommit": "611d6b3b6ace2de5a578c1023aad95083ccbaebd",
   "files": {
     "assets/report-template.html": {
-      "bytes": 2055239,
-      "sha256": "899dc6a3ef75caea02049d7232b068568db6b9f4f8ba574af21fa2cb3ae38d95"
+      "bytes": 2054745,
+      "sha256": "5283c8591af8ba5ce8d87bb77e25546dc1f5cba23261ed2a59b252039954b870"
     },
     "scripts/report_runtime.cjs": {
-      "bytes": 114001,
-      "sha256": "639ea28581c11710b7522c33c29525a6d84f01cce8a392aad138e0f967519f52"
+      "bytes": 114013,
+      "sha256": "0c2b660de7a31eff44c3a2e92df2b6641d66a49c4593eafc1e5f1ae2480941db"
     },
     "references/report-schema.json": {
       "bytes": 19443,

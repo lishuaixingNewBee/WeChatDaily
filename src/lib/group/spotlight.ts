@@ -1,23 +1,27 @@
-import type { GroupReport } from './reportSchema';
+import type { GroupMember, GroupReport } from './reportSchema';
 
-// 始终采用当前日期视图的统计与原文；历史报告不必补 AI 奖项。
-export function spotlightFor(report: GroupReport) {
-  const board = report.rankings.find(b => b.id === 'messages');
-  const members = new Map(report.members.map(m => [m.id, m]));
-  const leaders = (board?.entries || []).flatMap(entry => {
-    const member = members.get(entry.memberId);
-    return member && entry.rank === 1 && entry.value > 0 ? [{ member, count: entry.value }] : [];
-  });
-  const nomination = report.summary.showoffAward;
-  const nominee = nomination && members.get(nomination.memberId);
-  if (nomination && nominee) {
-    const refs = new Set(nomination.evidenceIds);
-    const quotes = report.evidence.filter(e => refs.has(e.id) && e.memberId === nominee.id &&
+type Spotlight =
+  | { kind: 'showoff'; member: GroupMember; reason: string; evidenceIds: string[] }
+  | { kind: 'talkers'; members: GroupMember[]; count: number }
+  | { kind: 'empty' };
+
+export function spotlightFor(report: GroupReport): Spotlight {
+  const candidate = report.summary.showoffAward;
+  if (candidate) {
+    const member = report.members.find(m => m.id === candidate.memberId);
+    const refs = new Set(candidate.evidenceIds);
+    const quotes = report.evidence.filter(e => refs.has(e.id) && e.memberId === candidate.memberId &&
       (e.type === 'text' || e.type === 'reply') && e.text.trim() && !/^\[[^\]]+\]$/.test(e.text.trim()));
-    if (refs.size === nomination.evidenceIds.length && quotes.length === refs.size &&
+    if (member && refs.size === candidate.evidenceIds.length && quotes.length === refs.size &&
         new Set(quotes.map(q => q.text.trim())).size >= 2) {
-      return { leaders, special: { member: nominee, reason: nomination.reason, evidenceIds: nomination.evidenceIds } };
+      return { kind: 'showoff', member, reason: candidate.reason, evidenceIds: candidate.evidenceIds };
     }
   }
-  return { leaders, special: null };
+
+  // 无有效分析时，使用当前日期已计算的发言榜；同分成员都显示。
+  const top = report.rankings.find(b => b.id === 'messages')?.entries.filter(e => e.rank === 1 && e.value > 0);
+  if (!top?.length) return { kind: 'empty' };
+  const ids = new Set(top.map(e => e.memberId));
+  const members = report.members.filter(m => ids.has(m.id));
+  return members.length ? { kind: 'talkers', members, count: top[0].value } : { kind: 'empty' };
 }

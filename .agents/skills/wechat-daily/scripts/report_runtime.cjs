@@ -11,7 +11,7 @@ ${Object.entries(s).map(([n,a])=>`  ${JSON.stringify(n)}: ${JSON.stringify(a)}`)
 roast.label 为对该成员的辛辣调侃称号，如“精致利己主义者”“又当又立”等，需简短、有梗、有攻击性。
 roast.description ≤80 字，必须依托本人原话，提炼其发言中暴露出的矛盾、双标、装腔、甩锅、反复横跳或行为模式，用犀利、讽刺、带攻击性的语言做一针见血的评价；要有明确落点，避免空泛阴阳怪气。
 roast.evidenceIds 仅可引用该成员本人消息。
-不捏造事实，不照搬客观版，不使用低级辱骂或无依据人身攻击。`,Ws="评选“本群最装 B 的人”：仅当本人在当前时段至少两条不同的文字或回复中明显夸耀、摆排场或抬高身价时，在 summary.showoffAward 填 {memberId, reason, evidenceIds}。reason 用 80 字以内点明具体言行；引用 2—4 条不重复的本人原话。认真报喜、被人起哄或自嘲不单独构成依据。不要凑人选，无合适者填 null。区间与每日分别评选；话痨王由网页按发言数统计。",Js="相亲相爱一家人",Rt="2026-12-18";function qs(r){return r.replace(/[ \t]*[\r\n\u2028\u2029]+[ \t]*/g," ").trim()}function Ys(r="示例群",e=Rt,t=e){return`原始记录是消息数组，字段名和层级不固定，请自行识别发言人、昵称、时间、内容和引用关系；同名不要合并，缺少群、成员或消息 ID 时生成稳定且唯一的 ID。时间统一写成北京时间 YYYY-MM-DD HH:mm:ss，缺失填 null。完整保留所有消息（包括系统消息）；头像有真实 URL 或 data URL 就填，否则 null；未知群人数填 null。
+不捏造事实，不照搬客观版，不使用低级辱骂或无依据人身攻击。`,Ws="评选最多一位“本群装逼王”：仅当本人在当前时段至少两条不同的文字或回复中明显夸耀、摆排场或抬高身价时，在 summary.showoffAward 填 {memberId, reason, evidenceIds}。reason 用 80 字以内点明具体言行；引用 2—4 条不重复的本人原话。认真报喜、被人起哄或自嘲不单独构成依据。没有符合条件的成员时，summary.showoffAward 必须为 null，不要补选。区间与每日分别评选。",Js="相亲相爱一家人",Rt="2026-12-18";function qs(r){return r.replace(/[ \t]*[\r\n\u2028\u2029]+[ \t]*/g," ").trim()}function Ys(r="示例群",e=Rt,t=e){return`原始记录是消息数组，字段名和层级不固定，请自行识别发言人、昵称、时间、内容和引用关系；同名不要合并，缺少群、成员或消息 ID 时生成稳定且唯一的 ID。时间统一写成北京时间 YYYY-MM-DD HH:mm:ss，缺失填 null。完整保留所有消息（包括系统消息）；头像有真实 URL 或 data URL 就填，否则 null；未知群人数填 null。
 
 消息类型按内容判断，不看原字段：
 - text：普通文字；普通文字里带 Emoji 字符仍算 text。

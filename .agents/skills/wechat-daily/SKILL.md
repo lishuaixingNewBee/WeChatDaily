@@ -65,7 +65,7 @@ license: MIT
 
 需要分析（通常范围，可少写，不凑数）：
 1. 群聊总结（summary）：headline 用 20 字内点出当天主线；overview 180 字内概括聊了什么、氛围和结论；mood 用几个词写氛围；keyTakeaways 写最值得记住的结论，通常 2—4 条。
-   评选“本群最装 B 的人”：仅当本人在当前时段至少两条不同的文字或回复中明显夸耀、摆排场或抬高身价时，在 summary.showoffAward 填 {memberId, reason, evidenceIds}。reason 用 80 字以内点明具体言行；引用 2—4 条不重复的本人原话。认真报喜、被人起哄或自嘲不单独构成依据。不要凑人选，无合适者填 null。区间与每日分别评选；话痨王由网页按发言数统计。
+   评选最多一位“本群装逼王”：仅当本人在当前时段至少两条不同的文字或回复中明显夸耀、摆排场或抬高身价时，在 summary.showoffAward 填 {memberId, reason, evidenceIds}。reason 用 80 字以内点明具体言行；引用 2—4 条不重复的本人原话。认真报喜、被人起哄或自嘲不单独构成依据。没有符合条件的成员时，summary.showoffAward 必须为 null，不要补选。区间与每日分别评选。
 2. 话题（topics）：按实际讨论整理，通常 3—6 个；每个写 20 字内标题、60 字内 summary、2—4 个 keywords 和参与成员。
 3. 高光（moments）：提取金句、事件或明确决定，通常 2—5 条；kind 用 quote / event / decision，description 60 字内说明为什么值得记住。
 4. 约定（tasks）：只提取明确约定，写清做什么、谁负责、是否确认；无负责人填 null，无约定用空数组。
