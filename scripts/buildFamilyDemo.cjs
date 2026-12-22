@@ -54,7 +54,7 @@ function evidence(keys) {
   });
 }
 const matters = [
-  ['matchmaking','请帖刚打开，婚事先散场','大姨问相亲，胖醒把对方没开口当成自己的订婚信号。妈妈转述媒人回话，他拿自己开涮，也请大姨别再追问。','相亲、媒人、订婚','aunt proposal punchline laugh noFollow slowmatch'],
+  ['matchmaking','刚提订婚，妈妈带来媒人的回话','大姨问相亲，胖醒把对方没开口当成自己的订婚信号。妈妈转述媒人的回话，他才知道是误会，便请大姨别再追问。','相亲、媒人、订婚','aunt proposal punchline noFollow slowmatch'],
   ['raise','涨薪先看房租，开心不用审批','李俊刚涨薪就去看房租；家人有的劝他知足，也有人提醒：开心一下不用先证明涨得够多。','涨薪、房租、加班','raise workload salaryPrivacy'],
   ['car','新车有掌声，也有停车账单','表哥提车报喜，家人问到月供和车位，也定下周六在地铁口接人的时间。','提车、月供、停车','car monthly bill sat ride'],
   ['home','收藏夹里有房，出租屋还在漏水','长辈看重稳定，晚辈担心通勤和现金流。大话题暂时没定，漏水先联系人修。','买房、通勤、漏水','home favorites choice leak'],
@@ -95,8 +95,8 @@ const members = memberSources.map(source => {
   return member;
 });
 const summary = {
-  headline: '早上撤喜帖，晚上定饭桌',
-  overview: '大姨问相亲，胖醒说想订婚。妈妈转述媒人的回话：姑娘没看上他。他笑说请帖刚打开，新郎就被移出了项目群。中午表哥晒新车，被问起照片外的月供；晚上悦悦拦住了差点发进群的试卷。家里人一天都在替别人拿主意，真正谈妥的倒是周六十点谁接人、十点半谁送椅子。大姨最后也给了准话：饭桌上不问对象。',
+  headline: '早上谈婚事，晚上定饭桌',
+  overview: '大姨问相亲，胖醒说想订婚。妈妈转述媒人的回话：姑娘没看上他。胖醒这才承认，自己没问人家愿不愿意。中午表哥晒新车，被问起照片外的月供；晚上悦悦拦住了差点发进群的试卷。家里人一天都在替别人拿主意，真正谈妥的倒是周六十点谁接人、十点半谁送椅子。大姨最后也给了准话：饭桌上不问对象。',
   mood: '起哄、自嘲、体谅',
   keyTakeaways: [
     { title: '好意可以表达，日程别代签', content: '沉默没有给婚事点头。胖醒请大姨别再问，晚上大姨也把相亲话题从饭桌撤下。', evidenceIds: evidence('proposal punchline noFollow boundary') },
@@ -111,7 +111,7 @@ const topics = matters.map(([key, title, description, keywords, refs]) => ({
   evidenceIds: evidence(refs),
 }));
 const moments = [
-  ['invite','新郎被移出项目群','胖醒刚想订婚，妈妈就把误会说破。他拿自己刚打开的请帖软件解围，没有追着姑娘要解释。','quote','proposal punchline laugh noFollow'],
+  ['invite','选个日子订婚吧！','刚打电话问媒人了，那女孩不是哑巴，她是没看上你，所以没跟你说话。','quote','proposal punchline'],
   ['car','朋友圈没发的两件事','家人追问后，周凯自己报出月供两千四，也承认地库车位还没排上。','event','car monthly bill'],
   ['score','分数是学习的截屏','悦悦不愿晒卷子，胖醒用一句话把考试结果和人的价值拆开。','quote','score screenshot'],
   ['dinner','家宴不考人生进度','大姨明确不在饭桌提相亲，群里转而确认周末分工。','decision','lunch boundary chairs cleanup closing'],

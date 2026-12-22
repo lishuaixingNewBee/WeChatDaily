@@ -31,30 +31,29 @@
         "memberId": "family_pang",
         "status": "ready",
         "label": "先接梗的拆题手",
-        "description": "被戳穿相亲误会，他先笑自己请帖开早了，再说不必追问女方；被催买房，也能把玩笑落到通勤和自己的选择上。",
+        "description": "听完妈妈转述媒人的回话，他承认自己光顾着猜，也请大姨别再追问女方；被催买房，也能把玩笑落到通勤和自己的选择上。",
         "roast": {
           "label": "单人婚筹组",
-          "description": "女方一句没答，他连订婚都替两个人同意了。全场最短命的项目：新郎刚打开请帖软件，就发现自己没拿到邀请。",
+          "description": "从“听你们的话”直接跳到“选个日子”，全家人的意见排了一圈，唯独漏问要跟他订婚的那个人。",
           "evidenceIds": [
             "family_20261221_0011",
-            "family_20261221_0013",
-            "family_20261221_0015"
+            "family_20261221_0013"
           ]
         },
         "traits": [
           {
-            "label": "自嘲救场",
-            "description": "把下不来台说成自己被移出项目群，笑点留在自己身上。",
+            "label": "拿自己接梗",
+            "description": "被问到有没有对象，拿每天被自己推开的闹钟作答。",
             "evidenceIds": [
-              "family_20261221_0013"
+              "family_20261221_0020"
             ]
           },
           {
             "label": "划清边界",
             "description": "拒绝请媒人再问，也不愿为了给亲戚交代而买房。",
             "evidenceIds": [
-              "family_20261221_0015",
-              "family_20261221_0066"
+              "family_20261221_0013",
+              "family_20261221_0064"
             ]
           }
         ],
@@ -64,16 +63,16 @@
           "租房"
         ],
         "communicationStyle": [
-          "自嘲救场",
+          "拿自己接梗",
           "划清边界"
         ],
         "communityView": null,
         "communityEvidenceIds": [],
         "confidence": "medium",
         "evidenceIds": [
+          "family_20261221_0020",
           "family_20261221_0013",
-          "family_20261221_0015",
-          "family_20261221_0066",
+          "family_20261221_0064",
           "family_20261221_0011"
         ]
       }
@@ -91,8 +90,8 @@
           "label": "追问自动续杯",
           "description": "“这回不成就不成”还没凉，下一杯“到底有没有对象”已经满上。她最体贴的那句话，是晚上终于说了句“不留”。",
           "evidenceIds": [
-            "family_20261221_0021",
-            "family_20261221_0098"
+            "family_20261221_0019",
+            "family_20261221_0096"
           ]
         },
         "traits": [
@@ -101,15 +100,15 @@
             "description": "一桩相亲没成，紧跟着再确认有没有对象。",
             "evidenceIds": [
               "family_20261221_0010",
-              "family_20261221_0021"
+              "family_20261221_0019"
             ]
           },
           {
             "label": "肯改口",
             "description": "明确说不去问媒人，也不在饭桌再谈姑娘。",
             "evidenceIds": [
-              "family_20261221_0028",
-              "family_20261221_0098"
+              "family_20261221_0026",
+              "family_20261221_0096"
             ]
           }
         ],
@@ -123,14 +122,14 @@
         ],
         "communityView": "李建国认为桂芬问得急，是怕胖醒以后没人照应。",
         "communityEvidenceIds": [
-          "family_20261221_0018"
+          "family_20261221_0016"
         ],
         "confidence": "medium",
         "evidenceIds": [
           "family_20261221_0010",
-          "family_20261221_0021",
-          "family_20261221_0028",
-          "family_20261221_0098"
+          "family_20261221_0019",
+          "family_20261221_0026",
+          "family_20261221_0096"
         ]
       }
     },
@@ -147,8 +146,8 @@
           "label": "稳字推销员",
           "description": "给买房的论据只有一个字：稳。给停车却能准备两套方案。要是也肯给不买房留个备选，年轻人能少听半堂课。",
           "evidenceIds": [
-            "family_20261221_0061",
-            "family_20261221_0115"
+            "family_20261221_0059",
+            "family_20261221_0113"
           ]
         },
         "traits": [
@@ -156,14 +155,14 @@
             "label": "先看稳定",
             "description": "建议先去看楼盘，明确说买比租更稳。",
             "evidenceIds": [
-              "family_20261221_0061"
+              "family_20261221_0059"
             ]
           },
           {
             "label": "肯跑腿",
             "description": "把临停问清楚，进不来就自己下楼拉菜。",
             "evidenceIds": [
-              "family_20261221_0115"
+              "family_20261221_0113"
             ]
           }
         ],
@@ -180,8 +179,8 @@
         "communityEvidenceIds": [],
         "confidence": "medium",
         "evidenceIds": [
-          "family_20261221_0061",
-          "family_20261221_0115"
+          "family_20261221_0059",
+          "family_20261221_0113"
         ]
       }
     },
@@ -198,7 +197,7 @@
           "label": "合影旁的计算器",
           "description": "人家刚晒钥匙，他已在喜报底下加了三行费用。最扫兴的亲戚，偏偏问中了朋友圈没写的那笔账。",
           "evidenceIds": [
-            "family_20261221_0049"
+            "family_20261221_0047"
           ]
         },
         "traits": [
@@ -206,14 +205,14 @@
             "label": "拆开成本",
             "description": "不满足于月供这一个数，追问用车的其他支出。",
             "evidenceIds": [
-              "family_20261221_0049"
+              "family_20261221_0047"
             ]
           },
           {
             "label": "把选择放回生活里",
             "description": "判断租买前，先看未来三年工作会不会挪地方。",
             "evidenceIds": [
-              "family_20261221_0065"
+              "family_20261221_0063"
             ]
           }
         ],
@@ -230,8 +229,8 @@
         "communityEvidenceIds": [],
         "confidence": "medium",
         "evidenceIds": [
-          "family_20261221_0049",
-          "family_20261221_0065"
+          "family_20261221_0047",
+          "family_20261221_0063"
         ]
       }
     },
@@ -264,8 +263,8 @@
             "label": "把决定还给本人",
             "description": "让亲戚等儿子主动商量买房，晚饭又确认不额外留座。",
             "evidenceIds": [
-              "family_20261221_0070",
-              "family_20261221_0097"
+              "family_20261221_0068",
+              "family_20261221_0095"
             ]
           }
         ],
@@ -283,8 +282,8 @@
         "confidence": "medium",
         "evidenceIds": [
           "family_20261221_0012",
-          "family_20261221_0070",
-          "family_20261221_0097",
+          "family_20261221_0068",
+          "family_20261221_0095",
           "family_20261221_0008"
         ]
       }
@@ -302,7 +301,7 @@
           "label": "随口杯主办方",
           "description": "隔壁孩子才去参加比赛，她一句“随口一提”，自家孩子就被安排进了隔空对照组。裁判连报名费都省了。",
           "evidenceIds": [
-            "family_20261221_0080"
+            "family_20261221_0078"
           ]
         },
         "traits": [
@@ -310,15 +309,15 @@
             "label": "用旁人作参照",
             "description": "买房和考试都从别人的近况说起。",
             "evidenceIds": [
-              "family_20261221_0063",
-              "family_20261221_0080"
+              "family_20261221_0061",
+              "family_20261221_0078"
             ]
           },
           {
             "label": "试探后改口",
             "description": "本想建议天天早安，听到回话又觉得可以作罢。",
             "evidenceIds": [
-              "family_20261221_0016"
+              "family_20261221_0014"
             ]
           }
         ],
@@ -335,9 +334,9 @@
         "communityEvidenceIds": [],
         "confidence": "medium",
         "evidenceIds": [
-          "family_20261221_0063",
-          "family_20261221_0080",
-          "family_20261221_0016"
+          "family_20261221_0061",
+          "family_20261221_0078",
+          "family_20261221_0014"
         ]
       }
     },
@@ -354,9 +353,9 @@
           "label": "我们那时候牌导航",
           "description": "职业建议从“我们那时候”起步，导航到今天还没更新。唯独绕开那条蹭过后视镜的小巷，这条经验值得永久置顶。",
           "evidenceIds": [
-            "family_20261221_0033",
-            "family_20261221_0046",
-            "family_20261221_0101"
+            "family_20261221_0031",
+            "family_20261221_0044",
+            "family_20261221_0099"
           ]
         },
         "traits": [
@@ -364,15 +363,15 @@
             "label": "拿亲历举例",
             "description": "用找师傅、窄巷剐蹭两件旧事解释眼前的担心。",
             "evidenceIds": [
-              "family_20261221_0033",
-              "family_20261221_0046"
+              "family_20261221_0031",
+              "family_20261221_0044"
             ]
           },
           {
             "label": "把建议办成事",
             "description": "指定菜场地库，主动去借两把椅子。",
             "evidenceIds": [
-              "family_20261221_0101"
+              "family_20261221_0099"
             ]
           }
         ],
@@ -389,9 +388,9 @@
         "communityEvidenceIds": [],
         "confidence": "medium",
         "evidenceIds": [
-          "family_20261221_0033",
-          "family_20261221_0046",
-          "family_20261221_0101"
+          "family_20261221_0031",
+          "family_20261221_0044",
+          "family_20261221_0099"
         ]
       }
     },
@@ -408,8 +407,8 @@
           "label": "全家舒适度质检员",
           "description": "车才提回来，她先验老人晕不晕，再教司机调座椅。别人买了台车，只有她记得车是装人的。",
           "evidenceIds": [
-            "family_20261221_0055",
-            "family_20261221_0060"
+            "family_20261221_0053",
+            "family_20261221_0058"
           ]
         },
         "traits": [
@@ -417,15 +416,15 @@
             "label": "先问再帮",
             "description": "建议让孩子自己讲难题，也提醒坐车先问老人晕不晕。",
             "evidenceIds": [
-              "family_20261221_0079",
-              "family_20261221_0055"
+              "family_20261221_0077",
+              "family_20261221_0053"
             ]
           },
           {
             "label": "照顾得细",
             "description": "要给长辈的米饭多焖两分钟。",
             "evidenceIds": [
-              "family_20261221_0104"
+              "family_20261221_0102"
             ]
           }
         ],
@@ -442,10 +441,10 @@
         "communityEvidenceIds": [],
         "confidence": "medium",
         "evidenceIds": [
-          "family_20261221_0079",
-          "family_20261221_0055",
-          "family_20261221_0104",
-          "family_20261221_0060"
+          "family_20261221_0077",
+          "family_20261221_0053",
+          "family_20261221_0102",
+          "family_20261221_0058"
         ]
       }
     },
@@ -462,7 +461,7 @@
           "label": "焦虑订单退货员",
           "description": "别人研究报哪个班，她先查谁是实际买家：上课的是孩子，买一夜安睡的可能是大人。",
           "evidenceIds": [
-            "family_20261221_0089"
+            "family_20261221_0087"
           ]
         },
         "traits": [
@@ -470,15 +469,15 @@
             "label": "核实再决定",
             "description": "把顶楼范围、物业车位和维修记录分开交代。",
             "evidenceIds": [
-              "family_20261221_0062",
-              "family_20261221_0076"
+              "family_20261221_0060",
+              "family_20261221_0074"
             ]
           },
           {
             "label": "区分谁有需要",
             "description": "提醒先征求孩子意愿，别只为家长睡得着而报班。",
             "evidenceIds": [
-              "family_20261221_0089"
+              "family_20261221_0087"
             ]
           }
         ],
@@ -495,9 +494,9 @@
         "communityEvidenceIds": [],
         "confidence": "medium",
         "evidenceIds": [
-          "family_20261221_0062",
-          "family_20261221_0076",
-          "family_20261221_0089"
+          "family_20261221_0060",
+          "family_20261221_0074",
+          "family_20261221_0087"
         ]
       }
     },
@@ -514,8 +513,8 @@
           "label": "关怀服务退订员",
           "description": "全家默认老人要粥、要车到门口，他的愿望却只是吃口米饭、自己走两步。照顾得越周到，他取消勾选的项目越多。",
           "evidenceIds": [
-            "family_20261221_0056",
-            "family_20261221_0103"
+            "family_20261221_0054",
+            "family_20261221_0101"
           ]
         },
         "traits": [
@@ -523,15 +522,15 @@
             "label": "让人按自己的节奏来",
             "description": "拿长辈年轻时也讨厌被催的体验，替晚辈说话。",
             "evidenceIds": [
-              "family_20261221_0023"
+              "family_20261221_0021"
             ]
           },
           {
             "label": "直接讲需求",
             "description": "停车远能自己走，米饭软一点就好，不用另煮一锅粥。",
             "evidenceIds": [
-              "family_20261221_0056",
-              "family_20261221_0103"
+              "family_20261221_0054",
+              "family_20261221_0101"
             ]
           }
         ],
@@ -548,9 +547,9 @@
         "communityEvidenceIds": [],
         "confidence": "medium",
         "evidenceIds": [
-          "family_20261221_0023",
-          "family_20261221_0056",
-          "family_20261221_0103"
+          "family_20261221_0021",
+          "family_20261221_0054",
+          "family_20261221_0101"
         ]
       }
     },
@@ -567,7 +566,7 @@
           "label": "免费接娃台的排班员",
           "description": "大家只记得外婆能接，从没人问那条买了一半的鱼怎么办。她那句“提前说”，已经是最便宜的加急费。",
           "evidenceIds": [
-            "family_20261221_0037"
+            "family_20261221_0035"
           ]
         },
         "traits": [
@@ -575,14 +574,14 @@
             "label": "帮忙有条件",
             "description": "不拒绝接人，但不愿临到点丢下买了一半的鱼。",
             "evidenceIds": [
-              "family_20261221_0037"
+              "family_20261221_0035"
             ]
           },
           {
             "label": "不把旧经验硬套给晚辈",
             "description": "对比过去厂在隔壁和现在跟着工作跑的区别。",
             "evidenceIds": [
-              "family_20261221_0069"
+              "family_20261221_0067"
             ]
           }
         ],
@@ -599,8 +598,8 @@
         "communityEvidenceIds": [],
         "confidence": "medium",
         "evidenceIds": [
-          "family_20261221_0037",
-          "family_20261221_0069"
+          "family_20261221_0035",
+          "family_20261221_0067"
         ]
       }
     },
@@ -617,8 +616,8 @@
           "label": "喜报分期发布官",
           "description": "朋友圈发喜报，家庭群才发账单：月供两千四，车位还得等。好在亲戚踩脚垫不用再办个会员。",
           "evidenceIds": [
-            "family_20261221_0050",
-            "family_20261221_0053"
+            "family_20261221_0048",
+            "family_20261221_0051"
           ]
         },
         "traits": [
@@ -626,14 +625,14 @@
             "label": "坦白成本",
             "description": "把朋友圈没说的月供和车位问题补给家人。",
             "evidenceIds": [
-              "family_20261221_0050"
+              "family_20261221_0048"
             ]
           },
           {
             "label": "爽快应承",
             "description": "定好地铁口接人，还叫家人别怕弄脏脚垫。",
             "evidenceIds": [
-              "family_20261221_0053"
+              "family_20261221_0051"
             ]
           }
         ],
@@ -647,12 +646,12 @@
         ],
         "communityView": "赵宁觉得周凯实在：问月供就讲月供，问搭车就报时间。",
         "communityEvidenceIds": [
-          "family_20261221_0058"
+          "family_20261221_0056"
         ],
         "confidence": "medium",
         "evidenceIds": [
-          "family_20261221_0050",
-          "family_20261221_0053"
+          "family_20261221_0048",
+          "family_20261221_0051"
         ]
       }
     },
@@ -669,8 +668,8 @@
           "label": "加薪成果展示处",
           "description": "早上加薪，晚上率先升级的是垃圾袋。能公开确认的消费自由，暂时只有加厚这一档。",
           "evidenceIds": [
-            "family_20261221_0030",
-            "family_20261221_0107"
+            "family_20261221_0028",
+            "family_20261221_0105"
           ]
         },
         "traits": [
@@ -678,15 +677,15 @@
             "label": "看实际得失",
             "description": "涨薪就去核房租，也听出涨跌时两套讲法。",
             "evidenceIds": [
-              "family_20261221_0030",
-              "family_20261221_0067"
+              "family_20261221_0028",
+              "family_20261221_0065"
             ]
           },
           {
             "label": "爽快分担",
             "description": "答应买垃圾袋，饭后负责收桌。",
             "evidenceIds": [
-              "family_20261221_0107"
+              "family_20261221_0105"
             ]
           }
         ],
@@ -703,9 +702,9 @@
         "communityEvidenceIds": [],
         "confidence": "medium",
         "evidenceIds": [
-          "family_20261221_0030",
-          "family_20261221_0067",
-          "family_20261221_0107"
+          "family_20261221_0028",
+          "family_20261221_0065",
+          "family_20261221_0105"
         ]
       }
     },
@@ -722,8 +721,8 @@
           "label": "焦虑购物车管理员",
           "description": "孩子卡在第二道题，她的购物车差点先卡进一个冲刺班。最后肯关掉页面坐下来，这一步倒不用交学费。",
           "evidenceIds": [
-            "family_20261221_0077",
-            "family_20261221_0091"
+            "family_20261221_0075",
+            "family_20261221_0089"
           ]
         },
         "traits": [
@@ -731,15 +730,15 @@
             "label": "会修正办法",
             "description": "先看冲刺班价格，听完后把计划改到周日的两道题。",
             "evidenceIds": [
-              "family_20261221_0077",
-              "family_20261221_0091"
+              "family_20261221_0075",
+              "family_20261221_0089"
             ]
           },
           {
             "label": "主动认错",
             "description": "承认刚才声音大，也承认自己不喜欢回家就被考核。",
             "evidenceIds": [
-              "family_20261221_0094"
+              "family_20261221_0092"
             ]
           }
         ],
@@ -756,9 +755,9 @@
         "communityEvidenceIds": [],
         "confidence": "medium",
         "evidenceIds": [
-          "family_20261221_0077",
-          "family_20261221_0091",
-          "family_20261221_0094"
+          "family_20261221_0075",
+          "family_20261221_0089",
+          "family_20261221_0092"
         ]
       }
     },
@@ -775,8 +774,8 @@
           "label": "房价单位换算师",
           "description": "别人报房价用平方米，他用下夜班还得开多少公里。同一套房，中介卖的是便宜，他看见的是少睡。",
           "evidenceIds": [
-            "family_20261221_0068",
-            "family_20261221_0118"
+            "family_20261221_0066",
+            "family_20261221_0116"
           ]
         },
         "traits": [
@@ -784,15 +783,15 @@
             "label": "把代价算到自己身上",
             "description": "用离医院五十公里来解释能买得起不等于能住。",
             "evidenceIds": [
-              "family_20261221_0068"
+              "family_20261221_0066"
             ]
           },
           {
             "label": "提前交代边界",
             "description": "提前说会晚到，请大家先开饭，想早点回去补觉。",
             "evidenceIds": [
-              "family_20261221_0108",
-              "family_20261221_0118"
+              "family_20261221_0106",
+              "family_20261221_0116"
             ]
           }
         ],
@@ -809,9 +808,9 @@
         "communityEvidenceIds": [],
         "confidence": "medium",
         "evidenceIds": [
-          "family_20261221_0068",
-          "family_20261221_0108",
-          "family_20261221_0118"
+          "family_20261221_0066",
+          "family_20261221_0106",
+          "family_20261221_0116"
         ]
       }
     },
@@ -828,7 +827,7 @@
           "label": "家庭论坛结帖人",
           "description": "同一处漏水，别人能聊到该不该买房。她一句“要不要师傅的号码”让半桌人生导师突然没了发言席。",
           "evidenceIds": [
-            "family_20261221_0073"
+            "family_20261221_0071"
           ]
         },
         "traits": [
@@ -836,15 +835,15 @@
             "label": "把问题拆小",
             "description": "把长期租买和当下漏水分开，主动提供师傅号码。",
             "evidenceIds": [
-              "family_20261221_0073"
+              "family_20261221_0071"
             ]
           },
           {
             "label": "给人留余地",
             "description": "工资说多少由本人决定，讨论孩子也先问难在哪里。",
             "evidenceIds": [
-              "family_20261221_0038",
-              "family_20261221_0087"
+              "family_20261221_0036",
+              "family_20261221_0085"
             ]
           }
         ],
@@ -861,9 +860,9 @@
         "communityEvidenceIds": [],
         "confidence": "medium",
         "evidenceIds": [
-          "family_20261221_0073",
-          "family_20261221_0038",
-          "family_20261221_0087"
+          "family_20261221_0071",
+          "family_20261221_0036",
+          "family_20261221_0085"
         ]
       }
     },
@@ -880,8 +879,8 @@
           "label": "亲戚话术字幕组",
           "description": "别人一句恭喜，她已经听到按税前工资点菜。不是她想太多，是“别人家的”这集，她考公时就看过。",
           "evidenceIds": [
-            "family_20261221_0032",
-            "family_20261221_0088"
+            "family_20261221_0030",
+            "family_20261221_0086"
           ]
         },
         "traits": [
@@ -889,16 +888,15 @@
             "label": "听出话外音",
             "description": "把税前收入点菜和“别人家的”考公压力说得具体。",
             "evidenceIds": [
-              "family_20261221_0032",
-              "family_20261221_0088"
+              "family_20261221_0030",
+              "family_20261221_0086"
             ]
           },
           {
             "label": "替人留台阶",
-            "description": "帮胖醒把请帖改成家宴菜单，也让夜班的表哥不用赶。",
+            "description": "知道表哥夜班后要晚到，替他占座，也明说不用赶。",
             "evidenceIds": [
-              "family_20261221_0014",
-              "family_20261221_0109"
+              "family_20261221_0107"
             ]
           }
         ],
@@ -914,10 +912,9 @@
         "communityEvidenceIds": [],
         "confidence": "medium",
         "evidenceIds": [
-          "family_20261221_0032",
-          "family_20261221_0088",
-          "family_20261221_0014",
-          "family_20261221_0109"
+          "family_20261221_0030",
+          "family_20261221_0086",
+          "family_20261221_0107"
         ]
       }
     },
@@ -934,7 +931,7 @@
           "label": "拒绝报价的画师",
           "description": "座位牌还没画，已经先声明别问能卖多少。全家还没落座，她的兴趣先给自己挂了张非卖品牌。",
           "evidenceIds": [
-            "family_20261221_0111"
+            "family_20261221_0109"
           ]
         },
         "traits": [
@@ -942,14 +939,14 @@
             "label": "拿亲历作比",
             "description": "用自己画画分配时间的难处回应悦悦。",
             "evidenceIds": [
-              "family_20261221_0085"
+              "family_20261221_0083"
             ]
           },
           {
             "label": "主动贡献所长",
             "description": "带画册、做座位牌，希望别急着给画估价。",
             "evidenceIds": [
-              "family_20261221_0111"
+              "family_20261221_0109"
             ]
           }
         ],
@@ -966,8 +963,8 @@
         "communityEvidenceIds": [],
         "confidence": "medium",
         "evidenceIds": [
-          "family_20261221_0085",
-          "family_20261221_0111"
+          "family_20261221_0083",
+          "family_20261221_0109"
         ]
       }
     },
@@ -985,7 +982,7 @@
           "description": "锁屏密码在自己手里，十二点的纪律只坚持到输入框弹出。财务流程走得慢，他给自己续时的审批倒是秒过。",
           "evidenceIds": [
             "family_20261221_0004",
-            "family_20261221_0040"
+            "family_20261221_0038"
           ]
         },
         "traits": [
@@ -1000,7 +997,7 @@
             "label": "降低求助压力",
             "description": "拿出自己的乱草稿，让别人不必只展示漂亮答案。",
             "evidenceIds": [
-              "family_20261221_0095"
+              "family_20261221_0093"
             ]
           }
         ],
@@ -1018,8 +1015,8 @@
         "confidence": "medium",
         "evidenceIds": [
           "family_20261221_0004",
-          "family_20261221_0095",
-          "family_20261221_0040"
+          "family_20261221_0093",
+          "family_20261221_0038"
         ]
       }
     },
@@ -1036,8 +1033,8 @@
           "label": "家庭教研会散会代表",
           "description": "点名要三道题，不要学术会议。大人想把一张卷子开成全员复盘，会里最清楚议题和参会范围的，反而是考生。",
           "evidenceIds": [
-            "family_20261221_0078",
-            "family_20261221_0086"
+            "family_20261221_0076",
+            "family_20261221_0084"
           ]
         },
         "traits": [
@@ -1045,15 +1042,15 @@
             "label": "说清困难",
             "description": "把时间花在哪道题说清楚，方便家人知道从何帮起。",
             "evidenceIds": [
-              "family_20261221_0078"
+              "family_20261221_0076"
             ]
           },
           {
             "label": "主动限定帮助范围",
             "description": "要求不晒卷子、只挑三道题，接受陪练但不想再开大会。",
             "evidenceIds": [
-              "family_20261221_0078",
-              "family_20261221_0086"
+              "family_20261221_0076",
+              "family_20261221_0084"
             ]
           }
         ],
@@ -1069,8 +1066,8 @@
         "communityEvidenceIds": [],
         "confidence": "medium",
         "evidenceIds": [
-          "family_20261221_0078",
-          "family_20261221_0086"
+          "family_20261221_0076",
+          "family_20261221_0084"
         ]
       }
     }
@@ -1161,15 +1158,15 @@
       "memberId": "family_pang",
       "time": "2026-12-21 07:28:27",
       "type": "reply",
-      "text": "想了一晚上，听你们的。昨天相亲的哑巴姑娘人品好，我同意订婚。",
-      "replyToMemberId": "family_guifen"
+      "text": "妈，我想了一晚上，这次我听你们的话，昨天相亲的女孩虽然是哑巴，但只要人品好就行，选个日子订婚吧！",
+      "replyToMemberId": "family_xiuqin"
     },
     {
       "id": "family_20261221_0012",
       "memberId": "family_xiuqin",
       "time": "2026-12-21 07:29:29",
       "type": "reply",
-      "text": "我问过媒人了。她不是哑巴，是没看上你才没说话。",
+      "text": "刚打电话问媒人了，那女孩不是哑巴，她是没看上你，所以没跟你说话。",
       "replyToMemberId": "family_pang"
     },
     {
@@ -1177,139 +1174,123 @@
       "memberId": "family_pang",
       "time": "2026-12-21 07:30:31",
       "type": "reply",
-      "text": "……订婚取消。刚把请帖软件打开，新郎已经被移出项目群了。",
-      "replyToMemberId": "family_xiuqin"
-    },
-    {
-      "id": "family_20261221_0014",
-      "memberId": "family_ning",
-      "time": "2026-12-21 07:30:54",
-      "type": "reply",
-      "text": "你先别卸载，改改字，周六那桌还能当家宴菜单。",
-      "replyToMemberId": "family_pang"
-    },
-    {
-      "id": "family_20261221_0015",
-      "memberId": "family_pang",
-      "time": "2026-12-21 07:31:56",
-      "type": "reply",
       "text": "不麻烦媒人再问啦。我光顾着猜，没问人家愿不愿意。这顿饭到这儿就好。",
       "replyToMemberId": "family_guifen"
     },
     {
-      "id": "family_20261221_0016",
+      "id": "family_20261221_0014",
       "memberId": "family_chunmei",
-      "time": "2026-12-21 07:32:58",
+      "time": "2026-12-21 07:30:54",
       "type": "text",
       "text": "我本来还想说你主动点，天天发个早安。听你妈这口气，还是省了吧。",
       "replyToMemberId": null
     },
     {
-      "id": "family_20261221_0017",
+      "id": "family_20261221_0015",
       "memberId": "family_ning",
-      "time": "2026-12-21 07:33:21",
+      "time": "2026-12-21 07:31:56",
       "type": "reply",
       "text": "早上七点收到陌生人的早安，我一般先看他是不是房产中介。",
       "replyToMemberId": "family_chunmei"
     },
     {
-      "id": "family_20261221_0018",
+      "id": "family_20261221_0016",
       "memberId": "family_jianguo",
-      "time": "2026-12-21 07:34:23",
+      "time": "2026-12-21 07:32:58",
       "type": "text",
       "text": "桂芬是怕你以后连个照应的人都没有，她是真着急。",
       "replyToMemberId": null
     },
     {
-      "id": "family_20261221_0019",
+      "id": "family_20261221_0017",
       "memberId": "family_pang",
-      "time": "2026-12-21 07:35:25",
+      "time": "2026-12-21 07:33:21",
       "type": "reply",
       "text": "我知道她疼我。可照应是相处出来的，不能先填一个紧急联系人再谈感情。",
       "replyToMemberId": "family_jianguo"
     },
     {
-      "id": "family_20261221_0020",
+      "id": "family_20261221_0018",
       "memberId": "family_xiufang",
-      "time": "2026-12-21 07:35:48",
+      "time": "2026-12-21 07:34:23",
       "type": "text",
       "text": "见面也不等于签合同，人家又没点头。",
       "replyToMemberId": null
     },
     {
-      "id": "family_20261221_0021",
+      "id": "family_20261221_0019",
       "memberId": "family_guifen",
-      "time": "2026-12-21 07:36:50",
+      "time": "2026-12-21 07:35:25",
       "type": "reply",
       "text": "这回不成就不成。那我问你一句准的，现在到底有没有对象？",
       "replyToMemberId": "family_xiufang"
     },
     {
-      "id": "family_20261221_0022",
+      "id": "family_20261221_0020",
       "memberId": "family_pang",
-      "time": "2026-12-21 07:37:52",
+      "time": "2026-12-21 07:35:48",
       "type": "reply",
       "text": "有。闹钟。每天都叫我起床，我还把它一次次推开。",
       "replyToMemberId": "family_guifen"
     },
     {
-      "id": "family_20261221_0023",
+      "id": "family_20261221_0021",
       "memberId": "family_mingde",
-      "time": "2026-12-21 07:38:15",
+      "time": "2026-12-21 07:36:50",
       "type": "reply",
       "text": "不想见就先别约。你们大人当年都不喜欢被催，别轮到小辈又忘了。",
       "replyToMemberId": "family_guifen"
     },
     {
-      "id": "family_20261221_0024",
+      "id": "family_20261221_0022",
       "memberId": "family_yulan",
-      "time": "2026-12-21 07:39:17",
+      "time": "2026-12-21 07:37:52",
       "type": "text",
       "text": "先吃饭。胖醒昨晚一点还在线，白天脑袋不得发木。",
       "replyToMemberId": null
     },
     {
-      "id": "family_20261221_0025",
+      "id": "family_20261221_0023",
       "memberId": "family_jun",
-      "time": "2026-12-21 07:40:19",
+      "time": "2026-12-21 07:38:15",
       "type": "reply",
       "text": "你发个表情算了，不然大姨要在群里安排你下半辈子的行程。",
       "replyToMemberId": "family_pang"
     },
     {
-      "id": "family_20261221_0026",
+      "id": "family_20261221_0024",
       "memberId": "family_xiaoman",
-      "time": "2026-12-21 07:40:42",
+      "time": "2026-12-21 07:39:17",
       "type": "text",
       "text": "我截图了，下次开学自我介绍可以说：本人目前和开学闹钟关系稳定。",
       "replyToMemberId": null
     },
     {
-      "id": "family_20261221_0027",
+      "id": "family_20261221_0025",
       "memberId": "family_yuexia",
-      "time": "2026-12-21 07:41:44",
+      "time": "2026-12-21 07:40:19",
       "type": "text",
       "text": "上午降温，来我这拿东西记得别穿拖鞋，一件一件来。",
       "replyToMemberId": null
     },
     {
-      "id": "family_20261221_0028",
+      "id": "family_20261221_0026",
       "memberId": "family_guifen",
-      "time": "2026-12-21 07:42:46",
+      "time": "2026-12-21 07:40:42",
       "type": "reply",
       "text": "好，我不去问媒人了。往后你觉得合适，自己约。",
       "replyToMemberId": "family_pang"
     },
     {
-      "id": "family_20261221_0029",
+      "id": "family_20261221_0027",
       "memberId": "family_mingde",
-      "time": "2026-12-21 07:43:09",
+      "time": "2026-12-21 07:41:44",
       "type": "reply",
       "text": "你妈留的包子记得吃。等你们有空，再教我把那个消息提示音调小点。",
       "replyToMemberId": "family_pang"
     },
     {
-      "id": "family_20261221_0030",
+      "id": "family_20261221_0028",
       "memberId": "family_jun",
       "time": "2026-12-21 10:51:00",
       "type": "text",
@@ -1317,7 +1298,7 @@
       "replyToMemberId": null
     },
     {
-      "id": "family_20261221_0031",
+      "id": "family_20261221_0029",
       "memberId": "family_jianmin",
       "time": "2026-12-21 10:52:02",
       "type": "reply",
@@ -1325,7 +1306,7 @@
       "replyToMemberId": "family_jun"
     },
     {
-      "id": "family_20261221_0032",
+      "id": "family_20261221_0030",
       "memberId": "family_ning",
       "time": "2026-12-21 10:53:04",
       "type": "reply",
@@ -1333,7 +1314,7 @@
       "replyToMemberId": "family_jun"
     },
     {
-      "id": "family_20261221_0033",
+      "id": "family_20261221_0031",
       "memberId": "family_zhiqiang",
       "time": "2026-12-21 10:53:27",
       "type": "text",
@@ -1341,7 +1322,7 @@
       "replyToMemberId": null
     },
     {
-      "id": "family_20261221_0034",
+      "id": "family_20261221_0032",
       "memberId": "family_pang",
       "time": "2026-12-21 10:54:29",
       "type": "reply",
@@ -1349,7 +1330,7 @@
       "replyToMemberId": "family_jun"
     },
     {
-      "id": "family_20261221_0035",
+      "id": "family_20261221_0033",
       "memberId": "family_hang",
       "time": "2026-12-21 10:55:31",
       "type": "reply",
@@ -1357,7 +1338,7 @@
       "replyToMemberId": "family_jun"
     },
     {
-      "id": "family_20261221_0036",
+      "id": "family_20261221_0034",
       "memberId": "family_min",
       "time": "2026-12-21 10:55:54",
       "type": "text",
@@ -1365,7 +1346,7 @@
       "replyToMemberId": null
     },
     {
-      "id": "family_20261221_0037",
+      "id": "family_20261221_0035",
       "memberId": "family_yuexia",
       "time": "2026-12-21 10:56:56",
       "type": "reply",
@@ -1373,7 +1354,7 @@
       "replyToMemberId": "family_min"
     },
     {
-      "id": "family_20261221_0038",
+      "id": "family_20261221_0036",
       "memberId": "family_jia",
       "time": "2026-12-21 10:57:58",
       "type": "text",
@@ -1381,7 +1362,7 @@
       "replyToMemberId": null
     },
     {
-      "id": "family_20261221_0039",
+      "id": "family_20261221_0037",
       "memberId": "family_jianguo",
       "time": "2026-12-21 10:58:21",
       "type": "reply",
@@ -1389,7 +1370,7 @@
       "replyToMemberId": "family_jun"
     },
     {
-      "id": "family_20261221_0040",
+      "id": "family_20261221_0038",
       "memberId": "family_ran",
       "time": "2026-12-21 10:59:23",
       "type": "text",
@@ -1397,7 +1378,7 @@
       "replyToMemberId": null
     },
     {
-      "id": "family_20261221_0041",
+      "id": "family_20261221_0039",
       "memberId": "family_xiuqin",
       "time": "2026-12-21 11:00:25",
       "type": "reply",
@@ -1405,7 +1386,7 @@
       "replyToMemberId": "family_pang"
     },
     {
-      "id": "family_20261221_0042",
+      "id": "family_20261221_0040",
       "memberId": "family_guifen",
       "time": "2026-12-21 11:00:48",
       "type": "text",
@@ -1413,7 +1394,7 @@
       "replyToMemberId": null
     },
     {
-      "id": "family_20261221_0043",
+      "id": "family_20261221_0041",
       "memberId": "family_jun",
       "time": "2026-12-21 11:01:50",
       "type": "reply",
@@ -1421,7 +1402,7 @@
       "replyToMemberId": "family_guifen"
     },
     {
-      "id": "family_20261221_0044",
+      "id": "family_20261221_0042",
       "memberId": "family_kai",
       "time": "2026-12-21 12:38:00",
       "type": "text",
@@ -1429,7 +1410,7 @@
       "replyToMemberId": null
     },
     {
-      "id": "family_20261221_0045",
+      "id": "family_20261221_0043",
       "memberId": "family_kai",
       "time": "2026-12-21 12:39:02",
       "type": "image",
@@ -1437,7 +1418,7 @@
       "replyToMemberId": null
     },
     {
-      "id": "family_20261221_0046",
+      "id": "family_20261221_0044",
       "memberId": "family_zhiqiang",
       "time": "2026-12-21 12:40:04",
       "type": "reply",
@@ -1445,7 +1426,7 @@
       "replyToMemberId": "family_kai"
     },
     {
-      "id": "family_20261221_0047",
+      "id": "family_20261221_0045",
       "memberId": "family_chunmei",
       "time": "2026-12-21 12:40:27",
       "type": "reply",
@@ -1453,7 +1434,7 @@
       "replyToMemberId": "family_kai"
     },
     {
-      "id": "family_20261221_0048",
+      "id": "family_20261221_0046",
       "memberId": "family_guifen",
       "time": "2026-12-21 12:41:29",
       "type": "text",
@@ -1461,7 +1442,7 @@
       "replyToMemberId": null
     },
     {
-      "id": "family_20261221_0049",
+      "id": "family_20261221_0047",
       "memberId": "family_jianmin",
       "time": "2026-12-21 12:42:31",
       "type": "reply",
@@ -1469,7 +1450,7 @@
       "replyToMemberId": "family_kai"
     },
     {
-      "id": "family_20261221_0050",
+      "id": "family_20261221_0048",
       "memberId": "family_kai",
       "time": "2026-12-21 12:42:54",
       "type": "reply",
@@ -1477,7 +1458,7 @@
       "replyToMemberId": "family_jianmin"
     },
     {
-      "id": "family_20261221_0051",
+      "id": "family_20261221_0049",
       "memberId": "family_pang",
       "time": "2026-12-21 12:43:56",
       "type": "reply",
@@ -1485,7 +1466,7 @@
       "replyToMemberId": "family_kai"
     },
     {
-      "id": "family_20261221_0052",
+      "id": "family_20261221_0050",
       "memberId": "family_jia",
       "time": "2026-12-21 12:44:58",
       "type": "reply",
@@ -1493,7 +1474,7 @@
       "replyToMemberId": "family_kai"
     },
     {
-      "id": "family_20261221_0053",
+      "id": "family_20261221_0051",
       "memberId": "family_kai",
       "time": "2026-12-21 12:45:21",
       "type": "reply",
@@ -1501,7 +1482,7 @@
       "replyToMemberId": "family_jia"
     },
     {
-      "id": "family_20261221_0054",
+      "id": "family_20261221_0052",
       "memberId": "family_xiaoman",
       "time": "2026-12-21 12:46:23",
       "type": "reply",
@@ -1509,7 +1490,7 @@
       "replyToMemberId": "family_kai"
     },
     {
-      "id": "family_20261221_0055",
+      "id": "family_20261221_0053",
       "memberId": "family_yulan",
       "time": "2026-12-21 12:47:25",
       "type": "text",
@@ -1517,7 +1498,7 @@
       "replyToMemberId": null
     },
     {
-      "id": "family_20261221_0056",
+      "id": "family_20261221_0054",
       "memberId": "family_mingde",
       "time": "2026-12-21 12:47:48",
       "type": "reply",
@@ -1525,7 +1506,7 @@
       "replyToMemberId": "family_kai"
     },
     {
-      "id": "family_20261221_0057",
+      "id": "family_20261221_0055",
       "memberId": "family_yue",
       "time": "2026-12-21 12:48:50",
       "type": "text",
@@ -1533,7 +1514,7 @@
       "replyToMemberId": null
     },
     {
-      "id": "family_20261221_0058",
+      "id": "family_20261221_0056",
       "memberId": "family_ning",
       "time": "2026-12-21 12:49:52",
       "type": "reply",
@@ -1541,7 +1522,7 @@
       "replyToMemberId": "family_kai"
     },
     {
-      "id": "family_20261221_0059",
+      "id": "family_20261221_0057",
       "memberId": "family_kai",
       "time": "2026-12-21 12:50:15",
       "type": "reply",
@@ -1549,7 +1530,7 @@
       "replyToMemberId": "family_ning"
     },
     {
-      "id": "family_20261221_0060",
+      "id": "family_20261221_0058",
       "memberId": "family_yulan",
       "time": "2026-12-21 12:51:17",
       "type": "reply",
@@ -1557,7 +1538,7 @@
       "replyToMemberId": "family_kai"
     },
     {
-      "id": "family_20261221_0061",
+      "id": "family_20261221_0059",
       "memberId": "family_jianguo",
       "time": "2026-12-21 16:14:00",
       "type": "text",
@@ -1565,7 +1546,7 @@
       "replyToMemberId": null
     },
     {
-      "id": "family_20261221_0062",
+      "id": "family_20261221_0060",
       "memberId": "family_xiufang",
       "time": "2026-12-21 16:15:02",
       "type": "reply",
@@ -1573,7 +1554,7 @@
       "replyToMemberId": "family_jianguo"
     },
     {
-      "id": "family_20261221_0063",
+      "id": "family_20261221_0061",
       "memberId": "family_chunmei",
       "time": "2026-12-21 16:16:04",
       "type": "text",
@@ -1581,7 +1562,7 @@
       "replyToMemberId": null
     },
     {
-      "id": "family_20261221_0064",
+      "id": "family_20261221_0062",
       "memberId": "family_pang",
       "time": "2026-12-21 16:16:27",
       "type": "reply",
@@ -1589,7 +1570,7 @@
       "replyToMemberId": "family_chunmei"
     },
     {
-      "id": "family_20261221_0065",
+      "id": "family_20261221_0063",
       "memberId": "family_jianmin",
       "time": "2026-12-21 16:17:29",
       "type": "reply",
@@ -1597,7 +1578,7 @@
       "replyToMemberId": "family_pang"
     },
     {
-      "id": "family_20261221_0066",
+      "id": "family_20261221_0064",
       "memberId": "family_pang",
       "time": "2026-12-21 16:18:31",
       "type": "reply",
@@ -1605,7 +1586,7 @@
       "replyToMemberId": "family_jianmin"
     },
     {
-      "id": "family_20261221_0067",
+      "id": "family_20261221_0065",
       "memberId": "family_jun",
       "time": "2026-12-21 16:18:54",
       "type": "text",
@@ -1613,7 +1594,7 @@
       "replyToMemberId": null
     },
     {
-      "id": "family_20261221_0068",
+      "id": "family_20261221_0066",
       "memberId": "family_hang",
       "time": "2026-12-21 16:19:56",
       "type": "reply",
@@ -1621,7 +1602,7 @@
       "replyToMemberId": "family_jun"
     },
     {
-      "id": "family_20261221_0069",
+      "id": "family_20261221_0067",
       "memberId": "family_yuexia",
       "time": "2026-12-21 16:20:58",
       "type": "text",
@@ -1629,7 +1610,7 @@
       "replyToMemberId": null
     },
     {
-      "id": "family_20261221_0070",
+      "id": "family_20261221_0068",
       "memberId": "family_xiuqin",
       "time": "2026-12-21 16:21:21",
       "type": "reply",
@@ -1637,7 +1618,7 @@
       "replyToMemberId": "family_jianguo"
     },
     {
-      "id": "family_20261221_0071",
+      "id": "family_20261221_0069",
       "memberId": "family_zhiqiang",
       "time": "2026-12-21 16:22:23",
       "type": "text",
@@ -1645,7 +1626,7 @@
       "replyToMemberId": null
     },
     {
-      "id": "family_20261221_0072",
+      "id": "family_20261221_0070",
       "memberId": "family_mingde",
       "time": "2026-12-21 16:23:25",
       "type": "text",
@@ -1653,7 +1634,7 @@
       "replyToMemberId": null
     },
     {
-      "id": "family_20261221_0073",
+      "id": "family_20261221_0071",
       "memberId": "family_jia",
       "time": "2026-12-21 16:23:48",
       "type": "reply",
@@ -1661,7 +1642,7 @@
       "replyToMemberId": "family_pang"
     },
     {
-      "id": "family_20261221_0074",
+      "id": "family_20261221_0072",
       "memberId": "family_pang",
       "time": "2026-12-21 16:24:50",
       "type": "reply",
@@ -1669,7 +1650,7 @@
       "replyToMemberId": "family_jia"
     },
     {
-      "id": "family_20261221_0075",
+      "id": "family_20261221_0073",
       "memberId": "family_min",
       "time": "2026-12-21 16:25:52",
       "type": "reply",
@@ -1677,7 +1658,7 @@
       "replyToMemberId": "family_pang"
     },
     {
-      "id": "family_20261221_0076",
+      "id": "family_20261221_0074",
       "memberId": "family_xiufang",
       "time": "2026-12-21 16:26:15",
       "type": "reply",
@@ -1685,7 +1666,7 @@
       "replyToMemberId": "family_min"
     },
     {
-      "id": "family_20261221_0077",
+      "id": "family_20261221_0075",
       "memberId": "family_min",
       "time": "2026-12-21 19:08:00",
       "type": "text",
@@ -1693,7 +1674,7 @@
       "replyToMemberId": null
     },
     {
-      "id": "family_20261221_0078",
+      "id": "family_20261221_0076",
       "memberId": "family_yue",
       "time": "2026-12-21 19:09:02",
       "type": "reply",
@@ -1701,7 +1682,7 @@
       "replyToMemberId": "family_min"
     },
     {
-      "id": "family_20261221_0079",
+      "id": "family_20261221_0077",
       "memberId": "family_yulan",
       "time": "2026-12-21 19:10:04",
       "type": "reply",
@@ -1709,7 +1690,7 @@
       "replyToMemberId": "family_min"
     },
     {
-      "id": "family_20261221_0080",
+      "id": "family_20261221_0078",
       "memberId": "family_chunmei",
       "time": "2026-12-21 19:10:27",
       "type": "text",
@@ -1717,7 +1698,7 @@
       "replyToMemberId": null
     },
     {
-      "id": "family_20261221_0081",
+      "id": "family_20261221_0079",
       "memberId": "family_ran",
       "time": "2026-12-21 19:11:29",
       "type": "reply",
@@ -1725,7 +1706,7 @@
       "replyToMemberId": "family_chunmei"
     },
     {
-      "id": "family_20261221_0082",
+      "id": "family_20261221_0080",
       "memberId": "family_pang",
       "time": "2026-12-21 19:12:31",
       "type": "reply",
@@ -1733,7 +1714,7 @@
       "replyToMemberId": "family_yue"
     },
     {
-      "id": "family_20261221_0083",
+      "id": "family_20261221_0081",
       "memberId": "family_jianmin",
       "time": "2026-12-21 19:12:54",
       "type": "text",
@@ -1741,7 +1722,7 @@
       "replyToMemberId": null
     },
     {
-      "id": "family_20261221_0084",
+      "id": "family_20261221_0082",
       "memberId": "family_jianguo",
       "time": "2026-12-21 19:13:56",
       "type": "reply",
@@ -1749,7 +1730,7 @@
       "replyToMemberId": "family_jianmin"
     },
     {
-      "id": "family_20261221_0085",
+      "id": "family_20261221_0083",
       "memberId": "family_xiaoman",
       "time": "2026-12-21 19:14:58",
       "type": "reply",
@@ -1757,7 +1738,7 @@
       "replyToMemberId": "family_yue"
     },
     {
-      "id": "family_20261221_0086",
+      "id": "family_20261221_0084",
       "memberId": "family_yue",
       "time": "2026-12-21 19:15:21",
       "type": "reply",
@@ -1765,7 +1746,7 @@
       "replyToMemberId": "family_xiaoman"
     },
     {
-      "id": "family_20261221_0087",
+      "id": "family_20261221_0085",
       "memberId": "family_jia",
       "time": "2026-12-21 19:16:23",
       "type": "reply",
@@ -1773,7 +1754,7 @@
       "replyToMemberId": "family_min"
     },
     {
-      "id": "family_20261221_0088",
+      "id": "family_20261221_0086",
       "memberId": "family_ning",
       "time": "2026-12-21 19:17:25",
       "type": "text",
@@ -1781,7 +1762,7 @@
       "replyToMemberId": null
     },
     {
-      "id": "family_20261221_0089",
+      "id": "family_20261221_0087",
       "memberId": "family_xiufang",
       "time": "2026-12-21 19:17:48",
       "type": "reply",
@@ -1789,7 +1770,7 @@
       "replyToMemberId": "family_min"
     },
     {
-      "id": "family_20261221_0090",
+      "id": "family_20261221_0088",
       "memberId": "family_zhiqiang",
       "time": "2026-12-21 19:18:50",
       "type": "text",
@@ -1797,7 +1778,7 @@
       "replyToMemberId": null
     },
     {
-      "id": "family_20261221_0091",
+      "id": "family_20261221_0089",
       "memberId": "family_min",
       "time": "2026-12-21 19:19:52",
       "type": "reply",
@@ -1805,7 +1786,7 @@
       "replyToMemberId": "family_yue"
     },
     {
-      "id": "family_20261221_0092",
+      "id": "family_20261221_0090",
       "memberId": "family_yue",
       "time": "2026-12-21 19:20:15",
       "type": "reply",
@@ -1813,7 +1794,7 @@
       "replyToMemberId": "family_min"
     },
     {
-      "id": "family_20261221_0093",
+      "id": "family_20261221_0091",
       "memberId": "family_yuexia",
       "time": "2026-12-21 19:21:17",
       "type": "reply",
@@ -1821,7 +1802,7 @@
       "replyToMemberId": "family_yue"
     },
     {
-      "id": "family_20261221_0094",
+      "id": "family_20261221_0092",
       "memberId": "family_min",
       "time": "2026-12-21 19:22:19",
       "type": "reply",
@@ -1829,7 +1810,7 @@
       "replyToMemberId": "family_yue"
     },
     {
-      "id": "family_20261221_0095",
+      "id": "family_20261221_0093",
       "memberId": "family_ran",
       "time": "2026-12-21 19:22:42",
       "type": "reply",
@@ -1837,7 +1818,7 @@
       "replyToMemberId": "family_yue"
     },
     {
-      "id": "family_20261221_0096",
+      "id": "family_20261221_0094",
       "memberId": "family_guifen",
       "time": "2026-12-21 21:16:00",
       "type": "text",
@@ -1845,7 +1826,7 @@
       "replyToMemberId": null
     },
     {
-      "id": "family_20261221_0097",
+      "id": "family_20261221_0095",
       "memberId": "family_xiuqin",
       "time": "2026-12-21 21:17:02",
       "type": "reply",
@@ -1853,7 +1834,7 @@
       "replyToMemberId": "family_guifen"
     },
     {
-      "id": "family_20261221_0098",
+      "id": "family_20261221_0096",
       "memberId": "family_guifen",
       "time": "2026-12-21 21:18:04",
       "type": "reply",
@@ -1861,7 +1842,7 @@
       "replyToMemberId": "family_xiuqin"
     },
     {
-      "id": "family_20261221_0099",
+      "id": "family_20261221_0097",
       "memberId": "family_pang",
       "time": "2026-12-21 21:18:27",
       "type": "reply",
@@ -1869,7 +1850,7 @@
       "replyToMemberId": "family_guifen"
     },
     {
-      "id": "family_20261221_0100",
+      "id": "family_20261221_0098",
       "memberId": "family_kai",
       "time": "2026-12-21 21:19:29",
       "type": "text",
@@ -1877,7 +1858,7 @@
       "replyToMemberId": null
     },
     {
-      "id": "family_20261221_0101",
+      "id": "family_20261221_0099",
       "memberId": "family_zhiqiang",
       "time": "2026-12-21 21:20:31",
       "type": "reply",
@@ -1885,7 +1866,7 @@
       "replyToMemberId": "family_kai"
     },
     {
-      "id": "family_20261221_0102",
+      "id": "family_20261221_0100",
       "memberId": "family_jianmin",
       "time": "2026-12-21 21:20:54",
       "type": "text",
@@ -1893,7 +1874,7 @@
       "replyToMemberId": null
     },
     {
-      "id": "family_20261221_0103",
+      "id": "family_20261221_0101",
       "memberId": "family_mingde",
       "time": "2026-12-21 21:21:56",
       "type": "text",
@@ -1901,7 +1882,7 @@
       "replyToMemberId": null
     },
     {
-      "id": "family_20261221_0104",
+      "id": "family_20261221_0102",
       "memberId": "family_yulan",
       "time": "2026-12-21 21:22:58",
       "type": "reply",
@@ -1909,7 +1890,7 @@
       "replyToMemberId": "family_mingde"
     },
     {
-      "id": "family_20261221_0105",
+      "id": "family_20261221_0103",
       "memberId": "family_xiufang",
       "time": "2026-12-21 21:23:21",
       "type": "text",
@@ -1917,7 +1898,7 @@
       "replyToMemberId": null
     },
     {
-      "id": "family_20261221_0106",
+      "id": "family_20261221_0104",
       "memberId": "family_yuexia",
       "time": "2026-12-21 21:24:23",
       "type": "text",
@@ -1925,7 +1906,7 @@
       "replyToMemberId": null
     },
     {
-      "id": "family_20261221_0107",
+      "id": "family_20261221_0105",
       "memberId": "family_jun",
       "time": "2026-12-21 21:25:25",
       "type": "text",
@@ -1933,7 +1914,7 @@
       "replyToMemberId": null
     },
     {
-      "id": "family_20261221_0108",
+      "id": "family_20261221_0106",
       "memberId": "family_hang",
       "time": "2026-12-21 21:25:48",
       "type": "text",
@@ -1941,7 +1922,7 @@
       "replyToMemberId": null
     },
     {
-      "id": "family_20261221_0109",
+      "id": "family_20261221_0107",
       "memberId": "family_ning",
       "time": "2026-12-21 21:26:50",
       "type": "reply",
@@ -1949,7 +1930,7 @@
       "replyToMemberId": "family_hang"
     },
     {
-      "id": "family_20261221_0110",
+      "id": "family_20261221_0108",
       "memberId": "family_ran",
       "time": "2026-12-21 21:27:52",
       "type": "text",
@@ -1957,7 +1938,7 @@
       "replyToMemberId": null
     },
     {
-      "id": "family_20261221_0111",
+      "id": "family_20261221_0109",
       "memberId": "family_xiaoman",
       "time": "2026-12-21 21:28:15",
       "type": "text",
@@ -1965,7 +1946,7 @@
       "replyToMemberId": null
     },
     {
-      "id": "family_20261221_0112",
+      "id": "family_20261221_0110",
       "memberId": "family_chunmei",
       "time": "2026-12-21 21:29:17",
       "type": "text",
@@ -1973,7 +1954,7 @@
       "replyToMemberId": null
     },
     {
-      "id": "family_20261221_0113",
+      "id": "family_20261221_0111",
       "memberId": "family_yue",
       "time": "2026-12-21 21:30:19",
       "type": "reply",
@@ -1981,7 +1962,7 @@
       "replyToMemberId": "family_chunmei"
     },
     {
-      "id": "family_20261221_0114",
+      "id": "family_20261221_0112",
       "memberId": "family_jia",
       "time": "2026-12-21 21:30:42",
       "type": "text",
@@ -1989,7 +1970,7 @@
       "replyToMemberId": null
     },
     {
-      "id": "family_20261221_0115",
+      "id": "family_20261221_0113",
       "memberId": "family_jianguo",
       "time": "2026-12-21 21:31:44",
       "type": "text",
@@ -1997,7 +1978,7 @@
       "replyToMemberId": null
     },
     {
-      "id": "family_20261221_0116",
+      "id": "family_20261221_0114",
       "memberId": "family_xiuqin",
       "time": "2026-12-21 21:32:46",
       "type": "text",
@@ -2005,7 +1986,7 @@
       "replyToMemberId": null
     },
     {
-      "id": "family_20261221_0117",
+      "id": "family_20261221_0115",
       "memberId": "family_xiaoman",
       "time": "2026-12-21 21:33:09",
       "type": "reply",
@@ -2013,7 +1994,7 @@
       "replyToMemberId": "family_xiuqin"
     },
     {
-      "id": "family_20261221_0118",
+      "id": "family_20261221_0116",
       "memberId": "family_hang",
       "time": "2026-12-21 21:34:11",
       "type": "reply",
@@ -2021,7 +2002,7 @@
       "replyToMemberId": "family_ning"
     },
     {
-      "id": "family_20261221_0119",
+      "id": "family_20261221_0117",
       "memberId": "family_pang",
       "time": "2026-12-21 21:35:13",
       "type": "text",
@@ -2030,8 +2011,8 @@
     }
   ],
   "summary": {
-    "headline": "早上撤喜帖，晚上定饭桌",
-    "overview": "大姨问相亲，胖醒说想订婚。妈妈转述媒人的回话：姑娘没看上他。他笑说请帖刚打开，新郎就被移出了项目群。中午表哥晒新车，被问起照片外的月供；晚上悦悦拦住了差点发进群的试卷。家里人一天都在替别人拿主意，真正谈妥的倒是周六十点谁接人、十点半谁送椅子。大姨最后也给了准话：饭桌上不问对象。",
+    "headline": "早上谈婚事，晚上定饭桌",
+    "overview": "大姨问相亲，胖醒说想订婚。妈妈转述媒人的回话：姑娘没看上他。胖醒这才承认，自己没问人家愿不愿意。中午表哥晒新车，被问起照片外的月供；晚上悦悦拦住了差点发进群的试卷。家里人一天都在替别人拿主意，真正谈妥的倒是周六十点谁接人、十点半谁送椅子。大姨最后也给了准话：饭桌上不问对象。",
     "mood": "起哄、自嘲、体谅",
     "keyTakeaways": [
       {
@@ -2040,27 +2021,27 @@
         "evidenceIds": [
           "family_20261221_0011",
           "family_20261221_0012",
-          "family_20261221_0015",
-          "family_20261221_0098"
+          "family_20261221_0013",
+          "family_20261221_0096"
         ]
       },
       {
         "title": "比较只看照片，过日子得看账单",
         "content": "涨薪、提车和买房听起来像喜报，可房租、月供、停车和通勤才是每天重复发生的事。",
         "evidenceIds": [
-          "family_20261221_0030",
-          "family_20261221_0049",
-          "family_20261221_0050",
-          "family_20261221_0066"
+          "family_20261221_0028",
+          "family_20261221_0047",
+          "family_20261221_0048",
+          "family_20261221_0064"
         ]
       },
       {
         "title": "帮忙时，先问当事人需要什么",
         "content": "比催买房更急的是修屋顶，比发卷子更有效的是问孩子卡在哪两道题。",
         "evidenceIds": [
-          "family_20261221_0073",
-          "family_20261221_0078",
-          "family_20261221_0091"
+          "family_20261221_0071",
+          "family_20261221_0076",
+          "family_20261221_0089"
         ]
       }
     ]
@@ -2068,8 +2049,8 @@
   "topics": [
     {
       "id": "family_topic_matchmaking",
-      "title": "请帖刚打开，婚事先散场",
-      "summary": "大姨问相亲，胖醒把对方没开口当成自己的订婚信号。妈妈转述媒人回话，他拿自己开涮，也请大姨别再追问。",
+      "title": "刚提订婚，妈妈带来媒人的回话",
+      "summary": "大姨问相亲，胖醒把对方没开口当成自己的订婚信号。妈妈转述媒人的回话，他才知道是误会，便请大姨别再追问。",
       "keywords": [
         "相亲",
         "媒人",
@@ -2079,8 +2060,8 @@
         "family_xiuqin",
         "family_pang",
         "family_guifen",
-        "family_ning",
         "family_chunmei",
+        "family_ning",
         "family_jianguo",
         "family_xiufang",
         "family_mingde",
@@ -2094,8 +2075,7 @@
         "family_20261221_0011",
         "family_20261221_0012",
         "family_20261221_0013",
-        "family_20261221_0015",
-        "family_20261221_0028"
+        "family_20261221_0026"
       ]
     },
     {
@@ -2123,9 +2103,9 @@
         "family_guifen"
       ],
       "evidenceIds": [
-        "family_20261221_0030",
-        "family_20261221_0034",
-        "family_20261221_0038"
+        "family_20261221_0028",
+        "family_20261221_0032",
+        "family_20261221_0036"
       ]
     },
     {
@@ -2152,11 +2132,11 @@
         "family_ning"
       ],
       "evidenceIds": [
-        "family_20261221_0044",
-        "family_20261221_0049",
+        "family_20261221_0042",
+        "family_20261221_0047",
+        "family_20261221_0048",
         "family_20261221_0050",
-        "family_20261221_0052",
-        "family_20261221_0053"
+        "family_20261221_0051"
       ]
     },
     {
@@ -2184,10 +2164,10 @@
         "family_min"
       ],
       "evidenceIds": [
+        "family_20261221_0060",
         "family_20261221_0062",
         "family_20261221_0064",
-        "family_20261221_0066",
-        "family_20261221_0073"
+        "family_20261221_0071"
       ]
     },
     {
@@ -2216,11 +2196,11 @@
         "family_yuexia"
       ],
       "evidenceIds": [
-        "family_20261221_0078",
-        "family_20261221_0082",
+        "family_20261221_0076",
         "family_20261221_0080",
-        "family_20261221_0088",
-        "family_20261221_0091"
+        "family_20261221_0078",
+        "family_20261221_0086",
+        "family_20261221_0089"
       ]
     },
     {
@@ -2254,25 +2234,23 @@
         "family_jianguo"
       ],
       "evidenceIds": [
+        "family_20261221_0094",
         "family_20261221_0096",
-        "family_20261221_0098",
-        "family_20261221_0101",
-        "family_20261221_0107",
-        "family_20261221_0119"
+        "family_20261221_0099",
+        "family_20261221_0105",
+        "family_20261221_0117"
       ]
     }
   ],
   "moments": [
     {
       "id": "family_moment_invite",
-      "title": "新郎被移出项目群",
-      "description": "胖醒刚想订婚，妈妈就把误会说破。他拿自己刚打开的请帖软件解围，没有追着姑娘要解释。",
+      "title": "选个日子订婚吧！",
+      "description": "刚打电话问媒人了，那女孩不是哑巴，她是没看上你，所以没跟你说话。",
       "kind": "quote",
       "evidenceIds": [
         "family_20261221_0011",
-        "family_20261221_0012",
-        "family_20261221_0013",
-        "family_20261221_0015"
+        "family_20261221_0012"
       ]
     },
     {
@@ -2281,9 +2259,9 @@
       "description": "家人追问后，周凯自己报出月供两千四，也承认地库车位还没排上。",
       "kind": "event",
       "evidenceIds": [
-        "family_20261221_0044",
-        "family_20261221_0049",
-        "family_20261221_0050"
+        "family_20261221_0042",
+        "family_20261221_0047",
+        "family_20261221_0048"
       ]
     },
     {
@@ -2292,8 +2270,8 @@
       "description": "悦悦不愿晒卷子，胖醒用一句话把考试结果和人的价值拆开。",
       "kind": "quote",
       "evidenceIds": [
-        "family_20261221_0078",
-        "family_20261221_0082"
+        "family_20261221_0076",
+        "family_20261221_0080"
       ]
     },
     {
@@ -2302,11 +2280,11 @@
       "description": "大姨明确不在饭桌提相亲，群里转而确认周末分工。",
       "kind": "decision",
       "evidenceIds": [
+        "family_20261221_0094",
         "family_20261221_0096",
-        "family_20261221_0098",
-        "family_20261221_0101",
-        "family_20261221_0107",
-        "family_20261221_0119"
+        "family_20261221_0099",
+        "family_20261221_0105",
+        "family_20261221_0117"
       ]
     }
   ],
@@ -2318,7 +2296,7 @@
       "ownerId": "family_kai",
       "status": "confirmed",
       "evidenceIds": [
-        "family_20261221_0053"
+        "family_20261221_0051"
       ]
     },
     {
@@ -2328,7 +2306,7 @@
       "ownerId": "family_min",
       "status": "confirmed",
       "evidenceIds": [
-        "family_20261221_0091"
+        "family_20261221_0089"
       ]
     },
     {
@@ -2338,7 +2316,7 @@
       "ownerId": "family_zhiqiang",
       "status": "confirmed",
       "evidenceIds": [
-        "family_20261221_0101"
+        "family_20261221_0099"
       ]
     },
     {
@@ -2348,7 +2326,7 @@
       "ownerId": "family_jianmin",
       "status": "confirmed",
       "evidenceIds": [
-        "family_20261221_0102"
+        "family_20261221_0100"
       ]
     },
     {
@@ -2358,7 +2336,7 @@
       "ownerId": "family_jia",
       "status": "confirmed",
       "evidenceIds": [
-        "family_20261221_0114"
+        "family_20261221_0112"
       ]
     },
     {
@@ -2368,7 +2346,7 @@
       "ownerId": "family_jun",
       "status": "confirmed",
       "evidenceIds": [
-        "family_20261221_0107"
+        "family_20261221_0105"
       ]
     }
   ],
@@ -2376,7 +2354,7 @@
     {
       "text": "对象",
       "evidenceIds": [
-        "family_20261221_0021"
+        "family_20261221_0019"
       ]
     },
     {
@@ -2384,72 +2362,70 @@
       "evidenceIds": [
         "family_20261221_0010",
         "family_20261221_0012",
-        "family_20261221_0015",
-        "family_20261221_0028"
+        "family_20261221_0013",
+        "family_20261221_0026"
       ]
     },
     {
       "text": "订婚",
       "evidenceIds": [
-        "family_20261221_0011",
-        "family_20261221_0013"
+        "family_20261221_0011"
       ]
     },
     {
       "text": "工资",
       "evidenceIds": [
-        "family_20261221_0030",
-        "family_20261221_0034",
-        "family_20261221_0038",
-        "family_20261221_0041",
-        "family_20261221_0105"
+        "family_20261221_0028",
+        "family_20261221_0032",
+        "family_20261221_0036",
+        "family_20261221_0039",
+        "family_20261221_0103"
       ]
     },
     {
       "text": "月供",
       "evidenceIds": [
-        "family_20261221_0049",
-        "family_20261221_0050",
-        "family_20261221_0058"
+        "family_20261221_0047",
+        "family_20261221_0048",
+        "family_20261221_0056"
       ]
     },
     {
       "text": "买房",
       "evidenceIds": [
-        "family_20261221_0066",
-        "family_20261221_0073",
-        "family_20261221_0076"
+        "family_20261221_0064",
+        "family_20261221_0071",
+        "family_20261221_0074"
       ]
     },
     {
       "text": "漏水",
       "evidenceIds": [
-        "family_20261221_0073",
-        "family_20261221_0075"
+        "family_20261221_0071",
+        "family_20261221_0073"
       ]
     },
     {
       "text": "卷子",
       "evidenceIds": [
-        "family_20261221_0078",
-        "family_20261221_0091"
+        "family_20261221_0076",
+        "family_20261221_0089"
       ]
     },
     {
       "text": "周六",
       "evidenceIds": [
-        "family_20261221_0014",
-        "family_20261221_0052",
-        "family_20261221_0096"
+        "family_20261221_0050",
+        "family_20261221_0094"
       ]
     },
     {
       "text": "一件一件来",
       "evidenceIds": [
-        "family_20261221_0027",
-        "family_20261221_0039",
-        "family_20261221_0072",
-        "family_20261221_0119"
+        "family_20261221_0025",
+        "family_20261221_0037",
+        "family_20261221_0070",
+        "family_20261221_0117"
       ]
     }
   ],
@@ -2597,8 +2573,8 @@
       {
         "date": "2026-12-21",
         "summary": {
-          "headline": "早上撤喜帖，晚上定饭桌",
-          "overview": "大姨问相亲，胖醒说想订婚。妈妈转述媒人的回话：姑娘没看上他。他笑说请帖刚打开，新郎就被移出了项目群。中午表哥晒新车，被问起照片外的月供；晚上悦悦拦住了差点发进群的试卷。家里人一天都在替别人拿主意，真正谈妥的倒是周六十点谁接人、十点半谁送椅子。大姨最后也给了准话：饭桌上不问对象。",
+          "headline": "早上谈婚事，晚上定饭桌",
+          "overview": "大姨问相亲，胖醒说想订婚。妈妈转述媒人的回话：姑娘没看上他。胖醒这才承认，自己没问人家愿不愿意。中午表哥晒新车，被问起照片外的月供；晚上悦悦拦住了差点发进群的试卷。家里人一天都在替别人拿主意，真正谈妥的倒是周六十点谁接人、十点半谁送椅子。大姨最后也给了准话：饭桌上不问对象。",
           "mood": "起哄、自嘲、体谅",
           "keyTakeaways": [
             {
@@ -2607,27 +2583,27 @@
               "evidenceIds": [
                 "family_20261221_0011",
                 "family_20261221_0012",
-                "family_20261221_0015",
-                "family_20261221_0098"
+                "family_20261221_0013",
+                "family_20261221_0096"
               ]
             },
             {
               "title": "比较只看照片，过日子得看账单",
               "content": "涨薪、提车和买房听起来像喜报，可房租、月供、停车和通勤才是每天重复发生的事。",
               "evidenceIds": [
-                "family_20261221_0030",
-                "family_20261221_0049",
-                "family_20261221_0050",
-                "family_20261221_0066"
+                "family_20261221_0028",
+                "family_20261221_0047",
+                "family_20261221_0048",
+                "family_20261221_0064"
               ]
             },
             {
               "title": "帮忙时，先问当事人需要什么",
               "content": "比催买房更急的是修屋顶，比发卷子更有效的是问孩子卡在哪两道题。",
               "evidenceIds": [
-                "family_20261221_0073",
-                "family_20261221_0078",
-                "family_20261221_0091"
+                "family_20261221_0071",
+                "family_20261221_0076",
+                "family_20261221_0089"
               ]
             }
           ]
@@ -2635,8 +2611,8 @@
         "topics": [
           {
             "id": "family_topic_matchmaking",
-            "title": "请帖刚打开，婚事先散场",
-            "summary": "大姨问相亲，胖醒把对方没开口当成自己的订婚信号。妈妈转述媒人回话，他拿自己开涮，也请大姨别再追问。",
+            "title": "刚提订婚，妈妈带来媒人的回话",
+            "summary": "大姨问相亲，胖醒把对方没开口当成自己的订婚信号。妈妈转述媒人的回话，他才知道是误会，便请大姨别再追问。",
             "keywords": [
               "相亲",
               "媒人",
@@ -2646,8 +2622,8 @@
               "family_xiuqin",
               "family_pang",
               "family_guifen",
-              "family_ning",
               "family_chunmei",
+              "family_ning",
               "family_jianguo",
               "family_xiufang",
               "family_mingde",
@@ -2661,8 +2637,7 @@
               "family_20261221_0011",
               "family_20261221_0012",
               "family_20261221_0013",
-              "family_20261221_0015",
-              "family_20261221_0028"
+              "family_20261221_0026"
             ]
           },
           {
@@ -2690,9 +2665,9 @@
               "family_guifen"
             ],
             "evidenceIds": [
-              "family_20261221_0030",
-              "family_20261221_0034",
-              "family_20261221_0038"
+              "family_20261221_0028",
+              "family_20261221_0032",
+              "family_20261221_0036"
             ]
           },
           {
@@ -2719,11 +2694,11 @@
               "family_ning"
             ],
             "evidenceIds": [
-              "family_20261221_0044",
-              "family_20261221_0049",
+              "family_20261221_0042",
+              "family_20261221_0047",
+              "family_20261221_0048",
               "family_20261221_0050",
-              "family_20261221_0052",
-              "family_20261221_0053"
+              "family_20261221_0051"
             ]
           },
           {
@@ -2751,10 +2726,10 @@
               "family_min"
             ],
             "evidenceIds": [
+              "family_20261221_0060",
               "family_20261221_0062",
               "family_20261221_0064",
-              "family_20261221_0066",
-              "family_20261221_0073"
+              "family_20261221_0071"
             ]
           },
           {
@@ -2783,11 +2758,11 @@
               "family_yuexia"
             ],
             "evidenceIds": [
-              "family_20261221_0078",
-              "family_20261221_0082",
+              "family_20261221_0076",
               "family_20261221_0080",
-              "family_20261221_0088",
-              "family_20261221_0091"
+              "family_20261221_0078",
+              "family_20261221_0086",
+              "family_20261221_0089"
             ]
           },
           {
@@ -2821,25 +2796,23 @@
               "family_jianguo"
             ],
             "evidenceIds": [
+              "family_20261221_0094",
               "family_20261221_0096",
-              "family_20261221_0098",
-              "family_20261221_0101",
-              "family_20261221_0107",
-              "family_20261221_0119"
+              "family_20261221_0099",
+              "family_20261221_0105",
+              "family_20261221_0117"
             ]
           }
         ],
         "moments": [
           {
             "id": "family_moment_invite",
-            "title": "新郎被移出项目群",
-            "description": "胖醒刚想订婚，妈妈就把误会说破。他拿自己刚打开的请帖软件解围，没有追着姑娘要解释。",
+            "title": "选个日子订婚吧！",
+            "description": "刚打电话问媒人了，那女孩不是哑巴，她是没看上你，所以没跟你说话。",
             "kind": "quote",
             "evidenceIds": [
               "family_20261221_0011",
-              "family_20261221_0012",
-              "family_20261221_0013",
-              "family_20261221_0015"
+              "family_20261221_0012"
             ]
           },
           {
@@ -2848,9 +2821,9 @@
             "description": "家人追问后，周凯自己报出月供两千四，也承认地库车位还没排上。",
             "kind": "event",
             "evidenceIds": [
-              "family_20261221_0044",
-              "family_20261221_0049",
-              "family_20261221_0050"
+              "family_20261221_0042",
+              "family_20261221_0047",
+              "family_20261221_0048"
             ]
           },
           {
@@ -2859,8 +2832,8 @@
             "description": "悦悦不愿晒卷子，胖醒用一句话把考试结果和人的价值拆开。",
             "kind": "quote",
             "evidenceIds": [
-              "family_20261221_0078",
-              "family_20261221_0082"
+              "family_20261221_0076",
+              "family_20261221_0080"
             ]
           },
           {
@@ -2869,11 +2842,11 @@
             "description": "大姨明确不在饭桌提相亲，群里转而确认周末分工。",
             "kind": "decision",
             "evidenceIds": [
+              "family_20261221_0094",
               "family_20261221_0096",
-              "family_20261221_0098",
-              "family_20261221_0101",
-              "family_20261221_0107",
-              "family_20261221_0119"
+              "family_20261221_0099",
+              "family_20261221_0105",
+              "family_20261221_0117"
             ]
           }
         ],
@@ -2885,7 +2858,7 @@
             "ownerId": "family_kai",
             "status": "confirmed",
             "evidenceIds": [
-              "family_20261221_0053"
+              "family_20261221_0051"
             ]
           },
           {
@@ -2895,7 +2868,7 @@
             "ownerId": "family_min",
             "status": "confirmed",
             "evidenceIds": [
-              "family_20261221_0091"
+              "family_20261221_0089"
             ]
           },
           {
@@ -2905,7 +2878,7 @@
             "ownerId": "family_zhiqiang",
             "status": "confirmed",
             "evidenceIds": [
-              "family_20261221_0101"
+              "family_20261221_0099"
             ]
           },
           {
@@ -2915,7 +2888,7 @@
             "ownerId": "family_jianmin",
             "status": "confirmed",
             "evidenceIds": [
-              "family_20261221_0102"
+              "family_20261221_0100"
             ]
           },
           {
@@ -2925,7 +2898,7 @@
             "ownerId": "family_jia",
             "status": "confirmed",
             "evidenceIds": [
-              "family_20261221_0114"
+              "family_20261221_0112"
             ]
           },
           {
@@ -2935,7 +2908,7 @@
             "ownerId": "family_jun",
             "status": "confirmed",
             "evidenceIds": [
-              "family_20261221_0107"
+              "family_20261221_0105"
             ]
           }
         ],
@@ -2943,7 +2916,7 @@
           {
             "text": "对象",
             "evidenceIds": [
-              "family_20261221_0021"
+              "family_20261221_0019"
             ]
           },
           {
@@ -2951,72 +2924,70 @@
             "evidenceIds": [
               "family_20261221_0010",
               "family_20261221_0012",
-              "family_20261221_0015",
-              "family_20261221_0028"
+              "family_20261221_0013",
+              "family_20261221_0026"
             ]
           },
           {
             "text": "订婚",
             "evidenceIds": [
-              "family_20261221_0011",
-              "family_20261221_0013"
+              "family_20261221_0011"
             ]
           },
           {
             "text": "工资",
             "evidenceIds": [
-              "family_20261221_0030",
-              "family_20261221_0034",
-              "family_20261221_0038",
-              "family_20261221_0041",
-              "family_20261221_0105"
+              "family_20261221_0028",
+              "family_20261221_0032",
+              "family_20261221_0036",
+              "family_20261221_0039",
+              "family_20261221_0103"
             ]
           },
           {
             "text": "月供",
             "evidenceIds": [
-              "family_20261221_0049",
-              "family_20261221_0050",
-              "family_20261221_0058"
+              "family_20261221_0047",
+              "family_20261221_0048",
+              "family_20261221_0056"
             ]
           },
           {
             "text": "买房",
             "evidenceIds": [
-              "family_20261221_0066",
-              "family_20261221_0073",
-              "family_20261221_0076"
+              "family_20261221_0064",
+              "family_20261221_0071",
+              "family_20261221_0074"
             ]
           },
           {
             "text": "漏水",
             "evidenceIds": [
-              "family_20261221_0073",
-              "family_20261221_0075"
+              "family_20261221_0071",
+              "family_20261221_0073"
             ]
           },
           {
             "text": "卷子",
             "evidenceIds": [
-              "family_20261221_0078",
-              "family_20261221_0091"
+              "family_20261221_0076",
+              "family_20261221_0089"
             ]
           },
           {
             "text": "周六",
             "evidenceIds": [
-              "family_20261221_0014",
-              "family_20261221_0052",
-              "family_20261221_0096"
+              "family_20261221_0050",
+              "family_20261221_0094"
             ]
           },
           {
             "text": "一件一件来",
             "evidenceIds": [
-              "family_20261221_0027",
-              "family_20261221_0039",
-              "family_20261221_0072",
-              "family_20261221_0119"
+              "family_20261221_0025",
+              "family_20261221_0037",
+              "family_20261221_0070",
+              "family_20261221_0117"
             ]
           }
         ],
@@ -3025,30 +2996,29 @@
             "memberId": "family_pang",
             "status": "ready",
             "label": "先接梗的拆题手",
-            "description": "被戳穿相亲误会，他先笑自己请帖开早了，再说不必追问女方；被催买房，也能把玩笑落到通勤和自己的选择上。",
+            "description": "听完妈妈转述媒人的回话，他承认自己光顾着猜，也请大姨别再追问女方；被催买房，也能把玩笑落到通勤和自己的选择上。",
             "roast": {
               "label": "单人婚筹组",
-              "description": "女方一句没答，他连订婚都替两个人同意了。全场最短命的项目：新郎刚打开请帖软件，就发现自己没拿到邀请。",
+              "description": "从“听你们的话”直接跳到“选个日子”，全家人的意见排了一圈，唯独漏问要跟他订婚的那个人。",
               "evidenceIds": [
                 "family_20261221_0011",
-                "family_20261221_0013",
-                "family_20261221_0015"
+                "family_20261221_0013"
               ]
             },
             "traits": [
               {
-                "label": "自嘲救场",
-                "description": "把下不来台说成自己被移出项目群，笑点留在自己身上。",
+                "label": "拿自己接梗",
+                "description": "被问到有没有对象，拿每天被自己推开的闹钟作答。",
                 "evidenceIds": [
-                  "family_20261221_0013"
+                  "family_20261221_0020"
                 ]
               },
               {
                 "label": "划清边界",
                 "description": "拒绝请媒人再问，也不愿为了给亲戚交代而买房。",
                 "evidenceIds": [
-                  "family_20261221_0015",
-                  "family_20261221_0066"
+                  "family_20261221_0013",
+                  "family_20261221_0064"
                 ]
               }
             ],
@@ -3058,16 +3028,16 @@
               "租房"
             ],
             "communicationStyle": [
-              "自嘲救场",
+              "拿自己接梗",
               "划清边界"
             ],
             "communityView": null,
             "communityEvidenceIds": [],
             "confidence": "medium",
             "evidenceIds": [
+              "family_20261221_0020",
               "family_20261221_0013",
-              "family_20261221_0015",
-              "family_20261221_0066",
+              "family_20261221_0064",
               "family_20261221_0011"
             ]
           },
@@ -3080,8 +3050,8 @@
               "label": "追问自动续杯",
               "description": "“这回不成就不成”还没凉，下一杯“到底有没有对象”已经满上。她最体贴的那句话，是晚上终于说了句“不留”。",
               "evidenceIds": [
-                "family_20261221_0021",
-                "family_20261221_0098"
+                "family_20261221_0019",
+                "family_20261221_0096"
               ]
             },
             "traits": [
@@ -3090,15 +3060,15 @@
                 "description": "一桩相亲没成，紧跟着再确认有没有对象。",
                 "evidenceIds": [
                   "family_20261221_0010",
-                  "family_20261221_0021"
+                  "family_20261221_0019"
                 ]
               },
               {
                 "label": "肯改口",
                 "description": "明确说不去问媒人，也不在饭桌再谈姑娘。",
                 "evidenceIds": [
-                  "family_20261221_0028",
-                  "family_20261221_0098"
+                  "family_20261221_0026",
+                  "family_20261221_0096"
                 ]
               }
             ],
@@ -3112,14 +3082,14 @@
             ],
             "communityView": "李建国认为桂芬问得急，是怕胖醒以后没人照应。",
             "communityEvidenceIds": [
-              "family_20261221_0018"
+              "family_20261221_0016"
             ],
             "confidence": "medium",
             "evidenceIds": [
               "family_20261221_0010",
-              "family_20261221_0021",
-              "family_20261221_0028",
-              "family_20261221_0098"
+              "family_20261221_0019",
+              "family_20261221_0026",
+              "family_20261221_0096"
             ]
           },
           {
@@ -3131,8 +3101,8 @@
               "label": "稳字推销员",
               "description": "给买房的论据只有一个字：稳。给停车却能准备两套方案。要是也肯给不买房留个备选，年轻人能少听半堂课。",
               "evidenceIds": [
-                "family_20261221_0061",
-                "family_20261221_0115"
+                "family_20261221_0059",
+                "family_20261221_0113"
               ]
             },
             "traits": [
@@ -3140,14 +3110,14 @@
                 "label": "先看稳定",
                 "description": "建议先去看楼盘，明确说买比租更稳。",
                 "evidenceIds": [
-                  "family_20261221_0061"
+                  "family_20261221_0059"
                 ]
               },
               {
                 "label": "肯跑腿",
                 "description": "把临停问清楚，进不来就自己下楼拉菜。",
                 "evidenceIds": [
-                  "family_20261221_0115"
+                  "family_20261221_0113"
                 ]
               }
             ],
@@ -3164,8 +3134,8 @@
             "communityEvidenceIds": [],
             "confidence": "medium",
             "evidenceIds": [
-              "family_20261221_0061",
-              "family_20261221_0115"
+              "family_20261221_0059",
+              "family_20261221_0113"
             ]
           },
           {
@@ -3177,7 +3147,7 @@
               "label": "合影旁的计算器",
               "description": "人家刚晒钥匙，他已在喜报底下加了三行费用。最扫兴的亲戚，偏偏问中了朋友圈没写的那笔账。",
               "evidenceIds": [
-                "family_20261221_0049"
+                "family_20261221_0047"
               ]
             },
             "traits": [
@@ -3185,14 +3155,14 @@
                 "label": "拆开成本",
                 "description": "不满足于月供这一个数，追问用车的其他支出。",
                 "evidenceIds": [
-                  "family_20261221_0049"
+                  "family_20261221_0047"
                 ]
               },
               {
                 "label": "把选择放回生活里",
                 "description": "判断租买前，先看未来三年工作会不会挪地方。",
                 "evidenceIds": [
-                  "family_20261221_0065"
+                  "family_20261221_0063"
                 ]
               }
             ],
@@ -3209,8 +3179,8 @@
             "communityEvidenceIds": [],
             "confidence": "medium",
             "evidenceIds": [
-              "family_20261221_0049",
-              "family_20261221_0065"
+              "family_20261221_0047",
+              "family_20261221_0063"
             ]
           },
           {
@@ -3238,8 +3208,8 @@
                 "label": "把决定还给本人",
                 "description": "让亲戚等儿子主动商量买房，晚饭又确认不额外留座。",
                 "evidenceIds": [
-                  "family_20261221_0070",
-                  "family_20261221_0097"
+                  "family_20261221_0068",
+                  "family_20261221_0095"
                 ]
               }
             ],
@@ -3257,8 +3227,8 @@
             "confidence": "medium",
             "evidenceIds": [
               "family_20261221_0012",
-              "family_20261221_0070",
-              "family_20261221_0097",
+              "family_20261221_0068",
+              "family_20261221_0095",
               "family_20261221_0008"
             ]
           },
@@ -3271,7 +3241,7 @@
               "label": "随口杯主办方",
               "description": "隔壁孩子才去参加比赛，她一句“随口一提”，自家孩子就被安排进了隔空对照组。裁判连报名费都省了。",
               "evidenceIds": [
-                "family_20261221_0080"
+                "family_20261221_0078"
               ]
             },
             "traits": [
@@ -3279,15 +3249,15 @@
                 "label": "用旁人作参照",
                 "description": "买房和考试都从别人的近况说起。",
                 "evidenceIds": [
-                  "family_20261221_0063",
-                  "family_20261221_0080"
+                  "family_20261221_0061",
+                  "family_20261221_0078"
                 ]
               },
               {
                 "label": "试探后改口",
                 "description": "本想建议天天早安，听到回话又觉得可以作罢。",
                 "evidenceIds": [
-                  "family_20261221_0016"
+                  "family_20261221_0014"
                 ]
               }
             ],
@@ -3304,9 +3274,9 @@
             "communityEvidenceIds": [],
             "confidence": "medium",
             "evidenceIds": [
-              "family_20261221_0063",
-              "family_20261221_0080",
-              "family_20261221_0016"
+              "family_20261221_0061",
+              "family_20261221_0078",
+              "family_20261221_0014"
             ]
           },
           {
@@ -3318,9 +3288,9 @@
               "label": "我们那时候牌导航",
               "description": "职业建议从“我们那时候”起步，导航到今天还没更新。唯独绕开那条蹭过后视镜的小巷，这条经验值得永久置顶。",
               "evidenceIds": [
-                "family_20261221_0033",
-                "family_20261221_0046",
-                "family_20261221_0101"
+                "family_20261221_0031",
+                "family_20261221_0044",
+                "family_20261221_0099"
               ]
             },
             "traits": [
@@ -3328,15 +3298,15 @@
                 "label": "拿亲历举例",
                 "description": "用找师傅、窄巷剐蹭两件旧事解释眼前的担心。",
                 "evidenceIds": [
-                  "family_20261221_0033",
-                  "family_20261221_0046"
+                  "family_20261221_0031",
+                  "family_20261221_0044"
                 ]
               },
               {
                 "label": "把建议办成事",
                 "description": "指定菜场地库，主动去借两把椅子。",
                 "evidenceIds": [
-                  "family_20261221_0101"
+                  "family_20261221_0099"
                 ]
               }
             ],
@@ -3353,9 +3323,9 @@
             "communityEvidenceIds": [],
             "confidence": "medium",
             "evidenceIds": [
-              "family_20261221_0033",
-              "family_20261221_0046",
-              "family_20261221_0101"
+              "family_20261221_0031",
+              "family_20261221_0044",
+              "family_20261221_0099"
             ]
           },
           {
@@ -3367,8 +3337,8 @@
               "label": "全家舒适度质检员",
               "description": "车才提回来，她先验老人晕不晕，再教司机调座椅。别人买了台车，只有她记得车是装人的。",
               "evidenceIds": [
-                "family_20261221_0055",
-                "family_20261221_0060"
+                "family_20261221_0053",
+                "family_20261221_0058"
               ]
             },
             "traits": [
@@ -3376,15 +3346,15 @@
                 "label": "先问再帮",
                 "description": "建议让孩子自己讲难题，也提醒坐车先问老人晕不晕。",
                 "evidenceIds": [
-                  "family_20261221_0079",
-                  "family_20261221_0055"
+                  "family_20261221_0077",
+                  "family_20261221_0053"
                 ]
               },
               {
                 "label": "照顾得细",
                 "description": "要给长辈的米饭多焖两分钟。",
                 "evidenceIds": [
-                  "family_20261221_0104"
+                  "family_20261221_0102"
                 ]
               }
             ],
@@ -3401,10 +3371,10 @@
             "communityEvidenceIds": [],
             "confidence": "medium",
             "evidenceIds": [
-              "family_20261221_0079",
-              "family_20261221_0055",
-              "family_20261221_0104",
-              "family_20261221_0060"
+              "family_20261221_0077",
+              "family_20261221_0053",
+              "family_20261221_0102",
+              "family_20261221_0058"
             ]
           },
           {
@@ -3416,7 +3386,7 @@
               "label": "焦虑订单退货员",
               "description": "别人研究报哪个班，她先查谁是实际买家：上课的是孩子，买一夜安睡的可能是大人。",
               "evidenceIds": [
-                "family_20261221_0089"
+                "family_20261221_0087"
               ]
             },
             "traits": [
@@ -3424,15 +3394,15 @@
                 "label": "核实再决定",
                 "description": "把顶楼范围、物业车位和维修记录分开交代。",
                 "evidenceIds": [
-                  "family_20261221_0062",
-                  "family_20261221_0076"
+                  "family_20261221_0060",
+                  "family_20261221_0074"
                 ]
               },
               {
                 "label": "区分谁有需要",
                 "description": "提醒先征求孩子意愿，别只为家长睡得着而报班。",
                 "evidenceIds": [
-                  "family_20261221_0089"
+                  "family_20261221_0087"
                 ]
               }
             ],
@@ -3449,9 +3419,9 @@
             "communityEvidenceIds": [],
             "confidence": "medium",
             "evidenceIds": [
-              "family_20261221_0062",
-              "family_20261221_0076",
-              "family_20261221_0089"
+              "family_20261221_0060",
+              "family_20261221_0074",
+              "family_20261221_0087"
             ]
           },
           {
@@ -3463,8 +3433,8 @@
               "label": "关怀服务退订员",
               "description": "全家默认老人要粥、要车到门口，他的愿望却只是吃口米饭、自己走两步。照顾得越周到，他取消勾选的项目越多。",
               "evidenceIds": [
-                "family_20261221_0056",
-                "family_20261221_0103"
+                "family_20261221_0054",
+                "family_20261221_0101"
               ]
             },
             "traits": [
@@ -3472,15 +3442,15 @@
                 "label": "让人按自己的节奏来",
                 "description": "拿长辈年轻时也讨厌被催的体验，替晚辈说话。",
                 "evidenceIds": [
-                  "family_20261221_0023"
+                  "family_20261221_0021"
                 ]
               },
               {
                 "label": "直接讲需求",
                 "description": "停车远能自己走，米饭软一点就好，不用另煮一锅粥。",
                 "evidenceIds": [
-                  "family_20261221_0056",
-                  "family_20261221_0103"
+                  "family_20261221_0054",
+                  "family_20261221_0101"
                 ]
               }
             ],
@@ -3497,9 +3467,9 @@
             "communityEvidenceIds": [],
             "confidence": "medium",
             "evidenceIds": [
-              "family_20261221_0023",
-              "family_20261221_0056",
-              "family_20261221_0103"
+              "family_20261221_0021",
+              "family_20261221_0054",
+              "family_20261221_0101"
             ]
           },
           {
@@ -3511,7 +3481,7 @@
               "label": "免费接娃台的排班员",
               "description": "大家只记得外婆能接，从没人问那条买了一半的鱼怎么办。她那句“提前说”，已经是最便宜的加急费。",
               "evidenceIds": [
-                "family_20261221_0037"
+                "family_20261221_0035"
               ]
             },
             "traits": [
@@ -3519,14 +3489,14 @@
                 "label": "帮忙有条件",
                 "description": "不拒绝接人，但不愿临到点丢下买了一半的鱼。",
                 "evidenceIds": [
-                  "family_20261221_0037"
+                  "family_20261221_0035"
                 ]
               },
               {
                 "label": "不把旧经验硬套给晚辈",
                 "description": "对比过去厂在隔壁和现在跟着工作跑的区别。",
                 "evidenceIds": [
-                  "family_20261221_0069"
+                  "family_20261221_0067"
                 ]
               }
             ],
@@ -3543,8 +3513,8 @@
             "communityEvidenceIds": [],
             "confidence": "medium",
             "evidenceIds": [
-              "family_20261221_0037",
-              "family_20261221_0069"
+              "family_20261221_0035",
+              "family_20261221_0067"
             ]
           },
           {
@@ -3556,8 +3526,8 @@
               "label": "喜报分期发布官",
               "description": "朋友圈发喜报，家庭群才发账单：月供两千四，车位还得等。好在亲戚踩脚垫不用再办个会员。",
               "evidenceIds": [
-                "family_20261221_0050",
-                "family_20261221_0053"
+                "family_20261221_0048",
+                "family_20261221_0051"
               ]
             },
             "traits": [
@@ -3565,14 +3535,14 @@
                 "label": "坦白成本",
                 "description": "把朋友圈没说的月供和车位问题补给家人。",
                 "evidenceIds": [
-                  "family_20261221_0050"
+                  "family_20261221_0048"
                 ]
               },
               {
                 "label": "爽快应承",
                 "description": "定好地铁口接人，还叫家人别怕弄脏脚垫。",
                 "evidenceIds": [
-                  "family_20261221_0053"
+                  "family_20261221_0051"
                 ]
               }
             ],
@@ -3586,12 +3556,12 @@
             ],
             "communityView": "赵宁觉得周凯实在：问月供就讲月供，问搭车就报时间。",
             "communityEvidenceIds": [
-              "family_20261221_0058"
+              "family_20261221_0056"
             ],
             "confidence": "medium",
             "evidenceIds": [
-              "family_20261221_0050",
-              "family_20261221_0053"
+              "family_20261221_0048",
+              "family_20261221_0051"
             ]
           },
           {
@@ -3603,8 +3573,8 @@
               "label": "加薪成果展示处",
               "description": "早上加薪，晚上率先升级的是垃圾袋。能公开确认的消费自由，暂时只有加厚这一档。",
               "evidenceIds": [
-                "family_20261221_0030",
-                "family_20261221_0107"
+                "family_20261221_0028",
+                "family_20261221_0105"
               ]
             },
             "traits": [
@@ -3612,15 +3582,15 @@
                 "label": "看实际得失",
                 "description": "涨薪就去核房租，也听出涨跌时两套讲法。",
                 "evidenceIds": [
-                  "family_20261221_0030",
-                  "family_20261221_0067"
+                  "family_20261221_0028",
+                  "family_20261221_0065"
                 ]
               },
               {
                 "label": "爽快分担",
                 "description": "答应买垃圾袋，饭后负责收桌。",
                 "evidenceIds": [
-                  "family_20261221_0107"
+                  "family_20261221_0105"
                 ]
               }
             ],
@@ -3637,9 +3607,9 @@
             "communityEvidenceIds": [],
             "confidence": "medium",
             "evidenceIds": [
-              "family_20261221_0030",
-              "family_20261221_0067",
-              "family_20261221_0107"
+              "family_20261221_0028",
+              "family_20261221_0065",
+              "family_20261221_0105"
             ]
           },
           {
@@ -3651,8 +3621,8 @@
               "label": "焦虑购物车管理员",
               "description": "孩子卡在第二道题，她的购物车差点先卡进一个冲刺班。最后肯关掉页面坐下来，这一步倒不用交学费。",
               "evidenceIds": [
-                "family_20261221_0077",
-                "family_20261221_0091"
+                "family_20261221_0075",
+                "family_20261221_0089"
               ]
             },
             "traits": [
@@ -3660,15 +3630,15 @@
                 "label": "会修正办法",
                 "description": "先看冲刺班价格，听完后把计划改到周日的两道题。",
                 "evidenceIds": [
-                  "family_20261221_0077",
-                  "family_20261221_0091"
+                  "family_20261221_0075",
+                  "family_20261221_0089"
                 ]
               },
               {
                 "label": "主动认错",
                 "description": "承认刚才声音大，也承认自己不喜欢回家就被考核。",
                 "evidenceIds": [
-                  "family_20261221_0094"
+                  "family_20261221_0092"
                 ]
               }
             ],
@@ -3685,9 +3655,9 @@
             "communityEvidenceIds": [],
             "confidence": "medium",
             "evidenceIds": [
-              "family_20261221_0077",
-              "family_20261221_0091",
-              "family_20261221_0094"
+              "family_20261221_0075",
+              "family_20261221_0089",
+              "family_20261221_0092"
             ]
           },
           {
@@ -3699,8 +3669,8 @@
               "label": "房价单位换算师",
               "description": "别人报房价用平方米，他用下夜班还得开多少公里。同一套房，中介卖的是便宜，他看见的是少睡。",
               "evidenceIds": [
-                "family_20261221_0068",
-                "family_20261221_0118"
+                "family_20261221_0066",
+                "family_20261221_0116"
               ]
             },
             "traits": [
@@ -3708,15 +3678,15 @@
                 "label": "把代价算到自己身上",
                 "description": "用离医院五十公里来解释能买得起不等于能住。",
                 "evidenceIds": [
-                  "family_20261221_0068"
+                  "family_20261221_0066"
                 ]
               },
               {
                 "label": "提前交代边界",
                 "description": "提前说会晚到，请大家先开饭，想早点回去补觉。",
                 "evidenceIds": [
-                  "family_20261221_0108",
-                  "family_20261221_0118"
+                  "family_20261221_0106",
+                  "family_20261221_0116"
                 ]
               }
             ],
@@ -3733,9 +3703,9 @@
             "communityEvidenceIds": [],
             "confidence": "medium",
             "evidenceIds": [
-              "family_20261221_0068",
-              "family_20261221_0108",
-              "family_20261221_0118"
+              "family_20261221_0066",
+              "family_20261221_0106",
+              "family_20261221_0116"
             ]
           },
           {
@@ -3747,7 +3717,7 @@
               "label": "家庭论坛结帖人",
               "description": "同一处漏水，别人能聊到该不该买房。她一句“要不要师傅的号码”让半桌人生导师突然没了发言席。",
               "evidenceIds": [
-                "family_20261221_0073"
+                "family_20261221_0071"
               ]
             },
             "traits": [
@@ -3755,15 +3725,15 @@
                 "label": "把问题拆小",
                 "description": "把长期租买和当下漏水分开，主动提供师傅号码。",
                 "evidenceIds": [
-                  "family_20261221_0073"
+                  "family_20261221_0071"
                 ]
               },
               {
                 "label": "给人留余地",
                 "description": "工资说多少由本人决定，讨论孩子也先问难在哪里。",
                 "evidenceIds": [
-                  "family_20261221_0038",
-                  "family_20261221_0087"
+                  "family_20261221_0036",
+                  "family_20261221_0085"
                 ]
               }
             ],
@@ -3780,9 +3750,9 @@
             "communityEvidenceIds": [],
             "confidence": "medium",
             "evidenceIds": [
-              "family_20261221_0073",
-              "family_20261221_0038",
-              "family_20261221_0087"
+              "family_20261221_0071",
+              "family_20261221_0036",
+              "family_20261221_0085"
             ]
           },
           {
@@ -3794,8 +3764,8 @@
               "label": "亲戚话术字幕组",
               "description": "别人一句恭喜，她已经听到按税前工资点菜。不是她想太多，是“别人家的”这集，她考公时就看过。",
               "evidenceIds": [
-                "family_20261221_0032",
-                "family_20261221_0088"
+                "family_20261221_0030",
+                "family_20261221_0086"
               ]
             },
             "traits": [
@@ -3803,16 +3773,15 @@
                 "label": "听出话外音",
                 "description": "把税前收入点菜和“别人家的”考公压力说得具体。",
                 "evidenceIds": [
-                  "family_20261221_0032",
-                  "family_20261221_0088"
+                  "family_20261221_0030",
+                  "family_20261221_0086"
                 ]
               },
               {
                 "label": "替人留台阶",
-                "description": "帮胖醒把请帖改成家宴菜单，也让夜班的表哥不用赶。",
+                "description": "知道表哥夜班后要晚到，替他占座，也明说不用赶。",
                 "evidenceIds": [
-                  "family_20261221_0014",
-                  "family_20261221_0109"
+                  "family_20261221_0107"
                 ]
               }
             ],
@@ -3828,10 +3797,9 @@
             "communityEvidenceIds": [],
             "confidence": "medium",
             "evidenceIds": [
-              "family_20261221_0032",
-              "family_20261221_0088",
-              "family_20261221_0014",
-              "family_20261221_0109"
+              "family_20261221_0030",
+              "family_20261221_0086",
+              "family_20261221_0107"
             ]
           },
           {
@@ -3843,7 +3811,7 @@
               "label": "拒绝报价的画师",
               "description": "座位牌还没画，已经先声明别问能卖多少。全家还没落座，她的兴趣先给自己挂了张非卖品牌。",
               "evidenceIds": [
-                "family_20261221_0111"
+                "family_20261221_0109"
               ]
             },
             "traits": [
@@ -3851,14 +3819,14 @@
                 "label": "拿亲历作比",
                 "description": "用自己画画分配时间的难处回应悦悦。",
                 "evidenceIds": [
-                  "family_20261221_0085"
+                  "family_20261221_0083"
                 ]
               },
               {
                 "label": "主动贡献所长",
                 "description": "带画册、做座位牌，希望别急着给画估价。",
                 "evidenceIds": [
-                  "family_20261221_0111"
+                  "family_20261221_0109"
                 ]
               }
             ],
@@ -3875,8 +3843,8 @@
             "communityEvidenceIds": [],
             "confidence": "medium",
             "evidenceIds": [
-              "family_20261221_0085",
-              "family_20261221_0111"
+              "family_20261221_0083",
+              "family_20261221_0109"
             ]
           },
           {
@@ -3889,7 +3857,7 @@
               "description": "锁屏密码在自己手里，十二点的纪律只坚持到输入框弹出。财务流程走得慢，他给自己续时的审批倒是秒过。",
               "evidenceIds": [
                 "family_20261221_0004",
-                "family_20261221_0040"
+                "family_20261221_0038"
               ]
             },
             "traits": [
@@ -3904,7 +3872,7 @@
                 "label": "降低求助压力",
                 "description": "拿出自己的乱草稿，让别人不必只展示漂亮答案。",
                 "evidenceIds": [
-                  "family_20261221_0095"
+                  "family_20261221_0093"
                 ]
               }
             ],
@@ -3922,8 +3890,8 @@
             "confidence": "medium",
             "evidenceIds": [
               "family_20261221_0004",
-              "family_20261221_0095",
-              "family_20261221_0040"
+              "family_20261221_0093",
+              "family_20261221_0038"
             ]
           },
           {
@@ -3935,8 +3903,8 @@
               "label": "家庭教研会散会代表",
               "description": "点名要三道题，不要学术会议。大人想把一张卷子开成全员复盘，会里最清楚议题和参会范围的，反而是考生。",
               "evidenceIds": [
-                "family_20261221_0078",
-                "family_20261221_0086"
+                "family_20261221_0076",
+                "family_20261221_0084"
               ]
             },
             "traits": [
@@ -3944,15 +3912,15 @@
                 "label": "说清困难",
                 "description": "把时间花在哪道题说清楚，方便家人知道从何帮起。",
                 "evidenceIds": [
-                  "family_20261221_0078"
+                  "family_20261221_0076"
                 ]
               },
               {
                 "label": "主动限定帮助范围",
                 "description": "要求不晒卷子、只挑三道题，接受陪练但不想再开大会。",
                 "evidenceIds": [
-                  "family_20261221_0078",
-                  "family_20261221_0086"
+                  "family_20261221_0076",
+                  "family_20261221_0084"
                 ]
               }
             ],
@@ -3968,8 +3936,8 @@
             "communityEvidenceIds": [],
             "confidence": "medium",
             "evidenceIds": [
-              "family_20261221_0078",
-              "family_20261221_0086"
+              "family_20261221_0076",
+              "family_20261221_0084"
             ]
           }
         ]

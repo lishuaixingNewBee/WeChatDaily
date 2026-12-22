@@ -41,8 +41,10 @@ for (const m of file.members) {
 }
 const exchange = file.moments.find(m => m.id === 'family_moment_invite').evidenceIds.map(id => byId.get(id));
 const mom = file.members.find(m => m.id === 'family_xiuqin');
-assert.ok(exchange.some(m => m.memberId === protagonist.id && m.text.includes('我同意订婚')));
-assert.ok(exchange.some(m => m.memberId === mom.id && m.text.includes('是没看上你才没说话')));
+assert.deepEqual(exchange.map(m => [m.memberId, m.replyToMemberId, m.text]), [
+  [protagonist.id, mom.id, '妈，我想了一晚上，这次我听你们的话，昨天相亲的女孩虽然是哑巴，但只要人品好就行，选个日子订婚吧！'],
+  [mom.id, protagonist.id, '刚打电话问媒人了，那女孩不是哑巴，她是没看上你，所以没跟你说话。'],
+], '相亲高光须按顺序保留母子两句完整原话');
 assert.ok(!file.tasks.some(t => (t.title + t.description).includes('订婚')));
 assert.ok(file.messages.filter(m => m.type === 'image').every(m => m.text === '[图片]'));
 assert.ok(Object.values(file.extensions.avatarCredits).every(a => a.series === '马大帅' && a.character));
