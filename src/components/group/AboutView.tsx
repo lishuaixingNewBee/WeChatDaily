@@ -59,7 +59,7 @@ export function AboutView() {
         <div className="about-links">
           <a
             className="about-github"
-            href="https://github.com/lishuaixingNewBee/WeChatDaily"
+            href="https://github.com/lishuaixingNewBee/WeChatDaily/issues"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -67,8 +67,8 @@ export function AboutView() {
               <Github size={23} />
             </span>
             <span>
-              <strong>去 GitHub 逛逛</strong>
-              <small>lishuaixingNewBee / WeChatDaily</small>
+              <strong>问题反馈 GitHub</strong>
+              <small>提交问题，或查看已有反馈</small>
             </span>
             <ArrowUpRight size={18} />
           </a>
