@@ -22,7 +22,7 @@ React 19 + TypeScript + Vite，使用 HashRouter，支持 Service Worker 离线�
 
 ![群聊总览：墨绿人物卡上的金冠头像和朱砂斜印](docs/screenshots/family-sealed-overview.webp)
 
-**AI 群报**：今日关键词、三句话读懂今天与话题脉络。
+**AI 群报**：先看摘要，再从关键词和话题回到群友原话。
 
 ![AI 群报](docs/screenshots/family-ai-report.webp)
 

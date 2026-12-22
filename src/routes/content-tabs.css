@@ -1,0 +1,77 @@
+/* Leave the overview and its secondary navigation at their original density. */
+.g-main[data-compact-tab] > .workspace-controls {
+  min-height: 0;
+  margin-bottom: 8px;
+}
+
+.content-tab-toolbar {
+  display: grid;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 10px;
+}
+.profiles-toolbar {
+  grid-template-columns: minmax(0, 1fr) auto minmax(140px, 186px) auto;
+  grid-template-areas: "heading manage search mode";
+}
+.boards-toolbar {
+  grid-template-columns: minmax(0, 1fr) auto minmax(140px, 186px);
+  grid-template-areas: "heading mode search";
+}
+.tab-heading {
+  grid-area: heading;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  min-width: 0;
+}
+.group-app .tab-heading h1, .group-app .report-lead-tools h1 {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.35;
+  font-weight: 650;
+  color: #526982;
+}
+.tab-heading span { color: #69788d; font-size: 11px; white-space: nowrap; }
+.profiles-manage { grid-area: manage; justify-self: end; }
+.content-tab-toolbar .g-search { grid-area: search; min-width: 0; min-height: 34px; }
+.content-tab-toolbar .g-search input { width: 100%; min-width: 0; }
+.content-tab-toolbar .g-search:focus-within { outline: 2px solid #9987b0; outline-offset: 1px; }
+.content-tab-toolbar > .g-tabs, .content-tab-toolbar > .evaluation-control { grid-area: mode; }
+.content-tab-toolbar .g-tabs button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 28px;
+  padding: 4px 9px;
+  font-size: 11px;
+}
+
+.report-reading-layout > .report-lead { grid-column: 1; grid-row: 1; min-width: 0; width: 100%; }
+.report-reading-layout > .report-reading-main { grid-column: 1; grid-row: 2; }
+.report-reading-layout > .report-reading-aside { grid-row: 1 / 3; }
+.report-lead-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; }
+.report-lead-tools .g-secondary-button { margin-inline-start: auto; }
+.report-reading-main > .report-keywords { margin-bottom: 12px; }
+
+@media (max-width: 1100px) {
+  .g-main[data-compact-tab] > .workspace-controls { padding-top: 4px; }
+}
+@media (max-width: 760px) {
+  .g-main[data-compact-tab] .report-context { gap: 5px; }
+  .g-main[data-compact-tab] .context-breadcrumb { flex-basis: 120px; }
+  .g-main[data-compact-tab] .mock-context-prefix { display: none; }
+  .content-tab-toolbar { gap: 5px 8px; margin-bottom: 8px; }
+  .group-app .tab-heading h1 { font-size: 17px; }
+  .profiles-toolbar, .boards-toolbar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "heading manage" "search mode";
+  }
+  .boards-toolbar { grid-template-areas: "heading search" "mode mode"; grid-template-columns: auto minmax(0, 1fr); }
+  .boards-toolbar > .g-tabs { justify-self: start; }
+  .content-tab-toolbar .g-tabs button { min-height: 30px; }
+  .content-tab-toolbar .g-search { min-height: 36px; }
+  .profiles-toolbar:not(:has(.evaluation-control)) .g-search { grid-column: 1 / -1; }
+}

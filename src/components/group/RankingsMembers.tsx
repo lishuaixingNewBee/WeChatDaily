@@ -61,17 +61,15 @@ export function RankingsView({
   }
   return (
     <section className="rankings-dense">
-      <div className="rankings-dense-heading">
-        <div>
+      <header className="content-tab-toolbar boards-toolbar">
+        <div className="tab-heading">
           <h1>群英榜</h1>
-          <p>
-            {report.period.label} · {report.rankings.length} 类榜单 ·
-            点击群友看档案
-          </p>
+          <span>{report.rankings.length} 类榜单</span>
         </div>
         <div className="g-tabs">
           <button
             type="button"
+            aria-pressed={layout === 'all'}
             className={layout === 'all' ? 'active' : ''}
             title="查看全榜，点击重新洗牌"
             onClick={() => {
@@ -84,6 +82,7 @@ export function RankingsView({
           </button>
           <button
             type="button"
+            aria-pressed={layout === 'detail'}
             className={layout === 'detail' ? 'active' : ''}
             onClick={() => setLayout('detail')}
           >
@@ -100,7 +99,7 @@ export function RankingsView({
             onChange={e => setSearch(e.target.value)}
           />
         </label>
-      </div>
+      </header>
       {layout === 'all' ? (
         <RankingOverview
           key={`${report.reportId}-${dealSequence}`}

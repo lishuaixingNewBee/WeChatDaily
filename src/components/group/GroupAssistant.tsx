@@ -290,7 +290,7 @@ export default function GroupAssistant({
           </button>
           <SkinSwitch skin={skin} onSkin={onSkin} />
         </GroupHeader>
-        <main className="g-main">
+        <main className="g-main" data-compact-tab={['report', 'members', 'rankings'].includes(view) || undefined}>
           <div className="workspace-controls">
             <div className="report-context">
               <span className="context-breadcrumb">
@@ -330,7 +330,7 @@ export default function GroupAssistant({
                 <Compass size={14} />
               </button>
               {report.extensions?.demo === true && (
-                <span className="mock-context-badge">内置 Mock · 虚构演示</span>
+                <span className="mock-context-badge"><span className="mock-context-prefix">内置 Mock ·&nbsp;</span>虚构演示</span>
               )}
               <ReportSwitcher
                 history={reports}
