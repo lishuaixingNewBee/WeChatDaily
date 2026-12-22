@@ -16,6 +16,7 @@
 
 需要分析（通常范围，可少写，不凑数）：
 1. 群聊总结（summary）：headline 用 20 字内点出当天主线；overview 180 字内概括聊了什么、氛围和结论；mood 用几个词写氛围；keyTakeaways 写最值得记住的结论，通常 2—4 条。
+   评选“本群最装 B 的人”：仅当本人在当前时段至少两条不同的文字或回复中明显夸耀、摆排场或抬高身价时，在 summary.showoffAward 填 {memberId, reason, evidenceIds}。reason 用 80 字以内点明具体言行；引用 2—4 条不重复的本人原话。认真报喜、被人起哄或自嘲不单独构成依据。不要凑人选，无合适者填 null。区间与每日分别评选；话痨王由网页按发言数统计。
 2. 话题（topics）：按实际讨论整理，通常 3—6 个；每个写 20 字内标题、60 字内 summary、2—4 个 keywords 和参与成员。
 3. 高光（moments）：提取金句、事件或明确决定，通常 2—5 条；kind 用 quote / event / decision，description 60 字内说明为什么值得记住。
 4. 约定（tasks）：只提取明确约定，写清做什么、谁负责、是否确认；无负责人填 null，无约定用空数组。
@@ -46,7 +47,7 @@ messages.id 必须真实有效；严格按样例字段层级填充真实数据�
   "analysis": {"model":"示例模型","notes":["结构示例，正式输出请替换为真实内容。"]},
   "members": [{"id":"m1","name":"群友甲","avatar":"A","profile":{"memberId":"m1","status":"ready","label":"E 型组织者","description":"讨论跑步安排，表达直接，主动发起并推动大家定时间；在本次聊天中表现出偏外向、偏计划、愿意承担组织角色的沟通倾向。","roast":{"label":"群内排期总监","description":"五条消息四个安排，跑步群差点被你开成项目周会，控制欲比配速还稳定。","evidenceIds":["e1","e3","e4","e5"]},"traits":[{"label":"主动组织","description":"提出一起跑步并约定时间。","evidenceIds":["e4","e5"]},{"label":"偏计划型","description":"不只聊想法，还把见面时间定到明早7点。","evidenceIds":["e5"]}],"interests":["跑步"],"communicationStyle":["直接","主动推进"],"communityView":null,"communityEvidenceIds":[],"confidence":"low","evidenceIds":["e3","e4","e5"]}},{"id":"m2","name":"群友乙","avatar":"A","profile":null}],
   "messages": [{"id":"e1","memberId":"m1","time":"2026-12-18 00:30:00","type":"text","text":"跑步计划","replyToMemberId":null},{"id":"e2","memberId":"m1","time":"2026-12-18 06:30:00","type":"text","text":"早上好","replyToMemberId":null},{"id":"e3","memberId":"m1","time":"2026-12-18 09:00:00","type":"text","text":"周末跑步吗","replyToMemberId":null},{"id":"e4","memberId":"m1","time":"2026-12-18 10:00:00","type":"text","text":"一起跑步","replyToMemberId":null},{"id":"e5","memberId":"m1","time":"2026-12-18 18:00:00","type":"text","text":"明早7点见","replyToMemberId":null},{"id":"e6","memberId":"m2","time":"2026-12-18 18:01:00","type":"reply","text":"同意","replyToMemberId":"m1"},{"id":"e7","memberId":null,"time":"2026-12-18 18:02:00","type":"system","text":"群公告","replyToMemberId":null}],
-  "summary": {"headline":"一起跑步，时间敲定","overview":"群友讨论跑步，约定明早7点见。","mood":"轻松积极","keyTakeaways":[{"title":"明早集合","content":"见面时间为7点。","evidenceIds":["e5","e6"]}]},
+  "summary": {"headline":"一起跑步，时间敲定","overview":"群友讨论跑步，约定明早7点见。","mood":"轻松积极","showoffAward":null,"keyTakeaways":[{"title":"明早集合","content":"见面时间为7点。","evidenceIds":["e5","e6"]}]},
   "topics": [{"id":"t1","title":"跑步安排","summary":"讨论一起跑步。","keywords":["跑步"],"memberIds":["m1","m2"],"evidenceIds":["e3","e5","e6"]}],
   "moments": [{"id":"h1","title":"约定时间","description":"明早7点见。","kind":"decision","evidenceIds":["e5","e6"]}],
   "tasks": [{"id":"a1","title":"明早跑步","description":"7点集合。","ownerId":"m1","status":"confirmed","evidenceIds":["e5","e6"]}],

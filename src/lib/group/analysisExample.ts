@@ -92,6 +92,7 @@ export function analysisExample(
       headline: '一起跑步，时间敲定',
       overview: '群友讨论跑步，约定明早7点见。',
       mood: '轻松积极',
+      showoffAward: null,
       keyTakeaways: [
         {
           title: '明早集合',
@@ -140,6 +141,7 @@ export function analysisExample(
             headline: '聊起跑步计划',
             overview: '从问好聊到周末跑步。',
             mood: '轻松',
+            showoffAward: null,
             keyTakeaways: [],
           },
           topics: [

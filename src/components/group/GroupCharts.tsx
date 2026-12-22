@@ -23,7 +23,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { OverviewMetrics } from './DailyReport';
+import { OverviewMetrics } from './OverviewMetrics';
 import { InteractionNetwork } from './InteractionNetwork';
 import { NetworkInsights } from './NetworkInsights';
 import { NetworkBubble, useNetworkBubble } from './NetworkBubble';

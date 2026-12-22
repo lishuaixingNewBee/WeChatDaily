@@ -100,6 +100,11 @@ const summary = {
   headline: '喜事归谁，谁有发言权',
   overview: '李胖醒一早点头想订婚，玉芬给媒人打的那通电话却带回了女方的意思。钢子提了十六万八的车，范德彪差点替他报成二十来万；马大帅劝买房，才发现自己只看过客厅，没问过外甥在哪儿上班。晚上小翠没让试卷进群，桂英也撤了饭桌上的相亲追问。周六谁买肉、谁接人，倒是人人给了准话。',
   mood: '起哄、较劲、自嘲、体谅',
+  showoffAward: {
+    memberId: memberId('zhiqiang'),
+    reason: '外甥涨薪，他先亮出“饭店我熟”；钢子买车，他又差点把十六万八报成二十来万。这排场，一半靠嘴添的。',
+    evidenceIds: evidence('feast roundUp correctCar'),
+  },
   keyTakeaways: [
     { title: '一桌人愿意，也替不了姑娘点头', content: '李胖醒的“合适”问的是家里人的意见；玉芬转述的才是当事人的答复。桂英最后把饭桌上的追问收了回去。', evidenceIds: evidence('proposal punchline noFollow boundary') },
     { title: '体面有人代报，月供没人代还', content: '钢子报实价十六万八，范德彪承认差点转成二十来万。多出来的三万二，一分也没进钢子的口袋。', evidenceIds: evidence('bill roundUp carCompare correctCar') },

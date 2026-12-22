@@ -3,16 +3,12 @@ import type { GroupMember, GroupReport } from '@/lib/group/reportSchema';
 import {
   ArrowRight,
   ArrowUpRight,
-  CalendarDays,
   CheckCircle2,
-  Clock3,
-  Flame,
   Lightbulb,
   MessageCircle,
   Quote,
   Sparkles,
   Trophy,
-  Users,
 } from 'lucide-react';
 import {
   AIStamp,
@@ -22,7 +18,7 @@ import {
   number,
   resolveMembers,
 } from './shared';
-import { AnimatedCount } from './AnimatedCount';
+import { OverviewMetrics } from './OverviewMetrics';
 
 type Props = {
   report: GroupReport;
@@ -82,68 +78,6 @@ export function GroupHero({
         </div>
       </div>
     </section>
-  );
-}
-export function OverviewMetrics({ report, animate = false }: { report: GroupReport; animate?: boolean }) {
-  const cards = [
-    {
-      title: '聊天消息',
-      value: <AnimatedCount value={report.stats.totalMessages} animate={animate} />,
-      unit: '条',
-      text: `已排除 ${report.stats.systemMessages} 条系统消息`,
-      icon: MessageCircle,
-      color: 'peach',
-    },
-    {
-      title: '发言群友',
-      value: <AnimatedCount value={report.stats.activeMembers} animate={animate} />,
-      unit: '位',
-      text:
-        report.group.memberCount === null
-          ? '当前记录中至少发言一次'
-          : `群内共 ${report.group.memberCount} 位成员`,
-      icon: Users,
-      color: 'sage',
-    },
-    {
-      title: '最热闹时段',
-      value: report.stats.peakHour
-        ? `${String(report.stats.peakHour.hour).padStart(2, '0')}:00`
-        : '—',
-      unit: '',
-      text: report.stats.peakHour
-        ? `这个小时聊了 ${report.stats.peakHour.count} 条`
-        : '记录未提供可用时间',
-      icon: Flame,
-      color: 'lilac',
-    },
-    {
-      title: '群聊氛围',
-      value: report.summary.mood || '待分析',
-      unit: '',
-      text: 'AI 根据当前时段提炼',
-      icon: Sparkles,
-      color: 'sand',
-    },
-  ];
-  return (
-    <div className="g-metrics">
-      {cards.map(c => (
-        <article key={`${report.reportId}:${report.period.start}:${report.period.end}:${c.title}`}>
-          <div>
-            <span>{c.title}</span>
-            <span className={`g-metric-icon ${c.color}`}>
-              <c.icon size={17} />
-            </span>
-          </div>
-          <strong className={c.title === '群聊氛围' ? 'mood-value' : ''}>
-            {c.value}
-            <small>{c.unit}</small>
-          </strong>
-          <p>{c.text}</p>
-        </article>
-      ))}
-    </div>
   );
 }
 export function DailyReport({

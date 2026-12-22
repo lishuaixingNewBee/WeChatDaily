@@ -72,6 +72,11 @@ export const summarySchema = z
     headline: text,
     overview: text,
     mood: text,
+    showoffAward: z.object({
+      memberId: z.string().min(1),
+      reason: z.string().trim().min(1).max(80),
+      evidenceIds: ids.min(2).max(4),
+    }).strict().nullable().optional().catch(null),
     keyTakeaways: z.array(
       z.object({ title: text, content: text, evidenceIds: ids }).strict(),
     ),

@@ -7,7 +7,8 @@ import {
   CalendarDays,
   Sparkles,
 } from 'lucide-react';
-import { OverviewMetrics } from './DailyReport';
+import { OverviewMetrics } from './OverviewMetrics';
+import { GroupSpotlight } from './GroupSpotlight';
 import { GroupAvatarControl } from './GroupAvatarControl';
 import { GroupNameTyping } from './GroupNameTyping';
 import { ReportDateBadge } from './ReportDateBadge';
@@ -53,7 +54,7 @@ export function OverviewDashboard({
   const scope = range ? '本期' : '今日';
   return (
     <>
-      <div className="overview-intro">
+      <div className="overview-intro overview-awards-row">
         <section className="g-panel archive-header">
           <GroupAvatarControl
             avatar={report.group.avatar}
@@ -79,6 +80,7 @@ export function OverviewDashboard({
           </button>
           <ReportDateBadge period={report.period} />
         </section>
+        <GroupSpotlight key={report.reportId + report.period.label} report={report} onMember={onMember} onEvidence={onEvidence} />
         <OverviewMetrics report={report} animate={animateName} />
       </div>
       <div className="overview-story-grid">
@@ -94,6 +96,7 @@ export function OverviewDashboard({
           </div>
           <h2>{report.summary.headline}</h2>
           <p>{report.summary.overview}</p>
+          {report.summary.mood && <div className="story-mood"><span>群聊氛围</span>{report.summary.mood}</div>}
           <div className="overview-story-foot">
             <span>
               {report.topics.length} 个话题 <i /> {report.moments.length} 个高光
