@@ -39,15 +39,25 @@ for (const m of file.members) {
   assert.equal(Boolean(p.communityView), p.communityEvidenceIds.length > 0);
   assert.ok(p.communityEvidenceIds.every(id => byId.get(id)?.memberId && byId.get(id).memberId !== m.id));
 }
-const exchange = file.moments.find(m => m.id === 'family_moment_invite').evidenceIds.map(id => byId.get(id));
+const highlight = file.moments.find(m => m.id === 'family_moment_invite');
+const exchange = highlight.evidenceIds.map(id => byId.get(id));
 const mom = file.members.find(m => m.id === 'family_xiuqin');
 assert.deepEqual(exchange.map(m => [m.memberId, m.replyToMemberId, m.text]), [
   [protagonist.id, mom.id, '妈，我想了一晚上，这次我听你们的话，昨天相亲的女孩虽然是哑巴，但只要人品好就行，选个日子订婚吧！'],
   [mom.id, protagonist.id, '刚打电话问媒人了，那女孩不是哑巴，她是没看上你，所以没跟你说话。'],
 ], '相亲高光须按顺序保留母子两句完整原话');
+assert.equal(highlight.title + highlight.description, '我：“' + exchange[0].text + '”我妈：“' + exchange[1].text + '”');
 assert.ok(!file.tasks.some(t => (t.title + t.description).includes('订婚')));
 assert.ok(file.messages.filter(m => m.type === 'image').every(m => m.text === '[图片]'));
-assert.ok(Object.values(file.extensions.avatarCredits).every(a => a.series === '马大帅' && a.character));
+for (const m of file.members.filter(m => m.id !== protagonist.id)) {
+  const c = file.extensions.avatarCredits[m.id];
+  assert.equal(c.series, '马大帅');
+  assert.equal(c.imageType, '电视剧真人剧照');
+  assert.ok(c.character && c.source);
+  assert.equal(new URL(c.sourceUrl).protocol, 'https:');
+  assert.equal(new URL(c.imageUrl).protocol, 'https:');
+  assert.equal(m.avatar, dataUri(m.id.slice('family_'.length)), '示例必须内嵌分配给该家人的本地剧照');
+}
 assert.deepEqual(file.extensions.dailyReports[0].memberProfiles, file.members.flatMap(m => m.profile ? [m.profile] : []));
 assert.equal(report.activity.daily.length, 1);
 assert.equal(file.extensions.dailyReports.length, 1);

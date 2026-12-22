@@ -1,5 +1,5 @@
 /* 构建时填充本地资源列表和版本；仅缓存本站静态文件，不缓存用户 JSON 或接口。 */
-const VERSION = '8459c01b9efc';
+const VERSION = 'b659b9581041';
 const CACHE = `lidabenshi-static-${VERSION}`;
 const ASSETS = ["./assets/GroupCharts-BHjC9ONF.css","./assets/GroupCharts-c93eE_Mw.js","./assets/WorkbenchSettings-BgHc3ANl.css","./assets/WorkbenchSettings-CHJOB0vs.js","./assets/codex-logo-bPU1Loyj.webp","./assets/corgi-DqvA9pGa.webp","./assets/corgi-support-B46YYF-S.webp","./assets/doubao-expressions-CiHb3VcQ.webp","./assets/douyin-follow-BdRCgVja.webp","./assets/index-CvxPYDxZ.css","./assets/index-VTxip3wL.js","./assets/prompt-guide-download-DU9z0Wa0.webp","./assets/prompt-guide-send-CRusH5UG.webp","./assets/prompt-guide-website-mAn4PeAj.webp","./corgi-favicon.ico","./favicon.ico","./index.html","./相亲相爱一家人.json"];
 const BASE = new URL('./', self.registration.scope);

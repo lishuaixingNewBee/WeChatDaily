@@ -26,7 +26,7 @@ function add(time, who, text, type, target = null) {
   messages.push(row);
   return row;
 }
-add('00:01:00', null, '群公告：此群聊、人物关系和点评为虚构演示；亲友头像借用《马大帅》角色形象绘制，不是剧照、剧中台词或演员发言。', 'system');
+add('00:01:00', null, '群公告：此群聊、人物关系和点评为虚构演示；亲友头像取自《马大帅》系列真人剧照，聊天内容与演员无关。', 'system');
 for (const [time, scene, lines] of scenes) {
   const [hour, minute] = time.split(':').map(Number);
   sceneMessages.set(scene, lines.map((line, i) => {
@@ -111,7 +111,7 @@ const topics = matters.map(([key, title, description, keywords, refs]) => ({
   evidenceIds: evidence(refs),
 }));
 const moments = [
-  ['invite','选个日子订婚吧！','刚打电话问媒人了，那女孩不是哑巴，她是没看上你，所以没跟你说话。','quote','proposal punchline'],
+  ['invite',`我：“${anchors.get('proposal').text}”`,`我妈：“${anchors.get('punchline').text}”`,'quote','proposal punchline'],
   ['car','朋友圈没发的两件事','家人追问后，周凯自己报出月供两千四，也承认地库车位还没排上。','event','car monthly bill'],
   ['score','分数是学习的截屏','悦悦不愿晒卷子，胖醒用一句话把考试结果和人的价值拆开。','quote','score screenshot'],
   ['dinner','家宴不考人生进度','大姨明确不在饭桌提相亲，群里转而确认周末分工。','decision','lunch boundary chairs cleanup closing'],
@@ -145,7 +145,7 @@ const file = {
     model: 'GPT-5.6（虚构示例分析）',
     notes: [
       '这是虚构家族群演示，不是实际微信聊天记录；名字、人物关系、发言与点评均为虚构。',
-      '群头像与李胖醒头像来自用户提供的图片。其余为《马大帅》系列角色主题插画，不是剧照。聊天和点评指向虚构家人，与剧中人物和演员无关。角色对应表见 extensions.avatarCredits。',
+      '群头像与李胖醒头像来自用户提供的图片。其余 19 张头像裁自《马大帅》系列真人剧照。聊天和点评指向虚构家人，与剧中人物和演员无关。每张剧照的出处和原图链接见 extensions.avatarCredits。',
       '图片消息仅保留类型占位，不推断画面内容；统计和榜单由网页根据对白计算。',
     ],
   },
