@@ -12,29 +12,35 @@ React 19 + TypeScript + Vite，使用 HashRouter，支持 Service Worker 离线�
 请使用 github.com/lishuaixingNewBee/WeChatDaily 对应skill，为微信群【相亲相爱一家人】生成 2026-12-21 的 AI 群聊总结网页。
 ```
 
-![生成 AI 群聊总结网页操作示例](src/assets/group/prompt-guide-website.webp)
-
 ## 界面预览
 
-以下是「相亲相爱一家人」的实际界面。打开在线体验，选择「预览示例效果」→「成员画像」，即可看到李胖醒的指定头像，以及范德彪、马大帅等家人的剧照和发言。
+下面的动图和截图来自「相亲相爱一家人」示例群。打开在线体验，选择「预览示例效果」即可试用。
 
-**群聊总览**：群聊档案旁直接展示「本群装逼王」及其原话依据；没有合适人选时，按当前时段的发言数展示「本群话痨王」，同分并列。两种人物卡共用金冠头像和大朱印；并列时可逐位切换，点头像打开群友小档案，点评可点开看全文与原话。漫画风下章字为米金色，带深色描边。聊天消息和发言群友合并统计，群聊氛围随今日总结展示。
+**群聊总览** · 查看群聊档案、消息量和活跃时段。档案旁的人物卡展示「本群装逼王」及原话依据；没有合适人选时，按发言数展示「本群话痨王」，同分并列。
 
-![群聊总览：墨绿人物卡上的金冠头像和朱砂斜印](docs/screenshots/family-sealed-overview.webp)
+![群聊总览动图：家族群档案、焦点人物与当日总结](docs/screenshots/group-overview.gif)
 
-![漫画风人物卡：米金章字与珊瑚红双圈](docs/screenshots/family-comic-imprint.webp)
+**这句话谁说的？** · 根据群聊原话猜发言人，选完可以揭晓答案。
 
-**AI 群报**：今日关键词、三句话读懂今天与话题脉络。
+![猜群友小游戏：从四位群友中选择这句原话的发言人](docs/screenshots/quote-quiz.webp)
 
-![AI 群报](docs/screenshots/family-ai-report.webp)
+**互动关系** · 看谁经常接谁的话，以及有哪些活跃的互动组合。
 
-**成员画像**：群友性格画像与原文依据。
+![互动关系页：群友关系图和互动组合排行](docs/screenshots/member-network.webp)
 
-![成员画像](docs/screenshots/family-member-profiles.webp)
+**AI 群报** · 从关键词和当天的总结进入话题，回查群友原话。
 
-**群英榜**：九类趣味排行榜。
+![AI 群报：关键词、今日总结和话题脉络](docs/screenshots/daily-report.webp)
 
-![群英榜](docs/screenshots/family-rankings.webp)
+**成员画像与小档案** · 在客观评价和毒舌评价之间切换，点「打开完整档案」查看该成员的发言、互动和原文依据。
+
+![成员画像：同一排群友的点评、发言统计和档案入口](docs/screenshots/member-profiles.webp)
+
+![群友小档案：范德彪的毒舌点评、原话和接话圈](docs/screenshots/member-dossier.webp)
+
+**群英榜** · 从全榜概览查看各项排名，点击「完整榜单」进入单榜详情。
+
+![群英榜：九类榜单的全榜概览](docs/screenshots/group-rankings.webp)
 
 ## 运行
 

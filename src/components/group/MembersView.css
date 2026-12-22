@@ -3,7 +3,7 @@
 .member-profiles-expand { margin-top: 12px; padding: 10px; border: 1px solid #ffffffa6; border-radius: 10px; background: #ffffff45; color: #8e78aa; }
 .member-profiles-expand:hover { background: #ffffff70; }
 .member-list-note { margin: 12px 0; color: #8392a8; font-size: 11px; line-height: 1.7; }
-.group-app .member-grid .member-card { padding: 14px 16px; cursor: pointer; }
+.group-app .member-grid .member-card { display: flex; flex-direction: column; padding: 14px 16px; cursor: pointer; }
 .group-app .member-grid .member-card:focus-within { outline: 2px solid #b597ce; outline-offset: 3px; }
 .group-app .member-grid .member-card-head { margin-bottom: 8px; }
 .group-app .member-grid .member-card-head .member-avatar.large { width: 40px; height: 40px; }
@@ -14,7 +14,7 @@
 .group-app .member-grid .report-original-quote { padding: 8px 10px; margin: 7px 0; gap: 7px; border-radius: 9px; }
 .group-app .member-grid .report-original-quote p { line-height: 1.65; }
 .group-app .member-grid .report-original-quote cite { margin-top: 3px; }
-.group-app .member-grid .member-card-metrics { padding-top: 5px; gap: 6px; }
+.group-app .member-grid .member-card-metrics { margin-top: auto; padding-top: 5px; gap: 6px; }
 .group-app .member-grid .member-card-metrics > span { display: flex; align-items: baseline; justify-content: center; gap: 5px; }
 .group-app .member-grid .member-card-metrics strong { font-size: 18px; line-height: 1.4; }
 .group-app .member-grid .member-card-bottom { margin-top: 7px; padding-top: 7px; }

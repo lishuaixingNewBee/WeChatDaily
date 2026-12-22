@@ -35,7 +35,8 @@
 .overview-keywords sup { font-size: 8px; margin-left: 6px; color: #909bad; }
 .statistics-columns { gap: 18px; margin-bottom: 23px; }
 .g-chart-top h2 { color: #425972; font-size: 15px; }
-.fusion-topic-preview { padding: 22px; }
+.fusion-topic-preview { display: flex; flex-direction: column; padding: 22px; }
+.topic-preview-grid .fusion-topic-preview > p { margin-bottom: auto; }
 .fusion-topic-preview > h3 { font-size: 16px; margin: 14px 0 8px !important; color: #415a77; }
 .fusion-topic-preview p { line-height: 1.9; color: #6f7d90; }
 .fusion-topic-preview .topic-preview-bottom { margin-top: 18px; }
@@ -48,12 +49,13 @@
 .signal-card > p { font-size: 11px; line-height: 1.85; color: #728196; margin: 8px 0 15px !important; overflow-wrap: anywhere; }
 .signal-card .evidence-link { margin-top: auto; }
 .fusion-awards-wall { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 15px; }
-.fusion-award { padding: 24px 22px; position: relative; overflow: hidden; }
+.fusion-award { display: flex; flex-direction: column; padding: 24px 22px; position: relative; overflow: hidden; }
 .fusion-award-symbol { display: flex; align-items: center; justify-content: center; width: 45px; height: 45px; border-radius: 14px; background: #f9f0df; font-size: 24px; margin-bottom: 14px; }
 .fusion-award-emoji .fusion-award-symbol { background: #f0ebf9; }
 .fusion-award-share .fusion-award-symbol { background: #e9f3ed; }
 .fusion-award h3 { color: #455f7d; font-size: 14px; font-weight: 600; }
-.fusion-award-winners { min-height: 32px; display: flex; align-items: flex-start; flex-direction: column; gap: 6px; margin: 10px 0 12px; }
+.fusion-award > .g-text-button { align-self: flex-start; }
+.fusion-award-winners { flex: 1 0 auto; min-height: 32px; display: flex; align-items: flex-start; flex-direction: column; gap: 6px; margin: 10px 0 12px; }
 .fusion-award-winners button { display: flex; align-items: center; gap: 7px; font-size: 11px; color: #70839b; max-width: 100%; }
 .fusion-award-winners button > span:last-child { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .fusion-award-winners > span { font-size: 10px; color: #8592a2; }
@@ -94,7 +96,8 @@
 .report-takeaways p { color: #7a8ba2; line-height: 1.95; font-size: 12px; margin: 6px 0 7px !important; }
 .report-anchor { scroll-margin-top: 100px; }
 .report-topics-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
-.report-topic { padding: 24px; }
+.report-topic { display: grid; grid-template-rows: auto auto 1fr auto; align-items: start; padding: 24px; }
+.report-topic > .report-topic-foot { grid-row: 4; }
 .report-topic .topic-full-top { align-items: flex-start; gap: 12px; }
 .report-topic h3 { font-size: 15px; color: #4c6a91; line-height: 1.65; font-weight: 600; }
 .report-topic > p { color: #77879d; font-size: 12px; line-height: 1.95; margin-top: 12px !important; }
