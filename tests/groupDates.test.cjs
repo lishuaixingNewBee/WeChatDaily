@@ -168,7 +168,7 @@ function storage() {
 }
 const session = storage();
 const local = storage();
-const initial = read(require('../examples/大明王朝1566.json'));
+const initial = read(require('../examples/相亲相爱一家人.json'));
 const separate = read({ ...analysisExample('另一天'), reportId: 'separate' });
 const legacyHistoryKey = 'lidabenshi-reports-v1';
 const legacySessionKey = 'lidabenshi-report-session-v1';
@@ -186,7 +186,7 @@ session.setItem(
   }),
 );
 const fresh = loadReportSession(initial, session, local);
-assert.equal(fresh.report, initial, '未导入时只有大明王朝示例，旧缓存不混入');
+assert.equal(fresh.report, initial, '未导入时只有默认家族群示例，旧缓存不混入');
 assert.equal(fresh.restored, false);
 assert.equal(fresh.date, null);
 assert.equal(

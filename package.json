@@ -10,8 +10,8 @@
     "build:skill": "node scripts/buildStandalone.mjs && node scripts/packageSkill.mjs",
     "test:skill": "node tests/skillReport.test.cjs",
     "preview": "vite preview --host 0.0.0.0",
-    "test:group": "tsc src/lib/group/ai.ts src/lib/group/reportImport.ts src/lib/group/reportSession.ts src/lib/group/navigation.ts src/lib/group/avatarSession.ts src/lib/group/networkInsights.ts src/lib/group/groupPlay.ts src/lib/group/serviceWorkerUpdates.ts --target es2020 --module commonjs --skipLibCheck --esModuleInterop --outDir .cache/group-schema && node scripts/markTests.cjs && node tests/groupDates.test.cjs && node tests/avatarSession.test.cjs && node tests/mingDemo.test.cjs && node tests/navigation.test.cjs && node tests/serviceWorker.test.cjs && node tests/serviceWorkerUpdates.test.cjs && node tests/startupShell.test.cjs && node tests/networkInsights.test.cjs && node tests/groupPlay.test.cjs",
-    "demo:build": "node scripts/buildMingDemo.cjs"
+    "test:group": "tsc src/lib/group/ai.ts src/lib/group/reportImport.ts src/lib/group/reportSession.ts src/lib/group/navigation.ts src/lib/group/avatarSession.ts src/lib/group/networkInsights.ts src/lib/group/groupPlay.ts src/lib/group/serviceWorkerUpdates.ts --target es2020 --module commonjs --skipLibCheck --esModuleInterop --outDir .cache/group-schema && node scripts/markTests.cjs && node tests/groupDates.test.cjs && node tests/avatarSession.test.cjs && node tests/familyDemo.test.cjs && node tests/navigation.test.cjs && node tests/serviceWorker.test.cjs && node tests/serviceWorkerUpdates.test.cjs && node tests/startupShell.test.cjs && node tests/networkInsights.test.cjs && node tests/groupPlay.test.cjs",
+    "demo:build": "tsc src/lib/group/analysisFile.ts --target es2020 --module commonjs --skipLibCheck --esModuleInterop --outDir .cache/group-schema && node scripts/markTests.cjs && node scripts/buildFamilyDemo.cjs"
   },
   "dependencies": {
     "react": "19.2.1",

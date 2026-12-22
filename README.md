@@ -16,6 +16,8 @@ React 19 + TypeScript + Vite，使用 HashRouter，支持 Service Worker 离线�
 
 ## 界面预览
 
+以下截图使用较早的《大明王朝1566》演示数据；打开网页会默认看到新版家族群「相亲相爱一家人」。
+
 **群聊总览**：今日总结、今日口头禅与群聊热度趋势。
 
 ![群聊总览](docs/screenshots/overview.webp)
@@ -43,7 +45,7 @@ pnpm dev
 
 ## 构建与部署
 
-交付包包含已构建的 dist，可直接部署整个目录，无需先安装 Node.js 或重新构建。dist/大明王朝1566.json 是默认单日示例。以下命令仅用于修改源码后重新构建。
+交付包包含已构建的 dist，可直接部署整个目录，无需先安装 Node.js 或重新构建。dist/相亲相爱一家人.json 是默认单日示例。以下命令仅用于修改源码后重新构建。
 
 ```bash
 pnpm test:group
@@ -70,10 +72,10 @@ Skill 会通过 wechat-cli 读取本机聊天记录，按协议生成分析，�
 ## 地址与数据
 
 - 页面地址：#/daily、#/report、#/members、#/rankings、#/statistics、#/network、#/settings。支持浏览器后退和前进。
-- 完整演示文件：examples/大明王朝1566.json；网页默认读取 dist/大明王朝1566.json，开发时读取 public 中的同名文件。
-- 示例包含 15 位人物、2026-12-18 单日 117 条消息（含 1 条系统消息），以及客观/毒舌画像。人物、聊天和评价为原创虚构戏仿，非电视剧原台词、真实群聊或历史记录；头像为原创 WebP 插画。
+- [完整演示 JSON：相亲相爱一家人](examples/相亲相爱一家人.json)。网页默认读取 dist 中的同名文件，开发时从 public 读取。
+- 示例包含 20 位虚构家人、2026-12-21 单日 115 条消息（含 1 条群公告），以及客观和毒舌画像。群头像与李胖醒头像使用提供的图片；其余是公开许可的明星或前互联网公司 CEO 肖像，仅作头像，不代表本人发言。[肖像来源与许可](scripts/demo/familyAvatarCredits.json)也随 JSON 分发。
 - 导入符合 GroupChatAnalysis v2.0.0 的 JSON。AI 提炼总结和画像，网页计算统计与九类榜单。多日通过“切换报告”选择某一天或全部日期。
-- sessionStorage 只保存最近一次导入的完整 JSON 和所选日期，新导入会覆盖上一份。刷新后恢复最新文件；同一份多日 JSON 可通过“切换报告”选择日期。未导入时只显示《大明王朝1566》，预览示例不写入报告缓存。补充头像和修改的昵称也只保存在 sessionStorage；同一标签页刷新可恢复，关闭标签页后不再保留。皮肤选择单独使用 localStorage 持久保存。
+- sessionStorage 只保存最近一次导入的完整 JSON 和所选日期，新导入会覆盖上一份。刷新后恢复最新文件；同一份多日 JSON 可通过“切换报告”选择日期。未导入时默认显示「相亲相爱一家人」，预览示例不写入报告缓存。补充头像和修改的昵称也只保存在 sessionStorage；同一标签页刷新可恢复，关闭标签页后不再保留。皮肤选择单独使用 localStorage 持久保存。
 - 本次打开期间导入的多份 JSON 保留在页面内存，可通过“切换报告”切换群聊和日期。查看之前的报告不会覆盖最新导入的缓存；刷新后仅恢复最近一次导入的文件。
 - 为避免旧示例与历史缓存混入，本版不再读取旧版混合历史缓存，使用独立的单份报告会话缓存；旧版导入的文件需重新导入一次。
 
@@ -89,7 +91,7 @@ public/sw.js 是模板，scripts/prepareStatic.cjs 在构建后填入资源列�
 
 ## 修改示例
 
-运行测试编译协议模块后，可修改 scripts/demo/mingCharacters.cjs 并执行 pnpm demo:build。头像在 src/assets/ming，生成结果会同步写入内置数据与 examples。所有证据 ID、成员 ID、日期与画像门槛都会经过同一协议校验。
+可在 scripts/demo/familyScenes.cjs 修改对话，在 familyMembers.cjs 修改成员和画像，头像在 src/assets/family。执行 pnpm demo:build 重新生成 examples 和 public 中的 JSON，再执行 pnpm build 同步静态页和 Skill 安装包。报告里的原文证据和成员画像使用同一协议校验。
 
 ## 目录
 

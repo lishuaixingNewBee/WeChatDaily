@@ -179,7 +179,7 @@ export function ProductPlan({
       </section>
       <SectionTitle
         title="03 · bata 完整功能"
-        text="使用《大明王朝1566》虚构群聊体验全部模块"
+        text="使用「相亲相爱一家人」虚构群聊体验全部模块"
       />
       <div className="product-functions">
         {FUNCTIONS.map(([title, text, view], i) => (

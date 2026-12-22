@@ -49,7 +49,7 @@ fs.writeFileSync(path.join(destination, 'assets/report-template.html'), html);
 fs.copyFileSync(path.join(buildDir, 'runtime/report_runtime.cjs'), path.join(destination, 'scripts/report_runtime.cjs'));
 const runtime = require(path.join(buildDir, 'runtime/report_runtime.cjs'));
 fs.writeFileSync(path.join(destination, 'references/report-schema.json'), JSON.stringify(runtime.analysisJsonSchema, null, 2));
-fs.copyFileSync(path.join(root, 'examples/大明王朝1566.json'), path.join(destination, 'references/example-report.json'));
+fs.copyFileSync(path.join(root, 'examples/相亲相爱一家人.json'), path.join(destination, 'references/example-report.json'));
 let sourceCommit = process.env.WECHAT_BUILD_SOURCE_COMMIT || null;
 if (!sourceCommit) {
   try { sourceCommit = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); }

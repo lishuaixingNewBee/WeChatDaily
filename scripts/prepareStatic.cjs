@@ -4,9 +4,9 @@ const crypto = require('node:crypto');
 const { withStartupShell } = require('./startupShell.cjs');
 const root = path.resolve(process.argv[2] || 'dist');
 // 将同一份标准示例独立放进 dist，网页与下载共用，避免嵌入 JS。
-const demo = path.resolve(__dirname, '../examples/大明王朝1566.json');
+const demo = path.resolve(__dirname, '../examples/相亲相爱一家人.json');
 fs.writeFileSync(
-  path.join(root, '大明王朝1566.json'),
+  path.join(root, '相亲相爱一家人.json'),
   JSON.stringify(JSON.parse(fs.readFileSync(demo, 'utf8'))),
 );
 const edenEntry = path.join(root, 'html/main/index.html');

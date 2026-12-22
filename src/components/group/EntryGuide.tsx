@@ -117,7 +117,7 @@ export function EntryGuide({
             </span>
             <span className="welcome-action-copy">
               <strong>预览示例效果</strong>
-              <small>先看看《大明王朝1566》虚构群报</small>
+              <small>先看看「相亲相爱一家人」虚构群报</small>
             </span>
             <ArrowRight size={17} />
           </button>

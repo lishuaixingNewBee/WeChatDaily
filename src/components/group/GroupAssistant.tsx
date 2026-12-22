@@ -514,7 +514,7 @@ export default function GroupAssistant({
           setEvidence(null);
           navigate('daily');
           setGuide(false);
-          notify('已加载《大明王朝1566》人物虚构群聊示例。');
+          notify('已加载「相亲相爱一家人」虚构家族群示例。');
         }}
         onImport={() => {
           setGuide(false);

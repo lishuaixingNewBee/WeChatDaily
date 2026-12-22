@@ -23,7 +23,7 @@ export default function GroupApp() {
       setError('加载时间较长，请检查网络后重新加载。');
       controller.abort();
     }, 30000);
-    const url = new URL('./大明王朝1566.json', window.location.href);
+    const url = new URL('./相亲相爱一家人.json', window.location.href);
     void fetch(url, { signal: controller.signal })
       .then(async response => {
         if (!response.ok)

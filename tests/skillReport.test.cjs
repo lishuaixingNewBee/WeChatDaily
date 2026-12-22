@@ -9,7 +9,7 @@ const skill = path.resolve(process.argv[2] || path.join(__dirname, '../.agents/s
 const cli = path.join(skill, 'scripts/render_report.cjs');
 assert(fs.existsSync(cli), '请先构建 Skill，或传入目录：node tests/skillReport.test.cjs <Skill目录>');
 const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'wechat-daily-test-'));
-const sample = JSON.parse(fs.readFileSync(path.join(__dirname, '../examples/大明王朝1566.json'), 'utf8'));
+const sample = JSON.parse(fs.readFileSync(path.join(__dirname, '../examples/相亲相爱一家人.json'), 'utf8'));
 const input = path.join(temp, 'source.json');
 const output = path.join(temp, 'report.html');
 function call(...args) { return spawnSync(process.execPath, [cli, ...args], { encoding: 'utf8' }); }
@@ -73,33 +73,35 @@ try {
   assert(result.stdout.includes('wechat-cli'));
 
   const multi = structuredClone(sample);
+  const startDate = sample.period.start;
+  const endDate = '2026-12-23';
   multi.extensions = { ...multi.extensions };
   delete multi.extensions.dailyReports;
-  multi.period.end = '2026-12-20';
-  multi.messages.push({ ...multi.messages[0], id: 'coverage-system', memberId: null, replyToMemberId: null, time: '2026-12-20 08:00:00', type: 'system', text: '系统提示' });
+  multi.period.end = endDate;
+  multi.messages.push({ ...multi.messages[0], id: 'coverage-system', memberId: null, replyToMemberId: null, time: endDate + ' 08:00:00', type: 'system', text: '系统提示' });
   fs.writeFileSync(input, JSON.stringify(multi));
   const missingJson = path.join(temp, 'missing-day.json');
   const missingHtml = path.join(temp, 'missing-day.html');
   for (const args of [['check'], ['json', '--output', missingJson], ['render', '--output', missingHtml]]) {
     result = call(...args, '--input', input);
     assert.notEqual(result.status, 0, '多日缺少日报时各交付入口都应失败');
-    assert(result.stderr.includes('2026-12-18') && result.stderr.includes('2026-12-20'));
+    assert(result.stderr.includes(startDate) && result.stderr.includes(endDate));
   }
   assert(!fs.existsSync(missingJson) && !fs.existsSync(missingHtml));
-  const firstDay = { date: '2026-12-18', summary: sample.summary, topics: sample.topics, moments: sample.moments, tasks: sample.tasks, hotWords: sample.hotWords, memberProfiles: sample.members.flatMap(member => member.profile ? [member.profile] : []) };
+  const firstDay = { date: startDate, summary: sample.summary, topics: sample.topics, moments: sample.moments, tasks: sample.tasks, hotWords: sample.hotWords, memberProfiles: sample.members.flatMap(member => member.profile ? [member.profile] : []) };
   multi.extensions = { ...multi.extensions, dailyReports: [firstDay] };
   fs.writeFileSync(input, JSON.stringify(multi));
   result = call('check', '--input', input);
   assert.notEqual(result.status, 0);
-  assert(result.stderr.includes('2026-12-20'));
-  multi.extensions.dailyReports.push({ date: '2026-12-20', summary: { headline: '当天系统提示', overview: '当天只有一条系统提示。', mood: '', keyTakeaways: [] }, topics: [], moments: [], tasks: [], hotWords: [], memberProfiles: [] });
+  assert(result.stderr.includes(endDate));
+  multi.extensions.dailyReports.push({ date: endDate, summary: { headline: '当天系统提示', overview: '当天只有一条系统提示。', mood: '', keyTakeaways: [] }, topics: [], moments: [], tasks: [], hotWords: [], memberProfiles: [] });
   multi.messages.push({ ...multi.messages.at(-1), id: 'coverage-undated', time: null });
   multi.analysis.notes.push('有一条系统消息未提供时间，未猜测日期。');
   fs.writeFileSync(input, JSON.stringify(multi));
   result = call('check', '--input', input);
   assert.equal(result.status, 0, result.stderr);
   assert.equal(JSON.parse(result.stdout).undatedCount, 1);
-  assert(!multi.extensions.dailyReports.some(day => day.date === '2026-12-19'), '没有消息的日期不需要空日报');
+  assert(!multi.extensions.dailyReports.some(day => day.date === '2026-12-22'), '没有消息的日期不需要空日报');
   result = call('render', '--input', input, '--output', path.join(temp, 'multi.html'));
   assert.equal(result.status, 0, result.stderr);
 
