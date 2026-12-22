@@ -14,8 +14,8 @@ import { ReportJsonImport } from './SourceProtocol';
 import './ImportSimple.css';
 
 const methods = [
-  { mode: 'json', icon: FileJson2, title: '导入群聊文件' },
   { mode: 'website', icon: Globe2, title: '生成网页' },
+  { mode: 'json', icon: FileJson2, title: '导入群聊文件' },
 ] as const;
 
 export function ImportDataDialog({
@@ -31,12 +31,12 @@ export function ImportDataDialog({
   onReport: (r: GroupReport) => void;
   onToast: (text: string) => void;
 }) {
-  const [mode, setMode] = useState<ReportPromptMode>('json');
+  const [mode, setMode] = useState<ReportPromptMode>(methods[0].mode);
   const [websiteTipOpen, setWebsiteTipOpen] = useState(false);
   const websiteTipId = useId();
   const titleRef = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
-    if (open) setMode('json');
+    if (open) setMode(methods[0].mode);
     setWebsiteTipOpen(false);
   }, [open]);
   function changeMode(next: ReportPromptMode) {
