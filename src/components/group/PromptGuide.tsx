@@ -31,8 +31,8 @@ const jsonSteps = [
 const websiteSteps = [
   {
     image: websiteExample,
-    width: 3342,
-    height: 1382,
+    width: 2556,
+    height: 1240,
     title: '生成并打开 AI 群报网页',
     description: '以豆包工作为例：粘贴提示词，选择模型并发送，生成后打开 HTML 文件查看群报。',
   },
