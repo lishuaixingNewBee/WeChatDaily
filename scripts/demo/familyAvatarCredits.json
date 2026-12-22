@@ -54,24 +54,25 @@
   },
   "family_jianmin": {
     "series": "马大帅",
-    "character": "吴总",
+    "character": "吴德荣",
     "imageType": "电视剧真人剧照",
     "source": "新浪娱乐",
     "sourceUrl": "https://ent.sina.com.cn/d/2004-01-19/1701283124.html",
     "imageUrl": "https://image2.sina.com.cn/ent/d/2004-01-19/2004-01-19_499_33.jpg",
-    "caption": "资料图片：电视剧《马大帅》精彩剧照(33)"
+    "caption": "资料图片：电视剧《马大帅》精彩剧照(33)",
+    "castReference": "https://www.cctv.com/teleplay/xjkt/2005-03-04/14397.shtml"
   },
   "family_jun": {
     "series": "马大帅",
-    "character": "派出所民警",
+    "character": "余富贵",
     "imageType": "电视剧真人剧照",
     "source": "新浪网 · 《马大帅》里的熟脸",
     "sourceUrl": "https://k.sina.cn/article_6439258761_17fcf4a8900100wwr2.html",
-    "imageUrl": "https://k.sinaimg.cn/n/sinakd20200721ac/186/w640h346/20200721/c4e2-iwtqvyi8348405.jpg/w700d1q75cms.jpg"
+    "imageUrl": "https://k.sinaimg.cn/n/sinakd20200721ac/152/w629h323/20200721/f020-iwtqvyi8348410.jpg/w700d1q75cms.jpg"
   },
   "family_mingde": {
     "series": "马大帅",
-    "character": "胡庆海（胡老板）",
+    "character": "胡庆海",
     "imageType": "电视剧真人剧照",
     "source": "新浪娱乐",
     "sourceUrl": "https://ent.sina.com.cn/d/2006-01-17/1221962588.html",
@@ -121,16 +122,17 @@
   },
   "family_yuexia": {
     "series": "马大帅",
-    "character": "马大帅照料的老太太",
+    "character": "苏老太太",
     "imageType": "电视剧真人剧照",
     "source": "新浪娱乐",
     "sourceUrl": "https://ent.sina.com.cn/d/2004-01-19/1701283104.html",
     "imageUrl": "https://image2.sina.com.cn/ent/d/2004-01-19/2004-01-19_499_13.jpg",
-    "caption": "资料图片：电视剧《马大帅》精彩剧照(13)"
+    "caption": "资料图片：电视剧《马大帅》精彩剧照(13)",
+    "castReference": "https://ent.sina.com.cn/v/2004-01-20/1607283861.html"
   },
   "family_chunmei": {
     "series": "马大帅",
-    "character": "维多利亚餐厅刘经理",
+    "character": "刘经理",
     "imageType": "电视剧真人剧照",
     "source": "新浪网 · 刘玲辉演艺回顾",
     "sourceUrl": "https://k.sina.cn/article_3974976259_eced530300100mdas.html",
@@ -138,29 +140,27 @@
   },
   "family_xiaoman": {
     "series": "马大帅",
+    "character": "老钱",
+    "imageType": "电视剧真人剧照",
+    "source": "新浪网 · 剧中角色回顾",
+    "sourceUrl": "https://k.sina.cn/article_6525429929_184f228a900100mppx.html",
+    "imageUrl": "https://k.sinaimg.cn/n/sinakd10103/66/w580h286/20200515/0d03-itriats1329649.jpg/w700d1q75cms.jpg"
+  },
+  "family_ran": {
+    "series": "马大帅",
+    "character": "牛二",
+    "imageType": "电视剧真人剧照",
+    "source": "新浪网 · 《马大帅》牛二角色回顾",
+    "sourceUrl": "https://k.sina.cn/article_6773195183_193b6c1af0010273bk.html",
+    "imageUrl": "https://k.sinaimg.cn/n/sinakd20211125ac/235/w640h395/20211125/f4de-2398f57640f0d70ece1272d10ac21faa.jpg/w700d1q75cms.jpg"
+  },
+  "family_yue": {
+    "series": "马大帅",
     "character": "马小翠",
     "imageType": "电视剧真人剧照",
     "source": "新浪娱乐",
     "sourceUrl": "https://ent.sina.com.cn/d/2004-01-19/1701283118.html",
     "imageUrl": "https://image2.sina.com.cn/ent/d/2004-01-19/2004-01-19_499_27.jpg",
     "caption": "资料图片：电视剧《马大帅》精彩剧照(27)"
-  },
-  "family_ran": {
-    "series": "马大帅",
-    "character": "穿条纹袖上衣的青年",
-    "imageType": "电视剧真人剧照",
-    "source": "新浪娱乐",
-    "sourceUrl": "https://ent.sina.com.cn/d/2006-01-17/1219962580.html",
-    "imageUrl": "https://image2.sina.com.cn/ent/d/2006-01-17/U102P28T3D962580F326DT20060117121952.jpg",
-    "caption": "资料图片：电视剧《马大帅3》精彩剧照(20)"
-  },
-  "family_yue": {
-    "series": "马大帅",
-    "character": "同住的姑娘（紫色上衣）",
-    "imageType": "电视剧真人剧照",
-    "source": "新浪娱乐",
-    "sourceUrl": "https://ent.sina.com.cn/d/2004-01-19/1701283092.html",
-    "imageUrl": "https://image2.sina.com.cn/ent/d/2004-01-19/2004-01-19_499_1.jpg",
-    "caption": "资料图片：电视剧《马大帅》精彩剧照(1)"
   }
 }

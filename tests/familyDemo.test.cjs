@@ -13,7 +13,7 @@ assert.equal(report.group.name, name);
 assert.equal(file.extensions.demo, true);
 assert.equal(report.group.memberCount, 20);
 assert.equal(report.members.length, 20);
-const protagonist = report.members.find(m => m.name === '李胖醒');
+const protagonist = report.members.find(m => m.name === '王彬');
 assert.ok(protagonist);
 const dataUri = key => 'data:image/webp;base64,' +
   fs.readFileSync('src/assets/family/' + key + '.webp').toString('base64');
@@ -39,11 +39,24 @@ for (const m of file.members) {
   assert.equal(Boolean(p.communityView), p.communityEvidenceIds.length > 0);
   assert.ok(p.communityEvidenceIds.every(id => byId.get(id)?.memberId && byId.get(id).memberId !== m.id));
 }
+// 文本/回复按真实消息计数，排行不能靠图片或重复刷屏撑起来。
+const talkers = file.members.map(m => {
+  const rows = file.messages.filter(row => row.memberId === m.id && ['text', 'reply'].includes(row.type));
+  return { name: m.name, rows };
+}).sort((a, b) => b.rows.length - a.rows.length);
+assert.deepEqual(talkers.slice(0, 2).map(t => t.name).sort(), ['范德彪','马大帅'].sort());
+for (const {rows} of talkers.slice(0, 2)) {
+  assert.ok(rows.length >= 18);
+  assert.equal(new Set(rows.map(r => r.text)).size, rows.length);
+  assert.ok(new Set(rows.map(r => r.time.slice(11,13))).size >= 5);
+  assert.ok(new Set(rows.map(r => r.replyToMemberId).filter(Boolean)).size >= 4);
+}
+assert.ok(file.members.some(m => m.profile === null));
 const highlight = file.moments.find(m => m.id === 'family_moment_invite');
 const exchange = highlight.evidenceIds.map(id => byId.get(id));
 const mom = file.members.find(m => m.id === 'family_xiuqin');
 assert.deepEqual(exchange.map(m => [m.memberId, m.replyToMemberId, m.text]), [
-  [protagonist.id, mom.id, '妈，我想了一晚上，这次我听你们的话，昨天相亲的女孩虽然是哑巴，但只要人品好就行，选个日子订婚吧！'],
+  [protagonist.id, mom.id, '妈，我想了一晚上，这次我听你们的话，昨天相亲的女孩虽然是哑巴，但只要人品好就行，合适的话选个日子订婚吧！'],
   [mom.id, protagonist.id, '刚打电话问媒人了，那女孩不是哑巴，她是没看上你，所以没跟你说话。'],
 ], '相亲高光须按顺序保留母子两句完整原话');
 assert.equal(highlight.title + highlight.description, '我：“' + exchange[0].text + '”我妈：“' + exchange[1].text + '”');
@@ -53,7 +66,8 @@ for (const m of file.members.filter(m => m.id !== protagonist.id)) {
   const c = file.extensions.avatarCredits[m.id];
   assert.equal(c.series, '马大帅');
   assert.equal(c.imageType, '电视剧真人剧照');
-  assert.ok(c.character && c.source);
+  assert.equal(m.name, c.character, '角色名须与头像署名一致');
+  assert.ok(c.source);
   assert.equal(new URL(c.sourceUrl).protocol, 'https:');
   assert.equal(new URL(c.imageUrl).protocol, 'https:');
   assert.equal(m.avatar, dataUri(m.id.slice('family_'.length)), '示例必须内嵌分配给该家人的本地剧照');

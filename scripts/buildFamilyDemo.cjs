@@ -26,7 +26,7 @@ function add(time, who, text, type, target = null) {
   messages.push(row);
   return row;
 }
-add('00:01:00', null, '群公告：此群聊、人物关系和点评为虚构演示；亲友头像取自《马大帅》系列真人剧照，聊天内容与演员无关。', 'system');
+add('00:01:00', null, '群公告：此群聊、人物关系和点评为虚构演示；大家借用《马大帅》里的角色名演一家人，亲属称呼按本群设定，对白不是电视剧台词。', 'system');
 for (const [time, scene, lines] of scenes) {
   const [hour, minute] = time.split(':').map(Number);
   sceneMessages.set(scene, lines.map((line, i) => {
@@ -54,17 +54,19 @@ function evidence(keys) {
   });
 }
 const matters = [
-  ['matchmaking','刚提订婚，妈妈带来媒人的回话','大姨问相亲，胖醒把对方没开口当成自己的订婚信号。妈妈转述媒人的回话，他才知道是误会，便请大姨别再追问。','相亲、媒人、订婚','aunt proposal punchline noFollow slowmatch'],
-  ['raise','涨薪先看房租，开心不用审批','李俊刚涨薪就去看房租；家人有的劝他知足，也有人提醒：开心一下不用先证明涨得够多。','涨薪、房租、加班','raise workload salaryPrivacy'],
-  ['car','新车有掌声，也有停车账单','表哥提车报喜，家人问到月供和车位，也定下周六在地铁口接人的时间。','提车、月供、停车','car monthly bill sat ride'],
-  ['home','收藏夹里有房，出租屋还在漏水','长辈看重稳定，晚辈担心通勤和现金流。大话题暂时没定，漏水先联系人修。','买房、通勤、漏水','home favorites choice leak'],
-  ['school','数学卷归孩子，焦虑归大人','“别人家孩子”又成了参照，悦悦要求别晒卷子；妈妈同意先一起找做题卡点。','数学、报班、成绩','score screenshot contest comparison review'],
+  ['matchmaking','刚提订婚，妈妈带来媒人的回话','王彬答应考虑订婚，玉芬转述姑娘没看上他。桂英还想问对象，最后答应不再去找媒人。','相亲、媒人、订婚','aunt proposal punchline noFollow slowmatch'],
+  ['raise','涨薪先看房租，开心不用审批','余富贵涨薪先看房租。范德彪说该请客，被问谁掏钱后，改口自己买肉。','涨薪、房租、加班','raise workload salaryPrivacy feast pork'],
+  ['car','新车有掌声，也有停车账单','钢子把实价、月供和没排上的车位都说明白，范德彪删掉了虚高的报价。','提车、月供、停车','car monthly bill roundUp correctCar ride'],
+  ['home','收藏夹里有房，出租屋还在漏水','马大帅承认只看了朝向，没算外甥的通勤。买房没定，漏水先找维修师傅、借水盆。','买房、通勤、漏水','home favorites choice commute basin maPeer leak'],
+  ['school','数学卷归孩子，焦虑归大人','“别人家孩子”又成了参照，小翠要求别晒卷子；妈妈同意先一起找做题卡点。','数学、报班、成绩','score screenshot contest comparison review'],
   ['dinner','周六只接菜，不接人生任务','大姨把话收回，不在饭桌继续问相亲；大家把话题转成接人、椅子和收桌。','家宴、分工、边界','lunch boundary chairs cleanup closing'],
 ];
 // 每条画像结论都绑定本人确实说过的文字。找不到或含糊地匹配多条时，要求编者修订。
 const peerViews = {
-  guifen: ['李建国认为桂芬问得急，是怕胖醒以后没人照应。', 'auntView'],
-  kai: ['赵宁觉得周凯实在：问月供就讲月供，问搭车就报时间。', 'kaiView'],
+  jianguo: ['王彬说大舅送盆比发楼盘链接有用，认可他解决漏水的实际帮助。', 'maPeer'],
+  zhiqiang: ['桂英拿找西装的事回敬他，叫他别抢着主持别人的婚事。', 'fanPeer'],
+  guifen: ['马大帅认为桂英问得急，是怕王彬以后没人照应。', 'auntView'],
+  kai: ['婷婷觉得钢子实在：问月供就讲月供，问搭车就报时间。', 'kaiView'],
 };
 const members = memberSources.map(source => {
   const { key, name, label, description, interests, traits, roast } = source;
@@ -88,20 +90,20 @@ const members = memberSources.map(source => {
   member.profile = {
     memberId: id, status: 'ready', label, description,
     roast: supportedRoast, traits: supportedTraits, interests,
-    communicationStyle: supportedTraits.map(t => t.label),
+    communicationStyle: source.communicationStyle,
     communityView: peer?.[0] ?? null, communityEvidenceIds: peer ? evidence(peer[1]) : [],
     confidence: 'medium', evidenceIds,
   };
   return member;
 });
 const summary = {
-  headline: '早上谈婚事，晚上定饭桌',
-  overview: '大姨问相亲，胖醒说想订婚。妈妈转述媒人的回话：姑娘没看上他。胖醒这才承认，自己没问人家愿不愿意。中午表哥晒新车，被问起照片外的月供；晚上悦悦拦住了差点发进群的试卷。家里人一天都在替别人拿主意，真正谈妥的倒是周六十点谁接人、十点半谁送椅子。大姨最后也给了准话：饭桌上不问对象。',
-  mood: '起哄、自嘲、体谅',
+  headline: '喜事归谁，谁有发言权',
+  overview: '王彬一早点头想订婚，玉芬给媒人打的那通电话却带回了女方的意思。钢子提了十六万八的车，范德彪差点替他报成二十来万；马大帅劝买房，才发现自己只看过客厅，没问过外甥在哪儿上班。晚上小翠没让试卷进群，桂英也撤了饭桌上的相亲追问。周六谁买肉、谁接人，倒是人人给了准话。',
+  mood: '起哄、较劲、自嘲、体谅',
   keyTakeaways: [
-    { title: '好意可以表达，日程别代签', content: '沉默没有给婚事点头。胖醒请大姨别再问，晚上大姨也把相亲话题从饭桌撤下。', evidenceIds: evidence('proposal punchline noFollow boundary') },
-    { title: '比较只看照片，过日子得看账单', content: '涨薪、提车和买房听起来像喜报，可房租、月供、停车和通勤才是每天重复发生的事。', evidenceIds: evidence('raise monthly bill choice') },
-    { title: '帮忙时，先问当事人需要什么', content: '比催买房更急的是修屋顶，比发卷子更有效的是问孩子卡在哪两道题。', evidenceIds: evidence('leak score review') },
+    { title: '一桌人愿意，也替不了姑娘点头', content: '王彬的“合适”问的是家里人的意见；玉芬转述的才是当事人的答复。桂英最后把饭桌上的追问收了回去。', evidenceIds: evidence('proposal punchline noFollow boundary') },
+    { title: '体面有人代报，月供没人代还', content: '钢子报实价十六万八，范德彪承认差点转成二十来万。多出来的三万二，一分也没进钢子的口袋。', evidenceIds: evidence('bill roundUp carCompare correctCar') },
+    { title: '接水的盆比看房链接管用', content: '马大帅从问买不买改成问在哪儿上班，王彬真正接下的是水盆。小翠也说得清要什么：帮她看题，别把卷子传一圈。', evidenceIds: evidence('commute basin maPeer score review') },
   ],
 };
 const topics = matters.map(([key, title, description, keywords, refs]) => ({
@@ -112,18 +114,20 @@ const topics = matters.map(([key, title, description, keywords, refs]) => ({
 }));
 const moments = [
   ['invite',`我：“${anchors.get('proposal').text}”`,`我妈：“${anchors.get('punchline').text}”`,'quote','proposal punchline'],
-  ['car','朋友圈没发的两件事','家人追问后，周凯自己报出月供两千四，也承认地库车位还没排上。','event','car monthly bill'],
-  ['score','分数是学习的截屏','悦悦不愿晒卷子，胖醒用一句话把考试结果和人的价值拆开。','quote','score screenshot'],
+  ['car','朋友圈没发的两件事','家人追问后，钢子自己报出月供两千四，也承认地库车位还没排上。','event','car monthly bill'],
+  ['score','分数是学习的截屏','小翠不愿晒卷子，王彬用一句话把考试结果和人的价值拆开。','quote','score screenshot'],
   ['dinner','家宴不考人生进度','大姨明确不在饭桌提相亲，群里转而确认周末分工。','decision','lunch boundary chairs cleanup closing'],
 ].map(([key, title, description, kind, refs]) => ({
   id: 'family_moment_' + key, title, description, kind, evidenceIds: evidence(refs),
 }));
 const tasks = [
+  ['pork','家宴的锅包肉由范德彪买肉','原先说让涨薪的人请客，改成自己买肉在家里吃。','zhiqiang'],
+  ['basin','给王彬带接水盆','马大帅周六带过去，王彬回复说正需要。','jianguo'],
   ['ride','周六十点到地铁口接人','到地铁口接两位家人，一起去参加家宴。','kai'],
-  ['review','周日一起复盘两道数学题','先和悦悦找卡点，再决定要不要问老师。','min'],
+  ['review','周日一起复盘两道数学题','先和小翠找卡点，再决定要不要问老师。','min'],
   ['chairs','借两把折叠椅','周六十点半把椅子送到。','zhiqiang'],
   ['drinks','家宴饮料补缺','先看剩下的一箱可乐，再买饮料，避免重复。','jianmin'],
-  ['boxes','备好打包盒','家宴剩菜打包用，由李佳负责。','jia'],
+  ['boxes','备好打包盒','家宴剩菜打包用，由小云负责。','jia'],
   ['cleanup','饭后收桌','买垃圾袋，饭后负责收桌。','jun'],
 ].map(([key, title, description, who]) => ({
   id: 'family_task_' + key, title, description, ownerId: memberId(who), status: 'confirmed', evidenceIds: evidence(key),
@@ -142,10 +146,11 @@ const file = {
   },
   period: { start: date, end: date, label: date },
   analysis: {
-    model: 'GPT-5.6（虚构示例分析）',
+    model: 'ChatGPT（虚构群聊示例）',
     notes: [
-      '这是虚构家族群演示，不是实际微信聊天记录；名字、人物关系、发言与点评均为虚构。',
-      '群头像与李胖醒头像来自用户提供的图片。其余 19 张头像裁自《马大帅》系列真人剧照。聊天和点评指向虚构家人，与剧中人物和演员无关。每张剧照的出处和原图链接见 extensions.avatarCredits。',
+      '20 位成员均借用《马大帅》系列角色名。“我”是王彬，“我妈”是玉芬。亲属关系、当日对白和点评均为本示例创作，不代表电视剧剧情或演员本人。',
+      '群头像与“我”（王彬）的头像保留用户指定的图片。其余 19 张头像裁自《马大帅》系列真人剧照。聊天和点评指向虚构家人，与剧中人物和演员无关。每张剧照的出处和原图链接见 extensions.avatarCredits。',
+      '画像只使用当天本人的文字和明确回复；发言不足五条或证据不足不画像。群友评价单列并引用评价人的原话。',
       '图片消息仅保留类型占位，不推断画面内容；统计和榜单由网页根据对白计算。',
     ],
   },
