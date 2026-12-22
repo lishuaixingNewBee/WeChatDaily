@@ -20,7 +20,7 @@ React 19 + TypeScript + Vite，使用 HashRouter，支持 Service Worker 离线�
 
 **群聊总览**：群聊档案旁直接展示「本群装逼王」及其原话依据；没有合适人选时，按当前时段的发言数展示「本群话痨王」，同分并列。点头像可打开群友小档案。聊天消息和发言群友合并统计，群聊氛围随今日总结展示。
 
-![群聊总览：群聊档案、群聊人物和活跃度统计](docs/screenshots/family-spotlight-overview.webp)
+![群聊总览：墨绿人物卡上的金冠头像和朱砂斜印](docs/screenshots/family-sealed-overview.webp)
 
 **AI 群报**：今日关键词、三句话读懂今天与话题脉络。
 

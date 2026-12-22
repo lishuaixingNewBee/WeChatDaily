@@ -1,0 +1,62 @@
+/* 印章保留自己的布局列；纹理和星芒均为装饰，不拦截点击。 */
+.group-app .g-main .group-spotlight.sealed-spotlight {
+  --spot-ink:#fff6d9; --spot-tone:#f4d58b;
+  --panel-orbit-color:#edcf85; --panel-orbit-tail:#e4c77c40;
+  --seal-paper:radial-gradient(ellipse at 4% -20%,#39695d 0,transparent 56%),
+    linear-gradient(118deg,#164b44,#103e3a 56%,#173a37);
+  position:relative; isolation:isolate; container-type:inline-size; min-width:0;
+  padding:17px 19px 11px; overflow:hidden; border:1px solid #42645a;
+  border-radius:17px; background:var(--seal-paper); color:var(--spot-ink);
+  box-shadow:inset 0 0 0 3px #18483f,inset 0 0 0 4px #dac38651,0 5px 15px #123f351c;
+}
+.seal-grain {
+  pointer-events:none; position:absolute; inset:4px; z-index:-1; overflow:hidden; border-radius:12px;
+  background:radial-gradient(#ffe7a719 .6px,transparent .85px) 0 0/4px 4px;
+}
+.seal-grain::after {
+  content:''; position:absolute; width:205px; height:195px; right:-60px; top:-112px;
+  transform:rotate(-21deg); border-radius:45%;
+  background:repeating-radial-gradient(ellipse at 45% 48%,transparent 0 6px,#dfc98138 6px 7px,transparent 7px 10px);
+}
+.seal-heading { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:12px; padding:3px 1px 0; }
+.seal-heading .seal-identity { grid-area:1/1; min-width:0; max-width:100%; width:fit-content; display:flex; align-items:center; gap:9px; border-radius:8px; color:#fff5d7; text-align:start; }
+.seal-identity strong { font-size:clamp(17px,5.8cqi,24px); line-height:1.25; overflow-wrap:anywhere; font-weight:720; letter-spacing:.03em; }
+.seal-identity > svg { flex:none; color:#dbd5b1; }
+.seal-portrait { display:grid; position:relative; flex:none; padding:2px; border:1px solid #f4d992; border-radius:50%; background:#1d4439; }
+.sealed-spotlight .seal-portrait .member-avatar.large { width:44px; height:44px; border-radius:50%; border:0; }
+.seal-crown { pointer-events:none; position:absolute; width:29px; height:21px; top:-12px; left:-4px; transform:rotate(-17deg); filter:drop-shadow(0 1px 1px #16322e); }
+.seal-glint { pointer-events:none; position:absolute; width:10px; height:14px; background:#fff0ad; clip-path:polygon(50% 0,63% 39%,100% 50%,63% 61%,50% 100%,37% 61%,0 50%,37% 39%); }
+.seal-glint.glint-one { top:-4px; right:0; }
+.seal-glint.glint-two { bottom:1px; left:-5px; width:7px; height:9px; }
+@media(prefers-reduced-motion:no-preference) {
+  .seal-glint { animation:seal-twinkle 2.8s ease-in-out 2; }
+  .seal-glint.glint-two { animation-delay:.6s; }
+}
+@keyframes seal-twinkle { 0%,100% { opacity:.8; transform:scale(.86); } 52% { opacity:1; transform:scale(1.15); } }
+/* 朱印压在浅色纸签上；内外两道印线略不规则。 */
+.group-app .seal-heading h2.seal-imprint {
+  grid-area:1/2; justify-self:end; position:relative; display:block; margin:0 2px 0 0; padding:2px 3px;
+  color:#a23229; background:#f8e6c7; border:2px solid #b54736; border-radius:3px 5px 3px 4px;
+  outline:1px solid #ebd5a9; transform:rotate(-9deg);
+  box-shadow:1px 3px 0 #062f2c66; white-space:nowrap; font:800 clamp(15px,4.8cqi,20px)/1.2 "Kaiti SC","STKaiti","KaiTi","Noto Serif CJK SC",serif;
+  letter-spacing:.055em;
+}
+.seal-imprint span { display:block; padding:3px 4px; border:1px solid #b34d3c; border-radius:1px 2px; }
+.seal-imprint::after { content:''; position:absolute; inset:0; pointer-events:none; background:radial-gradient(#f8e6c7a3 .6px,transparent 1px) 0 0/7px 11px; }
+.group-app .sealed-spotlight .seal-reason { position:relative; margin:12px 0 3px; padding:0; font-size:12px; line-height:1.68; color:#f1f3e9; overflow-wrap:anywhere; }
+.sealed-spotlight .seal-source { display:inline-flex; width:fit-content; align-items:center; gap:5px; min-height:25px; color:#efd79a; font-size:11px; font-weight:600; }
+.seal-source:hover,.seal-identity:hover strong { text-decoration:underline; text-underline-offset:3px; }
+html.comic-theme .group-app .g-main .group-spotlight.sealed-spotlight {
+  --spot-tone:#ffe19a; background:var(--seal-paper) !important; border:2px solid var(--comic-ink);
+  box-shadow:3px 3px var(--comic-ink),inset 0 0 0 3px #194238,inset 0 0 0 4px #e8ce8f83;
+}
+@container(max-width:285px) {
+  .seal-heading { gap:6px; }
+  .sealed-spotlight .seal-portrait .member-avatar.large { width:34px; height:34px; }
+  .seal-identity { column-gap:6px; }
+  .seal-identity > svg { display:none; }
+}
+@media(max-width:620px) {
+  .group-app .g-main .group-spotlight.sealed-spotlight { padding:18px 17px 10px; }
+  .sealed-spotlight .seal-source { min-height:32px; }
+}
