@@ -11,14 +11,14 @@ assert.equal(chosen.kind, 'showoff');
 assert.equal(chosen.member.name, '范德彪');
 assert.equal(spotlightFor(read(reportToAnalysisFile(report))).reason, chosen.reason);
 
-function assertTalkers(entry, names, count) {
+function assertTalker(entry, name, count) {
   assert.equal(entry.kind,'talkers');
-  assert.deepEqual(entry.members.map(m => m.name).sort(), [...names].sort());
+  assert.deepEqual(entry.members.map(m => m.name), [name]);
   assert.equal(entry.count,count);
 }
 const old = structuredClone(sample);
 delete old.summary.showoffAward;
-assertTalkers(spotlightFor(read(old)), ['范德彪', '马大帅'], 33);
+assertTalker(spotlightFor(read(old)), '范德彪', 23);
 const row = report.summary.showoffAward;
 const check = award => spotlightFor(read({...sample, summary:{...sample.summary,showoffAward:award}}));
 // 造一个候选人和统计冠军不同的用例，防止示例两者同名掩盖优先级回归。
@@ -30,7 +30,7 @@ assert.equal(alternative.member.id,other.id);
 for (const invalid of [null, {}, {...row, memberId:'nobody'}, {...row,evidenceIds:[row.evidenceIds[0],row.evidenceIds[0]]},
   {...row,evidenceIds:[row.evidenceIds[0],sample.messages.find(m=>m.memberId==='family_pang').id]},
   {...row,evidenceIds:[row.evidenceIds[0],'missing-message']}]) {
-  assertTalkers(check(invalid), ['范德彪', '马大帅'], 33);
+  assertTalker(check(invalid), '范德彪', 23);
 }
 const firstDay=sample.period.start;
 const multi=structuredClone(sample);
@@ -40,7 +40,7 @@ multi.extensions.dailyReports.push({date:multi.period.end, summary:{headline:'�
 const aggregate=read(multi);
 assert.equal(spotlightFor(reportForDate(aggregate,firstDay)).member.id, row.memberId);
 const second=spotlightFor(reportForDate(aggregate,multi.period.end));
-assertTalkers(second, ['李胖醒'], 1);
+assertTalker(second,'李胖醒',1);
 assert.equal(spotlightFor(reportForDate(aggregate,'2026-12-23')).kind,'empty');
 const tied=structuredClone(multi);
 tied.messages.push({...tied.messages.at(-1),memberId:'family_jianguo',id:'tie'});

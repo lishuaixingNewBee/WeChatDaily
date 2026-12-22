@@ -58,10 +58,8 @@
 
 @media (max-width: 1100px) {
   .g-main[data-compact-tab] > .workspace-controls { padding-top: 4px; }
-  .report-reading-layout :is(.report-lead, .report-anchor) { scroll-margin-top: 152px; }
 }
 @media (max-width: 760px) {
-  .report-reading-layout :is(.report-lead, .report-anchor) { scroll-margin-top: 136px; }
   .g-main[data-compact-tab] .report-context { gap: 5px; }
   .g-main[data-compact-tab] .context-breadcrumb { flex-basis: 120px; }
   .g-main[data-compact-tab] .mock-context-prefix { display: none; }
