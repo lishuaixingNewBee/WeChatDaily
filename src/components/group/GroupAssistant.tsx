@@ -115,7 +115,7 @@ export default function GroupAssistant({
   }
   const [toast, setToast] = useState('');
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const [evidence, setEvidence] = useState<string[] | null>(null);
+  const [evidence, setEvidence] = useState<{ ids: string[]; commentary?: string } | null>(null);
   const [member, setMember] = useState<GroupMember | null>(null);
   function openMember(next: GroupMember) {
     setDialogEvaluationMode('objective');
@@ -243,10 +243,13 @@ export default function GroupAssistant({
       notify('已下载文本群报。');
     }
   }
+  function openEvidence(ids: string[], commentary?: string) {
+    setEvidence({ ids, commentary });
+  }
   const common = {
     report: visibleReport,
     onMember: openMember,
-    onEvidence: setEvidence,
+    onEvidence: openEvidence,
     onNavigate: navigate,
     onGroupAvatar: updateGroupAvatar,
     onToast: notify,
@@ -290,7 +293,7 @@ export default function GroupAssistant({
           </button>
           <SkinSwitch skin={skin} onSkin={onSkin} />
         </GroupHeader>
-        <main className="g-main" data-compact-tab={['report', 'members', 'rankings'].includes(view) || undefined}>
+        <main className="g-main">
           <div className="workspace-controls">
             <div className="report-context">
               <span className="context-breadcrumb">
@@ -330,7 +333,7 @@ export default function GroupAssistant({
                 <Compass size={14} />
               </button>
               {report.extensions?.demo === true && (
-                <span className="mock-context-badge"><span className="mock-context-prefix">内置 Mock ·&nbsp;</span>虚构演示</span>
+                <span className="mock-context-badge">内置 Mock · 虚构演示</span>
               )}
               <ReportSwitcher
                 history={reports}
@@ -473,12 +476,13 @@ export default function GroupAssistant({
           onMode={changeEvaluationMode}
           report={visibleReport}
           onClose={() => setMember(null)}
-          onEvidence={setEvidence}
+          onEvidence={openEvidence}
         />
       )}
       {evidence && (
         <EvidenceDialog
-          ids={evidence}
+          ids={evidence.ids}
+          commentary={evidence.commentary}
           report={visibleReport}
           onClose={() => setEvidence(null)}
         />

@@ -64,36 +64,20 @@ export function GroupReportView({
       ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   return (
     <>
-      <div className="report-reading-layout">
-        <section className="g-panel report-lead" id="report-summary">
-          <div className="report-lead-tools">
-            <h1>AI 群报</h1>
-            <AIStamp
-              model={report.analysis.model}
-              available={hasDailyAnalysis(report)}
-            />
-            <button type="button" className="g-secondary-button" onClick={onCopy}>
-              <Copy size={14} /> 复制群报
-            </button>
-          </div>
-          <h2>{report.summary.headline}</h2>
-          <p>{report.summary.overview}</p>
-          <span className="report-mood">
-            <Sparkles size={13} /> {report.summary.mood || '待分析'}
+      <div className="fusion-page-heading">
+        <div>
+          <span className="fusion-kicker">
+            AI GROUP REPORT · {report.period.label}
           </span>
-          <div className="report-takeaways">
-            {report.summary.keyTakeaways.map((t, i) => (
-              <article key={t.title}>
-                <span>0{i + 1}</span>
-                <div>
-                  <h3>{t.title}</h3>
-                  <p>{t.content}</p>
-                  <EvidenceLink ids={t.evidenceIds} onEvidence={onEvidence} />
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
+          <h1>{range ? '这几天' : '今天'}的群聊，值得翻一翻</h1>
+          <p>先看结论，再跟着原话回到现场。</p>
+        </div>
+        <button type="button" className="g-secondary-button" onClick={onCopy}>
+          <Copy size={14} /> 复制群报
+        </button>
+      </div>
+      <ReportKeywords key={`${report.reportId}-${report.period.label}`} report={report} onEvidence={onEvidence} />
+      <div className="report-reading-layout">
         <aside className="report-reading-aside">
           <section className="g-panel report-toc">
             <span className="fusion-kicker">
@@ -126,7 +110,32 @@ export function GroupReportView({
           </section>
         </aside>
         <div className="report-reading-main">
-          <ReportKeywords key={`${report.reportId}-${report.period.label}`} report={report} onEvidence={onEvidence} />
+          <section className="g-panel report-lead" id="report-summary">
+            <div className="overview-story-top">
+              <span className="fusion-kicker">01 · THE ONE-LINER</span>
+              <AIStamp
+                model={report.analysis.model}
+                available={hasDailyAnalysis(report)}
+              />
+            </div>
+            <h2>{report.summary.headline}</h2>
+            <p>{report.summary.overview}</p>
+            <span className="report-mood">
+              <Sparkles size={13} /> {report.summary.mood || '待分析'}
+            </span>
+            <div className="report-takeaways">
+              {report.summary.keyTakeaways.map((t, i) => (
+                <article key={t.title}>
+                  <span>0{i + 1}</span>
+                  <div>
+                    <h3>{t.title}</h3>
+                    <p>{t.content}</p>
+                    <EvidenceLink ids={t.evidenceIds} onEvidence={onEvidence} />
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
           <div id="report-topics" className="report-anchor">
             <SectionTitle
               title="02 · 话题脉络"

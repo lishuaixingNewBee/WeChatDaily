@@ -31,9 +31,10 @@ import { AuthorWatermark } from './AuthorWatermark';
 
 export function EvidenceDialog({
   ids,
+  commentary,
   report,
   onClose,
-}: { ids: string[]; report: GroupReport; onClose: () => void }) {
+}: { ids: string[]; commentary?: string; report: GroupReport; onClose: () => void }) {
   const [context, setContext] = useState(false);
   const wanted = new Set(ids);
   const records = report.evidence.filter(
@@ -74,6 +75,7 @@ export function EvidenceDialog({
           </label>
         </div>
         <div className="evidence-scroll">
+          {commentary && <section className="spotlight-full-comment"><h3>完整评语</h3><p>{commentary}</p></section>}
           {records.map(e => {
             const m = e.memberId ? members.get(e.memberId) : null;
             return (

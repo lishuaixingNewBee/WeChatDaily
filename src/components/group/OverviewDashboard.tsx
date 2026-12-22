@@ -32,7 +32,7 @@ import { AuthorWatermark } from './AuthorWatermark';
 export type ReportViewProps = {
   report: GroupReport;
   onMember: (m: GroupMember) => void;
-  onEvidence: (ids: string[]) => void;
+  onEvidence: (ids: string[], commentary?: string) => void;
   onNavigate: (id: string) => void;
   onGroupAvatar: (value: string) => void;
   onToast: (text: string) => void;

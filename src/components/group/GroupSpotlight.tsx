@@ -1,4 +1,5 @@
-import { ArrowUpRight, AudioLines, MessageCircle, MessageSquareText } from 'lucide-react';
+import { ArrowUpRight, ChevronLeft, ChevronRight, MessageCircle, MessageSquareText } from 'lucide-react';
+import { useState } from 'react';
 import type { GroupMember, GroupReport } from '@/lib/group/reportSchema';
 import { spotlightFor } from '@/lib/group/spotlight';
 import { Avatar, number } from './shared';
@@ -20,40 +21,51 @@ function CrownedPortrait({ member }: { member: GroupMember }) {
 }
 
 export function GroupSpotlight({ report, onMember, onEvidence }: {
-  report: GroupReport; onMember: (m: GroupMember) => void; onEvidence: (ids: string[]) => void;
+  report: GroupReport; onMember: (m: GroupMember) => void;
+  onEvidence: (ids: string[], commentary?: string) => void;
 }) {
   const entry = spotlightFor(report);
-  if (entry.kind === 'showoff') {
-    const { member, reason, evidenceIds } = entry;
-    return <section className="g-panel group-spotlight sealed-spotlight" aria-label="本群装逼王">
-      <div className="seal-grain" aria-hidden="true" />
-      <header className="seal-heading">
-        <h2 className="seal-imprint"><span>本群装逼王</span></h2>
-        <button type="button" className="seal-identity" onClick={() => onMember(member)}
-          aria-label={`打开${member.name}的群友小档案`}>
-          <CrownedPortrait member={member} /><strong>{member.name}</strong><ArrowUpRight size={13} aria-hidden="true" />
-        </button>
-      </header>
-      <p className="seal-reason">{reason}</p>
-      <button type="button" className="seal-source" onClick={() => onEvidence(evidenceIds)}>
-        <MessageSquareText size={13} aria-hidden="true" />查看原话<ArrowUpRight size={12} aria-hidden="true" />
-      </button>
-    </section>;
-  }
-  const tied = entry.kind === 'talkers' && entry.members.length > 1;
-  return (
-    <section className="g-panel group-spotlight" aria-label="本群话痨王">
-      <header className="spotlight-heading"><h2><AudioLines size={15} aria-hidden="true" />本群话痨王</h2></header>
-      {entry.kind === 'talkers' ? <>
-        <div className={'spotlight-people' + (tied ? ' is-tied' : '')}>
-          {entry.members.map(m => <button type="button" className="spotlight-person" key={m.id}
-            aria-label={`打开${m.name}的群友小档案`} onClick={() => onMember(m)}>
-            <Avatar member={m} size={tied ? 'small' : 'large'} />
-            <strong>{m.name}</strong><ArrowUpRight size={13} aria-hidden="true" />
-          </button>)}
+  const [index, setIndex] = useState(0);
+  const winners = entry.kind === 'showoff' ? [entry.member] : entry.kind === 'talkers' ? entry.members : [];
+  const current = index % (winners.length || 1);
+  const member = winners[current];
+  const title = entry.kind === 'showoff' ? '装逼王' : '话痨王';
+  const tied = winners.length > 1;
+  return <section className="g-panel group-spotlight sealed-spotlight"
+    aria-label={`本群${title}`} data-kind={entry.kind}>
+    <div className="seal-grain" aria-hidden="true" />
+    {member ? <>
+      <h2 className="seal-imprint" aria-label={`本群${title}`}>
+        <span className="seal-inscription" aria-hidden="true">本群</span>
+        <span className="seal-title" aria-hidden="true">{title}</span>
+        <span className="seal-stars" aria-hidden="true">✦</span>
+      </h2>
+      <div className="seal-body">
+        <div className="seal-heading">
+          <button type="button" className="seal-identity" onClick={() => onMember(member)}
+            aria-label={`打开${member.name}的群友小档案`}>
+            <CrownedPortrait member={member} />
+            <span className="seal-caption">
+              <small>{entry.kind === 'showoff' ? '群聊人物 · 本期焦点' : '群聊人物 · 发言统计'}</small>
+              <strong>{member.name}<ArrowUpRight size={12} aria-hidden="true" /></strong>
+            </span>
+          </button>
+          {tied && <div className="seal-pager" aria-label="并列话痨王">
+            <button type="button" aria-label="上一位并列话痨王" onClick={() => setIndex((current + winners.length - 1) % winners.length)}><ChevronLeft size={14} /></button>
+            <span aria-live="polite">{current + 1}/{winners.length}</span>
+            <button type="button" aria-label="下一位并列话痨王" onClick={() => setIndex((current + 1) % winners.length)}><ChevronRight size={14} /></button>
+          </div>}
         </div>
-        <p className="spotlight-count"><b>{number(entry.count)}</b> 条发言 <span>· {tied ? '并列第一' : '本期第一'}</span></p>
-      </> : <p className="spotlight-empty"><MessageCircle size={18} />这段时间还没有群友发言。</p>}
-    </section>
-  );
+        {entry.kind === 'showoff' ? <button type="button" className="seal-source"
+          aria-label="查看完整评语与原话" onClick={() => onEvidence(entry.evidenceIds, entry.reason)}>
+          <MessageSquareText size={13} aria-hidden="true" />
+          <span className="seal-reason">{entry.reason}</span>
+          <ArrowUpRight size={13} aria-hidden="true" />
+        </button> : entry.kind === 'talkers' &&
+          <p className="seal-count"><b>{number(entry.count)}</b> 条发言 <span>· {tied ? `${winners.length} 人并列第一` : '本期第一'}</span></p>}
+      </div>
+    </> : <div className="seal-body seal-empty">
+      <h2>本群话痨王</h2><p><MessageCircle size={16} />这段时间还没有群友发言。</p>
+    </div>}
+  </section>;
 }

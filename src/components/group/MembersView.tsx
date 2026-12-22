@@ -15,6 +15,7 @@ import {
   EvaluationSwitch,
   memberEvaluation,
 } from './MemberEvaluation';
+import { SectionTitle } from './shared';
 import { NetworkMemberAvatar } from './NetworkBubble';
 import './MembersView.css';
 import { AuthorWatermark } from './AuthorWatermark';
@@ -54,21 +55,36 @@ export function MembersView({
   const ready = profiles.length;
   return (
     <>
-      <header className="content-tab-toolbar profiles-toolbar">
-        <div className="tab-heading">
-          <h1>成员画像</h1>
-          <span aria-live="polite">{search ? `匹配 ${members.length} 位` : `${ready} 位`}</span>
+      <SectionTitle
+        title="群里的他们，今天是什么角色？"
+        text={ready ? `${ready} 位群友已有画像 · 点击打开完整档案` : '群友的发言和互动，都能在下方查看'}
+        action={
+          <button
+            type="button"
+            className="g-secondary-button"
+            onClick={onManageAvatars}
+          >
+            管理成员信息
+          </button>
+        }
+      />
+      <div className="member-controls">
+        <div className="members-toolbar">
+          <span className="member-list-count">{search ? `找到 ${members.length} 位有画像的群友` : `成员画像 · ${ready} 位`}</span>
+          <label className="g-search">
+            <Search size={14} />
+            <input
+              value={search}
+              onChange={e => setSearch(e.target.value)}
+              aria-label="搜索成员画像"
+              placeholder="搜索群友昵称…"
+            />
+          </label>
         </div>
-        <button type="button" className="g-secondary-button profiles-manage" onClick={onManageAvatars}>
-          管理成员信息
-        </button>
-        <label className="g-search">
-          <Search size={14} />
-          <input value={search} onChange={e => setSearch(e.target.value)}
-            aria-label="搜索成员画像" placeholder="搜索群友昵称…" />
-        </label>
-        {!!ready && <EvaluationSwitch mode={mode} onMode={onMode} />}
-      </header>
+        {!!ready && <div className="member-evaluation-toolbar">
+          <EvaluationSwitch mode={mode} onMode={onMode} />
+        </div>}
+      </div>
       {!!visible.length && <div className="member-grid">
         {visible.map(
           m => {
