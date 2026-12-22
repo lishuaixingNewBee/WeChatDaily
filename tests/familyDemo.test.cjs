@@ -19,10 +19,34 @@ const dataUri = key => 'data:image/webp;base64,' +
   fs.readFileSync('src/assets/family/' + key + '.webp').toString('base64');
 assert.equal(report.group.avatar, dataUri('group'));
 assert.equal(protagonist.avatar, dataUri('pang'));
-assert.ok(report.members.every(m => m.avatar.startsWith('data:image/webp;base64,') && m.profile?.roast));
+assert.ok(report.members.every(m => m.avatar.startsWith('data:image/webp;base64,')));
 assert.equal(new Set(report.members.map(m => m.avatar)).size, 20);
 assert.deepEqual(Object.keys(file.extensions.avatarCredits).sort(),
   file.members.filter(m => m.id !== protagonist.id).map(m => m.id).sort());
+const byId = new Map(file.messages.map(m => [m.id, m]));
+for (const m of file.members) {
+  const own = file.messages.filter(row => row.memberId === m.id && ['text', 'reply'].includes(row.type));
+  if (own.length < 5) assert.equal(m.profile, null, '不足五条本人文字时不得画像');
+  const p = m.profile;
+  if (!p) continue;
+  assert.notEqual(p.label, file.extensions.familyRelations[m.id], '亲属称谓不能当成沟通风格标签');
+  for (const item of [p, ...p.traits, p.roast]) {
+    assert.ok(item.evidenceIds.length && item.evidenceIds.every(id => own.some(row => row.id === id)));
+  }
+  for (const t of p.traits) {
+    assert.ok(!own.some(row => row.text === t.description), '特点描述不能只是复制一条原话');
+  }
+  assert.equal(Boolean(p.communityView), p.communityEvidenceIds.length > 0);
+  assert.ok(p.communityEvidenceIds.every(id => byId.get(id)?.memberId && byId.get(id).memberId !== m.id));
+}
+const exchange = file.moments.find(m => m.id === 'family_moment_invite').evidenceIds.map(id => byId.get(id));
+const mom = file.members.find(m => m.id === 'family_xiuqin');
+assert.ok(exchange.some(m => m.memberId === protagonist.id && m.text.includes('我同意订婚')));
+assert.ok(exchange.some(m => m.memberId === mom.id && m.text.includes('是没看上你才没说话')));
+assert.ok(!file.tasks.some(t => (t.title + t.description).includes('订婚')));
+assert.ok(file.messages.filter(m => m.type === 'image').every(m => m.text === '[图片]'));
+assert.ok(Object.values(file.extensions.avatarCredits).every(a => a.series === '马大帅' && a.character));
+assert.deepEqual(file.extensions.dailyReports[0].memberProfiles, file.members.flatMap(m => m.profile ? [m.profile] : []));
 assert.equal(report.activity.daily.length, 1);
 assert.equal(file.extensions.dailyReports.length, 1);
 const day = reportForDate(report, date);
