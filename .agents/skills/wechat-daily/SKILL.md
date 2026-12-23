@@ -1,6 +1,6 @@
 ---
 name: wechat-daily
-description: 为指定微信群的单日或日期区间生成 AI 群聊报告。通过 wechat-cli（https://github.com/huohuoer/wechat-cli）读取本地微信聊天记录，或分析用户的聊天记录；默认交付基于 WeChatDaily 模板的离线 HTML 群报和同名 JSON，HTML 内嵌同一份 JSON；用户只需要数据时，交付可下载、可直接导入 WeChatDaily 的 JSON 文件。适用于微信群日报、群聊总结、话题分析、成员画像、趣味榜单和群聊报告 JSON 导出。
+description: 为指定微信群的单日或日期区间生成 AI 群聊报告。通过 wechat-cli（https://github.com/huohuoer/wechat-cli）读取本地微信聊天记录，或分析用户的聊天记录；默认只交付离线 HTML 群报；要求导出 JSON 时只交付可导入 WeChatDaily 的 JSON 文件，明确要求两种格式时才同时交付。适用于微信群日报、群聊总结、话题分析、成员画像、趣味榜单和群聊报告 JSON 导出。
 license: MIT
 ---
 
@@ -8,10 +8,9 @@ license: MIT
 
 把指定微信群某天（或日期区间）的聊天记录，生成为 WeChatDaily 可用的群聊分析报告。
 
-- 用户说「生成…群聊AI总结 / 网页报告 / 群报」→ 输出可直接打开的 HTML 群报和同名 JSON。
-- 用户说「生成…群聊JSON文件，用于导入 WeChatDaily」→ 只输出可下载、可导入 WeChatDaily 的 `GroupChatAnalysis v2.0.0` JSON 文件。
-
-未明确提到 JSON 时，默认输出 HTML 群报。
+- 「生成网页」「生成群报」或未指定格式：只交付一份可直接打开的 HTML 群报。
+- 「导出 JSON」「生成用于导入 WeChatDaily 的 JSON 文件」：只交付一份可下载的 `GroupChatAnalysis v2.0.0` JSON 文件。
+- 「网页和 JSON 都要」等明确要求两种格式的请求：才同时交付 HTML 和同名 JSON。用户提供 JSON 作为输入，不等于要求导出 JSON。
 
 ## 0. 获取最新 Skill 资源
 
@@ -40,7 +39,7 @@ license: MIT
 - 使用 `wechat-cli contacts --detail` 查询头像，具体参数位置以 `wechat-cli contacts --help` 为准。
 - 传微信群名或群 ID，取返回结果的 `avatar` 字段作为群头像 URL，路径通常包含 `mmcrhead`；传成员 wxid 或昵称，取对应结果的 `avatar` 字段作为成员头像 URL，路径通常包含 `mmhead`。优先使用群 ID 和成员 wxid，昵称有重名时核对身份。
 - 使用返回的完整 URL 下载图片到 `temp_data/`，不要根据 `mmcrhead` / `mmhead` 自行拼接地址。确认下载的是图片，按实际图片 MIME 类型转为 `data:image/...;base64,...`。
-- 群头像写入 `group.avatar`，成员头像写入对应的 `members[].avatar`。同一成员只下载、转换一次；HTML 和同名 JSON 内嵌同一份 data URL，使离线打开时仍能显示头像。
+- 群头像写入 `group.avatar`，成员头像写入对应的 `members[].avatar`。同一成员只下载、转换一次；头像以 data URL 存入报告数据，离线打开网页也能显示。
 - 头像缺失或下载失败时填 `null`，并在 `analysis.notes` 中说明；不要用模板示例头像替代。图片较大时先缩小、压缩，再内嵌，确保最终 JSON 不超过 10 MB。
 
 ## 2. 生成群聊分析 JSON
@@ -84,7 +83,7 @@ license: MIT
 
 校验会检查所有已知消息日期是否都有独立日报，缺失时只补对应日期的分析；没有消息的日期不补空日报。时间未知的消息保留 time=null，并在 analysis.notes 中说明限制，不猜测日期。
 
-messages.id 必须真实有效；严格按样例字段层级填充真实数据，字段不增不减。固定值：schemaVersion="2.0.0"，timezone="Asia/Shanghai"，generatedAt 为带时区 ISO 时间；reportId 唯一；period.start/end 格式 YYYY-MM-DD；analysis.model 填实际模型；notes 写分析限制；messages.type 仅限指定值；tasks.status 只能是 proposed / confirmed；所有 ID 唯一。最终输出只包含完整 JSON，不要 markdown 或解释。
+messages.id 必须真实有效；严格按样例字段层级填充真实数据，字段不增不减。固定值：schemaVersion="2.0.0"，timezone="Asia/Shanghai"，generatedAt 为带时区 ISO 时间；reportId 唯一；period.start/end 格式 YYYY-MM-DD；analysis.model 填实际模型；notes 写分析限制；messages.type 仅限指定值；tasks.status 只能是 proposed / confirmed；所有 ID 唯一。写入 `temp_data/report.json` 的分析数据只包含完整 JSON，不带 Markdown 或解释。
 
 完整精简 JSON 样例见 [analysis-prompt-example.txt](references/analysis-prompt-example.txt) 和 [example-report.json](references/example-report.json)。样例只展示 text / reply / system，其他类型同结构；头像 A 是短占位，正式输出用真实 URL / data URL 或 null。统计、榜单、互动网络由网页程序计算，不要填写派生字段。最终 JSON 必须通过下一节与网页共用的校验器。
 
@@ -96,13 +95,13 @@ messages.id 必须真实有效；严格按样例字段层级填充真实数据�
 node scripts/render_report.cjs check --input temp_data/report.json --expected-count 123 --group-id 'actual-group-id' --start '2026-12-18' --end '2026-12-18'
 ```
 
-网页报告模式输出 HTML 和同名 JSON：
+需要网页时，HTML 文件名固定为「实际群名」加 `群聊日报.html`，例如 `相亲相爱一家人群聊日报.html`。日期或日期区间写在报告里，不追加到文件名。群名含路径分隔符或系统不允许的文件名字符时，用下划线替换。每次在独立的临时输出目录运行一次 `render`，避免覆盖同群的旧报告：
 
 ```bash
-node scripts/render_report.cjs render --input temp_data/report.json --output 'temp_data/实际群名_2026-12-18.html' --expected-count 123 --group-id 'actual-group-id' --start '2026-12-18' --end '2026-12-18'
+node scripts/render_report.cjs render --input temp_data/report.json --output 'temp_data/本次任务/相亲相爱一家人群聊日报.html' --expected-count 123 --group-id 'actual-group-id' --start '2026-12-18' --end '2026-12-18'
 ```
 
-`render` 读取并校验 `temp_data/report.json` 后，会把同一份 JSON 内嵌到 HTML 的 `<script id="wechat-report-data" type="application/json">` 中，同时写出同名 `.json`。HTML 打开时直接使用内嵌数据渲染，不会再读取外部 JSON。
+`render` 会校验报告数据并将其内嵌到 HTML，网页不依赖外部 JSON。脚本在 `temp_data/` 另写的同名 `.json` 默认留在临时目录，不复制到交付目录，也不作为附件或下载链接返回。用户明确两种格式都要时，直接使用这次渲染写出的两个文件，无需再次导出。
 
 JSON 模式只输出可下载、可导入 WeChatDaily 的 JSON 文件：
 
@@ -116,8 +115,7 @@ JSON 模式下必须把生成的 `.json` 文件作为可直接下载的文件交
 
 ## 4. 交付
 
-- 网页报告：交付 HTML 和同名 JSON；HTML 内嵌全部资源，可本地双击打开。
-- JSON 模式：输出并交付一个可直接下载的群聊分析 JSON 文件（如 `实际群名_2026-12-18.json`），可直接导入 WeChatDaily；不要生成 HTML，也不要只在对话里粘贴 JSON 文本。
+- 只返回用户请求格式的文件：默认只有 HTML；只要 JSON 时不生成 HTML；明确两种都要时才返回两份。不要把分析中间文件 `temp_data/report.json` 作为额外附件。
 - 简短说明群名、日期、实际消息数和重要限制。
 - 默认不上传真实聊天数据；不要把工作流说明或示例截图当成该群的真实报告。
 
