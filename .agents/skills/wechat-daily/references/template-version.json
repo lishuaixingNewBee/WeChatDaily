@@ -3,8 +3,8 @@
   "sourceCommit": "3c6113ec0e6028869146dd9c8b48109103de1591",
   "files": {
     "assets/report-template.html": {
-      "bytes": 2064327,
-      "sha256": "e7e7f62e7fe5c8d4ed76e3ef828886533ba55203006b25f8badb349cab76f649"
+      "bytes": 2065118,
+      "sha256": "c128c2d90713c53aaebad61bb012fb487f7648c37e4e903fa99b3a05057ce5be"
     },
     "scripts/report_runtime.cjs": {
       "bytes": 114013,

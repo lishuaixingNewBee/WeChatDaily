@@ -18,7 +18,6 @@ function withStartupShell(html) {
       tag => `${tag}${bootstrap}`,
     );
   }
-  if (nonBlocking.includes('id="startup-splash"')) return nonBlocking;
   const image = fs
     .readFileSync(
       path.join(__dirname, '../src/assets/group/startup-corgi.webp'),
@@ -40,8 +39,33 @@ html:not(.comic-theme) .startup-card small{color:#a092aa}html:not(.comic-theme) 
 @keyframes startup-bob{50%{transform:translateY(-6px) rotate(-3deg)}}@keyframes startup-progress{0%{transform:translateX(-110%)}100%{transform:translateX(390%)}}
 @media(prefers-reduced-motion:reduce){.startup-corgi,.startup-bar span{animation:none}}
 </style>`;
-  const shell = `<div id="startup-splash"><section class="startup-card" aria-label="正在加载群聊助手"><img class="startup-corgi" src="data:image/webp;base64,${image}" alt="本事柯基"><h1>今天群里聊啥了？</h1><p id="startup-status" role="status">本事正在整理桌面，马上就好…</p><div class="startup-bar" aria-hidden="true"><span></span></div><small>李大本事群聊助手bata</small><button id="startup-retry" type="button" hidden onclick="location.reload()">重新加载</button><noscript><p>请开启 JavaScript 后使用群聊助手。</p></noscript></section></div>`;
+  const help = `<noscript><h1 class="startup-browser-hint">请用浏览器打开群报</h1></noscript>`;
+  const loading = `<div id="startup-loading"><h1>今天群里聊啥了？</h1><p id="startup-status" role="status">本事正在整理桌面，马上就好…</p><div class="startup-bar" aria-hidden="true"><span></span></div><button id="startup-retry" type="button" hidden onclick="location.reload()">重新加载</button></div>`;
+  const shell = `<div id="startup-splash"><section class="startup-card" aria-label="群聊助手"><img class="startup-corgi" src="data:image/webp;base64,${image}" alt="本事柯基">${help}${loading}<small>李大本事群聊助手bata</small></section></div>`;
   const script = `<script>(function(){var status=document.getElementById('startup-status'),retry=document.getElementById('startup-retry'),root=document.getElementById('root');function message(text){if(document.getElementById('startup-splash')){status.textContent=text;retry.hidden=false}}var slow=setTimeout(function(){message('网络有点慢，本事还在努力加载…')},10000);var timeout=setTimeout(function(){message('加载时间较长，你可以重新试试。')},30000);function failed(event){if(event.target&&(event.target.tagName==='SCRIPT'||event.target.tagName==='LINK'))message('有些资源没加载成功，请重新试试。')}window.addEventListener('error',failed,true);var observer=new MutationObserver(function(){if(!document.getElementById('startup-splash')){clearTimeout(slow);clearTimeout(timeout);window.removeEventListener('error',failed,true);observer.disconnect()}});observer.observe(root,{childList:true,subtree:true})})()</script>`;
+  const noScriptStyle = `<noscript><style id="startup-noscript-style">
+#startup-loading{display:none}
+#startup-splash .startup-corgi{animation:none}
+.startup-browser-hint::after{content:"";display:block;width:5em;max-width:85%;height:4px;margin:8px auto 0;border-radius:4px;background:#8a67aa}
+html.comic-theme .startup-browser-hint::after{background:#dc9e22}
+@media(prefers-reduced-motion:no-preference){
+  .startup-browser-hint{animation:startup-hint-lift 1.4s ease-in-out 2}
+  .startup-browser-hint::after{animation:startup-hint-stroke 1.4s ease-in-out 2}
+}
+@keyframes startup-hint-lift{0%,100%{transform:translateY(0)}45%{transform:translateY(-3px)}}
+@keyframes startup-hint-stroke{0%{transform:scaleX(.45)}60%{transform:scaleX(1.1)}100%{transform:scaleX(1)}}
+</style></noscript>`;
+  const existingNoScriptStyle = /<noscript>\s*<style id="startup-noscript-style">[\s\S]*?<\/style>\s*<\/noscript>/;
+  nonBlocking = existingNoScriptStyle.test(nonBlocking)
+    ? nonBlocking.replace(existingNoScriptStyle, () => noScriptStyle)
+    : nonBlocking.replace('</head>', () => noScriptStyle + '</head>');
+  // 已带启动页的网页入口也要同步更新，否则会一直沿用旧提示。
+  if (nonBlocking.includes('id="startup-splash"')) {
+    return nonBlocking.replace(
+      /<div id="startup-splash">[\s\S]*?<\/section><\/div><\/div><script>[\s\S]*?<\/script>/,
+      () => `${shell}</div>${script}`,
+    );
+  }
   return nonBlocking
     .replace('</head>', `${style}</head>`)
     .replace(
