@@ -22,11 +22,13 @@ pip install wechat-cli
 wechat-cli init   # 保持微信运行，必要时用有足够权限的终端
 ```
 
-例如，针对已经提供的聊天记录，可以这样指定交付格式：
+复制以下提示词到 AI 工具，两种方式任选一种：
 
-- “把【相亲相爱一家人】今天的聊天记录整理成群报。” → 只交付 `相亲相爱一家人群聊日报.html`，日期显示在报告中。
-- “导出可导入 WeChatDaily 的 JSON。” → 只交付一份可下载的 `GroupChatAnalysis v2.0.0` JSON 文件。
-- “网页和 JSON 都要。” → 交付 HTML 和同名 JSON 两份文件。
+> 请使用 wechat-daily Skill(地址：https://github.com/lishuaixingNewBee/WeChatDaily )，生成微信群【相亲相爱一家人】今天的群聊AI总结网页。
+
+> 请使用 wechat-daily Skill(地址：https://github.com/lishuaixingNewBee/WeChatDaily )，生成微信群【相亲相爱一家人】今天的群聊JSON文件，用于导入 WeChatDaily。
+
+前者输出可直接打开的 HTML 群报和同名 JSON；后者只输出可下载、可导入 WeChatDaily 的 `GroupChatAnalysis v2.0.0` JSON 文件。JSON 模式必须交付可下载的文件，不能只在对话中输出文本。
 
 Skill 会先查看本机 `wechat-cli` 的帮助，按其实际用法取回指定群的全部记录，并由 Agent 根据实际输出自行解析、生成 `GroupChatAnalysis v2.0.0` JSON；随后用网站同款校验器校验，输出 HTML 或 JSON。
 
@@ -41,12 +43,10 @@ HTML 内嵌脚本、样式、头像等模板资源，也会把报告 JSON 内嵌
 ```bash
 node .agents/skills/wechat-daily/scripts/render_report.cjs check --input temp_data/report.json --expected-count 123 --group-id 'actual-group-id' --start '2026-12-18' --end '2026-12-18'
 
-node .agents/skills/wechat-daily/scripts/render_report.cjs render --input temp_data/report.json --output 'temp_data/本次任务/相亲相爱一家人群聊日报.html' --expected-count 123 --group-id 'actual-group-id' --start '2026-12-18' --end '2026-12-18'
+node .agents/skills/wechat-daily/scripts/render_report.cjs render --input temp_data/report.json --output 'temp_data/相亲相爱一家人_2026-12-18.html' --expected-count 123 --group-id 'actual-group-id' --start '2026-12-18' --end '2026-12-18'
 
 node .agents/skills/wechat-daily/scripts/render_report.cjs json --input temp_data/report.json --output 'temp_data/相亲相爱一家人_2026-12-18.json' --expected-count 123 --group-id 'actual-group-id' --start '2026-12-18' --end '2026-12-18'
 ```
-
-`render` 会在临时目录同时写出同名 JSON，但网页已经内嵌这份数据；默认只将 HTML 发给用户。每次使用独立的临时输出目录，避免同一个群不同日期的群报重名。
 
 ## 更新模板
 
