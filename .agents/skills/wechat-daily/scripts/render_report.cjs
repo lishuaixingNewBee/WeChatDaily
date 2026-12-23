@@ -10,7 +10,7 @@ const help = `wechat-daily（需要 Node.js 20.19+）
   node scripts/render_report.cjs check --input 报告.json [--expected-count N] [--group-id ID] [--start YYYY-MM-DD] [--end YYYY-MM-DD]
   node scripts/render_report.cjs render --input 报告.json --output 报告.html [--expected-count N] [--group-id ID] [--start YYYY-MM-DD] [--end YYYY-MM-DD]
   node scripts/render_report.cjs json --input 报告.json --output 报告.json [--expected-count N] [--group-id ID] [--start YYYY-MM-DD] [--end YYYY-MM-DD]
-render 同时输出同名 .json；json 只输出可导入 WeChatDaily 的 JSON；已有不同内容的文件不会被覆盖。
+render 只输出内嵌报告数据的 HTML；需要 JSON 时单独运行 json 命令；已有不同内容的文件不会被覆盖。
 `;
 
 function parseArgs(argv) {
@@ -124,7 +124,6 @@ function run(argv) {
   }
   const output = path.resolve(requireOption(options, 'output'));
   if (path.extname(output).toLowerCase() !== '.html') throw new Error('--output 必须以 .html 结尾');
-  const jsonOutput = output.slice(0, -5) + '.json';
   const { content: template, version: templateVersion } = readTemplate();
   const token = '__WECHAT_REPORT_JSON__';
   if (template.split(token).length !== 2) throw new Error('模板数据入口损坏，请重新获取 Skill 包。');
@@ -132,9 +131,9 @@ function run(argv) {
   const encoded = json.trimEnd().replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
   const metadata = `<meta name="wechat-template-source-commit" content="${templateVersion.sourceCommit || 'unknown'}"><meta name="wechat-template-sha256" content="${templateVersion.sha256}">`;
   const html = template.replace(token, () => encoded).replace('</head>', () => metadata + '</head>');
-  ensureAvailable(output, html); ensureAvailable(jsonOutput, json);
-  writeFile(output, html); writeFile(jsonOutput, json);
-  process.stdout.write(JSON.stringify({ valid: true, ...info, html: output, json: jsonOutput, htmlBytes: Buffer.byteLength(html), calculatedMessageCount: report.stats.totalMessages, templateVersion }, null, 2) + '\n');
+  ensureAvailable(output, html);
+  writeFile(output, html);
+  process.stdout.write(JSON.stringify({ valid: true, ...info, html: output, htmlBytes: Buffer.byteLength(html), calculatedMessageCount: report.stats.totalMessages, templateVersion }, null, 2) + '\n');
 }
 
 try { run(process.argv.slice(2)); }

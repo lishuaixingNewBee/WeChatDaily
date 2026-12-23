@@ -101,7 +101,7 @@ node scripts/render_report.cjs check --input temp_data/report.json --expected-co
 node scripts/render_report.cjs render --input temp_data/report.json --output 'temp_data/本次任务/相亲相爱一家人群聊日报.html' --expected-count 123 --group-id 'actual-group-id' --start '2026-12-18' --end '2026-12-18'
 ```
 
-`render` 会校验报告数据并将其内嵌到 HTML，网页不依赖外部 JSON。脚本在 `temp_data/` 另写的同名 `.json` 默认留在临时目录，不复制到交付目录，也不作为附件或下载链接返回。用户明确两种格式都要时，直接使用这次渲染写出的两个文件，无需再次导出。
+`render` 会校验报告数据并将其内嵌到 HTML，只输出一个 `.html` 文件，网页不依赖外部 JSON，也不会另写同名 `.json`。用户明确两种格式都要时，先运行 `render` 出 HTML，再单独运行一次 `json` 命令出同名 JSON。
 
 JSON 模式只输出可下载、可导入 WeChatDaily 的 JSON 文件：
 
