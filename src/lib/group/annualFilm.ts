@@ -1,6 +1,6 @@
 import type { Evidence, GroupMember, GroupReport } from './reportSchema';
 
-export type FilmMember = Pick<GroupMember, 'id' | 'name' | 'avatar'>;
+export type FilmMember = Pick<GroupMember, 'id' | 'name' | 'avatar'> & Partial<Pick<GroupMember,'profile'>>;
 export const wishes = [
   '先生，我知天高任鸟飞，也知话说三遍淡如水，人生南北多歧路，君向潇湘我向秦。只是这人生冗长…… 一想到以后此后不会再相逢，内心难免失落。人生路漫长，我想我们应该不会再见了。从此山高路远，我都祝福你。',
   '祝我最美的家人身体健康，万事如意，发东南西北旋风财，顺风顺水顺财神，朝朝暮暮有人疼，黄金铺满地、八方来财，早日成为社会精英、行业中流砥柱，事业一路长虹、前程似锦，开上保时捷，住进大平层，实现财富自由，随时随地环游世界，长生不老，永远不死。',
@@ -111,15 +111,6 @@ export function assignWishes(members: FilmMember[], random = Math.random) {
 export type Letter = ReturnType<typeof assignWishes>[number];
 
 export const chapters = ['年度扉页', '群友原声', '同频时刻', '每一位群友', '全员合影', '给大家的祝福'] as const;
-// 电梯井是一条连续滚动的名册。多渲染上下各两层，快速拖动时不会出现白边。
-export const FLOOR_HEIGHT = 96;
-export function liftView(size: number, width: number, height: number, top: number) {
-  const columns = Math.max(2,Math.min(7,Math.floor((width-40)/67)));
-  const floors = Math.ceil(size/columns);
-  const active = Math.max(0,Math.min(floors-1,Math.floor(top/FLOOR_HEIGHT)));
-  return {columns,floors,active,from:Math.max(0,active-2),
-    to:Math.min(floors,Math.ceil((top+height)/FLOOR_HEIGHT)+2)};
-}
 export function drawBroadcast(random = Math.random): string[] {
   // 长祝词保留原文；片中署名统一为「我们」，全员同看，成员不是发信人。
   return [wishes[2 + Math.floor(random() * (wishes.length - 2))], wishes[Math.floor(random() * 2)]];

@@ -1,15 +1,18 @@
-import { useEffect,useRef,useState,type CSSProperties } from 'react';
-import type { Letter } from '@/lib/group/annualFilm';
-import { Avatar } from '../shared';
-const spots=[[16,18],[51,12],[82,22],[32,40],[69,44],[11,60],[88,66],[44,69],[23,85],[65,85]];
-export function PeopleFlight({letters,stopped,inspect,done}:{letters:Letter[];stopped:boolean;inspect:(i:number)=>void;done:()=>void}){
- const [wave,setWave]=useState(0),pages=Math.max(1,Math.ceil(letters.length/spots.length));
- const complete=useRef(done);complete.current=done;
- useEffect(()=>{if(stopped)return;const timer=setTimeout(()=>{if(wave+1<pages)setWave(w=>w+1);else complete.current();},4400);return()=>clearTimeout(timer);},[wave,pages,stopped]);
- return <div className="ad-flight" aria-label="全屏飞入的群友头像"><div className="ad-flight-sweep" aria-hidden="true"/>
-   {letters.slice(wave*spots.length,(wave+1)*spots.length).map(({member},i)=>{const [x,y]=spots[i];return <button key={member.id} className="ad-flying-person" aria-label={'查看'+member.name} onClick={()=>inspect(wave*spots.length+i)}
-     style={{left:x+'%',top:y+'%','--fx':(50-x)+'cqw','--fy':(100-y)+'cqh','--turn':(i%2?-37:36)+'deg','--delay':(i*62)+'ms','--color':(i%3===0?'#d16847':i%3===1?'#65897b':'#c5a257')} as CSSProperties}>
-     <Avatar member={member}/><span>{member.name}</span></button>;})}
-   {!letters.length&&<p>这份报告没有提供成员名册。</p>}
-   <small className="ad-flight-count">{letters.length?'名册 '+(wave*spots.length+1)+'–'+Math.min((wave+1)*spots.length,letters.length)+' / '+letters.length:''}</small></div>;
+import {useState,type CSSProperties} from 'react';
+import {Avatar} from '../shared';
+import type {Letter} from '@/lib/group/annualFilm';
+import {FLIGHT_LANES,FLIGHT_LAP,flyerIndex} from '@/lib/group/portraitShapes';
+
+function Lane({lane,letters,inspect}:{lane:number;letters:Letter[];inspect:(i:number)=>void}){
+ const [lap,setLap]=useState(0);
+ const index=flyerIndex(letters.length,lane,lap),m=letters[index].member;
+ const angle=(lane*137+10)*Math.PI/180, dx=37*Math.cos(angle),dy=38*Math.sin(angle);
+ return <button className="pa-flyer" aria-label={'查看'+m.name+'的 AI 总结'} data-member={index} onClick={()=>inspect(index)}
+ style={{'--dx':dx+'cqw','--dy':dy+'cqh','--tilt':(lane%2?-9:12)+'deg',animationDuration:FLIGHT_LAP+'ms',animationDelay:-(lane*149%4200+170)+'ms'} as CSSProperties}
+ onAnimationIteration={e=>{if(e.target===e.currentTarget)setLap(l=>l+1);}}><Avatar member={m}/><span>{m.name}</span></button>;
+}
+export function PeopleFlight({letters,inspect,wide}:{letters:Letter[];inspect:(i:number)=>void;wide:()=>void}){
+ return <section className="ad-page pa-sky"><div className="ad-kicker"><i/>04 · 群友放映室</div><h2>我们，一个不少。</h2><p>{letters.length} 位群友依次飞向远方 · 轻点头像看 AI 总结</p>
+ <div className="pa-airspace"><div className="pa-horizon"/><i className="pa-beacon"/>{letters.slice(0,FLIGHT_LANES).map((_,lane)=><Lane key={lane} lane={lane} letters={letters} inspect={inspect}/>)}
+ {!letters.length&&<span>报告中暂时没有成员名册。</span>}</div><button className="pa-sky-link ad-inline" disabled={!letters.length} onClick={wide}>展开 2027 全员合影 ↗</button></section>;
 }

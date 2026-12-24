@@ -1,5 +1,6 @@
 const assert = require('node:assert/strict');
-const { indexFilm, filmStats, assignWishes, wishes, liftView, FLOOR_HEIGHT, drawBroadcast, chorusLine } = require('../.cache/group-schema/annualFilm.js');
+const { indexFilm, filmStats, assignWishes, wishes, drawBroadcast, chorusLine } = require('../.cache/group-schema/annualFilm.js');
+const { yearPortraits, inkCells, treePortraits, smilePortraits, FLIGHT_LANES, flyerIndex } = require('../.cache/group-schema/portraitShapes.js');
 const msg = (id,time,type='text')=>({id,time,type});
 const report={members:[],evidence:[msg('later','2026-04-09 20:00:00'),msg('first','2025-12-31T18:02:00Z'),msg('outside','2025-12-20 11:00:00'),msg('system','2027-01-01 10:00:00','system'),msg('missing',null)],
   topics:[{title:'往事',evidenceIds:['outside']},{title:'春天',evidenceIds:['later','first','later']}]};
@@ -13,17 +14,12 @@ for(const size of [0,1,9,20,57,500,501,2000]){
   const members=Array.from({length:size},(_,i)=>({id:String(i),name:'同名群友',avatar:null}));
   const letters=assignWishes(members,()=>0.25);
   assert.deepEqual(letters.map(l=>l.member.id),members.map(m=>m.id));
-  for(const [w,h] of [[320,430],[390,680],[1040,600],[728,216]]){
-    const initial=liftView(size,w,h,0),seen=new Set();
-    for(let row=0;row<initial.floors;row++) {
-      const v=liftView(size,w,h,row*FLOOR_HEIGHT);
-      assert(v.to-v.from<=Math.ceil(h/FLOOR_HEIGHT)+4);
-      members.slice(v.from*v.columns,v.to*v.columns).forEach(m=>seen.add(m.id));
-    }
-    assert.equal(seen.size,size);
-    const last=liftView(size,w,h,Math.max(0,initial.floors*FLOOR_HEIGHT-h));
-    assert.equal(last.to,last.floors);
-  }
+  const year=yearPortraits(size), tree=treePortraits(size,0), smile=smilePortraits(size);
+  assert.equal(new Set(year.map(p=>p.member)).size,size);assert.equal(new Set(smile.map(p=>p.member)).size,size);
+  assert.equal(year.length,size?Math.max(inkCells.length,size):0);
+  assert.deepEqual(new Set(year.map(p=>Math.floor(p.x)+':'+Math.floor(p.y))),new Set(size?inkCells.map(p=>p.x+':'+p.y):[]));
+  assert.equal(tree.length,size?21:0);assert.equal(new Set(tree.map(p=>p.member)).size,Math.min(21,size));
+  const flown=new Set();for(let lap=0;lap<Math.ceil(size/FLIGHT_LANES);lap++)for(let lane=0;lane<Math.min(size,FLIGHT_LANES);lane++)flown.add(flyerIndex(size,lane,lap));assert.equal(flown.size,size);
 }
 assert.deepEqual(drawBroadcast(()=>0),[wishes[2],wishes[0]]);
 assert.equal(drawBroadcast(()=>.999)[1],wishes[1]);
