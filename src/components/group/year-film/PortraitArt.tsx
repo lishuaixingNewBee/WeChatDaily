@@ -1,7 +1,7 @@
 import {useEffect,useMemo,useRef,useState,type CSSProperties} from 'react';
 import {Avatar} from '../shared';
 import type {FilmMember} from '@/lib/group/annualFilm';
-import {inkCells,yearPortraits,treePortraits,smilePortraits,posterYear,TREE_SLOTS,type Dot} from '@/lib/group/portraitShapes';
+import {faceInk,inkCells,yearPortraits,treePortraits,smilePortraits,posterYear,TREE_SLOTS,type Dot} from '@/lib/group/portraitShapes';
 import {SharePicture} from './SharePicture';
 import {WinterDrawing} from './WinterDrawing';
 import {PaperSnow} from './HolidayPaper';
@@ -31,7 +31,7 @@ export function PortraitYear({members,inspect}:People){
 export function PortraitSmile({members,inspect,cycle}:People&{cycle:number}){
  const dots=useMemo(()=>smilePortraits(members.length),[members.length]);
  return <div key={cycle} className="pa-smile" aria-label={'由 '+members.length+' 位群友拼成的笑脸和 2027'}>
- <div className="mosaic-halo" aria-hidden="true"/>{!members.length&&<p>暂无群友头像</p>}
- {dots.map((d,i)=>{const a=i*2.39996,r=16+((i*73)%41);return <Tile key={i} d={d} w={100} h={118} i={i} m={members[d.member]} onPick={()=>inspect(d.member)}
- extra={{'--wash':d.y>82?'#a5dfc7':'#ffce67','--dx':(50+Math.cos(a)*r-d.x)+'cqw','--dy':(50+Math.sin(a)*r-d.y)+'cqw','--r':(i%2?-65:75)+'deg','--delay':(i*157%1250)+'ms'}}/>;})}</div>;
+ <svg className="ornament-ink" viewBox="0 0 100 118" aria-hidden="true"><path d="M50 -5V3m-4.5.4h9v4h-9z" stroke="#e0c58a" fill="#bd9a55" strokeWidth=".5"/><circle cx="50" cy="41" r="38.7" fill="#e5aa4f" stroke="#ffe9a9" strokeWidth=".8"/><circle cx="50" cy="41" r="37.4" fill="#f4c766"/><g fill="#472e30"><ellipse cx="35" cy="32" rx="4.5" ry="6"/><ellipse cx="65" cy="32" rx="4.5" ry="6"/><path d="M28 47Q50 57.4 72 47Q50 79 28 47"/></g><g fill="#dc876d"><ellipse cx="26" cy="44" rx="5.1" ry="3"/><ellipse cx="74" cy="44" rx="5.1" ry="3"/></g><g transform="translate(3 80) scale(3.76 3.95)" fill="#9bc7b4">{inkCells.map(c=><rect key={c.x+':'+c.y} x={c.x} y={c.y} width="1" height="1" rx=".09"/>)}</g></svg>{!members.length&&<p>暂无群友头像</p>}
+ {dots.map((d,i)=>{const a=i*2.39996,r=16+((i*73)%41),ink=faceInk(d.x,d.y);return <Tile key={i} d={d} w={100} h={118} i={i} m={members[d.member]} onPick={()=>inspect(d.member)}
+ extra={{'--wash':{gold:'#ffd167',smile:'#281c29',eye:'#281c29',cheek:'#f49a85',numeral:'#c7e4cb'}[ink],'--opacity':(ink==='eye'||ink==='smile'?.88:ink==='cheek'?.69:.49),'--dx':(50+Math.cos(a)*r-d.x)+'cqw','--dy':(50+Math.sin(a)*r-d.y)+'cqw','--r':(i%2?-65:75)+'deg','--delay':(i*157%1250)+'ms'}}/>;})}</div>;
 }

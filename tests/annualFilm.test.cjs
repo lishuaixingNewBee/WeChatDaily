@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
 const { indexFilm, filmStats, assignWishes, wishes, drawBroadcast, chorusLine } = require('../.cache/group-schema/annualFilm.js');
-const { yearPortraits, inkCells, treePortraits, smilePortraits, FLIGHT_LANES, flyerIndex } = require('../.cache/group-schema/portraitShapes.js');
+const { yearPortraits, inkCells, treePortraits, smilePortraits, FLIGHT_CAPACITY, flyerIndex } = require('../.cache/group-schema/portraitShapes.js');
 const msg = (id,time,type='text')=>({id,time,type});
 const report={members:[],evidence:[msg('later','2026-04-09 20:00:00'),msg('first','2025-12-31T18:02:00Z'),msg('outside','2025-12-20 11:00:00'),msg('system','2027-01-01 10:00:00','system'),msg('missing',null)],
   topics:[{title:'往事',evidenceIds:['outside']},{title:'春天',evidenceIds:['later','first','later']}]};
@@ -19,7 +19,7 @@ for(const size of [0,1,9,20,57,500,501,2000]){
   assert.equal(year.length,size?Math.max(inkCells.length,size):0);
   assert.deepEqual(new Set(year.map(p=>Math.floor(p.x)+':'+Math.floor(p.y))),new Set(size?inkCells.map(p=>p.x+':'+p.y):[]));
   assert.equal(tree.length,size?21:0);assert.equal(new Set(tree.map(p=>p.member)).size,Math.min(21,size));
-  const flown=new Set();for(let lap=0;lap<Math.ceil(size/FLIGHT_LANES);lap++)for(let lane=0;lane<Math.min(size,FLIGHT_LANES);lane++)flown.add(flyerIndex(size,lane,lap));assert.equal(flown.size,size);
+  const flown=new Set();for(let lap=0;lap<Math.ceil(size/FLIGHT_CAPACITY);lap++)for(let lane=0;lane<Math.min(size,FLIGHT_CAPACITY);lane++)flown.add(flyerIndex(size,lane,lap));assert.equal(flown.size,size);
 }
 assert.deepEqual(drawBroadcast(()=>0),[wishes[2],wishes[0]]);
 assert.equal(drawBroadcast(()=>.999)[1],wishes[1]);

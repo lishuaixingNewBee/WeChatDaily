@@ -10,6 +10,7 @@ import { YearFilmPlayer } from './YearFilmPlayer';
 import './YearFilm.css';
 import './AnnualEdition.css';
 import './PortraitArt.css';
+import './WinterStudio.css';
 
 export function YearFilmEntry({report,home,blocked,identity}:{report:GroupReport;home:boolean;blocked:boolean;identity:string}){
   const index=useMemo(()=>indexFilm(report),[report]);

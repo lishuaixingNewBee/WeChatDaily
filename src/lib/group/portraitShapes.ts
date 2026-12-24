@@ -30,23 +30,27 @@ export function treePortraits(n:number,offset:number):Dot[]{
   }))).flat();
 }
 export const FLIGHT_LANES=6, FLIGHT_LAP=7600;
-export function flyerIndex(n:number,lane:number,lap:number){return (lane+lap*Math.min(n,FLIGHT_LANES))%n;}
+export const FLIGHT_CAPACITY=FLIGHT_LANES*2;
+export const flightPeriod=(row:number)=>FLIGHT_LAP*(1+(.035*(row%3)));
+export function flyerIndex(n:number,slot:number,lap:number){return (slot+lap*Math.min(n,FLIGHT_CAPACITY))%n;}
 export function smilePortraits(n:number):Dot[]{
   if(!n)return [];
-  // Fill the face, leaving clear paper cut-outs for the two crescent eyes and smile.
-  // The numbers share the same board, with every ink cell guaranteed a portrait.
-  const total=Math.max(430,n), numberCount=Math.max(inkCells.length,Math.round(total*.26)), faceCount=total-numberCount;
-  function inFace(x:number,y:number){
-    if((x-50)**2+(y-41)**2>37**2)return false;
-    for(const cx of [36,64])if(Math.abs(x-cx)<6.3 && Math.abs(y-(35+(x-cx)**2*.085))<2.35)return false;
-    const u=(x-50)/20;
-    return !(Math.abs(u)<1 && y>51+4*(1-u*u) && y<51+14*(1-u*u));
-  }
-  let pitch=3.65,points:{x:number;y:number}[]=[];
-  do{points=[];for(let r=0;4+r*pitch*.88<=79;r++)for(let j=0;12+j*pitch<=88;j++){
-    const x=12+(j+(r%2)*.5)*pitch,y=4+r*pitch*.88;if(inFace(x,y))points.push({x,y});
+  // A regular honeycomb clipped to a medallion. Continuous artwork below the tiny
+  // portraits preserves the eyes and smile even when viewed from across the room.
+  const total=Math.max(760,n), numberCount=Math.max(inkCells.length*4,Math.round(total*.29)), faceCount=total-numberCount;
+  const points:{x:number;y:number}[]=[];let pitch=2.85;
+  do{points.length=0;for(let r=0;3+r*pitch*.87<=80;r++)for(let col=0;10+col*pitch<=90;col++){
+    const x=10+(col+(r%2)/2)*pitch,y=3+r*pitch*.87;if((x-50)**2+(y-41)**2<=37.7**2)points.push({x,y});
   }if(points.length>=faceCount)break;pitch*=.94;}while(pitch>.03);
-  const face=Array.from({length:faceCount},(_,i)=>({...points[Math.floor((i+.5)*points.length/faceCount)],size:pitch*.94,member:i%n}));
-  const digits=yearPortraits(numberCount).map((p,i)=>({x:3+p.x*3.76,y:80+p.y*3.95,size:p.size*3.70,member:(faceCount+i)%n}));
+  const face=Array.from({length:faceCount},(_,i)=>({...points[Math.floor((i+.5)*points.length/faceCount)],size:pitch*.98,member:i%n}));
+  const digits=yearPortraits(numberCount).map((p,i)=>({x:3+p.x*3.76,y:80+p.y*3.95,size:p.size*3.72,member:(faceCount+i)%n}));
   return [...face,...digits];
+}
+export function faceInk(x:number,y:number){
+  if(y>82)return 'numeral';
+  if([35,65].some(cx=>((x-cx)/4.5)**2+((y-32)/6.0)**2<=1))return 'eye';
+  const u=(x-50)/22;
+  if(Math.abs(u)<1 && y>47+5.2*(1-u*u) && y<47+16*(1-u*u))return 'smile';
+  if([26,74].some(cx=>((x-cx)/5.1)**2+((y-44)/3.0)**2<1))return 'cheek';
+  return 'gold';
 }

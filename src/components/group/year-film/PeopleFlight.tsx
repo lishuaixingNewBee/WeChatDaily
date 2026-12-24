@@ -1,18 +1,28 @@
-import {useState,type CSSProperties} from 'react';
+import {useEffect,useRef,useState,type CSSProperties} from 'react';
+import {Heart,Images,Radio} from 'lucide-react';
 import {Avatar} from '../shared';
 import type {Letter,FilmStats} from '@/lib/group/annualFilm';
-import {FLIGHT_LANES,FLIGHT_LAP,flyerIndex} from '@/lib/group/portraitShapes';
+import {FLIGHT_LANES,FLIGHT_CAPACITY,flyerIndex,flightPeriod} from '@/lib/group/portraitShapes';
+import {LiveStudio} from './StageSet';
+type Cast={letters:Letter[];s:FilmStats;inspect:(i:number)=>void};
 
-type Cast={letters:Letter[];phrases:FilmStats['phrases'];inspect:(i:number)=>void};
-function Lane({lane,letters,phrases,inspect,start}:{lane:number;start:number}&Cast){
- const [lap,setLap]=useState(0),i=flyerIndex(letters.length,lane,start+lap),m=letters[i].member,p=phrases.get(i);
- return <div className="cast-track"><button className="cast-pass" data-member={i} title={m.name} aria-label={'查看'+m.name+'的 AI 总结'} onClick={()=>inspect(i)}
- style={{'--lag':-(.26+(lane*17%43)/100)*FLIGHT_LAP+'ms','--lap':FLIGHT_LAP+'ms','--lane-ink':['#eba379','#8fcbb8','#e6cd8a'][lane%3]} as CSSProperties}
- onAnimationIteration={e=>{if(e.target===e.currentTarget)setLap(n=>n+1);}}><Avatar member={m}/><span><b>{m.name}</b>{p&&<em title={'本人说过 '+p.count+' 次'}>“{p.text}”</em>}</span></button></div>;
+function Bullet({slot,letters,s,inspect,start}:{slot:number;start:number}&Cast){
+ const [lap,setLap]=useState(0),index=flyerIndex(letters.length,slot,lap+start),m=letters[index].member,p=s.phrases.get(index);
+ const samples=s.byMember.get(index),sample=samples?.[(lap+start)%(samples?.length||1)];
+ const row=slot%FLIGHT_LANES,period=flightPeriod(row),phase=(row*.137+.15+Math.floor(slot/FLIGHT_LANES)*.5)%1;
+ return <button className="cast-pass live-bullet" aria-label={'查看'+m.name+'的 AI 总结'} data-member={index}
+ style={{'--lag':-(phase*period)+'ms','--lap':period+'ms','--lane-ink':['#f3b392','#96d4c7','#e1c995','#b5bfe5'][row%4]} as CSSProperties}
+ onClick={()=>inspect(index)} onAnimationIteration={e=>{if(e.target===e.currentTarget)setLap(l=>l+1);}}>
+ <Avatar member={m}/><span><b>{m.name}</b>{p?<em data-kind="repeat">“{p.text}”</em>:sample?<span className="live-sample" data-quote-id={sample.id}>{sample.text}</span>:<small>在这张合影里</small>}</span></button>;
 }
-export function PeopleFlight({letters,phrases,inspect,wide}:{wide:()=>void}&Cast){
- const [page,setPage]=useState(0);
- return <section className="ad-page pa-sky"><div className="ad-kicker"><i/>04 · 群友放映室</div><h2>我们，一个不少。</h2><p>共 {letters.length} 位群友 · 听听那些熟悉的话</p>
- <div className="pa-airspace cast-stream">{letters.slice(0,FLIGHT_LANES).map((_,lane)=><Lane key={lane} start={page} lane={lane} letters={letters} phrases={phrases} inspect={inspect}/>)}
- {!letters.length&&<span>报告中暂时没有成员名册。</span>}</div><div className="cast-links"><button className="ad-inline cast-static-next" onClick={()=>setPage(n=>n+1)} disabled={letters.length<=FLIGHT_LANES}>换一批群友</button><button className="ad-inline" disabled={!letters.length} onClick={wide}>2027 全员合影 ↗</button></div></section>;
+export function PeopleFlight({letters,s,inspect,wide}:{wide:()=>void}&Cast){
+ const [page,setPage]=useState(0),[hearts,setHearts]=useState<number[]>([]),serial=useRef(0),timers=useRef<ReturnType<typeof setTimeout>[]>([]);
+ useEffect(()=>()=>{timers.current.forEach(clearTimeout);},[]);
+ function react(){const id=++serial.current;setHearts(old=>[...old.slice(-7),id]);const t=setTimeout(()=>{setHearts(old=>old.filter(v=>v!==id));timers.current=timers.current.filter(x=>x!==t);},2100);timers.current.push(t);}
+ return <section className="ad-page pa-sky live-room"><div className="ad-kicker"><i/>04 · 群友弹幕</div><header className="live-head"><div className="live-badge"><Radio size={13}/> 年度回放</div><h2>我们，<br/><em>一个不少。</em></h2><div className="live-meta"><span className="live-heads">{letters.slice(0,4).map(({member})=><Avatar key={member.id} member={member}/>)}</span><small>{letters.length} 位群友同框</small></div></header>
+ <div className="pa-airspace cast-stream live-stream"><LiveStudio/>{letters.slice(0,FLIGHT_LANES).map((_,row)=><div className="cast-track" key={row}>
+ {[row,row+FLIGHT_LANES].filter(slot=>slot<letters.length).map(slot=><Bullet key={slot} start={page} slot={slot} letters={letters} s={s} inspect={inspect}/>)}</div>)}{!letters.length&&<span>报告中没有成员名册。</span>}</div>
+ <div className="live-dock"><span className="live-on"><i/> 群聊回放中</span><button className="cast-static-next film-action" onClick={()=>setPage(p=>p+1)} disabled={letters.length<=FLIGHT_CAPACITY}>换一批</button>
+ <button className="film-round" onClick={wide} disabled={!letters.length} aria-label="查看 2027 全员合影" title="全员合影"><Images/></button>
+ <button className="film-round live-like" aria-label="送一颗心" title="送一颗心" onClick={react}><Heart/></button></div><div className="live-hearts" aria-hidden="true">{hearts.map(i=><Heart key={i} style={{'--sway':((i*29)%54-27)+'px'} as CSSProperties}/>)}</div></section>;
 }
