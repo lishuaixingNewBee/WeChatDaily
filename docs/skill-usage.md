@@ -6,6 +6,8 @@ Skill 名称：`wechat-daily`。仓库内已有可被 Codex 等 Agent Skills 客
 .agents/skills/wechat-daily/
 ├─ SKILL.md
 ├─ scripts/render_report.cjs      # 校验 / HTML + JSON 生成
+├─ scripts/prepare_wechat.cjs     # 可选：wechat-cli 采集、消息预处理与头像
+├─ scripts/lint_analysis.cjs      # 可选：字数 / 证据 / 画像门槛的语义预检
 ├─ scripts/report_runtime.cjs
 ├─ assets/report-template.html
 └─ references/
@@ -43,6 +45,17 @@ node .agents/skills/wechat-daily/scripts/render_report.cjs render --input temp_d
 
 node .agents/skills/wechat-daily/scripts/render_report.cjs json --input temp_data/report.json --output 'temp_data/相亲相爱一家人_2026-12-18.json' --expected-count 123 --group-id 'actual-group-id' --start '2026-12-18' --end '2026-12-18'
 ```
+
+### 可选的加速采集与语义预检
+
+也可以先用 `prepare_wechat.cjs` 一次完成采集、消息解析、`me` 昵称归一和头像准备（`--group-id` 可跳过较慢的 sessions 查询）：
+
+```bash
+node .agents/skills/wechat-daily/scripts/prepare_wechat.cjs --group '相亲相爱一家人' --group-id 'actual-group-id' --start '2026-12-18' --end '2026-12-18' --out 'temp_data/2026-12-18'
+node .agents/skills/wechat-daily/scripts/lint_analysis.cjs --input temp_data/report.json
+```
+
+`prepare_wechat.cjs` 会调用本机 wechat-cli 的 `members` / `stats` / `history`，把原始 JSON、`context.json`（包含可直接复用的 `group` / `period` / `members` / `messages` 底稿）和 `transcript.txt` 写到 `--out` 目录。头像优先读取 wechat-cli 已解密的本地 contact 缓存做批量查询，失败时回退到并发 `contacts --detail` 并按 URL 缓存 data URL。它会自动把 wechat-cli 显示的 `me` 发言人归并到本人真实群昵称（必要时用 `--self-name` 指定），最终不会把 `me` 当作成员展示名。`lint_analysis.cjs` 是补充 `render_report.cjs check` 的语义预检（字数、数量、证据归属、热词原文、画像门槛），不能替代正式校验。
 
 ## 更新模板
 

@@ -32,11 +32,25 @@ license: MIT
 - 同名群先向用户确认；无法确定的引用对象、同名成员等限制写进 `analysis.notes`。
 - 超过 20000 条消息时，按更小日期区间拆分后分别生成。
 
+### 快速路径：一键采集与预处理（推荐先试）
+
+确认 Node 和 wechat-cli 可运行后，优先用 `scripts/prepare_wechat.cjs` 一次完成采集、解析、昵称归一与头像下载：
+
+```bash
+node scripts/prepare_wechat.cjs --group '群名' --group-id '实际群Id' --start '2026-12-18' --end '2026-12-18' --out 'temp_data/wechat-20261218'
+```
+
+- 脚本调用本机 `wechat-cli` 的 `members`、`stats`、`history --limit 20000`（与 `stats.total` 核对；达到 20000 条请按日期拆分），把原始输出存到 `--out`。`context.json` 的 `group`、`period`、`members`、`messages` 已按报告 schema 填好，直接作为底稿，再补 `reportId`、`generatedAt`、`analysis` 及全部分析字段。
+- 头像优先读 wechat-cli 已解密的本地 contact 缓存（一次批量查询）；不可用时自动回退并发 `contacts --detail`（默认 6 并发，`--concurrency` 可调），下载结果按 URL 缓存。失败时 avatar 为 null 并写入 `review.warnings`。
+- **me 名称**：wechat-cli 会把当前账号显示为 `me`。脚本用“别人引用回复的昵称 + 引用原文匹配 me 原话”还原当前账号的真实群昵称，并把 me 的 `memberId` 归并到该成员；失败时看 `review.selfAlias`，必须用 `--self-name '真实昵称'` 重跑。最终 `members[].name` 应是真实群昵称，不能展示 `me`。
+- 已有群 ID 时请一起传 `--group-id`（可跳过较慢的 sessions 查询）；没有时脚本会用 sessions 查同名群并在歧义时报错。`context.json.review` 带 `speakerStats`、`eligibleProfileIds`（text/reply ≥5）、`unresolvedReplyTargets` 和 `warnings`；`transcript.txt` 是带 `eN` 证据 ID 的全文回读稿。
+- 若脚本因当前 wechat-cli 版本/输出字段差异失败，再按下面的手工流程执行。
+
 用户已直接上传聊天记录时，也按同样的分析流程处理。
 
 ### 获取群头像和成员头像
 
-- 使用 `wechat-cli contacts --detail` 查询头像，具体参数位置以 `wechat-cli contacts --help` 为准。
+- 使用 `wechat-cli contacts --detail` 查询头像，具体参数位置以 `wechat-cli contacts --help` 为准。已运行 `prepare_wechat.cjs` 并成功时此节已完成，不必重复请求。
 - 传微信群名或群 ID，取返回结果的 `avatar` 字段作为群头像 URL，路径通常包含 `mmcrhead`；传成员 wxid 或昵称，取对应结果的 `avatar` 字段作为成员头像 URL，路径通常包含 `mmhead`。优先使用群 ID 和成员 wxid，昵称有重名时核对身份。
 - 使用返回的完整 URL 下载图片到 `temp_data/`，不要根据 `mmcrhead` / `mmhead` 自行拼接地址。确认下载的是图片，按实际图片 MIME 类型转为 `data:image/...;base64,...`。
 - 群头像写入 `group.avatar`，成员头像写入对应的 `members[].avatar`。同一成员只下载、转换一次；头像以 data URL 存入报告数据，离线打开网页也能显示。
@@ -44,7 +58,7 @@ license: MIT
 
 ## 2. 生成群聊分析 JSON
 
-读取通过 wechat-cli 获取并保存的完整聊天记录，生成 `GroupChatAnalysis v2.0.0` JSON 并写入 `temp_data/report.json`。按照下面这套分析要求完成：
+读取通过 wechat-cli 获取并保存的完整聊天记录，生成 `GroupChatAnalysis v2.0.0` JSON 并写入 `temp_data/report.json`。已运行 `prepare_wechat.cjs` 时，直接以 `--out/context.json` 的 `group`、`period`、`members`、`messages` 为底稿，并阅读其 `review` 与 `transcript.txt`。按照下面这套分析要求完成：
 
 原始记录以 wechat-cli 的实际输出为准，字段名和层级可能不同，请自行识别发言人、昵称、时间、内容和引用关系；同名不要合并，缺少群、成员或消息 ID 时生成稳定且唯一的 ID。时间统一写成北京时间 YYYY-MM-DD HH:mm:ss，缺失填 null。完整保留所有消息（包括系统消息）；头像按上节获取并内嵌真实图片的 data URL，无法获取时填 null；未知群人数填 null。
 
@@ -69,7 +83,7 @@ license: MIT
 3. 高光（moments）：提取金句、事件或明确决定，通常 2—5 条；kind 用 quote / event / decision，description 60 字内说明为什么值得记住。
 4. 约定（tasks）：只提取明确约定，写清做什么、谁负责、是否确认；无负责人填 null，无约定用空数组。
 5. 今日热词（hotWords）：从 text / reply 消息中选原文连续出现、有意义的短词，通常 5—10 个；不要改写或重复，evidenceIds 至少包含一条含该词的 text / reply 原文。
-6. 成员画像（members[].profile）：基于每位群成员的聊天记录，参考 MBTI 思路，生成客观、毒舌两种风格的短标签与描述。至少 5 条文字发言或引用回复且证据充足才生成，status 设为 ready；不满足则 profile 为 null。
+6. 成员画像（members[].profile）：基于每位群成员的聊天记录，参考 MBTI 思路，生成客观、毒舌两种风格的短标签与描述。至少 5 条文字发言或引用回复且证据充足才生成，status 设为 ready；不满足则 profile 为 null。5 条只是门槛，内容多为数字、表情或附和时仍算证据不足，不要为凑数硬写。
    - 客观版：label 为 MBTI 式短标签，如“氛围组组长”；description ≤120 字，先概括发言内容，再客观评价性格与沟通方式；traits 2—4 条；profile.evidenceIds、traits[].evidenceIds 仅引用本人消息；interests 填兴趣，communicationStyle 填表达习惯。
    - 毒舌版：
      roast.label 为对该成员的辛辣调侃称号，如“精致利己主义者”“又当又立”等，需简短、有梗、有攻击性。
@@ -94,6 +108,14 @@ messages.id 必须真实有效；严格按样例字段层级填充真实数据�
 ```bash
 node scripts/render_report.cjs check --input temp_data/report.json --expected-count 123 --group-id 'actual-group-id' --start '2026-12-18' --end '2026-12-18'
 ```
+
+正式 `check` 前先跑一遍语义预检（补查字数、数量、证据归属、热词原文和画像门槛）：
+
+```bash
+node scripts/lint_analysis.cjs --input temp_data/report.json
+```
+
+有 error 时退出码为 1；只有 warning 时可继续。`render_report.cjs check` / `render` 仍是最终必须通过的协议校验，两者都通过后再交付。
 
 需要网页时，HTML 文件名固定为「实际群名」加 `群聊日报.html`，例如 `相亲相爱一家人群聊日报.html`。日期或日期区间写在报告里，不追加到文件名。群名含路径分隔符或系统不允许的文件名字符时，用下划线替换。每次在独立的临时输出目录运行一次 `render`，避免覆盖同群的旧报告：
 
