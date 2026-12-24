@@ -1,5 +1,16 @@
 # 用一句话生成微信群 AI 报告
 
+Skill 名称：`wechat-daily`。仓库内已有可被 Codex 等 Agent Skills 客户端扫描的目录：
+
+```text
+.agents/skills/wechat-daily/
+├─ SKILL.md
+├─ scripts/render_report.cjs      # 校验 / HTML + JSON 生成
+├─ scripts/report_runtime.cjs
+├─ assets/report-template.html
+└─ references/
+```
+
 把下面任一句提示词发给支持 Agent Skills 的 AI 工具，把群名和日期换成自己的。工具直接使用[仓库内的 wechat-daily Skill](../.agents/skills/wechat-daily/SKILL.md)。
 
 > 请使用 wechat-daily Skill(地址：https://github.com/lishuaixingNewBee/WeChatDaily )，生成微信群【相亲相爱一家人】今天的群聊AI总结网页。
