@@ -70,19 +70,27 @@ export function faceInk(x:number,y:number){
  return 'gold';
 }
 
-// Shuffle a jittered grid rather than picking independent points: even a large
-// group starts spread across the page. Transforms animate to the immutable dots.
+// Choose the emptiest of several random spots among nearby neighbours. This
+// avoids both neat rows and accidental piles without a quadratic whole-cast scan.
 export function scatterFrames(dots:Dot[],seed:number){
  const n=dots.length;if(!n)return [];
  let state=seed>>>0;
  const rand=()=>((state=(Math.imul(state,1664525)+1013904223)>>>0)/4294967296);
- const cols=Math.max(1,Math.ceil(Math.sqrt(n*90/104))),rows=Math.ceil(n/cols);
- const w=90/cols,h=104/rows,slots=Array.from({length:cols*rows},(_,i)=>i);
- for(let i=slots.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[slots[i],slots[j]]=[slots[j],slots[i]];}
- return dots.map((d,i)=>{
-   const slot=slots[i],x=5+(slot%cols+.5+(rand()-.5)*.22)*w,y=7+(Math.floor(slot/cols)+.5+(rand()-.5)*.22)*h;
-   const dx=d.x-x,dy=d.y-y,bend=(rand()-.5)*.30;
+ const pitch=Math.min(20,Math.sqrt(90*104/n)),buckets=new Map<number,{x:number;y:number}[]>(),stride=Math.ceil(100/pitch)+8;
+ const bucket=(x:number,y:number)=>Math.floor(x/pitch)+Math.floor(y/pitch)*stride;
+ return dots.map(d=>{
+   let x=0,y=0,score=-1;
+   for(let j=0;j<10;j++){
+     const cx=5+rand()*90,cy=7+rand()*104,key=bucket(cx,cy);let nearest=4*pitch*pitch;
+     for(let ix=-2;ix<=2;ix++)for(let iy=-2;iy<=2;iy++){
+       for(const p of buckets.get(key+ix+iy*stride)??[])nearest=Math.min(nearest,(p.x-cx)**2+(p.y-cy)**2);
+     }
+     const rank=nearest*(Math.hypot(d.x-cx,d.y-cy)<10?.12:1);
+     if(rank>score){score=rank;x=cx;y=cy;}
+   }
+   const key=bucket(x,y),pts=buckets.get(key)??[];pts.push({x,y});buckets.set(key,pts);
+   const dx=d.x-x,dy=d.y-y,bend=(rand()-.5)*.55;
    return {x,y,mx:Math.min(96,Math.max(4,x+dx*.52-dy*bend)),my:Math.min(113,Math.max(4,y+dy*.52+dx*bend)),
-     size:Math.min(w,h)*(.68+.20*rand()),angle:Math.round((rand()-.5)*40),delay:Math.round(rand()*360)};
+     size:Math.min(pitch*(.50+.51*rand()),2*x,2*(100-x),2*y,2*(118-y)),angle:Math.round((rand()-.5)*51),delay:Math.round(rand()*360)};
  });
 }

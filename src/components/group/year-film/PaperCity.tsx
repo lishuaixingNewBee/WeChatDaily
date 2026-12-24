@@ -6,7 +6,7 @@ export const cityPalettes={
  station:['#bcd9cb','#a6c1b7','#9fb5ad','#829c96','#476e70','#2c5258','#df7255','#f6d799'],
  roof:['#c2c1ca','#a49dab','#8a8f9c','#687582','#455766','#2e404d','#f19971','#fff0b1'],
 };
-export function PaperCity({scene='cover',lit=true,hour=18,print=false}:{scene?:CityScene;lit?:boolean;hour?:number;print?:boolean}){
+export function PaperCity({scene='cover',lit=true,hour=18,print=false,post=false}:{scene?:CityScene;lit?:boolean;hour?:number;print?:boolean;post?:boolean}){
  const id='roof'+useId().replace(/[^a-z0-9]/gi,''),[sky,haze,far,mid,wall,ink,red,gold]=cityPalettes[scene],url=(s:string)=>'url(#'+id+s+')';
  const blocks=(depth:number)=>Array.from({length:depth===0?16:9},(_,i)=>{
    const w=depth===0?34:62,x=i*(w-2)-17+(depth?14:0),base=depth===0?223:250;
@@ -16,14 +16,14 @@ export function PaperCity({scene='cover',lit=true,hour=18,print=false}:{scene?:C
    {depth>0&&Array.from({length:Math.floor(ht/13)},(_,j)=><g key={j} fill={j%3===0?gold:ink} opacity=".45">{[6,18,30].map(k=><rect key={k} x={x+k} y={y+7+j*12} width="6" height="4"/>)}</g>)}</g>;
  });
  // Extend the original horizontal plate in both directions for a phone page.
- return <svg className={'roof-art roof-art-'+scene} width="100%" height="100%" viewBox={print?'0 0 480 370':'0 -190 480 740'} preserveAspectRatio={print?'xMidYMax slice':'xMidYMid slice'} aria-hidden="true">
+ return <svg className={'roof-art roof-art-'+scene} width="100%" height="100%" viewBox={print?'0 0 480 370':post?'0 -98 480 740':'0 -190 480 740'} preserveAspectRatio={print?'xMidYMax slice':'xMidYMid slice'} aria-hidden="true">
 
    <defs>
     <linearGradient id={id+'sky'} x2="0" y2="1"><stop stopColor={sky}/><stop offset="1" stopColor={haze}/></linearGradient>
     <pattern id={id+'grain'} width="19" height="13" patternUnits="userSpaceOnUse"><path d="m0 3 4-.6m7 4 6-.7m-9 5 2-.3" stroke="#47382d" opacity=".18" strokeWidth=".45"/><circle cx="15" cy="2" r=".55" fill="#fff5dc"/></pattern>
     <pattern id={id+'ribs'} width="8" height="8" patternUnits="userSpaceOnUse"><path d="m0 8 8-8" stroke="#f7efda" opacity=".2" strokeWidth=".7"/></pattern>
    </defs>
-   <rect x="-100" y="-280" width="680" height="890" fill={url('sky')}/><path d="M0 0h223l-89 160z" fill="#fff5d6" opacity=".1"/>
+   <rect x="-100" y="-280" width="680" height="980" fill={url('sky')}/><path d="M0 0h223l-89 160z" fill="#fff5d6" opacity=".1"/>
    <circle cx={scene==='station'?90+hour*9:347} cy={scene==='roof'?95:108} r={scene==='roof'?28:39} fill={gold}/>
    <g fill="#fff4d8" opacity=".63"><path d="m50 95 19-8 10 1 10-8 26 2 15 10zM226 61l20-7 14 3 12-5 19 6z"/></g>
    {blocks(0)}{blocks(1)}
@@ -45,9 +45,9 @@ export function PaperCity({scene='cover',lit=true,hour=18,print=false}:{scene?:C
     {[0,1,2,3,4,5,6,7,8,9,10].map(i=>{const u=(i+1)/12,x=24+405*u,y=(1-u)*(1-u)*163+2*u*(1-u)*259+u*u*125;
      return <g key={i}><path d={`M${x} ${y}v6`} stroke={ink}/>{i%3===0?<path d={`m${x-4} ${y+4} 11 -1 -4 13z`} fill={i%2?red:'#f2c993'}/>:<circle cx={x} cy={y+7} r="3.3" fill={lit?gold:'#83918a'}/>}</g>})}</g>}
    <path d="m0 363 69-27 55 13-36 21H0zm364 7 63-35 63 9v26z" fill={ink} opacity=".8"/>
-   <path d="M-60 370h600v220H-60z" fill={scene==='roof'?'#a8a4ac':'#ddc7a4'}/>
+   <path d="M-60 370h600v320H-60z" fill={scene==='roof'?'#a8a4ac':'#ddc7a4'}/>
    <path d="m-16 425 308-84 227 24v10l-227-22-308 87z" fill={wall} opacity=".23"/>
    <path d="m-12 510 213-119 22 5L31 537z" fill={url('ribs')}/>
-   <rect x="-100" y="-280" width="680" height="890" fill={url('grain')}/><path d="m0 345 273-84-83 109H0z" fill={url('ribs')} opacity=".64"/>
+   <rect x="-100" y="-280" width="680" height="980" fill={url('grain')}/><path d="m0 345 273-84-83 109H0z" fill={url('ribs')} opacity=".64"/>
  </svg>;
 }
