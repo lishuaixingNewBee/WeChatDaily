@@ -6,7 +6,11 @@ const refrain = [...phrase,'F-F-F-F-','F-E-E-EE','E-D-D-E-','D---g---',
   ...phrase,'F-F-F-F-','F-E-E-EE','G-G-F-D-','C-------'].join('');
 const pitch:Record<string,number>={C:72,D:74,E:76,F:77,G:79,g:67};
 const bass=[48,48,48,48,53,48,55,55,48,48,48,48,53,48,55,48];
-const tickSeconds=60/148/2;
+type Theme='film'|'post';
+// Eight bars in 3/4: a quiet music-box waltz when the last letter opens.
+const postMelody=[76,0,79,0,83,0, 81,0,78,0,74,0, 79,0,76,0,72,0, 74,0,0,0,71,0,
+  76,0,79,0,84,0, 83,0,81,0,78,0, 79,0,74,0,71,0, 72,0,0,0,0,0];
+const postRoots=[48,50,52,43,48,53,43,48];
 const key='wechatdaily-film-muted';
 export function filmMuted(){try{return sessionStorage.getItem(key)==='1';}catch{return false;}}
 function hz(midi:number){return 440*2**((midi-69)/12);}
@@ -33,29 +37,36 @@ export function unlockFilmAudio(bus:FilmAudioBus) {
     return c;
   }catch{return null;}
 }
-export function useFilmAudio(bus:FilmAudioBus,stopped:boolean){
-  const cursor=useRef(0);
+export function useFilmAudio(bus:FilmAudioBus,stopped:boolean,theme:Theme){
+  const cursor=useRef({film:0,post:0});
   const [enabled,setEnabled]=useState(()=>!filmMuted()&&!!bus.current);
   useEffect(()=>{
     const c=bus.current;if(!c)return;
     if(!enabled||stopped){void c.suspend().catch(()=>{});return;}
-    const lead=voice(c,'square'),low=voice(c,'triangle');
+    const post=theme==='post',lead=voice(c,post?'sine':'square'),low=voice(c,'triangle'),bell=post?voice(c,'sine'):null;
+    const tickSeconds=60/(post?94:148)/2;
     void c.resume().catch(()=>{});
     let next=c.currentTime+.035;
     function schedule(){
       if(!c||c.state!=='running'||document.hidden)return;
       next=Math.max(c.currentTime+.008,next);
       while(next<c.currentTime+.16){
-        const i=cursor.current,n=pitch[refrain[i]];
-        if(n){let length=1;while(refrain[i+length]==='-')length++;
-          lead.play(n,next,tickSeconds*length*.84,.026);}
-        if(i%4===0)low.play(bass[Math.floor(i/8)]+(i%8===4?7:0),next,tickSeconds*2.5,.065);
-        cursor.current=(i+1)%refrain.length;next+=tickSeconds;
+        const i=cursor.current[theme];
+        if(post){
+          const n=postMelody[i],root=postRoots[Math.floor(i/6)];
+          if(n){lead.play(n,next,tickSeconds*1.78,.095);bell?.play(n+12,next+.006,tickSeconds*.71,.025);}
+          if(i%2===0)low.play(i%6===0?root:root+(i%6===2?7:12),next,tickSeconds*1.23,i%6===0?.046:.023);
+        }else{
+          const n=pitch[refrain[i]];
+          if(n){let length=1;while(refrain[i+length]==='-')length++;lead.play(n,next,tickSeconds*length*.84,.026);}
+          if(i%4===0)low.play(bass[Math.floor(i/8)]+(i%8===4?7:0),next,tickSeconds*2.5,.065);
+        }
+        cursor.current[theme]=(i+1)%(post?postMelody.length:refrain.length);next+=tickSeconds;
       }
     }
     schedule();const timer=setInterval(schedule,75);
-    return ()=>{clearInterval(timer);lead.dispose();low.dispose();};
-  },[bus,enabled,stopped]);
+    return ()=>{clearInterval(timer);lead.dispose();low.dispose();bell?.dispose();};
+  },[bus,enabled,stopped,theme]);
   function toggle(){
     const on=!enabled;
     if(on&&!unlockFilmAudio(bus))return;

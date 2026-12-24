@@ -3,8 +3,8 @@ import { ArrowUpRight, Play, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { GroupReport } from '@/lib/group/reportSchema';
 import { filmStats, indexFilm } from '@/lib/group/annualFilm';
-import { createPortal } from 'react-dom';
-import { SnowEntry, EntrySnow } from './SnowEntry';
+import { AmbientSnow } from '@/components/ui/AmbientSnow';
+import { SnowEntry } from './SnowEntry';
 import {PaintedScenery} from './PaintedScenery';
 import { PortraitTree } from './PortraitArt';
 import { filmMuted,unlockFilmAudio } from './useFilmAudio';
@@ -25,26 +25,23 @@ export function YearFilmEntry({report,autoInvite,blocked,identity}:{report:Group
   const key='wechatdaily-annual-snow:'+identity+':'+(index.years[0]||'undated');
   const [seen,setSeen]=useState(()=>{try{return sessionStorage.getItem(key)==='1';}catch{return false;}});
   const [playing,setPlaying]=useState(false),trigger=useRef<HTMLButtonElement>(null);
-  const [initialPerson,setInitialPerson]=useState<number|null>(null),[snow,setSnow]=useState(0);
-  useEffect(()=>{if(!snow)return;const t=setTimeout(()=>setSnow(0),3500);return()=>clearTimeout(t);},[snow]);
+  const [initialPerson,setInitialPerson]=useState<number|null>(null);
   const stats=useMemo(()=>filmStats(report,index,year),[report,index,year]);
   const title=year?'查看 '+year+' 年度总结':'查看群聊年度总结';
   function remember(){setSeen(true);try{sessionStorage.setItem(key,'1');}catch{/* 此次访问仍有效。 */}}
-  function start(person:number|null=null){if(!filmMuted())unlockFilmAudio(audio);remember();setInitialPerson(person);setPlaying(true);if(person===null)setSnow(s=>s+1);}
+  function start(person:number|null=null){if(!filmMuted())unlockFilmAudio(audio);remember();setInitialPerson(person);setPlaying(true);}
   if(blocked)return null;
   return <>
     <SnowEntry buttonRef={trigger} title={title} onOpen={()=>start()}/>
-    {snow>0&&createPortal(<EntrySnow key={snow}/>,document.body)}
-    <Dialog.Root open={playing||(autoInvite&&!seen)} onOpenChange={on=>{if(!on){closeAudio();remember();setSnow(0);setPlaying(false);}}}>
-      <Dialog.Portal><Dialog.Overlay className="yf-shade"/><Dialog.Content className={'yf-dialog '+(playing?'yf-player':'yf-invite')} aria-describedby={undefined}
-        onCloseAutoFocus={e=>{e.preventDefault();trigger.current?.focus({preventScroll:true});}}>
+    <Dialog.Root open={playing||(autoInvite&&!seen)} onOpenChange={on=>{if(!on){closeAudio();remember();setPlaying(false);}}}>
+      <Dialog.Portal><Dialog.Overlay className="yf-shade"><AmbientSnow className="film-outside-snow"/></Dialog.Overlay><Dialog.Content className={'yf-dialog '+(playing?'yf-player':'yf-invite')} aria-describedby={undefined}
+        onPointerDownOutside={e=>{if(!playing)e.preventDefault();}} onCloseAutoFocus={e=>{e.preventDefault();trigger.current?.focus({preventScroll:true});}}>
         {playing?<><Dialog.Title className="sr-only">{report.group.name} · {year} 年度总结</Dialog.Title>
           <YearFilmPlayer audio={audio} key={year} initialPerson={initialPerson} stats={stats} members={report.members} name={report.group.name} year={year} years={index.years} selectYear={setYear} demo={report.extensions?.demo===true}/></>:
           <><Dialog.Title className="sr-only">{report.group.name} · {year} 年度总结</Dialog.Title>
-            <div className="ad-cover pa-cover" onClick={e=>{if(e.currentTarget.contains(e.target as Node)&&!(e.target as Element).closest('button,a'))start();}}>
+            <div className="ad-cover pa-cover">
               <PaintedScenery world="square"/><span className="ad-kicker"><i/> 群聊年鉴 <b>VOL. {year||'01'}</b></span>
               <strong className="ad-cover-name">{report.group.name}</strong><span className="ad-cover-year">{year} 年度总结</span>
-              <span className="ad-cover-copy">第一格，大家都在树上！</span>
               <PortraitTree name={report.group.name} year={year} members={report.members} inspect={start}/>
               <button className="ad-cover-instruction" onClick={()=>start()} aria-label={title+'：'+report.group.name}><Play size={13}/> 开始放映 <ArrowUpRight size={13}/></button>
               {report.extensions?.demo===true&&<span className="ad-demo">内置虚构示例</span>}

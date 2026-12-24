@@ -5,7 +5,7 @@ export function usePageGestures(turn:(direction:number)=>void){
  const ref=useRef<HTMLDivElement>(null),latest=useRef(turn);latest.current=turn;
  useEffect(()=>{const el=ref.current;if(!el)return;
    let start:{id:number;x:number;y:number}|null=null,suppressUntil=0,lock=0,sum=0,last=0;
-   const down=(e:PointerEvent)=>{if(!e.isPrimary||e.button!==0||(e.target as Element).closest('input,select,textarea'))return;start={id:e.pointerId,x:e.clientX,y:e.clientY};};
+   const down=(e:PointerEvent)=>{if(!e.isPrimary||e.button!==0||(e.target as Element).closest('input,select,textarea,.pa-opening'))return;start={id:e.pointerId,x:e.clientX,y:e.clientY};};
    const up=(e:PointerEvent)=>{if(!start||e.pointerId!==start.id)return;const dx=e.clientX-start.x,dy=e.clientY-start.y;start=null;
      if(Math.abs(dx)>=40&&Math.abs(dx)>Math.abs(dy)*1.24){suppressUntil=performance.now()+420;latest.current(dx<0?1:-1);}
    };

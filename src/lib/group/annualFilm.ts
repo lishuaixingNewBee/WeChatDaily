@@ -120,7 +120,7 @@ export function assignWishes(members: FilmMember[], random = Math.random) {
 }
 export type Letter = ReturnType<typeof assignWishes>[number];
 
-export const chapters = ['年度扉页', '群友原声', '话题回忆墙', '每一位群友', '全员合影', '给大家的祝福'] as const;
+export const chapters = ['年度扉页', '下次一起吃饭', '话题回忆墙', '每一位群友', '全员合影', '给大家的祝福'] as const;
 export function drawBroadcast(random = Math.random): string[] {
   const deck:string[]=[...wishes];
   for(let i=deck.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}
