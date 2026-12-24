@@ -27,7 +27,10 @@ export function captureFilmFrame({ scene, kind, name, year }: ScenePoster) {
       ignoreElements: element => element.matches('.pa-export, .live-like, .cast-static-next, .pa-cast-actions button'),
       onclone: (_doc, copy) => {
         copy.style.setProperty('animation', 'none', 'important');
-        if (kind === 'smile') copy.classList.add('capture-assembled-smile');
+        if (kind === 'smile') {
+          copy.classList.add('capture-assembled-smile');
+          copy.querySelector<SVGElement>('.ornament-ink')?.style.setProperty('opacity', '1', 'important');
+        }
         copy.querySelectorAll<HTMLElement | SVGElement>(frameItems).forEach((item, i) => {
           const pose = poses[i];
           if (!pose) return;
