@@ -1,0 +1,12 @@
+.report-flurry,.report-snow-slot,.report-snow-ledge{pointer-events:none!important;user-select:none}
+.report-flurry{position:absolute;inset:0;overflow:hidden;contain:strict}
+.report-snow-slot{position:fixed;inset:0;z-index:50;overflow:hidden}
+.report-snow-ledge{position:absolute;display:block;height:46px}
+/* The topmost modal alone supplies its local weather. */
+[data-report-snow-overlay]:has(~ [data-report-snow-overlay][data-state=open]) .report-flurry,
+.report-snow-slot:not(.film-snow-slot):has(~ [data-report-snow-overlay][data-state=open]),
+body:has(.yf-dialog[data-state=open]) :is(.report-flurry,.report-snow-slot:not(.film-snow-slot)),
+body:has(.yf-overlay[data-state=open],.ws-dialog[data-state=open],.pa-export-dialog[data-state=open]) .film-snow-slot{display:none}
+.film-snow-slot{z-index:162}
+@media(prefers-reduced-motion:reduce){.report-flurry,.report-snow-slot{display:none}}
+@media print{.report-flurry,.report-snow-slot{display:none}}

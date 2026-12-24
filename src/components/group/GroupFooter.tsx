@@ -9,7 +9,7 @@ export function GroupFooter() {
         <img src={corgi} alt="" />
         李大本事，帮你把群聊捋明白。
       </ProjectSiteLink>
-      <ProjectSiteLink>
+      <ProjectSiteLink href="https://gordanlee.cn/ai/WeChatDaily/#/settings">
         <CheckCircle2 size={12} aria-hidden="true" />
         网络乞讨· 技术开源{'   '}Author:李胖醒
       </ProjectSiteLink>

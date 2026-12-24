@@ -1,14 +1,8 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 
 export type ReactionKind = 'like' | 'egg';
-const SOUND_KEY = 'lidabenshi-reaction-muted-v1';
-
-/** 音效只由点击触发，使用本地合成音，偏好仅保存在当前会话。 */
+/** 音效只由点击触发，使用本地合成音。 */
 export function useReactionSound() {
-  const [muted, setMuted] = useState(() => {
-    try { return sessionStorage.getItem(SOUND_KEY) === 'true'; }
-    catch { return false; }
-  });
   const contextRef = useRef<AudioContext | null>(null);
   const sources = useRef(new Set<AudioScheduledSourceNode>());
   const stop = useCallback(() => {
@@ -23,15 +17,8 @@ export function useReactionSound() {
     void contextRef.current?.close().catch(() => {});
     contextRef.current = null;
   }, [stop]);
-  const toggleMuted = () => {
-    const next = !muted;
-    setMuted(next);
-    if (next) stop();
-    try { sessionStorage.setItem(SOUND_KEY, String(next)); } catch { /* 保留当前页面偏好。 */ }
-  };
   function play(kind: ReactionKind) {
     stop();
-    if (muted) return;
     try {
       const Audio = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
       if (!Audio) return;
@@ -93,5 +80,5 @@ export function useReactionSound() {
       }
     } catch { /* 浏览器禁用音频时仍正常播放视觉效果。 */ }
   }
-  return { muted, toggleMuted, play, stop };
+  return { play, stop };
 }

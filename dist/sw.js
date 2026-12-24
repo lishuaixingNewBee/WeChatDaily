@@ -1,7 +1,7 @@
 /* 构建时填充本地资源列表和版本；仅缓存本站静态文件，不缓存用户 JSON 或接口。 */
-const VERSION = '63197518a70d';
+const VERSION = 'eea65261f7b2';
 const CACHE = `lidabenshi-static-${VERSION}`;
-const ASSETS = ["./assets/GroupCharts-BHjC9ONF.css","./assets/GroupCharts-CdeIUC3F.js","./assets/WorkbenchSettings-B0wkww95.css","./assets/WorkbenchSettings-hS_XicNi.js","./assets/codex-logo-bPU1Loyj.webp","./assets/corgi-DqvA9pGa.webp","./assets/corgi-support-B46YYF-S.webp","./assets/doubao-expressions-CiHb3VcQ.webp","./assets/douyin-follow-BdRCgVja.webp","./assets/index-Dm86PxO0.js","./assets/index-XSRZCShk.css","./assets/prompt-guide-download-DU9z0Wa0.webp","./assets/prompt-guide-send-CRusH5UG.webp","./assets/prompt-guide-website-mAn4PeAj.webp","./corgi-favicon.ico","./favicon.ico","./index.html","./相亲相爱一家人.json"];
+const ASSETS = ["./assets/GroupCharts-B-BuQkU6.js","./assets/GroupCharts-BHjC9ONF.css","./assets/WorkbenchSettings-B0wkww95.css","./assets/WorkbenchSettings-BEIUOn5q.js","./assets/corgi-DTQuv1CH.webp","./assets/corgi-support-BTf48NE-.webp","./assets/doubao-expressions-D0zMUenQ.webp","./assets/douyin-follow-CSKE_sA1.webp","./assets/imageExportFooter-Dn41z9lO.js","./assets/index-CxzFHa12.css","./assets/index-D_EyqCPJ.js","./assets/prompt-guide-download-CVphiN5M.webp","./assets/prompt-guide-send-ClZ1-E8K.webp","./assets/prompt-guide-website-BLmokIHI.webp","./corgi-favicon.ico","./favicon.ico","./index.html","./相亲相爱一家人.json"];
 const BASE = new URL('./', self.registration.scope);
 const assetUrls = new Set(ASSETS.map(path => new URL(path, BASE).href));
 const home = new URL('index.html', BASE).href;

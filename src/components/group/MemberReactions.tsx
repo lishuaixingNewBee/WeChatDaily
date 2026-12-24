@@ -1,5 +1,5 @@
 import { useReactionSound, type ReactionKind } from '@/hooks/useReactionSound';
-import { ThumbsDown, ThumbsUp, Volume2, VolumeX } from 'lucide-react';
+import { ThumbsDown, ThumbsUp } from 'lucide-react';
 import { type RefObject, useCallback, useEffect, useRef, useState } from 'react';
 import { MemberReactionEffect, REACTION_DURATION } from './MemberReactionEffect';
 import './MemberReactions.css';
@@ -12,7 +12,7 @@ export function MemberReactions({ name, avatarRef }: {
   const [announcement, setAnnouncement] = useState('');
   const sequence = useRef(0);
   const shake = useRef<Animation | null>(null);
-  const { muted, toggleMuted, play, stop } = useReactionSound();
+  const { play, stop } = useReactionSound();
   const finish = useCallback(() => {
     setReaction(null);
     shake.current?.cancel();
@@ -42,9 +42,6 @@ export function MemberReactions({ name, avatarRef }: {
         </button>
         <button type="button" className="member-reaction-egg" aria-label={`倒赞：${name}`} title="倒赞，投出臭鸡蛋" onClick={() => react('egg')}>
           <ThumbsDown size={18} aria-hidden="true" />
-        </button>
-        <button type="button" className="member-reaction-sound" aria-label={muted ? '开启互动音效' : '关闭互动音效'} aria-pressed={!muted} title={muted ? '开启音效' : '关闭音效'} onClick={toggleMuted}>
-          {muted ? <VolumeX size={14} /> : <Volume2 size={14} />}<span>{muted ? '已静音' : '音效开'}</span>
         </button>
         <span className="sr-only" role="status">{announcement}</span>
       </aside>

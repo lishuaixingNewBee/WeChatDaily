@@ -25,6 +25,7 @@ import {
 } from './MemberEvaluation';
 import { Avatar, EvidenceLink, number } from './shared';
 import { MemberConnections } from './MemberConnections';
+import { MemberProfileTabs } from './MemberProfileTabs';
 import { IdentityCard } from './IdentityCard';
 import './MemberDialog.css';
 import { AuthorWatermark } from './AuthorWatermark';
@@ -138,7 +139,6 @@ export function MemberDialog({
   const [cardOpen, setCardOpen] = useState(false);
   const avatarRef = useRef<HTMLSpanElement>(null);
   const evaluation = memberEvaluation(m, mode);
-  const own = report.evidence.filter(e => e.memberId === m.id);
   return (
     <><Dialog
       open
@@ -158,18 +158,39 @@ export function MemberDialog({
           </button>
         </div>
         {celebrate && <MemberCelebration key={m.id} />}
-        <div className="member-dialog-hero">
-          <span className="member-reaction-avatar" ref={avatarRef}>
-            <Avatar member={m} size="large" />
-          </span>
-          <div>
-            <h2 title={m.name}>{m.name}</h2>
-            <span className="evaluation-label" data-mode={mode} key={mode}>
-              {p?.status === 'ready' ? evaluation.label : '当前文本资料不足'}
+        <div className="member-dialog-hero" data-profile={p?.status}>
+          <div className="member-hero-identity">
+            <span className="member-reaction-avatar" ref={avatarRef}>
+              <Avatar member={m} size="large" />
             </span>
-            <EvaluationSwitch mode={mode} onMode={onMode} />
+            <div className="member-hero-name">
+              <h2 title={m.name}>{m.name}</h2>
+              {p?.status !== 'ready' && <span className="evaluation-label">当前文本资料不足</span>}
+            </div>
+            {p?.status === 'ready' && Boolean(evaluation.label) && (
+              <span className="member-title-stamp" key={mode}>
+                <span>{evaluation.label}</span>
+              </span>
+            )}
           </div>
-          <MemberReactions key={m.id} name={m.name} avatarRef={avatarRef} />
+          <div className="member-dialog-actions">
+            <EvaluationSwitch mode={mode} onMode={onMode} neutral />
+          </div>
+          {p?.status === 'ready' && (p.interests.length > 0 || p.communicationStyle.length > 0) && (
+            <section className="member-profile-tags" aria-label="常聊的兴趣与交流方式">
+              {([
+                ['常聊的兴趣', p.interests, 'interest'],
+                ['交流方式', p.communicationStyle, 'style'],
+              ] as const).map(([label, tags, kind]) => tags.length > 0 && (
+                <div className="member-profile-tag-group" data-kind={kind} key={kind}>
+                  <h3>{label}</h3>
+                  <ul aria-label={label} tabIndex={0}>
+                    {tags.map((tag, index) => <li key={`${tag}-${index}`}>{tag}</li>)}
+                  </ul>
+                </div>
+              ))}
+            </section>
+          )}
         </div>
         <div className="member-dialog-stats">
           {[
@@ -191,7 +212,7 @@ export function MemberDialog({
           className="member-dialog-scroll"
           // biome-ignore lint/a11y/noNoninteractiveTabindex: 让键盘用户聚焦正文后使用方向键滚动长档案。
           tabIndex={0}
-          aria-label="群友画像与原文内容"
+          aria-label="群友画像与互动"
         >
           <div className="member-profile-main">
           {p?.status === 'ready' ? (
@@ -219,54 +240,7 @@ export function MemberDialog({
                   onEvidence={onEvidence}
                 />
               </section>
-              <section className="profile-traits">
-                <h3>客观表达特点</h3>
-                {p.traits.map(t => (
-                  <article key={t.label}>
-                    <strong>{t.label}</strong>
-                    <p>{t.description}</p>
-                    <EvidenceLink ids={t.evidenceIds} onEvidence={onEvidence} />
-                  </article>
-                ))}
-              </section>
-              <section className="profile-tags">
-                <div>
-                  <h3>常聊的兴趣</h3>
-                  <div>
-                    {p.interests.map((t, i) => (
-                      <span className={`color-tag tag-color-${i % 6}`} key={t}>
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-                <div>
-                  <h3>交流方式</h3>
-                  <div>
-                    {p.communicationStyle.map((t, i) => (
-                      <span
-                        className={`color-tag tag-color-${(i + 2) % 6}`}
-                        key={t}
-                      >
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </section>
-              <section className="profile-community">
-                <h3>
-                  <UsersIcon />
-                  群友眼中的 TA
-                </h3>
-                <p>{p.communityView || '当前记录中没有足够明确的他人评价。'}</p>
-                {p.communityView && (
-                  <EvidenceLink
-                    ids={p.communityEvidenceIds}
-                    onEvidence={onEvidence}
-                  />
-                )}
-              </section>
+              <MemberProfileTabs key={m.id} profile={p} onEvidence={onEvidence} />
             </>
           ) : (
             <div className="profile-insufficient">
@@ -279,33 +253,15 @@ export function MemberDialog({
             </div>
           )}
           </div>
-          <aside className="member-profile-side" aria-label="群友互动与最近发言">
-          <MemberConnections key={m.id} report={report} memberId={m.id} onEvidence={onEvidence} />
-          <section className="profile-recent">
-            <h3>
-              最近的群聊发言{' '}
-              <button
-                type="button"
-                className="g-text-button"
-                onClick={() => onEvidence(own.slice(-20).map(e => e.id))}
-                disabled={!own.length}
-              >
-                回看原文
-              </button>
-            </h3>
-            {own.slice(-4).map(e => (
-              <article key={e.id}>
-                <span>{e.time?.slice(11) || '无时间'}</span>
-                <p>{e.text}</p>
-              </article>
-            ))}
-          </section>
+          <aside className="member-profile-side" aria-label="群友互动">
+            <MemberConnections key={m.id} report={report} memberId={m.id} onEvidence={onEvidence} />
           </aside>
         </section>
         <div className="dialog-footnote">
           <CheckCircle2 size={12} />
           画像反映当前时段的表达风格，证据越充分，分析越具体。
         </div>
+        <MemberReactions key={m.id} name={m.name} avatarRef={avatarRef} />
         <AuthorWatermark />
       </DialogContent>
     </Dialog>
@@ -313,10 +269,6 @@ export function MemberDialog({
     </>
   );
 }
-function UsersIcon() {
-  return <MessageCircle size={15} />;
-}
-
 export function ModelDialog({
   config,
   onClose,

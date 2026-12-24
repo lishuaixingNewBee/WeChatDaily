@@ -100,8 +100,8 @@ export default function GroupAssistant({
     useState<EvaluationSceneChange | null>(null);
   const evaluationSequence = useRef(0);
   const finishEvaluationScene = useCallback(() => setEvaluationScene(null), []);
-  function changeEvaluationMode(next: EvaluationMode) {
-    const current = member ? dialogEvaluationMode : evaluationMode;
+  function changeEvaluationMode(next: EvaluationMode, scope: 'list' | 'dialog' = 'list') {
+    const current = scope === 'dialog' ? dialogEvaluationMode : evaluationMode;
     if (next === current) return;
     setEvaluationScene(
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -112,7 +112,7 @@ export default function GroupAssistant({
             sequence: ++evaluationSequence.current,
           },
     );
-    if (member) setDialogEvaluationMode(next);
+    if (scope === 'dialog') setDialogEvaluationMode(next);
     else setEvaluationMode(next);
   }
   const [toast, setToast] = useState('');
@@ -472,7 +472,7 @@ export default function GroupAssistant({
           member={member}
           celebrate={view === 'rankings'}
           mode={dialogEvaluationMode}
-          onMode={changeEvaluationMode}
+          onMode={next => changeEvaluationMode(next, 'dialog')}
           report={visibleReport}
           onClose={() => setMember(null)}
           onEvidence={openEvidence}

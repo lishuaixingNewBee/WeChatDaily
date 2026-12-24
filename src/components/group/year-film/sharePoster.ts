@@ -20,8 +20,9 @@ function safePicture(im:HTMLImageElement|null){
 function wrap(c:CanvasRenderingContext2D,s:string,width:number){const res:string[]=[];let line='';
  for(const ch of s){if(ch==='\n'||(line&&c.measureText(line+ch).width>width)){res.push(line);line='';}if(ch!=='\n')line+=ch;}if(line)res.push(line);return res;}
 function circle(c:CanvasRenderingContext2D,x:number,y:number,r:number){c.beginPath();c.arc(x,y,r,0,Math.PI*2);}
-export async function makePoster(p:Poster):Promise<File>{
- const canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;const c=canvas.getContext('2d');
+export async function makePoster(p:Poster){
+ const {drawImageExportFooter,imageExportFooterHeight}=await import('../imageExportFooter');
+ const canvas=document.createElement('canvas');canvas.width=W;canvas.height=H+imageExportFooterHeight(W);const c=canvas.getContext('2d');
  if(!c)throw Error('无法创建图片');
  const bg=c.createLinearGradient(0,0,W,H);bg.addColorStop(0,p.kind==='tree'?'#143832':'#202c40');bg.addColorStop(.65,'#234c48');bg.addColorStop(1,'#47705c');c.fillStyle=bg;c.fillRect(0,0,W,H);
  for(let i=0;i<205;i++){const x=(i*673+34)%W,y=(i*467+48)%H;c.fillStyle=i%4===0?'#f7efcbaf':'#b8d4c760';circle(c,x,y,1+i%3);c.fill();}
@@ -64,7 +65,8 @@ export async function makePoster(p:Poster):Promise<File>{
  c.strokeStyle='#c7b37c';c.beginPath();c.moveTo(72,1317);c.lineTo(1008,1317);c.stroke();
  c.fillStyle=cream;c.font='24px sans-serif';c.fillText(p.kind==='tree'?'全群 '+p.members.length+' 位群友 · 圣诞留影':'来自我们 · 写给全体群友',72,1370);
  c.font='20px monospace';c.textAlign='right';c.fillStyle=gold;c.fillText('WECHAT DAILY',1008,1370);
+ await drawImageExportFooter(c,H);
  const blob=await new Promise<Blob>((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('图片生成失败')),'image/png'));
  const title=(p.name+'-'+p.year+'-'+(p.kind==='tree'?'群友圣诞树':'全群祝福')).replace(/[\\/:*?"<>|\u0000-\u001f]/g,'_');
- return new File([blob],title+'.png',{type:'image/png'});
+ return {file:new File([blob],title+'.png',{type:'image/png'}),width:canvas.width,height:canvas.height};
 }
