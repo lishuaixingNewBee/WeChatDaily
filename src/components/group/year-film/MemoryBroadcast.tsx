@@ -1,6 +1,7 @@
 import {useEffect,useState} from 'react';
 import type {FilmStats,Letter,FilmQuote} from '@/lib/group/annualFilm';
 import {Avatar} from '../shared';
+import {PaintedScenery} from './PaintedScenery';
 import {HourStreet,PixelCabinet} from './ArcadePixels';
 import './ArcadeStages.css';
 
@@ -14,7 +15,7 @@ export function VoiceMail({s,letters,stopped,inspect,stop,tone}:SceneProps){
  useEffect(()=>{if(!q||stopped)return;const t=setTimeout(()=>{if(!revealed)setRevealed(true);else if(s.voices.length>1){setRevealed(false);setIndex(v=>(v+1)%s.voices.length);}},revealed?5900:5400);return()=>clearTimeout(t);},[q,stopped,revealed,s.voices.length]);
  function flip(){stop();tone();setRevealed(!revealed);}
  function next(){stop();tone();setRevealed(false);setIndex(v=>(v+1)%s.voices.length);}
- return <section className="ad-page fc-stage fc-quiz"><StageHeading level="02" title="谁说的？" eyebrow="原声侦探"/>
+ return <section className="ad-page fc-stage fc-quiz"><PaintedScenery world="detective"/><StageHeading level="02" title="谁说的？" eyebrow="原声侦探"/>
  <p className="fc-lede">读这句群聊原话，猜猜屏幕另一头是谁。</p>
  {q&&m?<div className="fc-game"><div className="fc-cabinet"><div className="fc-display"><PixelCabinet found={revealed}/><div className="fc-count"><small>对话卡</small><b>{pad(index+1)}<em> / {pad(s.voices.length)}</em></b></div></div>
  <article key={q.id} className="mb-card-in" data-quote-id={q.id}><div className="mb-card-turn" data-back={revealed}>
@@ -33,7 +34,7 @@ export function LitWindows({s,letters,inspect,stop,tone}:SceneProps){
  const [hour,setHour]=useState(s.peaks[0]??0),[topic,setTopic]=useState(-1);
  const target=topic>=0?s.topics[topic]?.sample:s.byHour[hour][0],peak=s.peakCount>0&&s.peaks.includes(hour);
  function pick(h:number){stop();tone();setTopic(-1);setHour(h);}
- return <section className="ad-page fc-stage fc-town"><StageHeading level="03" title="热闹有时" eyebrow="时刻街区"/>
+ return <section className="ad-page fc-stage fc-town"><PaintedScenery world="city"/><StageHeading level="03" title="热闹有时" eyebrow="时刻街区"/>
  <p className="fc-lede">每栋楼是一小时。楼越高，那时的消息越多。</p>
  <div className="fc-map"><div className="fc-map-label"><span>群聊街区</span><b>{pad(hour)}:00</b></div><HourStreet hours={s.hours} peak={s.peakCount} hour={hour} pick={pick}/>
  <div className="fc-hour-pad" role="group" aria-label="选择小时">{s.hours.map((n,i)=><button key={i} aria-label={'查看'+i+'时，'+n+'条消息'} aria-pressed={i===hour&&topic<0} data-peak={n>0&&n===s.peakCount||undefined} className="mb-window" onClick={()=>pick(i)}>{pad(i)}</button>)}</div></div>

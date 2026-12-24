@@ -37,7 +37,13 @@ export function PortraitSmile({members,inspect,cycle}:People&{cycle:number}){
    if(!seen.has(id)){seen.add(id);leading.set(i,anchors[leading.size]);}
  }
  return <div key={cycle} className="pa-smile" aria-label={'由 '+members.length+' 位群友拼成的笑脸和 2027'}>
- <svg className="ornament-ink" viewBox="0 0 100 118" aria-hidden="true"><path d="M50 -5V3m-4.5.4h9v4h-9z" stroke="#e0c58a" fill="#bd9a55" strokeWidth=".5"/><circle cx="50" cy="41" r="38.7" fill="#e5aa4f" stroke="#ffe9a9" strokeWidth=".8"/><circle cx="50" cy="41" r="37.4" fill="#f4c766"/><g fill="#472e30"><ellipse cx="35" cy="32" rx="4.5" ry="6"/><ellipse cx="65" cy="32" rx="4.5" ry="6"/><path d="M28 47Q50 57.4 72 47Q50 79 28 47"/></g><g fill="#dc876d"><ellipse cx="26" cy="44" rx="5.1" ry="3"/><ellipse cx="74" cy="44" rx="5.1" ry="3"/></g><g transform="translate(3 80) scale(3.76 3.95)" fill="#9bc7b4">{inkCells.map(c=><rect key={c.x+':'+c.y} x={c.x} y={c.y} width="1" height="1" rx=".09"/>)}</g></svg>{!members.length&&<p>暂无群友头像</p>}
+ <svg className="ornament-ink" viewBox="0 0 100 118" aria-hidden="true"><path d="M50 -5V3m-4.5.4h9v4h-9z" stroke="#e0c58a" fill="#bd9a55" strokeWidth=".5"/><circle cx="50" cy="41" r="40.2" fill="#d99349" stroke="#ffe9aa" strokeWidth=".9"/><circle cx="50" cy="41" r="38.8" fill="#f7c65d"/><ellipse cx="49.5" cy="39.2" rx="29.8" ry="29.5" fill="#ffda76"/>
+ <g className="smile-expression"><g fill="#493037"><ellipse cx="37" cy="33.5" rx="3.9" ry="6"/><ellipse cx="63" cy="33.5" rx="3.9" ry="6"/></g>
+ <g fill="#fff7d6"><circle cx="36" cy="30.8" r=".95"/><circle cx="62" cy="30.8" r=".95"/></g>
+ <g fill="#ee9474"><ellipse cx="28" cy="44.2" rx="4.8" ry="2.9"/><ellipse cx="72" cy="44.2" rx="4.8" ry="2.9"/></g>
+ <path d="M28 46.5Q50 54 72 46.5C70 59.5 60 66.5 50 67C39 67 29.5 57.5 28 46.5Z" fill="#492b33"/>
+ <path d="M31 48.4Q50 54.1 69 48.4L66.8 52.2Q49 57.5 33 51.5Z" fill="#fff6d9"/>
+ <path d="M38 61Q47 57.2 51 60Q59 58.4 63 61C57.4 66.3 46.8 69 38 61Z" fill="#e99986"/></g><g transform="translate(3 80) scale(3.76 3.95)" fill="#9bc7b4">{inkCells.map(c=><rect key={c.x+':'+c.y} x={c.x} y={c.y} width="1" height="1" rx=".09"/>)}</g></svg>{!members.length&&<p>暂无群友头像</p>}
  {dots.map((d,i)=>{const anchor=leading.get(i),ink=faceInk(d.x,d.y);return <Tile closeUp={!!anchor} key={i} d={d} w={100} h={118} i={i} m={members[d.member]} onPick={()=>inspect(d.member)}
- extra={{'--wash':{gold:'#ffd167',smile:'#281c29',eye:'#281c29',cheek:'#f49a85',numeral:'#c7e4cb'}[ink],'--opacity':(ink==='eye'||ink==='smile'?.78:ink==='cheek'?.46:.17),'--dx':((anchor?.[0]??d.x)-d.x)+'cqw','--dy':((anchor?.[1]??d.y)-d.y)+'cqw','--zoom':21/d.size,'--delay':(i*137%580)+'ms'}}/>;})}</div>;
+ extra={{'--wash':{gold:'#ffd167',smile:'#5d333a',eye:'#322430',numeral:'#c7e4cb'}[ink],'--opacity':(ink==='eye'?.88:ink==='smile'?.77:ink==='numeral'?.30:.06),'--dx':((anchor?.[0]??d.x)-d.x)+'cqw','--dy':((anchor?.[1]??d.y)-d.y)+'cqw','--zoom':21/d.size,'--delay':(i*137%580)+'ms'}}/>;})}</div>;
 }

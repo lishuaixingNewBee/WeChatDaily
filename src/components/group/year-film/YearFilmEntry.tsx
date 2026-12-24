@@ -5,12 +5,14 @@ import type { GroupReport } from '@/lib/group/reportSchema';
 import { filmStats, indexFilm } from '@/lib/group/annualFilm';
 import { createPortal } from 'react-dom';
 import { SnowEntry, EntrySnow } from './SnowEntry';
+import {PaintedScenery} from './PaintedScenery';
 import { PortraitTree } from './PortraitArt';
 import { YearFilmPlayer } from './YearFilmPlayer';
 import './YearFilm.css';
 import './AnnualEdition.css';
 import './PortraitArt.css';
 import './WinterStudio.css';
+import './PostEdition.css';
 
 export function YearFilmEntry({report,home,blocked,identity}:{report:GroupReport;home:boolean;blocked:boolean;identity:string}){
   const index=useMemo(()=>indexFilm(report),[report]);
@@ -35,7 +37,7 @@ export function YearFilmEntry({report,home,blocked,identity}:{report:GroupReport
           <YearFilmPlayer key={year} initialPerson={initialPerson} stats={stats} members={report.members} name={report.group.name} year={year} years={index.years} selectYear={setYear} demo={report.extensions?.demo===true}/></>:
           <><Dialog.Title className="sr-only">{report.group.name} · {year} 年度总结</Dialog.Title>
             <div className="ad-cover pa-cover" onClick={e=>{if(e.currentTarget.contains(e.target as Node)&&!(e.target as Element).closest('button,a'))start();}}>
-              <span className="ad-kicker"><i/> 群聊年鉴 <b>VOL. {year||'01'}</b></span>
+              <PaintedScenery world="square"/><span className="ad-kicker"><i/> 群聊年鉴 <b>VOL. {year||'01'}</b></span>
               <strong className="ad-cover-name">{report.group.name}</strong><span className="ad-cover-year">{year} 年度总结</span>
               <span className="ad-cover-copy">把我们挂上同一棵树。</span>
               <PortraitTree name={report.group.name} year={year} members={report.members} inspect={start}/>

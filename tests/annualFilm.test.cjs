@@ -21,8 +21,8 @@ for(const size of [0,1,9,20,57,500,501,2000]){
   assert.equal(tree.length,size?21:0);assert.equal(new Set(tree.map(p=>p.member)).size,Math.min(21,size));
   const flown=new Set();for(let lap=0;lap<Math.ceil(size/FLIGHT_CAPACITY);lap++)for(let lane=0;lane<Math.min(size,FLIGHT_CAPACITY);lane++)flown.add(flyerIndex(size,lane,lap));assert.equal(flown.size,size);
 }
-assert.equal(new Set(drawBroadcast(()=>0)).size,2);
-assert(drawBroadcast(()=>.999).every(t=>wishes.slice(2).includes(t)));
+for(const r of [0,.43,.999])assert.deepEqual(new Set(drawBroadcast(()=>r)),new Set(wishes));
+assert.notDeepEqual(drawBroadcast(()=>0),drawBroadcast(()=>.999));
 assert.deepEqual(originalLetters.map(l=>l.text),wishes.slice(0,2));
 for(const {text} of originalLetters){
   assert.equal(chorusLine(text),text);
@@ -48,4 +48,4 @@ const phraseReport={members:sample.members,topics:[],evidence:[
  {...msg('p4','2025-01-02 13:00:00'),memberId:'b',text:'早点回家。'}]};
 const phrases=filmStats(phraseReport,indexFilm(phraseReport),'2026').phrases;
 assert.deepEqual(phrases.get(0),{text:'早点回家',count:2});assert(!phrases.has(1)&&!phrases.has(2));
-const mosaic=smilePortraits(20);assert(mosaic.length===180&&mosaic[0].size>=5&&mosaic.some(d=>d.y>82)&&mosaic.some(d=>d.y<35));
+const mosaic=smilePortraits(20);assert(mosaic.length===150&&mosaic[0].size>=4&&mosaic.some(d=>d.y>82)&&mosaic.some(d=>d.y<35));

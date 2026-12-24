@@ -124,8 +124,9 @@ export type Letter = ReturnType<typeof assignWishes>[number];
 
 export const chapters = ['年度扉页', '群友原声', '同频时刻', '每一位群友', '全员合影', '给大家的祝福'] as const;
 export function drawBroadcast(random = Math.random): string[] {
-  const count=wishes.length-2, first=Math.floor(random()*count);
-  return [wishes[first+2],wishes[2+(first+1+Math.floor(random()*(count-1)))%count]];
+  const deck:string[]=[...wishes];
+  for(let i=deck.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}
+  return deck;
 }
 
 export const originalLetters = [
@@ -149,3 +150,5 @@ export function chorusLine(text: string) {
   if(originalLetters.some(letter=>letter.text===text))return text;
   return text.replace(/^(愿|祝)你/, '$1大家');
 }
+
+export const wishTitle=(s:string)=>originalLetters.find(l=>l.text===s)?.title||'新年好消息';

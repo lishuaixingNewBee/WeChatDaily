@@ -1,0 +1,49 @@
+/* Painted full-frame sets. Interactive actors remain above the scenery. */
+.painted-set{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.pa-cover .painted-set,.pa-opening .painted-set{opacity:.92}
+.pa-cover .ad-cover-name,.pa-opening h2,.holiday-ball h2{text-shadow:0 2px 5px #20353a99}
+.fc-stage .painted-set{opacity:.78}
+.fc-stage .fc-lede,.fc-stage .fc-first,.holiday-ball .ad-kicker{text-shadow:0 1px 3px #172735}
+.holiday-ball .paint-ball{z-index:-2}.holiday-ball .festive-set{background:transparent}.holiday-ball .festive-foot{opacity:.65}
+.pa-cover .pa-tree,.pa-opening .pa-tree{overflow:visible}
+.holiday-ball .ornament-ink{overflow:visible}
+.yf-player,.yf-invite,.yf-overlay,.yf-player *,.yf-invite *,.yf-overlay *{scrollbar-width:none}
+.yf-player::-webkit-scrollbar,.yf-player *::-webkit-scrollbar,.yf-invite::-webkit-scrollbar,.yf-invite *::-webkit-scrollbar,.yf-overlay::-webkit-scrollbar,.yf-overlay *::-webkit-scrollbar{display:none}
+
+.yf-screen .ad-page.winter-post{position:relative;isolation:isolate;display:grid;height:100%;min-height:0;overflow:hidden;
+ grid-template-rows:auto minmax(41px,1fr) minmax(106px,35%) auto;gap:clamp(4px,1.5cqh,12px);
+ padding:clamp(20px,5.6cqh,48px) clamp(13px,5cqw,25px) max(14px,env(safe-area-inset-bottom));
+ background:#25364a;color:#fff0cb}
+.winter-post:after{z-index:-1}
+.post-head{position:relative}.post-head small{font:700 10px/1.3 ui-monospace,monospace;letter-spacing:.14em;color:#f0c78b}
+.ad-page.winter-post h2{font:800 clamp(27px,10cqw,48px)/1.1 Georgia,"Songti SC",serif;color:#fff1d5;letter-spacing:.025em;margin:5px 0}
+.winter-post .post-head p{margin:0;font-size:12px;color:#f5e6cd;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.post-draw{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;justify-self:center;align-self:stretch;min-height:0;width:min(92%,325px);padding:0;border:0;background:none;color:#fff6d7}
+.post-draw>span{display:block;width:100%;height:calc(100% - 26px);max-height:180px;min-height:0}
+.postbox-art{width:100%;height:100%;display:block;filter:drop-shadow(0 3px 2px #2d454a40)}
+.post-draw b{display:inline-flex;align-items:center;gap:5px;border-radius:16px;background:#284b46;color:#ffe7bd;border:1px solid #eac488;padding:4px 11px;font:650 12px/1.2 system-ui}
+.post-envelope{animation:post-lift 1.05s ease-in-out both}
+@keyframes post-lift{0%{transform:translate(1px,6px);opacity:0}45%{opacity:1;transform:translate(-1px,-4px)}100%{transform:none}}
+.post-ticket,.post-reader,.ws-sky .is-still-page{display:grid;grid-template-rows:auto minmax(0,1fr);position:relative;min-height:0;color:#3a443b;background:#fff2d8;border:1px solid #d0ad7b;border-radius:4px;box-shadow:0 4px 0 #4a5d5666}
+.post-ticket{padding:clamp(6px,1.5cqh,13px) clamp(10px,3.9cqw,18px) 6px;animation:ticket-land .42s ease-out}
+@keyframes ticket-land{from{transform:translateY(7px) rotate(-1.6deg);opacity:.45}}
+.post-serial{display:flex;align-items:center;gap:9px;font:700 10px/1.35 ui-monospace,monospace;color:#795845;border-bottom:1px dashed #c7ab81;padding-bottom:5px}
+.post-serial i{flex:1}
+.wish-page{min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:4px;overflow:hidden}
+.wish-paper-label{display:flex;align-items:center;justify-content:space-between;font:750 13px/1.3 system-ui;color:#984f3d;padding-top:4px}.wish-paper-label i{font-style:normal;color:#b98646}
+.wish-print-area{position:relative;min-height:0;overflow:hidden}
+.wish-page .wish-print{margin:0;padding:0;border:0;width:100%;color:#283b35;font:600 clamp(15px,4.6cqw,22px)/1.48 Georgia,"Songti SC",serif;letter-spacing:.015em;white-space:pre-wrap;overflow-wrap:anywhere;max-height:none}
+.wish-print-area .wish-probe{position:absolute;inset:0 0 auto;visibility:hidden;pointer-events:none}
+.wish-pagination{display:flex;align-items:center;justify-content:flex-end;gap:8px;min-height:22px;color:#795f4f}
+.wish-pagination small{font:600 10px/1.3 ui-monospace,monospace}
+.wish-pagination button,.post-tabs button{display:inline-grid;place-items:center;min-width:31px;min-height:24px;padding:2px 6px;background:#eed8b3;border:1px solid #b79872;border-radius:5px;color:#3d483e}
+.wish-pagination button:disabled{opacity:.4}
+.post-launch{display:inline-flex;align-items:center;justify-content:center;gap:7px;justify-self:center;border-radius:22px;border:1px solid #d9b981;padding:7px 18px;min-height:35px;background:#224943;color:#fff1cd;font:700 13px/1.35 system-ui}
+.ws-sky .post-reader,.ws-sky .ws-field.is-still-page{position:absolute;inset:clamp(104px,18%,142px) 5% max(70px,15%);margin:0;padding:14px;overflow:hidden}
+.ws-sky .ws-field.is-still-page{display:grid;grid-template-rows:minmax(0,1fr)}
+.ws-sky .ws-field[hidden]{display:none}
+.post-tabs{display:flex;gap:6px;padding-bottom:6px;border-bottom:1px dashed #c5a27c}
+.post-tabs button{font-size:12px;min-height:30px}.post-tabs button[aria-pressed=true]{background:#31594c;color:#fff3cf}
+.post-reader .wish-page,.ws-sky .is-still-page .wish-page{padding:6px 0}
+@container(max-height:520px){.yf-screen .ad-page.winter-post{padding:12px 14px 8px;gap:3px;grid-template-rows:auto minmax(32px,1fr) minmax(91px,40%) auto}.ad-page.winter-post h2{font-size:24px;margin:1px 0}.post-ticket{padding:4px 10px}.post-ticket .post-serial{font-size:9px;padding-bottom:2px}.post-draw b{font-size:10px;padding:2px 8px}.post-draw>span{height:calc(100% - 19px)}.wish-page .wish-print{font-size:14px;line-height:1.35}.wish-page{gap:1px}.post-launch{min-height:29px;padding:3px 11px}.ws-sky .post-reader,.ws-sky .ws-field.is-still-page{inset:67px 4% 50px;padding:7px 12px}}
+@media(prefers-reduced-motion:reduce){.post-envelope,.post-ticket{animation:none}}

@@ -35,22 +35,37 @@ export const flightPeriod=(row:number)=>FLIGHT_LAP*(1+(.035*(row%3)));
 export function flyerIndex(n:number,slot:number,lap:number){return (slot+lap*Math.min(n,FLIGHT_CAPACITY))%n;}
 export function smilePortraits(n:number):Dot[]{
   if(!n)return [];
-  // A regular honeycomb clipped to a medallion. Continuous artwork below the tiny
-  // portraits preserves the eyes and smile even when viewed from across the room.
-  const total=Math.max(180,n), numberCount=Math.max(inkCells.length,Math.round(total*.25)), faceCount=total-numberCount;
-  const points:{x:number;y:number}[]=[];let pitch=Math.sqrt(Math.PI*37.7**2/(.87*faceCount))*1.02;
-  do{points.length=0;for(let r=0;3+r*pitch*.87<=80;r++)for(let col=0;10+col*pitch<=90;col++){
-    const x=10+(col+(r%2)/2)*pitch,y=3+r*pitch*.87;if((x-50)**2+(y-41)**2<=37.7**2)points.push({x,y});
-  }if(points.length>=faceCount)break;pitch*=.94;}while(pitch>.03);
-  const face=Array.from({length:faceCount},(_,i)=>({...points[Math.floor((i+.5)*points.length/faceCount)],size:pitch*.98,member:i%n}));
-  const digits=yearPortraits(numberCount).map((p,i)=>({x:3+p.x*3.76,y:80+p.y*3.95,size:p.size*3.72,member:(faceCount+i)%n}));
-  return [...face,...digits];
+  const total=Math.max(150,n), digits=Math.max(inkCells.length,Math.round(total*.24)), face=total-digits;
+  const eyeDots=Math.max(2,Math.floor(face*.045)),mouthDots=Math.max(7,Math.floor(face*.145)),rim=face-eyeDots*2-mouthDots;
+  const result:Dot[]=[];
+  const add=(x:number,y:number,size:number)=>result.push({x,y,size,member:result.length%n});
+  function rings(count:number,inner:number,outer:number){
+    const r=(inner+outer)/2,width=outer-inner,levels=Math.max(1,Math.round(Math.sqrt(count*width/(2*Math.PI*r))));
+    const pitch=width/levels;
+    let assigned=0;
+    for(let row=0;row<levels;row++){
+      const radius=inner+(row+.5)*pitch,next=row===levels-1?count:Math.round(count*(row+1)*(inner+(row+1)*pitch/2)/(levels*r));
+      const items=next-assigned;
+      for(let i=0;i<items;i++){const angle=(i+(row%2)*.5)*2*Math.PI/items;add(50+radius*Math.cos(angle),41+radius*Math.sin(angle),Math.min(2*Math.PI*radius/items*.91,pitch*.96));}
+      assigned=next;
+    }
+  }
+  rings(rim,29.7,39.5);
+  // Eyes and the upturned mouth have their own portrait runs, with clear paper
+  // between features so a multicolour avatar cannot erase the expression.
+  for(const cx of [37,63])for(let i=0;i<eyeDots;i++){
+    const cols=Math.max(1,Math.round(Math.sqrt(eyeDots*.49))),rows=Math.ceil(eyeDots/cols),r=Math.floor(i/cols),w=Math.min(cols,eyeDots-r*cols);
+    add(cx+(i%cols-(w-1)/2)*4.4/cols,33.5+(r-(rows-1)/2)*8.6/rows,Math.min(4.4/cols,8.6/rows)*.94);
+  }
+  const mouthRows=Math.max(1,Math.round(Math.sqrt(mouthDots*.10)));
+  for(let row=0;row<mouthRows;row++){const start=Math.floor(row*mouthDots/mouthRows),num=Math.floor((row+1)*mouthDots/mouthRows)-start;
+    for(let i=0;i<num;i++){const t=(i+.5)/num,arc=Math.sin(Math.PI*t);add(30+t*40,48+arc*(11+(row+.5)*5/mouthRows),Math.min(40/num,5/mouthRows)*.94);}
+  }
+  return result.concat(yearPortraits(digits).map((p,i)=>({x:3+p.x*3.76,y:80+p.y*3.95,size:p.size*3.72,member:(face+i)%n})));
 }
 export function faceInk(x:number,y:number){
-  if(y>82)return 'numeral';
-  if([35,65].some(cx=>((x-cx)/4.5)**2+((y-32)/6.0)**2<=1))return 'eye';
-  const u=(x-50)/22;
-  if(Math.abs(u)<1 && y>47+5.2*(1-u*u) && y<47+16*(1-u*u))return 'smile';
-  if([26,74].some(cx=>((x-cx)/5.1)**2+((y-44)/3.0)**2<1))return 'cheek';
-  return 'gold';
+ if(y>82)return 'numeral';
+ if(y>27&&y<40&&[37,63].some(cx=>Math.abs(x-cx)<3.5))return 'eye';
+ if(y>=48&&x>=30&&x<=70&&Math.hypot(x-50,y-41)<29.6)return 'smile';
+ return 'gold';
 }
