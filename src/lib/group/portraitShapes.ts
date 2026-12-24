@@ -33,43 +33,44 @@ export const FLIGHT_LANES=6, FLIGHT_LAP=7600;
 export const FLIGHT_CAPACITY=FLIGHT_LANES*2;
 export const flightPeriod=(row:number)=>FLIGHT_LAP*(1+(.035*(row%3)));
 export function flyerIndex(n:number,slot:number,lap:number){return (slot+lap*Math.min(n,FLIGHT_CAPACITY))%n;}
-export function smilePortraits(n:number):Dot[]{
-  if(!n)return [];
-  const total=Math.max(150,n), digits=Math.max(inkCells.length,Math.round(total*.24)), face=total-digits;
-  const eyeDots=Math.max(2,Math.floor(face*.045)),mouthDots=Math.max(7,Math.floor(face*.145)),rim=face-eyeDots*2-mouthDots;
-  const result:Dot[]=[];
-  const add=(x:number,y:number,size:number)=>result.push({x,y,size,member:result.length%n});
-  function rings(count:number,inner:number,outer:number){
-    const r=(inner+outer)/2,width=outer-inner,levels=Math.max(1,Math.round(Math.sqrt(count*width/(2*Math.PI*r))));
-    const pitch=width/levels;
-    let assigned=0;
-    for(let row=0;row<levels;row++){
-      const radius=inner+(row+.5)*pitch,next=row===levels-1?count:Math.round(count*(row+1)*(inner+(row+1)*pitch/2)/(levels*r));
-      const items=next-assigned;
-      for(let i=0;i<items;i++){const angle=(i+(row%2)*.5)*2*Math.PI/items;add(50+radius*Math.cos(angle),41+radius*Math.sin(angle),Math.min(2*Math.PI*radius/items*.91,pitch*.96));}
-      assigned=next;
+type SmilePart = 'outline' | 'eye' | 'mouth' | 'year';
+type SmileDot = Dot & { part: SmilePart };
+
+export function smilePortraits(n: number): SmileDot[] {
+  if (!n) return [];
+  const total = Math.max(150, n);
+  const digits = Math.max(inkCells.length, Math.round(total * .33));
+  const face = total - digits;
+  const eyes = Math.round(face * .086);
+  const mouth = Math.round(face * .23);
+  const outline = face - 2 * eyes - mouth;
+  const result: SmileDot[] = [];
+
+  // Portraits trace the strokes themselves. Larger rosters fill parallel
+  // tracks rather than piling on top of the same few positions.
+  function stroke(part: SmilePart, count: number, length: number, depth: number,
+    point: (t: number, offset: number) => [number, number]) {
+    const rows = Math.max(1, Math.round(Math.sqrt(count * depth / length)));
+    for (let row = 0; row < rows; row++) {
+      const items = Math.floor((row + 1) * count / rows) - Math.floor(row * count / rows);
+      const size = Math.min(length / items * (part === 'outline' ? .99 : .94), depth / rows * .95);
+      for (let i = 0; i < items; i++) {
+        const [x, y] = point((i + (row % 2 ? .72 : .5)) / items, ((row + .5) / rows - .5) * depth);
+        result.push({ x, y, size, part, member: result.length % n });
+      }
     }
   }
-  rings(rim,29.7,39.5);
-  // Eyes and the upturned mouth have their own portrait runs, with clear paper
-  // between features so a multicolour avatar cannot erase the expression.
-  for(const cx of [37,63])for(let i=0;i<eyeDots;i++){
-    const cols=Math.max(2,Math.ceil(Math.sqrt(eyeDots*2))),rows=Math.ceil(eyeDots/cols);
-    const row=Math.floor(i/cols), items=Math.min(cols,eyeDots-row*cols);
-    const t=(i%cols+.5)/items, x=cx+(t-.5)*13.4;
-    add(x,35-Math.sin(Math.PI*t)*5+(row-(rows-1)/2)*2.2,Math.min(12.8/items,2.1));
+  stroke('outline', outline, 233, 8, (t, offset) => {
+    const a = Math.PI * 2 * t;
+    return [50 + (37 + offset) * Math.cos(a), 41 + (37 + offset) * Math.sin(a)];
+  });
+  for (const cx of [35.5, 64.5]) {
+    stroke('eye', eyes, 20, 6, (t, offset) => [cx + (t - .5) * 18, 35 - 6.5 * Math.sin(Math.PI * t) + offset]);
   }
-  const mouthRows=Math.max(1,Math.round(Math.sqrt(mouthDots*.10)));
-  for(let row=0;row<mouthRows;row++){const start=Math.floor(row*mouthDots/mouthRows),num=Math.floor((row+1)*mouthDots/mouthRows)-start;
-    for(let i=0;i<num;i++){const t=(i+.5)/num,arc=Math.sin(Math.PI*t);add(30+t*40,48+arc*(11+(row+.5)*5/mouthRows),Math.min(40/num,5/mouthRows)*.94);}
-  }
-  return result.concat(yearPortraits(digits).map((p,i)=>({x:3+p.x*3.76,y:80+p.y*3.95,size:p.size*3.72,member:(face+i)%n})));
-}
-export function faceInk(x:number,y:number){
- if(y>82)return 'numeral';
- if(y>26&&y<38&&[37,63].some(cx=>Math.abs(x-cx)<7))return 'eye';
- if(y>=48&&x>=30&&x<=70&&Math.hypot(x-50,y-41)<29.6)return 'smile';
- return 'gold';
+  stroke('mouth', mouth, 54, 8, (t, offset) => [26 + t * 48, 48 + 16 * Math.sin(Math.PI * t) + offset]);
+  return result.concat(yearPortraits(digits).map((p, i) => ({
+    x: 3 + p.x * 3.76, y: 81 + p.y * 3.95, size: p.size * 3.79, part: 'year', member: (face + i) % n,
+  })));
 }
 
 // Choose the emptiest of several random spots among nearby neighbours. This

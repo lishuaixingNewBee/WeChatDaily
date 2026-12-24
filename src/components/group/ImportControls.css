@@ -1,6 +1,34 @@
 .group-app .header-import-button {
   position: relative;
   isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 8px 11px;
+  border: 1px solid #ad8440;
+  border-radius: 11px;
+  background: radial-gradient(ellipse at 24% 0, #49351c, transparent 75%), linear-gradient(145deg, #292319, #100e0d 60%, #211811);
+  color: #ffe4a2;
+  box-shadow: inset 0 1px 0 #ffe7a93d, 0 2px 7px #422b2a38;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.group-app .header-import-button:hover {
+  color: #fff2c7;
+  border-color: #ecc16a;
+  box-shadow: inset 0 1px 0 #ffe7a94d, 0 0 12px #bd842358;
+}
+.group-app .header-import-button:focus-visible {
+  outline: 2px solid #ab6e17;
+  outline-offset: 3px;
+}
+.prompt-step-copy a {
+  text-decoration: underline;
+  text-underline-offset: .16em;
+  font-weight: 700;
 }
 /* Keep the sheen inside the button face, behind its text and border star. */
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
@@ -11,11 +39,8 @@
     z-index: -1;
     pointer-events: none;
     border-radius: inherit;
-    background: linear-gradient(110deg, transparent 38%, #b9b2ed40 44%, #fffc 50%, transparent 60%) 110% 50% / 270% 100% no-repeat;
+    background: linear-gradient(110deg, transparent 37%, #c9872926 44%, #ffdc8b59 50%, #e8a43e1f 54%, transparent 63%) 110% 50% / 270% 100% no-repeat;
     animation: analysis-sheen 5.2s ease-in-out infinite;
-  }
-  html.comic-theme .header-import-button::before {
-    background-image: linear-gradient(110deg, transparent 38%, #ffc85c55 44%, #fffadacc 50%, transparent 60%);
   }
   @keyframes analysis-sheen {
     0% { background-position-x: 110%; }
@@ -33,13 +58,13 @@
 .header-import-orbit rect {
   width: calc(100% - 2px);
   height: calc(100% - 2px);
-  rx: 7px;
+  rx: 10px;
   fill: none;
-  stroke: #a58aee;
-  stroke-width: 2.5px;
+  stroke: #ffd986;
+  stroke-width: 2px;
   stroke-linecap: round;
   stroke-dasharray: 1 99;
-  filter: drop-shadow(0 0 3px #b79aff);
+  filter: drop-shadow(0 0 3px #f9b744);
   animation: import-border-lap 2.8s linear infinite;
 }
 .header-import-star {
@@ -53,22 +78,17 @@
   font-style: normal;
   font-size: 17px;
   line-height: 1;
-  color: #fff8da;
-  text-shadow: 0 0 3px #b293ec, 0 0 7px #caaaff, 0 0 10px #e6d5ff;
-  offset-path: inset(0 round 7px);
+  color: #fff1b8;
+  text-shadow: 0 0 3px #e4a11b, 0 0 7px #ffd667;
+  offset-path: inset(0 round 10px);
   offset-distance: 0%;
   offset-rotate: 0deg;
   pointer-events: none;
   animation: import-star-lap 2.8s linear infinite;
 }
 .header-import-star > span { animation: import-star-shine .8s ease-in-out infinite alternate; }
-html.comic-theme .header-import-star { color: #fff1a4; text-shadow: 0 0 3px #e4a11b, 0 0 7px #ffd667; }
 @keyframes import-star-lap { to { offset-distance: 100%; } }
 @keyframes import-star-shine { from { opacity: .65; transform: scale(.75) rotate(-12deg); } to { opacity: 1; transform: scale(1.2) rotate(18deg); } }
-html.comic-theme .header-import-orbit rect {
-  stroke: #efab27;
-  filter: drop-shadow(0 0 3px #ffd466);
-}
 @keyframes import-border-lap {
   to { stroke-dashoffset: -100; }
 }
@@ -93,11 +113,14 @@ html.comic-theme .header-import-orbit rect {
   margin: -6px;
 }
 @media (max-width: 760px) {
+  .group-app .header-import-button { height: 32px; border-radius: 10px; }
   .import-experience .prompt-field-date .prompt-date-control > svg { left: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .header-import-orbit rect, .header-import-star, .header-import-star > span { animation: none; }
+  .header-import-orbit, .header-import-star { display: none; }
 }
 @media (forced-colors: active) {
+  .group-app .header-import-button { background: ButtonFace; color: ButtonText; border-color: ButtonText; }
+  .group-app .header-import-button:focus-visible { outline-color: Highlight; }
   .header-import-orbit, .header-import-star { display: none; }
 }

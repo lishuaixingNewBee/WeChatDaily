@@ -25,7 +25,7 @@ import { AUTHOR_WATERMARK } from './AuthorWatermark';
 
 const SITE_URL = 'https://gordanlee.cn/ai/WeChatDaily';
 const BASE_WIDTH = 720;
-const FOOTER_HEIGHT = 128;
+const FOOTER_HEIGHT = 116;
 const CJK_FONT = '"PingFang SC", "Microsoft YaHei", system-ui, sans-serif';
 
 export function imageExportFooterHeight(width: number) {
@@ -40,13 +40,13 @@ export async function drawImageExportFooter(ctx: CanvasRenderingContext2D, top: 
   const width = ctx.canvas.width;
   const scale = width / BASE_WIDTH;
   const height = imageExportFooterHeight(width);
-  const margin = Math.round(36 * scale);
+  const margin = Math.round(32 * scale);
   const qr = qrcode(0, 'M');
   qr.addData(SITE_URL);
   qr.make();
   const modules = qr.getModuleCount();
   const quietZone = 4;
-  const moduleSize = Math.max(1, Math.floor(height * 0.92 / (modules + 2 * quietZone)));
+  const moduleSize = Math.max(1, Math.floor((height - Math.round(4 * scale)) / (modules + 2 * quietZone)));
   const qrSize = (modules + 2 * quietZone) * moduleSize;
   const qrX = width - margin - qrSize + quietZone * moduleSize;
   const qrY = top + Math.floor((height - qrSize) / 2) + quietZone * moduleSize;

@@ -5,7 +5,7 @@
 .pa-cover .painted-set,.pa-opening .painted-set,.fc-stage .painted-set{opacity:1}
 .christmas-backdrop .painted-set{z-index:-2}
 .christmas-backdrop .festive-set{background:none}
-.christmas-backdrop .festive-foot,.holiday-ball .festive-foot{display:none}
+.christmas-backdrop .festive-foot{display:none}
 .christmas-backdrop .festive-set:before{opacity:.23}
 .ws-landscape .print-landscape{display:none}
 .pa-cover .ad-cover-name,.pa-opening h2.ad-name,.pa-cover .ad-cover-year,.pa-opening .ad-year,
@@ -41,20 +41,15 @@
 .roof-train{animation:comic-rail 18s linear infinite}
 @keyframes comic-rail{0%{transform:translate(-190px,13px)}100%{transform:translate(405px,-26px)}}
 
-/* Every portrait exists and is visible on frame one. Only transforms change its
-   position; the ink expression develops after the portraits start to align. */
+/* The portraits gather into the outline with no illustration behind them. */
 .holiday-ball .pa-smile .pa-tile{animation:cast-gather 4.25s var(--delay) both;box-shadow:none;opacity:1}
-.holiday-ball .pa-smile .pa-tile:after{animation:ink-register 4.25s var(--delay) both}
-.holiday-ball .ornament-ink{animation:paper-develop 4.6s ease both}
 @keyframes cast-gather{
  0%,19%{transform:translate(var(--dx),var(--dy)) rotate(var(--tilt)) scale(var(--zoom));animation-timing-function:cubic-bezier(.44,.02,.72,.65)}
  56%{transform:translate(var(--mx),var(--my)) rotate(calc(var(--tilt)*-.28)) scale(calc(.6 + var(--zoom)*.4));animation-timing-function:cubic-bezier(.16,.76,.24,1)}
  100%{transform:translate(0,0) rotate(0deg) scale(1)}
 }
-@keyframes ink-register{0%,58%{opacity:0}100%{opacity:var(--opacity)}}
-@keyframes paper-develop{0%,48%{opacity:0}86%,100%{opacity:1}}
 @media(prefers-reduced-motion:reduce){
- .roof-train,.holiday-ball .pa-smile .pa-tile,.holiday-ball .pa-smile .pa-tile:after,.holiday-ball .ornament-ink{animation:none!important}
+ .roof-train,.holiday-ball .pa-smile .pa-tile{animation:none!important}
  .holiday-ball .pa-smile .pa-tile{transform:none}
 }
 
@@ -70,9 +65,11 @@
 .pa-opening .ad-stat-strip{margin-right:100px}
 .ws-sky header>div:first-child{margin-right:161px}
 .pa-smile .pa-tile{border-radius:50%}
-.pa-smile .pa-tile:after{opacity:var(--opacity,.14)}
-.pa-smile .pa-tile .member-avatar{border:1px solid #ffefab70}
+.yf-screen .ad-page.holiday-ball{background:#1e393a}
+.holiday-ball.pa-cast>h2{color:#fff3d7;text-shadow:0 2px #112a2c}
+.pa-smile .pa-tile:after{display:none}
+.holiday-ball .pa-smile .pa-tile .member-avatar{
+  border:clamp(.55px,var(--rim-width),2.5px) solid var(--tint);
+}
 @container(max-width:330px){.yf-dialog .ws-tools button.pa-export span{display:none}.yf-dialog .ws-tools button.pa-export{padding-inline:8px}.ws-sky header>div:first-child{margin-right:111px}}
-.capture-assembled-smile .ornament-ink,.capture-assembled-smile .pa-tile:after{animation:none!important}
-.capture-assembled-smile .ornament-ink{opacity:1}
 @media(max-width:350px){.yf-dialog .pa-cover button.pa-export{padding-inline:8px}.pa-cover button.pa-export span{display:none}}

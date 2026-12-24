@@ -280,7 +280,7 @@ export default function GroupAssistant({
         <GroupHeader view={navigationView} onNavigate={navigate}>
           <button
             type="button"
-            className="g-secondary-button header-import-button"
+            className="header-import-button"
             title="一键分析"
             onClick={() => request('import')}
           >

@@ -458,7 +458,6 @@ body:has(.g-dialog) .fixed.inset-0.z-50 { background: #2d416326; backdrop-filter
 .import-dialog-workspace .report-dropzone { padding: 15px; }
 .import-dialog-workspace .import-faq { margin-bottom: 0; }
 .import-dialog-workspace .import-faq > summary { padding: 13px 16px; }
-.group-app .header-import-button { color: #5877aa; background: #ffffff9a; border-color: #d4e1f180; }
 .group-app .context-icon-button { display: inline-flex; align-items: center; justify-content: center; padding: 6px; border: 1px solid #ffffffaa; border-radius: 9px; color: #8b99ad; background: #ffffff58; }
 .group-app .context-icon-button:hover { background: #ffffffb5; color: #5d79a4; }
 .group-app .standalone-report-note { display: flex; align-items: flex-start; gap: 12px; padding: 18px; margin: 18px 0; color: #6f879e; }

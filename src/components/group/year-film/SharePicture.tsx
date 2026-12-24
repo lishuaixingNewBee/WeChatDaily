@@ -4,7 +4,7 @@ import {useEffect,useRef,useState} from 'react';
 import {makePoster,type Poster} from './sharePoster';
 import {captureFilmFrame} from './captureFilmFrame';
 
-export type ScenePoster = {kind:'flight'|'smile';name:string;year:string;scene:HTMLElement};
+export type ScenePoster = {kind:'flight'|'smile'|'dinner';name:string;year:string;scene:HTMLElement};
 
 export function SharePicture({snapshot,label,onChange}:{snapshot:()=>Poster|ScenePoster;label:string;onChange?:(v:boolean)=>void}){
  const [open,setOpen]=useState(false),[picture,setPicture]=useState<(Awaited<ReturnType<typeof makePoster>>&{url:string})|null>(null),[error,setError]=useState('');

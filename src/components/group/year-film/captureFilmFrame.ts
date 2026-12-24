@@ -14,6 +14,7 @@ export function captureFilmFrame({ scene, kind, name, year }: ScenePoster) {
     };
   });
   const width = scene.clientWidth;
+  const height = Math.max(scene.clientHeight, scene.scrollHeight);
   return async () => {
     const [{ default: render }, { drawImageExportFooter, imageExportFooterHeight }] = await Promise.all([
       import('html2canvas'), import('../imageExportFooter'),
@@ -24,12 +25,15 @@ export function captureFilmFrame({ scene, kind, name, year }: ScenePoster) {
       logging: false,
       useCORS: true,
       imageTimeout: 3000,
+      height: kind === 'dinner' ? height : undefined,
       ignoreElements: element => element.matches('.pa-export, .live-like, .cast-static-next, .pa-cast-actions button'),
       onclone: (_doc, copy) => {
         copy.style.setProperty('animation', 'none', 'important');
-        if (kind === 'smile') {
-          copy.classList.add('capture-assembled-smile');
-          copy.querySelector<SVGElement>('.ornament-ink')?.style.setProperty('opacity', '1', 'important');
+        if (kind === 'dinner') {
+          copy.style.height = height + 'px';
+          copy.style.overflow = 'visible';
+          copy.scrollTop = 0;
+          copy.querySelectorAll<HTMLElement>('.dc-panel').forEach(panel => panel.style.animation = 'none');
         }
         copy.querySelectorAll<HTMLElement | SVGElement>(frameItems).forEach((item, i) => {
           const pose = poses[i];
@@ -51,7 +55,8 @@ export function captureFilmFrame({ scene, kind, name, year }: ScenePoster) {
     body.width = body.height = 1;
     const blob = await new Promise<Blob>((resolve, reject) => canvas.toBlob(result =>
       result ? resolve(result) : reject(new Error('图片生成失败')), 'image/png'));
-    const title = [name, year, kind === 'flight' ? '群友弹幕截屏' : '笑脸合影']
+    const subject = { flight: '群友弹幕截屏', smile: '笑脸合影', dinner: '饭局漫画' };
+    const title = [name, year, subject[kind]]
       .filter(Boolean).join('-').replace(/[\\/:*?"<>|\u0000-\u001f]/g, '_');
     return { file: new File([blob], title + '.png', { type: 'image/png' }), width: canvas.width, height: canvas.height };
   };
