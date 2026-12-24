@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lee大本事群聊助手</title>
+  <!--REPORT_ASSETS-->
+  <style>
+    #file-preview { min-height:100vh; min-height:100svh; display:grid; place-items:center; padding:20px; box-sizing:border-box; background:#f5f1e6; color:#203e3b; font-family:system-ui,sans-serif; }
+    #file-preview article { width:100%; max-width:340px; box-sizing:border-box; padding:28px 24px; border:2px solid #294640; border-radius:18px 18px 6px; background:#fffdf6; box-shadow:5px 5px 0 #b8cabe; }
+    #file-preview .preview-mark { display:flex; align-items:center; gap:10px; margin-bottom:22px; color:#346454; font-weight:700; }
+    #file-preview .preview-arrow { display:grid; place-items:center; width:38px; height:38px; border:2px solid currentColor; border-radius:11px; background:#d9eedc; font:700 26px/1 system-ui,sans-serif; }
+    #file-preview h1 { margin:0 0 12px; font-size:24px; font-weight:750; line-height:1.4; }
+    #file-preview p { margin:0; font-size:16px; line-height:1.7; }
+    #file-preview p + p { margin-top:14px; border-top:1px dashed #c4d1c6; padding-top:12px; color:#50635c; font-size:14px; }
+    @media (prefers-reduced-motion:no-preference) {
+      #file-preview .preview-arrow { animation:preview-point 1.4s ease-in-out 3; }
+      @keyframes preview-point { 50% { transform:translate(3px,-3px) rotate(4deg); } }
+    }
+  </style>
+</head>
+<body>
+  <!-- The attachment preview must survive both script removal and CSS removal.
+       React replaces these ordinary HTML elements when it renders the report. -->
+  <div id="root"><main id="file-preview"><article>
+    <div class="preview-mark"><span class="preview-arrow" aria-hidden="true">↗</span> 群聊报告</div>
+    <h1>请用浏览器打开群报</h1>
+    <p>在微信里，点右上角的「···」，选择「在浏览器中打开」，或用「其他应用」选择浏览器。</p>
+    <p>没有这些选项？先保存 HTML 文件，再用支持打开本地 HTML 的浏览器查看。</p>
+  </article></main></div>
+  <script id="wechat-report-data" type="application/json">__WECHAT_REPORT_JSON__</script>
+  <!--REPORT_APP-->
+</body>
+</html>
