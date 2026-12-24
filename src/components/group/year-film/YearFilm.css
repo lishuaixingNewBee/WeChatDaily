@@ -56,7 +56,7 @@
 .yf-faces>div>span:last-child{font-size:12px;max-width:100%;overflow-wrap:anywhere;text-align:center;font-weight:650}
 .yf-faces .member-avatar,.yf-letters .member-avatar{flex:none;width:40px;height:40px;display:grid;place-items:center;overflow:hidden;border-radius:50%;background:#dbead3;color:#355343}
 .yf-letters .member-avatar{width:34px;height:34px}.yf-faces img,.yf-letters img{width:100%;height:100%;object-fit:cover}
-.yf-mail{background-color:#f2e1d8}.yf-letters{display:grid;gap:12px;align-self:stretch}
+.yf-mail{background-color:#f2e1d8;overflow-x:clip}.yf-letters{display:grid;gap:12px;align-self:stretch}
 .yf-letters button{display:flex;align-items:center;gap:10px;width:94%;text-align:left;border:1px solid #c5bdac;border-radius:6px 18px 18px 18px;background:#fff8ea;padding:10px 12px;color:#294e44;box-shadow:2px 3px 0 #c7aa9040;animation:yf-mail .85s ease-out backwards;animation-delay:calc(var(--order)*300ms)}
 .yf-letters button:nth-child(2){justify-self:end;background:#ecf3df}
 .yf-letters button>span:nth-child(2){min-width:0;flex:1}.yf-letters button>svg{flex:none}.yf-letters b{display:block;font-size:12px;color:#856047;overflow-wrap:anywhere}
