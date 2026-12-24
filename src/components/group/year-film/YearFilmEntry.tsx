@@ -15,7 +15,7 @@ import './WinterStudio.css';
 import './PostEdition.css';
 import './ComicEdition.css';
 
-export function YearFilmEntry({report,home,blocked,identity}:{report:GroupReport;home:boolean;blocked:boolean;identity:string}){
+export function YearFilmEntry({report,autoInvite,blocked,identity}:{report:GroupReport;autoInvite:boolean;blocked:boolean;identity:string}){
   const index=useMemo(()=>indexFilm(report),[report]);
   const [year,setYear]=useState(index.years[0]||'');
   const key='wechatdaily-annual-snow:'+identity+':'+(index.years[0]||'undated');
@@ -31,7 +31,7 @@ export function YearFilmEntry({report,home,blocked,identity}:{report:GroupReport
   return <>
     <SnowEntry buttonRef={trigger} title={title} onOpen={()=>start()}/>
     {snow>0&&createPortal(<EntrySnow key={snow}/>,document.body)}
-    <Dialog.Root open={playing||(home&&!seen)} onOpenChange={on=>{if(!on){remember();setSnow(0);setPlaying(false);}}}>
+    <Dialog.Root open={playing||(autoInvite&&!seen)} onOpenChange={on=>{if(!on){remember();setSnow(0);setPlaying(false);}}}>
       <Dialog.Portal><Dialog.Overlay className="yf-shade"/><Dialog.Content className={'yf-dialog '+(playing?'yf-player':'yf-invite')} aria-describedby={undefined}
         onCloseAutoFocus={e=>{e.preventDefault();trigger.current?.focus({preventScroll:true});}}>
         {playing?<><Dialog.Title className="sr-only">{report.group.name} · {year} 年度总结</Dialog.Title>

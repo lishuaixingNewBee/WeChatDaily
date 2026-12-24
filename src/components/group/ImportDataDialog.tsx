@@ -21,12 +21,14 @@ const methods = [
 export function ImportDataDialog({
   open,
   onOpenChange,
+  onAfterClose,
   report,
   onReport,
   onToast,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  onAfterClose: () => void;
   report: GroupReport;
   onReport: (r: GroupReport) => void;
   onToast: (text: string) => void;
@@ -46,6 +48,7 @@ export function ImportDataDialog({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
+        onCloseAutoFocus={onAfterClose}
         className="g-dialog import-data-dialog import-experience import-methods-dialog import-simple-dialog"
         onEscapeKeyDown={event => {
           if (websiteTipOpen) {

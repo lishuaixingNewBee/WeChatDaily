@@ -6,6 +6,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
+import { useEntryDialogs } from '@/hooks/useEntryDialogs';
 import { useMemberAvatars } from '@/hooks/useMemberAvatars';
 import { useReportCollection } from '@/hooks/useReportCollection';
 import { useServiceWorker } from '@/hooks/useServiceWorker';
@@ -89,7 +90,7 @@ export default function GroupAssistant({
   const [selectedDate, setSelectedDate] = useState<string | null>(initialDate);
   const sessionWarning = useRef(false);
   const { view, navigationView, changeView, turn } = useWheelNavigation();
-  const [guide, setGuide] = useState(!skipGuide && !embedded && view !== 'daily');
+  const { guide, importOpen, busy: entryBusy, request, afterExit } = useEntryDialogs(!embedded && !skipGuide);
   const [settingsSection, setSettingsSection] = useState('about');
   const [evaluationMode, setEvaluationMode] =
     useState<EvaluationMode>('objective');
@@ -123,7 +124,6 @@ export default function GroupAssistant({
     setEvaluationScene(null);
     setMember(next);
   }
-  const [importOpen, setImportOpen] = useState(false);
   const [avatarsOpen, setAvatarsOpen] = useState(false);
   const [rankingBoard, setRankingBoard] = useState('all');
   const [danmaku, setDanmaku] = useState<Pick<
@@ -198,7 +198,7 @@ export default function GroupAssistant({
     } else setDanmaku(null);
     if (target.startsWith('rankings:')) setRankingBoard(target.slice(9));
     if (id === 'import') {
-      setImportOpen(true);
+      request('import');
       return;
     }
     if (id === 'avatars') {
@@ -283,7 +283,7 @@ export default function GroupAssistant({
             className="g-secondary-button header-import-button"
             aria-label="导入群聊"
             title="导入群聊"
-            onClick={() => setImportOpen(true)}
+            onClick={() => request('import')}
           >
             <UploadCloud size={15} />
             <span>导入群聊</span>
@@ -329,7 +329,7 @@ export default function GroupAssistant({
                 className="context-icon-button"
                 aria-label="使用引导"
                 title="使用引导"
-                onClick={() => setGuide(true)}
+                onClick={() => request('guide')}
               >
                 <Compass size={14} />
               </button>
@@ -446,8 +446,7 @@ export default function GroupAssistant({
       </div>
       {danmaku &&
         danmaku.view === view &&
-        !guide &&
-        !importOpen &&
+        !entryBusy &&
         !member &&
         !evidence &&
         !avatarsOpen && (
@@ -490,7 +489,8 @@ export default function GroupAssistant({
       )}
       <ImportDataDialog
         open={importOpen}
-        onOpenChange={setImportOpen}
+        onOpenChange={open => request(open ? 'import' : null)}
+        onAfterClose={() => afterExit('import')}
         report={fullReport}
         onReport={acceptReport}
         onToast={notify}
@@ -517,25 +517,25 @@ export default function GroupAssistant({
       )}
       <YearFilmEntry
         key={JSON.stringify([report.group.id, report.reportId, report === initialReport])}
-        identity={JSON.stringify([report.group.id, report.reportId, report === initialReport])}
-        report={fullReport} home={view === 'daily'}
-        blocked={guide || importOpen || avatarsOpen || !!member || !!evidence || !!evaluationScene}
+        identity={(embedded ? 'skill:' : '') + JSON.stringify([report.group.id, report.reportId, report === initialReport])}
+        report={fullReport} autoInvite={embedded || view === 'daily'}
+        blocked={entryBusy || avatarsOpen || !!member || !!evidence || !!evaluationScene}
       />
       <EntryGuide
         open={guide}
-        onOpenChange={setGuide}
+        onOpenChange={open => request(open ? 'guide' : null)}
+        onAfterClose={() => afterExit('guide')}
         onPreview={() => {
           setReport(initialReport);
           setSelectedDate(null);
           setMember(null);
           setEvidence(null);
           navigate('daily');
-          setGuide(false);
+          request(null);
           notify('已加载「相亲相爱一家人」虚构家族群示例。');
         }}
         onImport={() => {
-          setGuide(false);
-          setImportOpen(true);
+          request('import');
         }}
       />
       <EvaluationScene

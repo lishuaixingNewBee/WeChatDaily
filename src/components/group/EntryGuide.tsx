@@ -27,11 +27,13 @@ const questions = [
 export function EntryGuide({
   open,
   onOpenChange,
+  onAfterClose,
   onPreview,
   onImport,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  onAfterClose: () => void;
   onPreview: () => void;
   onImport: () => void;
 }) {
@@ -46,6 +48,7 @@ export function EntryGuide({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
+        onCloseAutoFocus={onAfterClose}
         className="g-dialog entry-guide welcome-dialog"
         onOpenAutoFocus={event => {
           event.preventDefault();
