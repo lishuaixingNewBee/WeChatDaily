@@ -1,6 +1,5 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
-import { HashRouter } from 'react-router-dom';
 import GroupAssistant from '@/components/group/GroupAssistant';
 import { useSkin } from '@/hooks/useSkin';
 import { parseReportText } from '@/lib/group/reportImport';
@@ -29,5 +28,5 @@ function StandaloneReport() {
 }
 
 createRoot(document.getElementById('root')!).render(
-  <React.StrictMode><HashRouter><StandaloneReport /></HashRouter></React.StrictMode>,
+  <React.StrictMode><StandaloneReport /></React.StrictMode>,
 );

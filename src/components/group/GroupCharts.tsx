@@ -11,18 +11,7 @@ import {
   Users,
 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  Cell,
-  Pie,
-  PieChart,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from 'recharts';
+import { MessageBarChart, MessageDonutChart } from './ActivityChartGraphics';
 import { OverviewMetrics } from './OverviewMetrics';
 import { InteractionNetwork } from './InteractionNetwork';
 import { NetworkInsights } from './NetworkInsights';
@@ -72,6 +61,7 @@ export function ActivityCharts({ report }: { report: GroupReport }) {
             <button
               type="button"
               className={unit === 'hour' ? 'active' : ''}
+              aria-pressed={unit === 'hour'}
               onClick={() => setUnit('hour')}
             >
               按小时
@@ -79,6 +69,7 @@ export function ActivityCharts({ report }: { report: GroupReport }) {
             <button
               type="button"
               className={unit === 'day' ? 'active' : ''}
+              aria-pressed={unit === 'day'}
               onClick={() => setUnit('day')}
             >
               按天
@@ -86,56 +77,7 @@ export function ActivityCharts({ report }: { report: GroupReport }) {
           </div>
         </div>
         <div className="group-bar-chart">
-          <ResponsiveContainer width="100%" height="100%">
-            <BarChart
-              data={trend}
-              margin={{ top: 20, right: 5, bottom: 10, left: -15 }}
-            >
-              <CartesianGrid
-                vertical={false}
-                strokeDasharray="3 5"
-                stroke="#eeeae5"
-              />
-              <XAxis
-                dataKey="label"
-                axisLine={false}
-                tickLine={false}
-                tick={{ fill: '#a6a398', fontSize: 10 }}
-                minTickGap={20}
-              />
-              <YAxis
-                axisLine={false}
-                tickLine={false}
-                tick={{ fill: '#aaa497', fontSize: 10 }}
-              />
-              <Tooltip
-                cursor={{ fill: '#fbf6f0' }}
-                formatter={(v: number) => [`${number(v)} 条`, '消息']}
-                contentStyle={{
-                  border: '1px solid #eee7df',
-                  borderRadius: 12,
-                  fontSize: 12,
-                }}
-              />
-              <Bar
-                dataKey="count"
-                radius={[5, 5, 0, 0]}
-                fill="#efb48e"
-                maxBarSize={39}
-              >
-                {trend.map((p, i) => (
-                  <Cell
-                    key={p.label}
-                    fill={
-                      p.count === Math.max(...trend.map(p => p.count))
-                        ? '#e88657'
-                        : '#efbf9e'
-                    }
-                  />
-                ))}
-              </Bar>
-            </BarChart>
-          </ResponsiveContainer>
+          <MessageBarChart key={unit} data={trend} />
         </div>
         <div className="chart-caption">
           <Activity size={13} />以 Asia/Shanghai
@@ -150,36 +92,9 @@ export function ActivityCharts({ report }: { report: GroupReport }) {
           </div>
         </div>
         <div className="group-donut">
-          <ResponsiveContainer width="100%" height="100%">
-            <PieChart>
-              <Pie
-                data={report.activity.messageTypes}
-                dataKey="count"
-                nameKey="label"
-                innerRadius={48}
-                outerRadius={68}
-                paddingAngle={2}
-                stroke="#fff"
-                strokeWidth={4}
-              >
-                {report.activity.messageTypes.map((t, i) => (
-                  <Cell key={t.type} fill={COLORS[i % COLORS.length]} />
-                ))}
-              </Pie>
-              <Tooltip
-                formatter={(v: number) => `${v} 条`}
-                contentStyle={{
-                  border: '1px solid #eee7df',
-                  borderRadius: 12,
-                  fontSize: 12,
-                }}
-              />
-            </PieChart>
-          </ResponsiveContainer>
-          <div className="group-donut-center">
-            <strong>{number(report.stats.totalMessages)}</strong>
-            <span>非系统消息</span>
-          </div>
+          <MessageDonutChart data={report.activity.messageTypes.map((type, i) => ({
+            ...type, color: COLORS[i % COLORS.length],
+          }))} total={report.stats.totalMessages} />
         </div>
         <div className="types-legend">
           {report.activity.messageTypes.map((t, i) => (

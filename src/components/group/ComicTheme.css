@@ -159,7 +159,6 @@ html.comic-theme .group-app .ranking-categories > button { color: var(--comic-in
 html.comic-theme .group-app .ranking-categories > button.active { background: var(--comic-yellow); box-shadow: 2px 2px 0 var(--comic-ink); }
 html.comic-theme .group-app :is(.compact-ranking-note, .report-boundary, .ranking-method) { color: var(--comic-muted); }
 html.comic-theme .group-app .report-boundary { border: 1.5px dashed #988a74; background: #f1ebdd; border-radius: 9px; }
-html.comic-theme .group-app .recharts-cartesian-axis-tick text { fill: #746978; }
 html.comic-theme .group-app .network-node-name { color: var(--comic-ink); font-weight: 700; background: var(--comic-white); border: 1px solid #b5a890; }
 
 /* 所有弹窗使用同一张纸，不改变已有的可用高度与滚动区。 */

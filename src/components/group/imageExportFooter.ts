@@ -40,7 +40,7 @@ export async function drawImageExportFooter(ctx: CanvasRenderingContext2D, top: 
   const width = ctx.canvas.width;
   const scale = width / BASE_WIDTH;
   const height = imageExportFooterHeight(width);
-  const margin = Math.round(32 * scale);
+  const margin = Math.round(24 * scale);
   const qr = qrcode(0, 'M');
   qr.addData(SITE_URL);
   qr.make();

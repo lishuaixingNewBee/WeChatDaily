@@ -65,7 +65,9 @@
 .pa-opening .ad-stat-strip{margin-right:100px}
 .ws-sky header>div:first-child{margin-right:161px}
 .pa-smile .pa-tile{border-radius:50%}
-.yf-screen .ad-page.holiday-ball{background:#1e393a}
+.yf-screen .ad-page.holiday-ball{
+  background:#1e393a url(./groupPhotoBackdrop.webp) center/100% 100% no-repeat;
+}
 .holiday-ball.pa-cast>h2{color:#fff3d7;text-shadow:0 2px #112a2c}
 .pa-smile .pa-tile:after{display:none}
 .holiday-ball .pa-smile .pa-tile .member-avatar{

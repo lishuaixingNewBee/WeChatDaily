@@ -1,0 +1,21 @@
+.activity-bar-graphic { position: relative; width: 100%; height: 100%; }
+.activity-bar-graphic > svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.activity-bar-graphic line { stroke: #e4dcd3; stroke-dasharray: 3 5; }
+.activity-bar-graphic text { fill: #746c64; font-size: 10px; }
+.activity-bar-highlight { fill: #bf734113; }
+.activity-bar-fill { fill: #efbf9e; }
+.activity-bar-fill[data-peak=true], .activity-bar-fill[data-active=true] { fill: #e88657; }
+.activity-bar-target { fill: transparent; cursor: pointer; }
+.activity-bar-target:focus-visible { stroke: #986244; stroke-dasharray: 2 2; outline: none; }
+.activity-chart-tooltip {
+  position: absolute; z-index: 2; top: 1px; transform: translateX(-50%); pointer-events: none;
+  background: #fff9ef; border: 1px solid #dfcfc1; border-radius: 8px;
+  padding: 4px 7px; color: #543e33; font-size: 10px; white-space: nowrap;
+}
+.activity-chart-empty { display: grid; height: 100%; place-items: center; color: #746c64; font-size: 12px; }
+.activity-donut-graphic { display: block; width: 100%; height: 100%; }
+.activity-donut-track { stroke: #eae1d8; }
+.activity-donut-segment { cursor: pointer; }
+.activity-donut-segment:focus-visible { outline: none; stroke-width: 25; filter: brightness(.82); }
+.group-donut .group-donut-center { pointer-events: none; }
+html.comic-theme .activity-bar-graphic text { fill: #746978; }
