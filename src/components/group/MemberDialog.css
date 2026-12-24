@@ -54,3 +54,47 @@
   .member-dialog .member-dialog-stats { padding-bottom: 7px; }
 }
 @media(max-width:380px) { .member-dialog .member-identity-action svg { display: none; } .member-dialog .evaluation-switch button { padding: 4px 5px; } .member-dialog .member-dialog-hero .member-avatar.large { width: 42px; height: 42px; } }
+
+/* Dark ink and muted notes use separate values so the smallest text stays readable. */
+.g-dialog.member-dialog {
+  --profile-heading: #242940;
+  --profile-body: #374255;
+  --profile-note: #505d70;
+  --profile-link: #294f86;
+  --profile-focus: #385f9e;
+  background: #fcfdff !important;
+  color: var(--profile-body);
+}
+html.comic-theme .g-dialog.member-dialog {
+  --profile-heading: #2c2237;
+  --profile-body: #3d3349;
+  --profile-note: #594a62;
+  --profile-link: #583586;
+  --profile-focus: #69418e;
+  background: #fffaf0 !important;
+}
+.g-dialog.member-dialog :is(.member-dialog-heading h2,.member-dialog-hero h2,.member-dialog-stats strong,.member-dialog-scroll h3,.profile-traits strong,.play-connection-row strong) {
+  color: var(--profile-heading);
+}
+.g-dialog.member-dialog :is(.member-dialog-scroll p,.member-dialog-hero .evaluation-label) { color: var(--profile-body); }
+.g-dialog.member-dialog .member-dialog-scroll p { font-size: 13px; line-height: 1.7; }
+.g-dialog.member-dialog .member-dialog-scroll h3 { font-size: 13px; font-weight: 750; }
+.g-dialog.member-dialog .member-dialog-heading p[id] { color: var(--profile-note) !important; font-size: 12px !important; }
+.g-dialog.member-dialog :is(.member-dialog-stats small,.member-dialog-stats span,.member-dialog-scroll h3 small,.play-connection-rank,.play-connection-row small,.profile-recent article > span,.dialog-footnote) {
+  color: var(--profile-note);
+  font-size: 11px;
+}
+.g-dialog.member-dialog .member-dialog-scroll .play-muted { color: var(--profile-note); font-size: 11px; line-height: 1.55; }
+.g-dialog.member-dialog .profile-tags .color-tag { color: var(--profile-heading); font-size: 11px; }
+.g-dialog.member-dialog :is(.evidence-link,.g-text-button,.member-identity-action) { color: var(--profile-link); font-weight: 650; font-size: 11px; }
+.g-dialog.member-dialog :is(.evidence-link,.g-text-button):enabled:hover { text-decoration: underline; text-underline-offset: 3px; }
+.g-dialog.member-dialog :is(.play-connection-tabs,.evaluation-switch) button { color: var(--profile-note); }
+.g-dialog.member-dialog :is(.play-connection-tabs,.evaluation-switch) button[aria-pressed=true] {
+  color: var(--profile-link); background: #fff; box-shadow: inset 0 0 0 1px currentColor; font-weight: 700;
+}
+.g-dialog.member-dialog .evaluation-switch button.roast-active { color: #8a4231; }
+.g-dialog.member-dialog .member-dialog-scroll:focus-visible { outline-color: var(--profile-focus); }
+@media(max-width:700px) {
+  .g-dialog.member-dialog .member-dialog-scroll p { font-size: 14px; }
+  .g-dialog.member-dialog .member-dialog-heading p[id] { font-size: 11px !important; }
+}

@@ -25,8 +25,8 @@ export function snowAtlas(){
     return c;
   });return atlas;
 }
-export function paintGrain(g:CanvasRenderingContext2D,sprites:HTMLCanvasElement[],f:AirGrain,t:number){
-  const dia=f.radius*2.35;g.globalAlpha=.38+.59*f.depth;
+export function paintGrain(g:CanvasRenderingContext2D,sprites:HTMLCanvasElement[],f:AirGrain,t:number,alpha=1){
+  const dia=f.radius*2.35;g.globalAlpha=(.38+.59*f.depth)*alpha;
   if(f.kind<7){g.drawImage(sprites[f.kind-1],f.x-dia/2,f.y-dia/2,dia,dia);return;}
   g.save();g.translate(f.x,f.y);g.rotate(f.phase+t*f.spin);g.scale(.38+.62*Math.abs(Math.cos(f.phase+t*.83)),1);g.drawImage(sprites[f.kind-1],-dia/2,-dia/2,dia,dia);g.restore();
 }

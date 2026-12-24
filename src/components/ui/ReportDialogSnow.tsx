@@ -1,45 +1,76 @@
 import { useLayoutEffect, useRef } from 'react';
-import {AmbientSnow} from './AmbientSnow';
+import { airStep,makeGrain,paintGrain,snowAtlas,type AirGrain } from '@/lib/weather/flurries';
+import { contact,deposit,paintPack,settle,surface,type SnowSurface } from '@/lib/weather/snowpack';
+import { AmbientSnow } from './AmbientSnow';
 import './ReportDialogSnow.css';
 
 export function ReportSnowfall() { return <AmbientSnow className="report-flurry"/>; }
 
-// Draw outside the scrolling content: several report panels clip their own children.
-// The ledge is a sibling in the same portal stack, so new dialogs naturally cover it.
+// The sibling canvas stays attached to the upper rim even when the panel's content scrolls.
 export function ReportSnowLedge({ target }: { target:string }) {
-  const ledge=useRef<HTMLDivElement>(null);
+  const ledge=useRef<HTMLCanvasElement>(null);
   useLayoutEffect(()=>{
-    const node=ledge.current;
+    const canvas=ledge.current;
     const panel=document.querySelector<HTMLElement>('[data-report-snow-panel="'+CSS.escape(target)+'"]');
-    if(!node||!panel)return;
-    let frame=0;
+    const ctx=canvas?.getContext('2d');if(!canvas||!panel||!ctx)return;
+    const motion=matchMedia('(prefers-reduced-motion: reduce)'),sprites=snowAtlas();
+    let frame=0,last=0,age=0,budget=0,w=0,round=0,pack:SnowSurface|null=null, air:AirGrain[]=[];
+    const height=46;
     function position(){
-      const r=panel!.getBoundingClientRect(), css=getComputedStyle(panel!);
-      const left=Math.min(r.width*.1,(parseFloat(css.borderTopLeftRadius)||0)*.35);
-      const right=Math.min(r.width*.1,(parseFloat(css.borderTopRightRadius)||0)*.35);
-      node!.style.left=(r.left+left)+'px';node!.style.top=(r.top+2)+'px';
-      node!.style.width=Math.max(0,r.width-left-right)+'px';
-      node!.style.visibility=r.width>0?'visible':'hidden';
+      const r=panel!.getBoundingClientRect(),css=getComputedStyle(panel!),radius=Math.min(r.width*.16,Math.max(2,parseFloat(css.borderTopLeftRadius)||0));
+      canvas!.style.left=r.left+'px';canvas!.style.top=(r.top-34)+'px';canvas!.style.width=r.width+'px';
+      const width=panel!.offsetWidth;
+      if(width===w&&radius===round)return;
+      const past=pack;w=width;round=radius;
+      if(w<8)return;
+      const k=Math.min(2,devicePixelRatio||1);canvas!.width=Math.ceil(w*k);canvas!.height=Math.ceil(height*k);ctx!.setTransform(k,0,0,k,0,0);
+      const y=(x:number)=>{const side=Math.max(0,round-Math.min(x,w-x));return 35+round-Math.sqrt(Math.max(0,round*round-side*side));};
+      const edge=Math.min(radius*.55,9);
+      pack=surface(Array.from({length:37},(_,i)=>{const x=edge+(w-2*edge)*i/36;return {x,y:y(x)};}),8.2,.24);
+      if(past&&pack)for(let i=0;i<pack.depth.length;i++)pack.depth[i]=past.depth[Math.round(i*(past.depth.length-1)/(pack.depth.length-1))];
+      air=air.filter(p=>p.x<=w);
     }
-    function followEntrance(){
-      cancelAnimationFrame(frame);
-      const end=performance.now()+320;
-      function tick(){position();if(performance.now()<end)frame=requestAnimationFrame(tick);}
-      tick();
+    function tick(now:number){
+      frame=0;if(document.hidden)return;
+      frame=requestAnimationFrame(tick);
+      if(now-last<32)return;
+      const dt=last?Math.min(.075,(now-last)/1000):0;last=now;
+      if(!canvas!.checkVisibility()||motion.matches||!pack||panel!.dataset.state!=='open')return;
+      age+=dt;
+      budget+=dt*w*.045;
+      while(budget>=1){
+        const f=makeGrain(Math.random()*w,-3);f.radius*=.56;f.speed*=.53;air.push(f);budget--;
+      }
+      for(let i=air.length-1;i>=0;i--){
+        const f=air[i],x=f.x,y=f.y;airStep(f,age,dt);
+        const hit=contact([pack],x,y+f.radius*.6,f.x,f.y+f.radius*.6);
+        if(hit)deposit(pack,hit.i,.52+f.radius*.5,f.vx);
+        if(hit||f.y>height+3||f.x< -4||f.x>w+4){air[i]=air[air.length-1];air.pop();}
+      }
+      settle(pack,dt);
+      ctx!.globalAlpha=1;ctx!.clearRect(0,0,w,height);paintPack(ctx!,pack);
+      for(const f of air){
+        const alpha=Math.min(1,Math.max(0,f.y/9))*Math.min(1,Math.max(0,(height-f.y)/8));
+        if(alpha<.01)continue;
+        paintGrain(ctx!,sprites,f,age,alpha);
+      }
+      ctx!.globalAlpha=1;
     }
+    const restart=()=>{cancelAnimationFrame(frame);last=0;if(!document.hidden&&!motion.matches)frame=requestAnimationFrame(tick);};
     const ro=new ResizeObserver(position);ro.observe(panel);
-    followEntrance();
-    panel.addEventListener('animationstart',followEntrance);
-    window.addEventListener('resize',position);
-    window.visualViewport?.addEventListener('resize',position);
-    return ()=>{ro.disconnect();cancelAnimationFrame(frame);panel.removeEventListener('animationstart',followEntrance);
-      window.removeEventListener('resize',position);window.visualViewport?.removeEventListener('resize',position);};
+    let align=0;
+    function follow(e?:AnimationEvent){
+      if(e&&e.target!==panel)return;
+      cancelAnimationFrame(align);
+      const end=performance.now()+260;
+      function sync(){position();if(performance.now()<end)align=requestAnimationFrame(sync);}
+      sync();
+    }
+    follow();restart();panel.addEventListener('animationstart',follow);panel.addEventListener('animationend',position);
+    window.addEventListener('resize',position);window.visualViewport?.addEventListener('resize',position);
+    document.addEventListener('visibilitychange',restart);motion.addEventListener('change',restart);
+    return ()=>{ro.disconnect();cancelAnimationFrame(frame);cancelAnimationFrame(align);panel.removeEventListener('animationstart',follow);panel.removeEventListener('animationend',position);
+      window.removeEventListener('resize',position);window.visualViewport?.removeEventListener('resize',position);document.removeEventListener('visibilitychange',restart);motion.removeEventListener('change',restart);};
   },[target]);
-  return <div ref={ledge} className="report-snow-ledge">
-    <svg viewBox="0 0 600 22" preserveAspectRatio="none" focusable="false" aria-hidden="true">
-      <path fill="#a7c3d5" d="M0 18Q4 11 17 12Q28 2 55 8Q86 2 108 10Q129 15 156 12Q177 7 200 11T247 11Q278 3 300 9T344 13Q370 9 405 12T448 10Q475 4 505 9Q532 0 558 6Q590 5 600 18L598 20Q578 18 563 18Q558 24 551 18L491 18Q483 21 477 18H109Q99 22 93 18Q69 17 55 19T8 19Z"/>
-      <path fill="#edf7fc" d="M0 17Q5 10 17 11Q29 2 55 7Q84 1 108 9Q126 14 157 11Q178 6 201 10T247 10Q276 2 300 8T344 12Q370 8 405 11T448 9Q475 3 505 8Q533 -1 558 5Q588 4 600 17Q576 15 553 17Q524 15 496 16L437 16Q389 14 356 16H246Q201 14 161 16Q122 18 95 16Q62 14 40 17T0 17Z"/>
-      <path fill="none" stroke="#fff" strokeWidth="1.7" strokeLinecap="round" d="M17 12Q28 3 54 8Q80 3 93 7M257 8Q278 3 291 7M510 8Q535 1 554 6Q577 4 589 11"/>
-    </svg>
-  </div>;
+  return <canvas ref={ledge} className="report-snow-ledge" aria-hidden="true"/>;
 }

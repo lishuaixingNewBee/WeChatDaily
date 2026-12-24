@@ -7,8 +7,9 @@ function Fir({x,y,k=1,decorated=false}:{x:number;y:number;k?:number;decorated?:b
  {[...tiers].reverse().map(([base,w],i)=><g key={base}>
  <path d={`M0 ${base-20} Q${-w*.46} ${base-7} ${-w} ${base} Q${-w*.68} ${base+1.2} ${-w*.5} ${base-.6} Q${-w*.17} ${base+5} 0 ${base+2.7} Q${w*.34} ${base+5} ${w*.56} ${base-.4} Q${w*.87} ${base+1.2} ${w} ${base} Q${w*.46} ${base-7} 0 ${base-20}Z`} fill={['#245747','#36775c','#37775a','#438065','#448a69','#609978'][i]}/>
  <path d={`M0 ${base-20}L${w} ${base} Q${w*.61} ${base-1} ${w*.52} ${base+.3}L0 ${base+2.6}Z`} fill="#204d41" opacity=".43"/>
- <path data-snow-shelf={decorated || undefined} d={`M${-w} ${base}q${w*.39} -4 ${w*.58} -5l-2 3q${w*.4} -2 ${w*.55} -4l-2 3`} fill="none" stroke="#d5e8cf" strokeWidth="1.1" strokeLinecap="round"/>
- {decorated&&<><path data-snow-shelf="" d={`M${w*.48} ${base-7}Q${w*.73} ${base-3} ${w} ${base}`} fill="none" stroke="#accbb6" strokeWidth=".75" strokeLinecap="round"/><path d={`M${-w*.85} ${base-1} Q0 ${base+8.4} ${w*.87} ${base-3}`} fill="none" stroke="#e5af62" strokeWidth=".55"/>
+ <path d={`M${-w} ${base}q${w*.39} -4 ${w*.58} -5l-2 3q${w*.4} -2 ${w*.55} -4l-2 3`} fill="none" stroke="#d5e8cf" strokeWidth="1.1" strokeLinecap="round"/>
+ {decorated&&<><path d={`M${w*.48} ${base-7}Q${w*.73} ${base-3} ${w} ${base}`} fill="none" stroke="#accbb6" strokeWidth=".75" strokeLinecap="round"/>
+ <path data-snow-shelf="" d={`M${-w*.98} ${base-.65}Q${-w*.75} ${base-3} ${-w*.57} ${base-7.7}`} fill="none" stroke="none"/><path data-snow-shelf="" d={`M${w*.55} ${base-7.9}Q${w*.76} ${base-3.4} ${w*.98} ${base-.4}`} fill="none" stroke="none"/><path d={`M${-w*.85} ${base-1} Q0 ${base+8.4} ${w*.87} ${base-3}`} fill="none" stroke="#e5af62" strokeWidth=".55"/>
  {Array.from({length:7},(_,j)=>{const t=(j+.4)/7;return <g key={j} transform={`translate(${w*(t*1.7-.83)},${base-1+3*Math.sin(t*Math.PI)-2*t})`}><circle r="1.5" fill="#f1ce73" opacity=".22"/><circle r=".55" fill={j%3?'#ffedaa':'#ffa196'}/></g>;})}</>}
  </g>)}
  {decorated&&<g className="pa-star" transform="translate(0 -4)"><circle r="7" fill="#f7cf75" opacity=".14"/><path d="m0-5.8 1.5 4.1 4.6.3L2.6 1.5l1.1 4.3L0 3.3l-3.9 2.5 1.2-4.3-3.4-2.9 4.5-.3z" fill="#ffe8a4"/><path d="m0-5.8 0 9.1 2.6-1.8z" fill="#eabe6d"/></g>}</g>;
@@ -27,7 +28,7 @@ function SnowFriend({x,y,k=1}:{x:number;y:number;k?:number}){
 export function WinterDrawing({portrait=false}:{portrait?:boolean}){
  return <svg viewBox="0 0 100 100" className={portrait?'pine-print':'ws-scenery'} aria-hidden="true" preserveAspectRatio={portrait?'xMidYMid meet':'xMidYMax meet'}>
  <g className="print-landscape"><PaperCity scene={portrait?'cover':'roof'} print/></g>
- {portrait&&<ellipse cx="41" cy="92.5" rx="13" ry="1.3" fill="#729485" opacity=".45"/>}
+ {portrait&&<ellipse data-snow-ground="" cx="41" cy="92.5" rx="13" ry="1.3" fill="#729485" opacity=".45"/>}
  {portrait?<><Fir x={80} y={65} k={.21}/><Fir x={41} y={11} k={.98} decorated/><SnowFriend x={81} y={91} k={1.08}/></>:
  <><Fir x={9} y={43} k={.59} decorated/><Fir x={28} y={68} k={.23}/><Fir x={92} y={56} k={.37}/><SnowFriend x={78} y={92} k={.86}/></>}
  </svg>;

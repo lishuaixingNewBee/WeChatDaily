@@ -1,8 +1,9 @@
 import * as Dialog from '@radix-ui/react-dialog';
 import { ArrowUpRight, Play, X } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { GroupReport } from '@/lib/group/reportSchema';
 import { filmStats, indexFilm } from '@/lib/group/annualFilm';
+import { ReportSnowLedge } from '@/components/ui/ReportDialogSnow';
 import { AmbientSnow } from '@/components/ui/AmbientSnow';
 import { SnowEntry } from './SnowEntry';
 import {PaintedScenery} from './PaintedScenery';
@@ -17,6 +18,7 @@ import './PostEdition.css';
 import './ComicEdition.css';
 
 export function YearFilmEntry({report,autoInvite,blocked,identity}:{report:GroupReport;autoInvite:boolean;blocked:boolean;identity:string}){
+  const snowTarget=useId();
   const audio=useRef<AudioContext|null>(null);
   function closeAudio(){const c=audio.current;audio.current=null;if(c)void c.close().catch(()=>{});}
   useEffect(()=>()=>closeAudio(),[]);
@@ -34,7 +36,7 @@ export function YearFilmEntry({report,autoInvite,blocked,identity}:{report:Group
   return <>
     <SnowEntry buttonRef={trigger} title={title} onOpen={()=>start()}/>
     <Dialog.Root open={playing||(autoInvite&&!seen)} onOpenChange={on=>{if(!on){closeAudio();remember();setPlaying(false);}}}>
-      <Dialog.Portal><Dialog.Overlay className="yf-shade"><AmbientSnow className="film-outside-snow"/></Dialog.Overlay><Dialog.Content className={'yf-dialog '+(playing?'yf-player':'yf-invite')} aria-describedby={undefined}
+      <Dialog.Portal><Dialog.Overlay className="yf-shade"><AmbientSnow className="film-outside-snow"/></Dialog.Overlay><Dialog.Content data-report-snow-panel={snowTarget} className={'yf-dialog '+(playing?'yf-player':'yf-invite')} aria-describedby={undefined}
         onPointerDownOutside={e=>{if(!playing)e.preventDefault();}} onCloseAutoFocus={e=>{e.preventDefault();trigger.current?.focus({preventScroll:true});}}>
         {playing?<><Dialog.Title className="sr-only">{report.group.name} · {year} 年度总结</Dialog.Title>
           <YearFilmPlayer audio={audio} key={year} initialPerson={initialPerson} stats={stats} members={report.members} name={report.group.name} year={year} years={index.years} selectYear={setYear} demo={report.extensions?.demo===true}/></>:
@@ -46,6 +48,6 @@ export function YearFilmEntry({report,autoInvite,blocked,identity}:{report:Group
               <button className="ad-cover-instruction" onClick={()=>start()} aria-label={title+'：'+report.group.name}><Play size={13}/> 开始放映 <ArrowUpRight size={13}/></button>
               {report.extensions?.demo===true&&<span className="ad-demo">内置虚构示例</span>}
             </div><Dialog.Close className="yf-x yf-dismiss" aria-label="关闭年度邀请"><X size={18}/></Dialog.Close></>}
-      </Dialog.Content></Dialog.Portal>
+      </Dialog.Content><div className="report-snow-slot film-snow-slot" aria-hidden="true"><ReportSnowLedge target={snowTarget}/></div></Dialog.Portal>
     </Dialog.Root></>;
 }

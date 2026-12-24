@@ -52,3 +52,19 @@
 .yf-screen .ad-page.winter-post[data-brief=true]{grid-template-rows:auto minmax(41px,1fr) minmax(106px,25%) auto}
 .post-draw .postbox-art{overflow:visible}
 @container(max-height:520px){.yf-screen .ad-page.winter-post[data-brief=true]{grid-template-rows:auto minmax(32px,1fr) minmax(91px,36%) auto}}
+
+/* Nudge only the button label; the mailbox and the reading area stay still. */
+@media(prefers-reduced-motion:no-preference){
+  .post-draw b,.winter-post .post-launch{animation:post-click-nudge 5.8s ease-in-out infinite;transform-origin:50% 75%}
+  .post-draw b{animation-delay:.9s}
+  .winter-post .post-launch{animation-delay:2.9s}
+  .post-draw:is(:hover,:focus-visible,:active) b,.winter-post .post-launch:is(:hover,:focus-visible,:active),
+  .yf-cinema[data-paused=true] .winter-post :is(.post-draw b,.post-launch){animation:none}
+  @keyframes post-click-nudge{
+    0%,12%,100%{transform:none}
+    2%{transform:translateX(-1px) rotate(-3deg)}
+    4%{transform:translateX(1.4px) rotate(3deg)}
+    6%{transform:translateX(-1px) rotate(-2deg)}
+    8%{transform:translateX(.6px) rotate(1.3deg)}
+  }
+}
