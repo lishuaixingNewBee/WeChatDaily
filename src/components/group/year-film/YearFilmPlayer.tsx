@@ -9,10 +9,13 @@ import { ChorusOverlay,type Overlay } from './ChorusOverlay';
 import { useFilmAudio,type FilmAudioBus } from './useFilmAudio';
 import { usePageGestures } from './usePageGestures';
 
-export function YearFilmPlayer({audio,stats,members,name,year,years,selectYear,demo,initialPerson}:{
+const lastChapter = chapters.length - 1;
+
+export function YearFilmPlayer({audio,stats,members,name,year,years,selectYear,demo,initialPerson,onExit}:{
  audio:FilmAudioBus;initialPerson:number|null;stats:FilmStats;members:FilmMember[];name:string;year:string;years:string[];selectYear:(y:string)=>void;demo:boolean;
+ onExit:()=>void;
 }){
- const [run,setRun]=useState(()=>({letters:assignWishes(members),broadcast:drawBroadcast()}));
+ const [run]=useState(()=>({letters:assignWishes(members),broadcast:drawBroadcast()}));
  const [step,setStep]=useState(0),[overlay,setOverlay]=useState<Overlay|null>(initialPerson===null?null:{kind:'member',index:initialPerson});
  const canvas=useRef<HTMLDivElement>(null), controls=useRef<HTMLDivElement>(null);
  const [menu,setMenu]=useState(false),[hint,setHint]=useState(true);
@@ -23,8 +26,12 @@ export function YearFilmPlayer({audio,stats,members,name,year,years,selectYear,d
  const [reading,setReading]=useState(false);
  const stopped=menu||sharing||paused||hidden||!!overlay,clock=useRef({step:-1,remaining:0});
  const sound=useFilmAudio(audio,menu||sharing||paused||hidden||(!!overlay&&overlay.kind!=='words'));
- function go(n:number){const s=Math.min(5,Math.max(0,n));if(s===step)return;setHint(false);setReading(false);setStep(s);sound.accent(s);}
- function turn(d:number){if(overlay||sharing||menu)return;setHint(false);if(step===5&&d>0){setRun({letters:assignWishes(members),broadcast:drawBroadcast()});go(0);}else go(step+d);}
+ function go(n:number){const s=Math.min(lastChapter,Math.max(0,n));if(s===step)return;setHint(false);setReading(false);setStep(s);sound.accent(s);}
+ function turn(d:number){
+   if(overlay||sharing||menu)return;
+   if(step===lastChapter&&d>0){onExit();return;}
+   setHint(false);go(step+d);
+ }
  const ref=usePageGestures(turn);
  useEffect(()=>{const fn=()=>setHidden(document.hidden);document.addEventListener('visibilitychange',fn);return()=>document.removeEventListener('visibilitychange',fn);},[]);
  useEffect(()=>{if(clock.current.step!==step)clock.current={step,remaining:duration};
@@ -46,7 +53,7 @@ export function YearFilmPlayer({audio,stats,members,name,year,years,selectYear,d
     {!!members.length&&<button onClick={()=>{setMenu(false);search();}}><Search/>找群友</button>}</div>}
    </div>
    <div className="ad-progress" aria-hidden="true">{chapters.map((c,i)=><i key={c} data-active={i<=step}/>)}</div>
-   <div className="yf-screen ad-screen" ref={ref} data-step={step} tabIndex={0} aria-label="年度总结画面，左右滑动或用方向键翻页">
+   <div className="yf-screen ad-screen" ref={ref} data-step={step} tabIndex={0} aria-label={step===lastChapter?'年度总结最后一页，继续左滑或按右方向键退出，右滑或按左方向键返回上一页':'年度总结画面，左右滑动或用方向键翻页'}>
     {step===3?<PeopleFlight s={stats} letters={run.letters} name={name} year={year} onSharing={setSharing} inspect={inspect}/>:
     <YearFilmScenes onSharing={setSharing} key={step} step={step} s={stats} letters={run.letters} name={name} year={year} demo={demo} broadcast={run.broadcast} stopped={stopped||reading} stop={stop} onWipe={()=>setHint(false)} words={active=>setOverlay({kind:'words',active})} inspect={inspect} tone={()=>sound.accent(step+1)} chime={sound.chime}/>}
    </div>

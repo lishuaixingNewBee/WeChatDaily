@@ -32,14 +32,15 @@ export function YearFilmEntry({report,autoInvite,blocked,identity}:{report:Group
   const title=year?'查看 '+year+' 年度总结':'查看群聊年度总结';
   function remember(){setSeen(true);try{sessionStorage.setItem(key,'1');}catch{/* 此次访问仍有效。 */}}
   function start(person:number|null=null){if(!filmMuted())unlockFilmAudio(audio);remember();setInitialPerson(person);setPlaying(true);}
+  function exitFilm(){closeAudio();remember();setPlaying(false);}
   if(blocked)return null;
   return <>
     <SnowEntry buttonRef={trigger} title={title} onOpen={()=>start()}/>
-    <Dialog.Root open={playing||(autoInvite&&!seen)} onOpenChange={on=>{if(!on){closeAudio();remember();setPlaying(false);}}}>
+    <Dialog.Root open={playing||(autoInvite&&!seen)} onOpenChange={on=>{if(!on)exitFilm();}}>
       <Dialog.Portal><Dialog.Overlay className="yf-shade"><AmbientSnow className="film-outside-snow"/></Dialog.Overlay><Dialog.Content data-report-snow-panel={snowTarget} className={'yf-dialog '+(playing?'yf-player':'yf-invite')} aria-describedby={undefined}
         onPointerDownOutside={e=>{if(!playing)e.preventDefault();}} onCloseAutoFocus={e=>{e.preventDefault();trigger.current?.focus({preventScroll:true});}}>
         {playing?<><Dialog.Title className="sr-only">{report.group.name} · {year} 年度总结</Dialog.Title>
-          <YearFilmPlayer audio={audio} key={year} initialPerson={initialPerson} stats={stats} members={report.members} name={report.group.name} year={year} years={index.years} selectYear={setYear} demo={report.extensions?.demo===true}/></>:
+          <YearFilmPlayer audio={audio} key={year} initialPerson={initialPerson} stats={stats} members={report.members} name={report.group.name} year={year} years={index.years} selectYear={setYear} demo={report.extensions?.demo===true} onExit={exitFilm}/></>:
           <><Dialog.Title className="sr-only">{report.group.name} · {year} 年度总结</Dialog.Title>
             <div className="ad-cover pa-cover">
               <PaintedScenery world="square"/><span className="ad-kicker"><i/> 群聊年鉴 <b>VOL. {year||'01'}</b></span>
