@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
 const { indexFilm, filmStats, assignWishes, wishes, drawBroadcast, chorusLine, letterFragments, originalLetters } = require('../.cache/group-schema/annualFilm.js');
-const { yearPortraits, inkCells, treePortraits, smilePortraits, FLIGHT_CAPACITY, flyerIndex } = require('../.cache/group-schema/portraitShapes.js');
+const { yearPortraits, inkCells, treePortraits, smilePortraits, scatterFrames, FLIGHT_CAPACITY, flyerIndex } = require('../.cache/group-schema/portraitShapes.js');
 const msg = (id,time,type='text')=>({id,time,type});
 const report={members:[],evidence:[msg('later','2026-04-09 20:00:00'),msg('first','2025-12-31T18:02:00Z'),msg('outside','2025-12-20 11:00:00'),msg('system','2027-01-01 10:00:00','system'),msg('missing',null)],
   topics:[{title:'往事',evidenceIds:['outside']},{title:'春天',evidenceIds:['later','first','later']}]};
@@ -49,3 +49,11 @@ const phraseReport={members:sample.members,topics:[],evidence:[
 const phrases=filmStats(phraseReport,indexFilm(phraseReport),'2026').phrases;
 assert.deepEqual(phrases.get(0),{text:'早点回家',count:2});assert(!phrases.has(1)&&!phrases.has(2));
 const mosaic=smilePortraits(20);assert(mosaic.length===150&&mosaic[0].size>=4&&mosaic.some(d=>d.y>82)&&mosaic.some(d=>d.y<35));
+
+for(const count of [0,1,20,500,2000]){
+  const dots=smilePortraits(count),start=scatterFrames(dots,1212);
+  assert.equal(start.length,dots.length);
+  assert(start.every(s=>s.x-s.size/2>=0&&s.x+s.size/2<=100&&s.y-s.size/2>=0&&s.y+s.size/2<=118));
+  if(count){const moved=start.filter((s,i)=>Math.hypot(s.x-dots[i].x,s.y-dots[i].y)>8);
+    assert(moved.length>.85*dots.length);assert.notDeepEqual(start,scatterFrames(dots,1213));}
+}

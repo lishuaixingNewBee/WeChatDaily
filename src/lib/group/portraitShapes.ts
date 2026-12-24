@@ -69,3 +69,20 @@ export function faceInk(x:number,y:number){
  if(y>=48&&x>=30&&x<=70&&Math.hypot(x-50,y-41)<29.6)return 'smile';
  return 'gold';
 }
+
+// Shuffle a jittered grid rather than picking independent points: even a large
+// group starts spread across the page. Transforms animate to the immutable dots.
+export function scatterFrames(dots:Dot[],seed:number){
+ const n=dots.length;if(!n)return [];
+ let state=seed>>>0;
+ const rand=()=>((state=(Math.imul(state,1664525)+1013904223)>>>0)/4294967296);
+ const cols=Math.max(1,Math.ceil(Math.sqrt(n*90/104))),rows=Math.ceil(n/cols);
+ const w=90/cols,h=104/rows,slots=Array.from({length:cols*rows},(_,i)=>i);
+ for(let i=slots.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[slots[i],slots[j]]=[slots[j],slots[i]];}
+ return dots.map((d,i)=>{
+   const slot=slots[i],x=5+(slot%cols+.5+(rand()-.5)*.22)*w,y=7+(Math.floor(slot/cols)+.5+(rand()-.5)*.22)*h;
+   const dx=d.x-x,dy=d.y-y,bend=(rand()-.5)*.30;
+   return {x,y,mx:Math.min(96,Math.max(4,x+dx*.52-dy*bend)),my:Math.min(113,Math.max(4,y+dy*.52+dx*bend)),
+     size:Math.min(w,h)*(.68+.20*rand()),angle:Math.round((rand()-.5)*40),delay:Math.round(rand()*360)};
+ });
+}

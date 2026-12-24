@@ -1,0 +1,59 @@
+/* Scanned-paper colour without an external texture. The city itself is the
+   original cut-paper plate, extended above and below for a portrait frame. */
+.painted-set{overflow:hidden}
+.painted-set .roof-art{display:block;width:100%;height:100%}
+.pa-cover .painted-set,.pa-opening .painted-set,.fc-stage .painted-set{opacity:1}
+.christmas-backdrop .painted-set{z-index:-2}
+.christmas-backdrop .festive-set{background:none}
+.christmas-backdrop .festive-foot,.holiday-ball .festive-foot{display:none}
+.christmas-backdrop .festive-set:before{opacity:.23}
+.ws-landscape .print-landscape{display:none}
+.pa-cover .ad-cover-name,.pa-opening h2.ad-name,.pa-cover .ad-cover-year,.pa-opening .ad-year,
+.fc-stage .fc-heading h2,.ad-page.winter-post h2,.holiday-ball.pa-cast>h2,.ad-page.live-room h2,.ws-sky>header h2{
+ color:#263f42;text-shadow:1px 2px 0 #fbebce;font-weight:850}
+.pa-cover .ad-cover-year,.pa-opening .ad-year{color:#914733}
+.pa-cover .ad-cover-copy,.winter-post .post-head p,.fc-stage.ad-page .fc-lede,.ws-sky>header p{
+ width:fit-content;max-width:100%;margin:5px 0;padding:3px 8px;color:#3d4540;background:#fff2dbe8;border-left:3px solid #aa5443;text-shadow:none}
+.pa-cover .ad-kicker,.pa-opening .ad-kicker,.fc-stage .fc-heading small,.pa-cast.holiday-ball .ad-kicker,.live-room .ad-kicker,
+.post-head .strip-tag,.ws-sky>header .strip-tag{
+ display:inline-flex;align-items:center;align-self:flex-start;gap:6px;width:fit-content;height:fit-content;
+ background:#2d4849;color:#ffe8b6;text-shadow:none;border:1px solid #263e3d;border-radius:1px;padding:3px 8px;
+ font:700 10px/1.35 ui-monospace,monospace;letter-spacing:.06em;box-shadow:2px 2px #353c3933}
+.fc-stage .fc-heading small span,.pa-cover .ad-kicker b{color:#f8deb2}
+.pa-cast.holiday-ball .ad-kicker{align-self:center}
+.fc-stage .fc-first,.fc-town .mb-hour-readout{width:fit-content;max-width:100%;background:#30484aec;color:#ffdfac;padding:3px 8px;text-shadow:none}
+.fc-town .mb-topics small,.live-room .live-meta small{color:#283e3e;background:#f9eacd;padding:2px 5px;width:fit-content}
+.fc-stage .fc-empty{background:#f9eacd;color:#334346;width:fit-content;padding:4px 8px}
+.live-room .live-head h2 em{color:#9b483a}
+.yf-screen .holiday-ball .pa-cast-actions .ad-inline,.pa-cover .ad-cover-instruction,.post-draw b,.winter-post .post-launch,.ws-sky footer button{
+ border:2px solid #2c4342;border-radius:4px 9px 5px 3px;box-shadow:3px 3px #253c3d;background:#fff0ce;color:#2b4141;font-weight:750}
+.winter-post .post-launch,.pa-cover .ad-cover-instruction{background:#f6c882}
+.post-ticket,.post-reader{border:2px solid #364542;border-radius:2px 9px 3px 7px;box-shadow:4px 4px #2e414366}
+.post-serial{font-weight:800;color:#7e4636}.wish-paper-label{color:#8e4235}
+.postbox-art{filter:drop-shadow(1px 3px #26393738)}
+.ws-sky footer,.live-room .live-dock{background:#2e4547ee}
+.live-stream .comic-dialogue:after{content:"";position:absolute;right:2px;top:2px;width:10px;height:6px;border-radius:0 7px 0 0;pointer-events:none;background:radial-gradient(circle,#9148357d .6px,transparent 1px) 0 0/3px 3px}
+.comic-caption{border-left:6px solid #2c4141;box-shadow:3px 3px #273f41}
+.live-hearts .comic-pop{position:absolute;right:0;bottom:0;white-space:nowrap;display:flex;align-items:center;gap:2px;
+ background:#ffda95;border:2px solid #393c3e;color:#7f3e38;box-shadow:2px 2px #323a39;padding:3px 5px;font:900 13px/1.2 system-ui;
+ animation:live-react 2s ease-out both}
+.live-hearts .comic-pop svg{position:static;animation:none;width:13px;height:13px;fill:#db8279;color:#804639}
+.roof-train{animation:comic-rail 18s linear infinite}
+@keyframes comic-rail{0%{transform:translate(-190px,13px)}100%{transform:translate(405px,-26px)}}
+
+/* Every portrait exists and is visible on frame one. Only transforms change its
+   position; the ink expression develops after the portraits start to align. */
+.holiday-ball .pa-smile .pa-tile{animation:cast-gather 4.25s var(--delay) both;box-shadow:none;opacity:1}
+.holiday-ball .pa-smile .pa-tile:after{animation:ink-register 4.25s var(--delay) both}
+.holiday-ball .ornament-ink{animation:paper-develop 4.6s ease both}
+@keyframes cast-gather{
+ 0%,19%{transform:translate(var(--dx),var(--dy)) rotate(var(--tilt)) scale(var(--zoom));animation-timing-function:cubic-bezier(.44,.02,.72,.65)}
+ 56%{transform:translate(var(--mx),var(--my)) rotate(calc(var(--tilt)*-.28)) scale(calc(.6 + var(--zoom)*.4));animation-timing-function:cubic-bezier(.16,.76,.24,1)}
+ 100%{transform:translate(0,0) rotate(0deg) scale(1)}
+}
+@keyframes ink-register{0%,58%{opacity:0}100%{opacity:var(--opacity)}}
+@keyframes paper-develop{0%,48%{opacity:0}86%,100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+ .roof-train,.holiday-ball .pa-smile .pa-tile,.holiday-ball .pa-smile .pa-tile:after,.holiday-ball .ornament-ink{animation:none!important}
+ .holiday-ball .pa-smile .pa-tile{transform:none}
+}

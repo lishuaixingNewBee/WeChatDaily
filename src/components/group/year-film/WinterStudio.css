@@ -25,16 +25,6 @@
 @keyframes entry-sign{0%,100%{transform:translateY(0)}50%{transform:translateY(-3.5px)}}
 @media(prefers-reduced-motion:reduce){.entry-sway,.pa-snow-entry .pa-sign{animation:none}.pa-snow-entry .pa-sign{box-shadow:0 0 0 2px #d9aa5880}}
 
-.holiday-ball .pa-smile .pa-tile{animation:ensemble-arrive 1.7s ease-out calc(1.35s + var(--delay)) both}
-.holiday-ball .pa-smile .pa-tile[data-close-up]{z-index:2;animation:portrait-home 4.6s cubic-bezier(.35,0,.2,1) both}
-.pa-smile .pa-tile[data-close-up]:after{animation:portrait-tone 4.6s ease-in-out both}
-.holiday-ball .ornament-ink{animation:ensemble-arrive 1.8s ease-out 1.05s both}
-@keyframes portrait-home{
- 0%,27%{transform:translate(var(--dx),var(--dy)) scale(var(--zoom));border-radius:50%;box-shadow:0 0 0 .3px #ffdfa8}
- 100%{transform:translate(0,0) scale(1);border-radius:38%;box-shadow:0 0 0 0 transparent}
-}
-@keyframes portrait-tone{0%,35%{opacity:0}100%{opacity:var(--opacity)}}
-@keyframes ensemble-arrive{from{opacity:0}to{opacity:1}}
 .christmas-backdrop{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;isolation:isolate}
 .christmas-backdrop .festive-set{background:radial-gradient(ellipse at 70% 63%,#8b645547,transparent 46%),linear-gradient(160deg,#142d30,#244d49 65%,#5a7868)}
 .christmas-backdrop .festive-foot{height:9%}

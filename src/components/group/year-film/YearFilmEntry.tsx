@@ -13,6 +13,7 @@ import './AnnualEdition.css';
 import './PortraitArt.css';
 import './WinterStudio.css';
 import './PostEdition.css';
+import './ComicEdition.css';
 
 export function YearFilmEntry({report,home,blocked,identity}:{report:GroupReport;home:boolean;blocked:boolean;identity:string}){
   const index=useMemo(()=>indexFilm(report),[report]);
@@ -39,7 +40,7 @@ export function YearFilmEntry({report,home,blocked,identity}:{report:GroupReport
             <div className="ad-cover pa-cover" onClick={e=>{if(e.currentTarget.contains(e.target as Node)&&!(e.target as Element).closest('button,a'))start();}}>
               <PaintedScenery world="square"/><span className="ad-kicker"><i/> 群聊年鉴 <b>VOL. {year||'01'}</b></span>
               <strong className="ad-cover-name">{report.group.name}</strong><span className="ad-cover-year">{year} 年度总结</span>
-              <span className="ad-cover-copy">把我们挂上同一棵树。</span>
+              <span className="ad-cover-copy">第一格，大家都在树上！</span>
               <PortraitTree name={report.group.name} year={year} members={report.members} inspect={start}/>
               <button className="ad-cover-instruction" onClick={()=>start()} aria-label={title+'：'+report.group.name}><Play size={13}/> 开始放映 <ArrowUpRight size={13}/></button>
               {report.extensions?.demo===true&&<span className="ad-demo">内置虚构示例</span>}

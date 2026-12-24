@@ -1,4 +1,5 @@
 import {PaperSnow} from './HolidayPaper';
+import {PaintedScenery} from './PaintedScenery';
 import {WinterDrawing} from './WinterDrawing';
 import type {Ref} from 'react';
 // Original vector scenery: one etched pine sprig, hung ornaments and a cut-paper snow bank.
@@ -12,8 +13,8 @@ export function FestiveFrame(){return <div className="festive-set" aria-hidden="
  <svg className="festive-foot" viewBox="0 0 400 90" preserveAspectRatio="none"><path d="M0 64q57-28 107-5t100 7q83-27 193-13v38H0" fill="#284f49"/><path d="M0 75q67-26 149-5t150-2q70-14 101-6v30H0" fill="#658b7e"/><path d="M0 81q67-21 139-5t155-1q58-11 106-8v23H0" fill="#bad2c4"/>
  <g fill="#193f37">{[[13,6],[25,28],[41,36],[362,23],[381,9]].map(([x,y])=><path key={x} transform={`translate(${x} ${y})`} d="m0 0-6 20 3-1-6 15 5-1-8 16 11-2v9h2v-9l12 2-8-16 5 1-7-15 4 1z"/>)}</g></svg></div>;}
 
-export function ChristmasBackdrop({sceneryRef}:{sceneryRef?:Ref<HTMLDivElement>}){
+export function ChristmasBackdrop({sceneryRef,world='stream'}:{sceneryRef?:Ref<HTMLDivElement>;world?:'wishes'|'stream'}){
  return <div className="christmas-backdrop" aria-hidden="true">
-   <FestiveFrame/><div ref={sceneryRef} className="ws-landscape"><WinterDrawing/></div><PaperSnow/>
+   <PaintedScenery world={world}/><FestiveFrame/><div ref={sceneryRef} className="ws-landscape"><WinterDrawing/></div><PaperSnow/>
  </div>;
 }
