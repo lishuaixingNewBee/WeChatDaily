@@ -1,37 +1,51 @@
-import { useEffect, useState, type CSSProperties } from 'react';
-import { ArrowUpRight, Camera, CornerUpLeft, Lightbulb } from 'lucide-react';
-import { chorusLine, type FilmStats, type Letter } from '@/lib/group/annualFilm';
-import { PaperCity } from './PaperCity';
+import { useEffect,useState,type CSSProperties } from 'react';
+import { ArrowUpRight, RefreshCw, Sparkles } from 'lucide-react';
+import { chorusLine,type FilmQuote,type FilmStats,type Letter } from '@/lib/group/annualFilm';
 import { Avatar } from '../shared';
-const pad=(n:number)=>String(n).padStart(2,'0');
-type Props={step:number;s:FilmStats;letters:Letter[];name:string;year:string;demo:boolean;broadcast:string[];
-  stopped:boolean;go:(step:number)=>void;stop:()=>void;wide:()=>void;words:(w:string)=>void};
-export function YearFilmScenes({step,s,letters,name,year,demo,broadcast,stopped,go,stop,wide,words}:Props){
- const [hour,setHour]=useState(s.peaks[0]??17),[screenOn,setScreenOn]=useState(false),[wish,setWish]=useState(0);
- const [back,setBack]=useState(false),[handled,setHandled]=useState(false);
- useEffect(()=>{if(step!==5||stopped||handled||back)return;const t=setTimeout(()=>setBack(true),4200);return()=>clearTimeout(t);},[step,stopped,handled,back]);
- const tag=(code:string,label:string)=><div className="roof-chapter">{label}<i/>{code}</div>;
- const range=s.days?(s.start===s.end?s.start:s.start+' 至 '+s.end):'没有带时间的消息';
- if(step===0)return <section className="roof-page roof-intro">{tag('00','年度城市手记')}
-   <h2>今晚，<br/>天台见<span>。</span></h2><p>想给「{name}」拍张合照。<br/>相机带好了，就差把大家叫上楼。</p><PaperCity/>
-   <div className="roof-ticket"><b>{year||'群聊'} · 天台集合</b><small>{demo?'虚构示例 · ':''}记录范围：{range}</small></div></section>;
- if(step===1){const m=s.first&&letters.find(l=>l.member.id===s.first?.msg.memberId);return <section className="roof-page roof-phone">{tag('01','出门之前')}
-   <h2>手机亮了。</h2><p>{s.first?'故事从这份记录里最早的一声提示音开始。':'记录没有标明时间。那就从此刻出发。'}</p><PaperCity scene="street" lit={screenOn}/>
-   <button className="roof-notification" onClick={()=>{stop();setScreenOn(!screenOn);}} aria-expanded={screenOn}><span><Lightbulb size={15}/> 群聊记录 <em>{s.first?.stamp.slice(0,10)||'时间未知'}</em></span>
-   <strong>{s.first?.stamp.slice(11,16)||'—:—'}</strong><small>{screenOn?(s.first?(m?.member.name||'一位群友')+' 发出了这条消息。':'没有可归年的消息。'):'轻点亮屏，看看谁最先出现。'}</small></button></section>;}
- if(step===2)return <section className="roof-page roof-transit">{tag('02','街角车站')}<h2>人声到站。</h2>
-   <p>{s.peaks.length?'聊天也有晚点和高峰。记录里，'+pad(s.peaks[0])+':00 这一小时最热闹'+(s.peaks.length>1?'（并列）':'')+'。':'今天的时刻表留白。'}</p>
-   <PaperCity scene="station" hour={hour}/><div className="roof-timetable"><div><b>{pad(hour)}:00</b><span>{s.hours[hour]} 条消息</span></div><label>拨动时刻表<input type="range" min="0" max="23" value={hour} onChange={e=>{stop();setHour(+e.target.value);}} aria-label="查看每小时聊天量"/></label>
-   {s.topics[0]&&<small>途中聊过 · {s.topics[0].title}</small>}</div></section>;
- if(step===4)return <section className="roof-page roof-shoot">{tag('04','顶楼集合')}<h2>都往里站站。</h2><p>爱说话的，习惯潜水的，都在这一张里。</p>
-   <PaperCity scene="roof"/><div className="roof-viewfinder"><div className="roof-mini">{letters.slice(0,Math.min(30,letters.length)).map(({member})=><Avatar key={member.id} member={member}/>)}</div><button onClick={wide} disabled={!letters.length}>取景预览 · 展开全员合影（{letters.length}）</button></div>
-   <button className="roof-shutter" onClick={()=>go(5)}><Camera size={19}/> 拍下合照</button></section>;
- return <section className={'roof-page roof-back '+(back?'is-back':'is-front')}>{tag('05','即影即有')}
-   <div className="roof-develop" key={back?'back':'front'}>{!back?<><div className="roof-print"><PaperCity scene="roof"/>
-     <div className="roof-photo-cast" aria-hidden="true" style={{'--c':Math.max(1,Math.ceil(Math.sqrt(Math.min(512,letters.length)*1.5)))} as CSSProperties}>{letters.slice(0,512).map(({member})=><Avatar key={member.id} member={member}/>)}</div></div>
-     <b>「{name}」天台合照</b><small>{year||'年度'} · {letters.length} 位群友{letters.length>512?' · 第 1 幅':''}</small></>:
-     <><div className="paper-stamp">合照<br/>留念</div><p className="roof-address">我们写给全体群友：</p><h2>{chorusLine(broadcast[wish])}</h2><small>落款：天台上的我们</small></>}</div>
-   <div className="roof-back-actions"><button className="yf-primary" onClick={()=>{setHandled(true);setBack(!back);}}><CornerUpLeft size={15}/>{back?'看照片正面':'翻到背面读祝福'}</button>
-   {back&&<><button className="yf-link" onClick={()=>setWish(1-wish)}>换一句</button><button className="yf-link" onClick={()=>words(broadcast[wish])}>祝词全文<ArrowUpRight size={13}/></button></>}
-   {!back&&<button className="yf-link" disabled={!letters.length} onClick={wide}>展开全员合照</button>}</div></section>;
+import { NewYearPrint, PaperSnow } from './HolidayPaper';
+import { PaperFold } from './PaperFold';
+import { PeopleFlight } from './PeopleFlight';
+const pad=(i:number)=>String(i).padStart(2,'0');
+const label=(n:string,t:string)=><div className="ad-kicker"><i/>{n} · {t}</div>;
+type Props={step:number;s:FilmStats;letters:Letter[];name:string;year:string;demo:boolean;broadcast:string[];stopped:boolean;
+ stop:()=>void;next:()=>void;wide:()=>void;inspect:(i:number)=>void;words:(w:string)=>void;tone:()=>void;chime:()=>void;};
+function Quote({q,letters,inspect,small=false}:{q:FilmQuote;letters:Letter[];inspect:(i:number)=>void;small?:boolean}){
+ const m=letters[q.person]?.member;if(!m)return null;
+ return <article className={'ad-quote'+(small?' is-small':'')} key={q.id} data-quote-id={q.id}>
+    <button className="ad-author" onClick={()=>inspect(q.person)} aria-label={'查看'+m.name+'的成员卡'}><Avatar member={m}/><span><b>{m.name}</b><time>{q.stamp.slice(0,16)}</time></span><ArrowUpRight size={14}/></button>
+    <blockquote tabIndex={0}>{q.text}</blockquote></article>;
+}
+export function YearFilmScenes({step,s,letters,name,year,demo,broadcast,stopped,stop,next,wide,inspect,words,tone,chime}:Props){
+ const [voice,setVoice]=useState(0),[hour,setHour]=useState(s.peaks[0]??12),[topic,setTopic]=useState(-1);
+ const [burst,setBurst]=useState(0);
+ useEffect(()=>{if(step!==1||stopped||s.voices.length<2)return;
+   const t=setInterval(()=>setVoice(v=>(v+1)%s.voices.length),4800);return()=>clearInterval(t);
+ },[step,stopped,s.voices.length]);
+ const range=s.days?(s.start===s.end?s.start:s.start+' 至 '+s.end):'尚无可归年的记录';
+ if(step===0)return <section className="ad-page ad-opening">{label('01','一起走过的日子')}<h2 className="ad-name">{name}</h2><div className="ad-year">{year&&<b>{year}</b>} 年度总结</div>
+   <p>把聊过的话、记得的人，<br/>都折进这一年的纸页里。</p><PaperFold/><PaperSnow/>
+   <div className="ad-orbit" aria-label="群友剪影">{letters.slice(0,6).map(({member},i)=><button key={member.id} style={{'--i':i} as CSSProperties} onClick={()=>inspect(i)} aria-label={'查看'+member.name}><Avatar member={member}/></button>)}</div>
+   <div className="ad-stat-strip"><span><b>{s.count}</b> 条消息</span><span><b>{s.counts.filter(Boolean).length}</b> 位发言群友</span><small>{demo?'示例数据 · ':''}记录范围：{range}</small></div></section>;
+ if(step===1){
+   const q=s.voices[voice];return <section className="ad-page ad-voices">{label('02','群友原声')}<h2>还记得，<br/>谁说过这句话？</h2>
+   {s.first&&<p className="ad-earliest">本年记录最早的一条消息：{s.first.stamp.slice(0,16)}</p>}
+   <div className="ad-leaf-stack">{q?<Quote key={q.id} q={q} letters={letters} inspect={inspect}/>:<p>这段记录里没有可以确认发言人的文字原话。</p>}</div>
+   {s.voices.length>1&&<button className="ad-inline" onClick={()=>{stop();tone();setVoice(v=>(v+1)%s.voices.length);}}><RefreshCw size={14}/> 换一条原话</button>}
+   <div className="ad-sidenote">摘自本群消息 · 以原文呈现</div></section>;
+ }
+ if(step===2){const target=topic>=0?s.topics[topic]?.sample:s.byHour[hour][0];return <section className="ad-page ad-rhythm">{label('03','同频时刻')}<h2>{s.peakCount?'热闹有时。':'静待下一声。'}</h2>
+   <p>{s.peakCount?'记录中的发言高峰：'+pad(s.peaks[0])+':00–'+pad((s.peaks[0]+1)%24)+':00'+(s.peaks.length>1?'（并列）':'')+'。':'暂无带时间的非系统消息。'}</p>
+   <div className="ad-chart-head"><b>{pad(hour)}:00</b><span>{s.hours[hour]} 条消息</span></div>
+   <div className="ad-bars" role="group" aria-label="选择小时">{s.hours.map((n,i)=><button key={i} title={pad(i)+':00 · '+n+' 条'} aria-label={'查看'+i+'时'} aria-pressed={i===hour} onClick={()=>{stop();tone();setTopic(-1);setHour(i);}}><i style={{height:Math.max(5,n/Math.max(1,s.peakCount)*100)+'%','--i':i} as CSSProperties}/></button>)}</div>
+   <div className="ad-axis"><span>00:00</span><span>12:00</span><span>23:00</span></div>
+   {s.topics.length>0&&<div className="ad-topic-list"><small>聊过的话题</small>{s.topics.map((t,i)=><button key={i} aria-pressed={i===topic} onClick={()=>{stop();setTopic(i===topic?-1:i);tone();}}>{t.title}</button>)}</div>}
+   {target?<Quote key={target.id} q={target} letters={letters} inspect={inspect} small/>:<p className="ad-muted">{topic>=0?'该话题没有可署名的文字引文。':'这一小时没有可署名的文字原话。'}</p>}</section>;}
+ if(step===4)return <section className="ad-page ad-cast">{label('05','全员合影')}<div className="ad-title-row"><h2>每一张笑脸，<br/>都是我们。</h2><button className="ad-inline" onClick={wide} disabled={!letters.length}>看合影<ArrowUpRight size={13}/></button></div>
+   <PeopleFlight letters={letters} stopped={stopped} inspect={inspect} done={next}/></section>;
+ return <section className="ad-page ad-wishes">{label('06','写给每一位群友')}<h2>新的一年，<br/>常有好消息。</h2><PaperFold variant="evening"/>
+   <div className="ad-wish-paper"><small>我们写给「{name}」全体群友</small><p>{chorusLine(broadcast[burst%broadcast.length])}</p>
+   <div className="ad-inline-row"><button className="ad-inline" onClick={()=>{setBurst(b=>b+1);tone();}}><Sparkles size={15}/>撒一捧祝福</button><button className="ad-inline" onClick={()=>words(broadcast[burst%broadcast.length])}>读全文</button></div></div>
+   <NewYearPrint year={year} onLight={chime}/>
+   <div key={burst} className="ad-confetti" aria-hidden="true">{Array.from({length:20},(_,i)=><i key={i} style={{'--lag':(i%5*24)+'ms','--x':((i*37)%112-54)+'cqw','--h':(-20-i%5*9)+'cqh','--c':['#d67854','#558e7f','#e4b558'][i%3]} as CSSProperties}/>)}</div>
+   </section>;
 }

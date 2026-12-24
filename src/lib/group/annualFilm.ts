@@ -48,23 +48,51 @@ export function filmStats(report: GroupReport, index: ReturnType<typeof indexFil
   const hours = Array<number>(24).fill(0);
   const dates = new Set<string>();
   const ids = new Set<string>();
+  const people = new Map(report.members.map((m,i)=>[m.id,i]));
+  const counts = Array<number>(report.members.length).fill(0);
+  const quotes: FilmQuote[] = [];
+  const byMember = new Map<number,FilmQuote[]>();
+  const byHour = Array.from({length:24},()=>[] as FilmQuote[]);
   let first: { msg: Evidence; stamp: string } | null = null;
   for (const row of index.rows) {
     if (row.stamp.slice(0, 4) !== year || ids.has(row.msg.id)) continue;
     ids.add(row.msg.id);
     dates.add(row.stamp.slice(0, 10));
     hours[Number(row.stamp.slice(11, 13))]++;
+    const person = row.msg.memberId===null ? undefined : people.get(row.msg.memberId);
+    if(person!==undefined) {
+      counts[person]++;
+      if((row.msg.type==='text'||row.msg.type==='reply') && row.msg.text?.trim()){
+        quotes.push({id:row.msg.id,person,stamp:row.stamp,text:row.msg.text});
+      }
+    }
     if (!first || row.stamp < first.stamp) first = row;
   }
   const orderedDays = [...dates].sort();
   const peakCount = Math.max(...hours);
   const peaks = hours.flatMap((n, h) => n && n === peakCount ? [h] : []);
+  const indexedQuotes=new Map(quotes.map(q=>[q.id,q]));
   const topics = report.topics.map(t => ({
-    title: t.title, count: new Set(t.evidenceIds.filter(id => ids.has(id))).size,
+    title:t.title, sample:t.evidenceIds.map(id=>indexedQuotes.get(id)).find(Boolean), count:new Set(t.evidenceIds.filter(id=>ids.has(id))).size,
   })).filter(t => t.count).sort((a, b) => b.count - a.count).slice(0, 3);
-  return { first, hours, peaks, peakCount, topics, count: ids.size, days: dates.size,
+  quotes.sort((a,b)=>a.stamp.localeCompare(b.stamp));
+  for (const q of quotes) {
+    const group=byMember.get(q.person);
+    if(group) group.push(q); else byMember.set(q.person,[q]);
+    byHour[Number(q.stamp.slice(11,13))].push(q);
+  }
+  // Round-robin speakers, then reveal further messages from each person.
+  const voices:FilmQuote[]=[];
+  let queues=[...byMember.values()];
+  for(let turn=0;queues.length;turn++){
+    const active:FilmQuote[][]=[];
+    for(const q of queues){voices.push(q[turn]);if(q.length>turn+1)active.push(q);}
+    queues=active;
+  }
+  return { voices, byMember, byHour, counts, first, hours, peaks, peakCount, topics, count: ids.size, days: dates.size,
     start: orderedDays[0], end: orderedDays[orderedDays.length - 1] };
 }
+export type FilmQuote = { id:string; person:number; stamp:string; text:string };
 export type FilmStats = ReturnType<typeof filmStats>;
 
 export function assignWishes(members: FilmMember[], random = Math.random) {
@@ -82,7 +110,7 @@ export function assignWishes(members: FilmMember[], random = Math.random) {
 }
 export type Letter = ReturnType<typeof assignWishes>[number];
 
-export const chapters = ['赴约', '亮屏', '到站', '上楼', '合照', '背面'] as const;
+export const chapters = ['年度扉页', '群友原声', '同频时刻', '每一位群友', '全员合影', '给大家的祝福'] as const;
 // 电梯井是一条连续滚动的名册。多渲染上下各两层，快速拖动时不会出现白边。
 export const FLOOR_HEIGHT = 96;
 export function liftView(size: number, width: number, height: number, top: number) {

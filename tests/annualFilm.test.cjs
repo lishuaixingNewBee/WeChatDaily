@@ -1,13 +1,13 @@
 const assert = require('node:assert/strict');
 const { indexFilm, filmStats, assignWishes, wishes, liftView, FLOOR_HEIGHT, drawBroadcast, chorusLine } = require('../.cache/group-schema/annualFilm.js');
 const msg = (id,time,type='text')=>({id,time,type});
-const report={evidence:[msg('later','2026-04-09 20:00:00'),msg('first','2025-12-31T18:02:00Z'),msg('outside','2025-12-20 11:00:00'),msg('system','2027-01-01 10:00:00','system'),msg('missing',null)],
+const report={members:[],evidence:[msg('later','2026-04-09 20:00:00'),msg('first','2025-12-31T18:02:00Z'),msg('outside','2025-12-20 11:00:00'),msg('system','2027-01-01 10:00:00','system'),msg('missing',null)],
   topics:[{title:'往事',evidenceIds:['outside']},{title:'春天',evidenceIds:['later','first','later']}]};
 const idx=indexFilm(report), stats=filmStats(report,idx,'2026');
 assert.deepEqual(idx.years,['2026','2025']);
 assert.equal(stats.first.msg.id,'first');assert.equal(stats.first.stamp,'2026-01-01 02:02:00');
 assert.deepEqual(stats.peaks,[2,20]);assert.equal(stats.days,2);assert.equal(stats.count,2);
-assert.deepEqual(stats.topics,[{title:'春天',count:2}]);
+assert.deepEqual(stats.topics.map(({title,count})=>({title,count})),[{title:'春天',count:2}]);
 const empty=filmStats(report,idx,'2024');assert.equal(empty.first,null);assert.deepEqual(empty.peaks,[]);
 for(const size of [0,1,9,20,57,500,501,2000]){
   const members=Array.from({length:size},(_,i)=>({id:String(i),name:'同名群友',avatar:null}));
@@ -29,3 +29,13 @@ assert.deepEqual(drawBroadcast(()=>0),[wishes[2],wishes[0]]);
 assert.equal(drawBroadcast(()=>.999)[1],wishes[1]);
 assert(chorusLine(wishes[0]).includes('大家'));assert(chorusLine(wishes[1]).includes('全群'));
 console.log('年度群像通过：分年统计、不同画幅、0–2000 人名册无遗漏、两段长祝词和全群祝福。');
+
+const sample={members:[{id:'a',name:'同名'},{id:'b',name:'同名'},{id:'c',name:'静静'}],topics:[],evidence:[
+ {...msg('2','2026-01-02 01:00:00'),memberId:'a',text:'第二句'},
+ {...msg('1','2026-01-01 08:00:00'),memberId:'a',text:'第一句'},
+ {...msg('3','2026-02-01 10:00:00','reply'),memberId:'b',text:'另一位原话'},
+ {...msg('4','2025-01-01 10:00:00'),memberId:'c',text:'去年'},
+ {...msg('5','2026-01-01 10:00:00'),memberId:null,text:'无法核实作者'},
+ {...msg('6','2026-01-01 10:00:00','image'),memberId:'a',text:'[图片]'}]};
+const ss=filmStats(sample,indexFilm(sample),'2026');assert.deepEqual(ss.counts,[3,1,0]);
+assert.deepEqual(ss.voices.map(q=>[q.id,q.person]),[['1',0],['3',1],['2',0]]);assert.equal(ss.byMember.get(1)[0].text,'另一位原话');assert.equal(ss.byHour[10][0].person,1);
