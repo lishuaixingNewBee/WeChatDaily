@@ -2,7 +2,7 @@ import type {FilmMember} from '@/lib/group/annualFilm';
 import type {Dot} from '@/lib/group/portraitShapes';
 
 type Base={name:string;year:string};
-export type Poster=Base & ({kind:'tree';art:string;members:FilmMember[];dots:Dot[]}|{kind:'wishes';lines:string[]});
+export type Poster=Base & ({kind:'tree';art:string;members:FilmMember[];dots:Dot[]}|{kind:'wishes';lines:string[];art:string});
 const W=1080,H=1440;
 const gold='#e8c685', cream='#fff2d1';
 function image(src:string):Promise<HTMLImageElement|null>{
@@ -46,7 +46,9 @@ export async function makePoster(p:Poster):Promise<File>{
   c.fillStyle=cream;c.font='bold 44px serif';c.fillText('把我们挂上同一棵树。',72,1268);
  }else{
   const colors=[cream,'#f7bca8','#b5e5cc','#ffdc98','#d7cff9','#c0dcf6'];
-  const top=head+135,slot=(1250-top)/Math.max(1,p.lines.length);
+  const decorURL=URL.createObjectURL(new Blob([p.art],{type:'image/svg+xml;charset=utf-8'}));
+  try{const decor=await image(decorURL);if(decor){c.save();c.globalAlpha=.91;c.drawImage(decor,70,550,940,750);c.restore();}}finally{URL.revokeObjectURL(decorURL);}
+  const top=head+100,slot=(1035-top)/Math.max(1,p.lines.length);
   p.lines.forEach((s,i)=>{const x=i%2?115:76;let size=40,rows:string[]=[];
    do{c.font='600 '+size+'px serif';rows=wrap(c,s,930-x+55);if(rows.length*(size*1.32)<=slot-18||size<=20)break;size-=2;}while(size>=18);
    c.fillStyle=colors[i%colors.length];c.font='17px monospace';c.fillText('✧  '+String(i+1).padStart(2,'0'),x,top+i*slot-12);c.font='600 '+size+'px serif';

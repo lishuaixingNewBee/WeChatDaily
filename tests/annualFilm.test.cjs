@@ -35,3 +35,12 @@ const sample={members:[{id:'a',name:'同名'},{id:'b',name:'同名'},{id:'c',nam
  {...msg('6','2026-01-01 10:00:00','image'),memberId:'a',text:'[图片]'}]};
 const ss=filmStats(sample,indexFilm(sample),'2026');assert.deepEqual(ss.counts,[3,1,0]);
 assert.deepEqual(ss.voices.map(q=>[q.id,q.person]),[['1',0],['3',1],['2',0]]);assert.equal(ss.byMember.get(1)[0].text,'另一位原话');assert.equal(ss.byHour[10][0].person,1);
+
+const phraseReport={members:sample.members,topics:[],evidence:[
+ {...msg('p1','2026-01-01 12:00:00'),memberId:'a',text:'早点回家，早点回家。'},
+ {...msg('p2','2026-01-02 14:00:00'),memberId:'a',text:'早点回家，记得带伞。'},
+ {...msg('p3','2026-01-03 13:00:00'),memberId:'b',text:'早点回家。'},
+ {...msg('p4','2025-01-02 13:00:00'),memberId:'b',text:'早点回家。'}]};
+const phrases=filmStats(phraseReport,indexFilm(phraseReport),'2026').phrases;
+assert.deepEqual(phrases.get(0),{text:'早点回家',count:2});assert(!phrases.has(1)&&!phrases.has(2));
+const mosaic=smilePortraits(20);assert(mosaic.length>=400&&mosaic.some(d=>d.y>82)&&mosaic.some(d=>d.y<35));

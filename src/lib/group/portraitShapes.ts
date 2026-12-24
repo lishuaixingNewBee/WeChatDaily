@@ -26,31 +26,27 @@ export const TREE_SLOTS=21;
 export function treePortraits(n:number,offset:number):Dot[]{
   if(!n)return [];
   return Array.from({length:6},(_,r)=>Array.from({length:r+1},(_,j)=>({
-    x:50+(j-r/2)*11.65,y:21+r*10.7,size:10.5,member:(offset+r*(r+1)/2+j)%n,
+    x:41+(j-r/2)*10.7,y:22+r*10.65+(r?2.6*Math.sin(Math.PI*j/r):0),size:8.8,member:(offset+r*(r+1)/2+j)%n,
   }))).flat();
 }
-export const FLIGHT_LANES=16, FLIGHT_LAP=5200;
+export const FLIGHT_LANES=6, FLIGHT_LAP=7600;
 export function flyerIndex(n:number,lane:number,lap:number){return (lane+lap*Math.min(n,FLIGHT_LANES))%n;}
 export function smilePortraits(n:number):Dot[]{
   if(!n)return [];
-  const total=Math.max(20,n);
-  // Place eyes, a rising mouth and an outer ring, then fill parallel ribbons at high density.
-  const eyes=Math.max(1,Math.round(total*.055)),mouth=Math.round(total*.24),ring=total-eyes*2-mouth;
-  const dots:Omit<Dot,'member'>[]=[];
-  const size=Math.min(10.5,62/Math.sqrt(total));
-  function add(x:number,y:number){dots.push({x,y,size});}
-  const ringRows=Math.max(1,Math.ceil(ring/Math.floor(246/size)));
-  for(let row=0;row<ringRows;row++){
-    const m=Math.floor((row+1)*ring/ringRows)-Math.floor(row*ring/ringRows), radius=ringRows===1?40:36+8*row/(ringRows-1);
-    for(let j=0;j<m;j++){const a=2*Math.PI*(j+.5*(row%2))/m;add(50+radius*Math.sin(a),50-radius*Math.cos(a));}
+  // Fill the face, leaving clear paper cut-outs for the two crescent eyes and smile.
+  // The numbers share the same board, with every ink cell guaranteed a portrait.
+  const total=Math.max(430,n), numberCount=Math.max(inkCells.length,Math.round(total*.26)), faceCount=total-numberCount;
+  function inFace(x:number,y:number){
+    if((x-50)**2+(y-41)**2>37**2)return false;
+    for(const cx of [36,64])if(Math.abs(x-cx)<6.3 && Math.abs(y-(35+(x-cx)**2*.085))<2.35)return false;
+    const u=(x-50)/20;
+    return !(Math.abs(u)<1 && y>51+4*(1-u*u) && y<51+14*(1-u*u));
   }
-  for(const x of [36,64]) for(let j=0;j<eyes;j++){
-    const a=j*2.4,r=eyes===1?0:Math.sqrt(j/(eyes-1));add(x+4.8*r*Math.cos(a),40+6*r*Math.sin(a));
-  }
-  const bands=Math.max(1,Math.ceil(mouth/Math.max(4,Math.ceil(53/size))));
-  for(let row=0;row<bands;row++){
-    const m=Math.floor((row+1)*mouth/bands)-Math.floor(row*mouth/bands);
-    for(let j=0;j<m;j++){const u=(j+.5*(row%2))/(Math.max(1,m-1)+.5*(row%2));add(28+44*u,57+14*Math.sin(Math.PI*u)+(bands>1?(row/(bands-1)-.5)*6:0));}
-  }
-  return dots.map((dot,i)=>({...dot,member:i%n}));
+  let pitch=3.65,points:{x:number;y:number}[]=[];
+  do{points=[];for(let r=0;4+r*pitch*.88<=79;r++)for(let j=0;12+j*pitch<=88;j++){
+    const x=12+(j+(r%2)*.5)*pitch,y=4+r*pitch*.88;if(inFace(x,y))points.push({x,y});
+  }if(points.length>=faceCount)break;pitch*=.94;}while(pitch>.03);
+  const face=Array.from({length:faceCount},(_,i)=>({...points[Math.floor((i+.5)*points.length/faceCount)],size:pitch*.94,member:i%n}));
+  const digits=yearPortraits(numberCount).map((p,i)=>({x:3+p.x*3.76,y:80+p.y*3.95,size:p.size*3.70,member:(faceCount+i)%n}));
+  return [...face,...digits];
 }

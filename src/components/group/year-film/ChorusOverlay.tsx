@@ -7,12 +7,12 @@ import { PortraitYear } from './PortraitArt';
 import { Avatar } from '../shared';
 
 export type Overlay = {kind:'wide'} | {kind:'find'} | {kind:'member';index:number} | {kind:'words';active:string};
-export function ChorusOverlay({overlay,letters,name,year,close,locate}:{year:string;overlay:Overlay;letters:Letter[];name:string;close:()=>void;locate:(index:number)=>void}) {
+export function ChorusOverlay({host,overlay,letters,name,year,close,locate}:{host?:HTMLElement;year:string;overlay:Overlay;letters:Letter[];name:string;close:()=>void;locate:(index:number)=>void}) {
  const [query,setQuery]=useState(''),[page,setPage]=useState(0);
  const results=useMemo(()=>overlay.kind==='find'?letters.flatMap((l,i)=>l.member.name.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase())?[i]:[]):[],[query,letters,overlay.kind]);
  const members=useMemo(()=>letters.map(l=>l.member),[letters]);
  const current=overlay.kind==='member'?letters[overlay.index]:null;
- return <Dialog.Root open onOpenChange={on=>{if(!on)close();}}><Dialog.Portal><Dialog.Overlay className="yf-shade yf-over-shade"/>
+ return <Dialog.Root open onOpenChange={on=>{if(!on)close();}}><Dialog.Portal container={overlay.kind==='words'?host:undefined}><Dialog.Overlay className={overlay.kind==='words'?'ws-veil':'yf-shade yf-over-shade'}/>
    <Dialog.Content className={overlay.kind==='words'?'yf-dialog ws-dialog':'yf-dialog yf-overlay'+(overlay.kind==='wide'?' yf-wide':'')} aria-describedby={undefined}>{overlay.kind==='words'?<WishSky name={name} year={year} first={overlay.active}/>:<><Dialog.Close className="yf-x yf-dismiss" aria-label="关闭浮层"><X size={17}/></Dialog.Close>
     <div className="yf-label"><i/> {name} · 年度总结</div>
     <Dialog.Title>{overlay.kind==='wide'?'全员同框。':overlay.kind==='find'?'在合影里找群友':overlay.kind==='member'?'群友印象':'我们给全体群友的祝福'}</Dialog.Title>

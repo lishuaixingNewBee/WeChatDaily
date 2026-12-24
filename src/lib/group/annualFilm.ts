@@ -81,6 +81,18 @@ export function filmStats(report: GroupReport, index: ReturnType<typeof indexFil
     if(group) group.push(q); else byMember.set(q.person,[q]);
     byHour[Number(q.stamp.slice(11,13))].push(q);
   }
+  // Repetition counts distinct, dated messages from the same member, not echoes within one message.
+  const phrases=new Map<number,{text:string;count:number}>(),names=new Set(report.members.map(m=>m.name));
+  for(const [person,items] of byMember){
+    const tally=new Map<string,number>();
+    for(const q of items){
+      if(/https?:\/\/|wxid_/i.test(q.text))continue;
+      const parts=new Set(q.text.split(/[，。！？!?；;：:\n]+/u).map(x=>x.trim()));
+      for(const text of parts)if(text.length>=3&&text.length<=24&&!names.has(text)&&!/^[@【\[]/.test(text)&&/[\p{L}]/u.test(text))tally.set(text,(tally.get(text)??0)+1);
+    }
+    const top=[...tally].filter(([,count])=>count>=2).sort((a,b)=>b[1]-a[1]||b[0].length-a[0].length)[0];
+    if(top)phrases.set(person,{text:top[0],count:top[1]});
+  }
   // Round-robin speakers, then reveal further messages from each person.
   const voices:FilmQuote[]=[];
   let queues=[...byMember.values()];
@@ -89,7 +101,7 @@ export function filmStats(report: GroupReport, index: ReturnType<typeof indexFil
     for(const q of queues){voices.push(q[turn]);if(q.length>turn+1)active.push(q);}
     queues=active;
   }
-  return { voices, byMember, byHour, counts, first, hours, peaks, peakCount, topics, count: ids.size, days: dates.size,
+  return { voices, phrases, byMember, byHour, counts, first, hours, peaks, peakCount, topics, count: ids.size, days: dates.size,
     start: orderedDays[0], end: orderedDays[orderedDays.length - 1] };
 }
 export type FilmQuote = { id:string; person:number; stamp:string; text:string };

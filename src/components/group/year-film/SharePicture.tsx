@@ -1,5 +1,5 @@
 import * as Dialog from '@radix-ui/react-dialog';
-import { Download,Share2,X } from 'lucide-react';
+import { ImageDown,Share2,X } from 'lucide-react';
 import {useEffect,useRef,useState} from 'react';
 import {makePoster,type Poster} from './sharePoster';
 
@@ -15,7 +15,7 @@ export function SharePicture({snapshot,label,onChange}:{snapshot:()=>Poster;labe
  }
  function close(){setOpen(false);release();setPicture(null);onChange?.(false);}
  const shareable=!!picture&&typeof navigator.canShare==='function'&&navigator.canShare({files:[picture.file]});
- return <><button type="button" className="ad-inline pa-export" aria-label={label} title={label} onClick={e=>{e.stopPropagation();void create();}}><Download size={15}/><span>保存分享图</span></button>
+ return <><button type="button" className="ad-inline pa-export" aria-label={label} title={label} onClick={e=>{e.stopPropagation();void create();}}><ImageDown size={17}/><span className="sr-only">保存分享图</span></button>
  <Dialog.Root open={open} onOpenChange={v=>{if(!v)close();}}><Dialog.Portal><Dialog.Overlay className="pa-export-shade"/><Dialog.Content className="yf-dialog pa-export-dialog" aria-describedby={undefined}
  onClick={e=>e.stopPropagation()} onKeyDown={e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft')e.stopPropagation();}}>
  <Dialog.Close className="yf-x yf-dismiss" aria-label="关闭图片预览"><X size={18}/></Dialog.Close><Dialog.Title>{label}</Dialog.Title>
