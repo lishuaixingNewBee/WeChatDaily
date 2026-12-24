@@ -2,6 +2,26 @@
   position: relative;
   isolation: isolate;
 }
+/* Keep the sheen inside the button face, behind its text and border star. */
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .group-app .header-import-button::before {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: inherit;
+    background: linear-gradient(110deg, transparent 38%, #b9b2ed40 44%, #fffc 50%, transparent 60%) 110% 50% / 270% 100% no-repeat;
+    animation: analysis-sheen 5.2s ease-in-out infinite;
+  }
+  html.comic-theme .header-import-button::before {
+    background-image: linear-gradient(110deg, transparent 38%, #ffc85c55 44%, #fffadacc 50%, transparent 60%);
+  }
+  @keyframes analysis-sheen {
+    0% { background-position-x: 110%; }
+    24%, 100% { background-position-x: -10%; }
+  }
+}
 .group-app .header-import-button > .header-import-orbit {
   position: absolute;
   inset: -1px;

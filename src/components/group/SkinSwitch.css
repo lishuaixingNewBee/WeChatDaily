@@ -19,8 +19,8 @@
   .skin-switch-label { display: none; }
 }
 @media (max-width: 600px) {
-  .group-app .top-navigation .header-import-button { width: 32px; padding: 7px !important; gap: 0; }
-  .header-import-button > span { display: none; }
+  .group-app .top-navigation .header-import-button { width: auto; padding: 5px 8px !important; gap: 0; font-size: 11px; white-space: nowrap; }
+  .header-import-button > .lucide { display: none; }
 }
 @media (max-width: 380px) {
   .group-app .top-navigation .g-brand { gap: 5px; }
@@ -28,6 +28,8 @@
   .group-app .top-navigation .header-brand-copy strong small { font-size: 7px !important; margin-left: 3px; padding: 1px 3px; }
 }
 @media (max-width: 360px) {
+  .group-app .top-navigation .topbar-actions { gap: 2px; }
+  .group-app .top-navigation .header-import-button { padding-inline: 4px !important; }
   .group-app .top-navigation .header-brand-copy strong { font-size: 11px !important; }
   .group-app .top-navigation .header-brand-mark { width: 26px; }
 }

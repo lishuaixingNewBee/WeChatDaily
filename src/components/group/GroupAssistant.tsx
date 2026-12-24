@@ -29,7 +29,7 @@ import {
   CheckCircle2,
   Compass,
   MessageCircle,
-  UploadCloud,
+  BarChart3,
   X,
 } from 'lucide-react';
 import {
@@ -281,12 +281,11 @@ export default function GroupAssistant({
           <button
             type="button"
             className="g-secondary-button header-import-button"
-            aria-label="导入群聊"
-            title="导入群聊"
+            title="一键分析"
             onClick={() => request('import')}
           >
-            <UploadCloud size={15} />
-            <span>导入群聊</span>
+            <BarChart3 size={15} aria-hidden="true" />
+            <span>一键分析</span>
             <svg className="header-import-orbit" aria-hidden="true" focusable="false">
               <rect x="1" y="1" pathLength="100" />
             </svg>
