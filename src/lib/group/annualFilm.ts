@@ -1,3 +1,4 @@
+import { yearWallTopics } from './yearWallTopics';
 import type { Evidence, GroupMember, GroupReport } from './reportSchema';
 
 export type FilmMember = Pick<GroupMember, 'id' | 'name' | 'avatar'> & Partial<Pick<GroupMember,'profile'>>;
@@ -47,7 +48,7 @@ export function indexFilm(report: GroupReport) {
 export function filmStats(report: GroupReport, index: ReturnType<typeof indexFilm>, year: string) {
   const hours = Array<number>(24).fill(0);
   const dates = new Set<string>();
-  const ids = new Set<string>();
+  const wallRows = new Map<string, { id:string; day:string; person?:number }>();
   const people = new Map(report.members.map((m,i)=>[m.id,i]));
   const counts = Array<number>(report.members.length).fill(0);
   const quotes: FilmQuote[] = [];
@@ -55,11 +56,11 @@ export function filmStats(report: GroupReport, index: ReturnType<typeof indexFil
   const byHour = Array.from({length:24},()=>[] as FilmQuote[]);
   let first: { msg: Evidence; stamp: string } | null = null;
   for (const row of index.rows) {
-    if (row.stamp.slice(0, 4) !== year || ids.has(row.msg.id)) continue;
-    ids.add(row.msg.id);
+    if (row.stamp.slice(0, 4) !== year || wallRows.has(row.msg.id)) continue;
     dates.add(row.stamp.slice(0, 10));
     hours[Number(row.stamp.slice(11, 13))]++;
     const person = row.msg.memberId===null ? undefined : people.get(row.msg.memberId);
+    wallRows.set(row.msg.id, {id:row.msg.id,day:row.stamp.slice(0,10),person});
     if(person!==undefined) {
       counts[person]++;
       if((row.msg.type==='text'||row.msg.type==='reply') && row.msg.text?.trim()){
@@ -71,10 +72,7 @@ export function filmStats(report: GroupReport, index: ReturnType<typeof indexFil
   const orderedDays = [...dates].sort();
   const peakCount = Math.max(...hours);
   const peaks = hours.flatMap((n, h) => n && n === peakCount ? [h] : []);
-  const indexedQuotes=new Map(quotes.map(q=>[q.id,q]));
-  const topics = report.topics.map(t => ({
-    title:t.title, sample:t.evidenceIds.map(id=>indexedQuotes.get(id)).find(Boolean), count:new Set(t.evidenceIds.filter(id=>ids.has(id))).size,
-  })).filter(t => t.count).sort((a, b) => b.count - a.count).slice(0, 3);
+  const topics=yearWallTopics(report,year,wallRows,people);
   quotes.sort((a,b)=>a.stamp.localeCompare(b.stamp));
   for (const q of quotes) {
     const group=byMember.get(q.person);
@@ -101,7 +99,7 @@ export function filmStats(report: GroupReport, index: ReturnType<typeof indexFil
     for(const q of queues){voices.push(q[turn]);if(q.length>turn+1)active.push(q);}
     queues=active;
   }
-  return { voices, phrases, byMember, byHour, counts, first, hours, peaks, peakCount, topics, count: ids.size, days: dates.size,
+  return { voices, phrases, byMember, byHour, counts, first, hours, peaks, peakCount, topics, count: wallRows.size, days: dates.size,
     start: orderedDays[0], end: orderedDays[orderedDays.length - 1] };
 }
 export type FilmQuote = { id:string; person:number; stamp:string; text:string };
@@ -122,7 +120,7 @@ export function assignWishes(members: FilmMember[], random = Math.random) {
 }
 export type Letter = ReturnType<typeof assignWishes>[number];
 
-export const chapters = ['年度扉页', '群友原声', '同频时刻', '每一位群友', '全员合影', '给大家的祝福'] as const;
+export const chapters = ['年度扉页', '群友原声', '话题回忆墙', '每一位群友', '全员合影', '给大家的祝福'] as const;
 export function drawBroadcast(random = Math.random): string[] {
   const deck:string[]=[...wishes];
   for(let i=deck.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}

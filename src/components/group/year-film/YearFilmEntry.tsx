@@ -7,6 +7,7 @@ import { createPortal } from 'react-dom';
 import { SnowEntry, EntrySnow } from './SnowEntry';
 import {PaintedScenery} from './PaintedScenery';
 import { PortraitTree } from './PortraitArt';
+import { filmMuted,unlockFilmAudio } from './useFilmAudio';
 import { YearFilmPlayer } from './YearFilmPlayer';
 import './YearFilm.css';
 import './AnnualEdition.css';
@@ -16,6 +17,9 @@ import './PostEdition.css';
 import './ComicEdition.css';
 
 export function YearFilmEntry({report,autoInvite,blocked,identity}:{report:GroupReport;autoInvite:boolean;blocked:boolean;identity:string}){
+  const audio=useRef<AudioContext|null>(null);
+  function closeAudio(){const c=audio.current;audio.current=null;if(c)void c.close().catch(()=>{});}
+  useEffect(()=>()=>closeAudio(),[]);
   const index=useMemo(()=>indexFilm(report),[report]);
   const [year,setYear]=useState(index.years[0]||'');
   const key='wechatdaily-annual-snow:'+identity+':'+(index.years[0]||'undated');
@@ -26,16 +30,16 @@ export function YearFilmEntry({report,autoInvite,blocked,identity}:{report:Group
   const stats=useMemo(()=>filmStats(report,index,year),[report,index,year]);
   const title=year?'查看 '+year+' 年度总结':'查看群聊年度总结';
   function remember(){setSeen(true);try{sessionStorage.setItem(key,'1');}catch{/* 此次访问仍有效。 */}}
-  function start(person:number|null=null){remember();setInitialPerson(person);setPlaying(true);if(person===null)setSnow(s=>s+1);}
+  function start(person:number|null=null){if(!filmMuted())unlockFilmAudio(audio);remember();setInitialPerson(person);setPlaying(true);if(person===null)setSnow(s=>s+1);}
   if(blocked)return null;
   return <>
     <SnowEntry buttonRef={trigger} title={title} onOpen={()=>start()}/>
     {snow>0&&createPortal(<EntrySnow key={snow}/>,document.body)}
-    <Dialog.Root open={playing||(autoInvite&&!seen)} onOpenChange={on=>{if(!on){remember();setSnow(0);setPlaying(false);}}}>
+    <Dialog.Root open={playing||(autoInvite&&!seen)} onOpenChange={on=>{if(!on){closeAudio();remember();setSnow(0);setPlaying(false);}}}>
       <Dialog.Portal><Dialog.Overlay className="yf-shade"/><Dialog.Content className={'yf-dialog '+(playing?'yf-player':'yf-invite')} aria-describedby={undefined}
         onCloseAutoFocus={e=>{e.preventDefault();trigger.current?.focus({preventScroll:true});}}>
         {playing?<><Dialog.Title className="sr-only">{report.group.name} · {year} 年度总结</Dialog.Title>
-          <YearFilmPlayer key={year} initialPerson={initialPerson} stats={stats} members={report.members} name={report.group.name} year={year} years={index.years} selectYear={setYear} demo={report.extensions?.demo===true}/></>:
+          <YearFilmPlayer audio={audio} key={year} initialPerson={initialPerson} stats={stats} members={report.members} name={report.group.name} year={year} years={index.years} selectYear={setYear} demo={report.extensions?.demo===true}/></>:
           <><Dialog.Title className="sr-only">{report.group.name} · {year} 年度总结</Dialog.Title>
             <div className="ad-cover pa-cover" onClick={e=>{if(e.currentTarget.contains(e.target as Node)&&!(e.target as Element).closest('button,a'))start();}}>
               <PaintedScenery world="square"/><span className="ad-kicker"><i/> 群聊年鉴 <b>VOL. {year||'01'}</b></span>

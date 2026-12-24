@@ -1,26 +1,70 @@
-import { useCallback,useEffect,useRef,useState } from 'react';
-const notes=[261.63,329.63,392,440,523.25,440,392,329.63];
-export function useFilmAudio(step:number,stopped:boolean){
- const ctx=useRef<AudioContext|null>(null),mounted=useRef(true),[enabled,setEnabled]=useState(false);
- const note=useCallback((n:number,soft=false,delay=0)=>{
-   const c=ctx.current;if(!c||c.state!=='running'||document.hidden)return;
-   const osc=c.createOscillator(),gain=c.createGain(),now=c.currentTime+delay,d=soft?1.65:.34;
-   osc.type=soft?'sine':'triangle';osc.frequency.value=notes[n%notes.length]*(soft?.5:1);
-   gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(soft?.032:.025,now+.03);
-   gain.gain.exponentialRampToValueAtTime(.0001,now+d);osc.connect(gain);gain.connect(c.destination);osc.start(now);osc.stop(now+d+.03);
-   osc.onended=()=>{osc.disconnect();gain.disconnect();};
- },[]);
- useEffect(()=>{mounted.current=true;return()=>{mounted.current=false;const c=ctx.current;ctx.current=null;if(c)void c.close().catch(()=>{});};},[]);
- const toggle=async()=>{
-   if(enabled){setEnabled(false);void ctx.current?.suspend().catch(()=>{});return;}
-   try{const C=window.AudioContext||(window as Window & {webkitAudioContext?:typeof AudioContext}).webkitAudioContext;if(!C)return;
-     const c=ctx.current??(ctx.current=new C());await c.resume();if(!mounted.current||c!==ctx.current)return;
-     setEnabled(true);note(2);
-   }catch{if(mounted.current)setEnabled(false);}
- };
- useEffect(()=>{if(!enabled)return;let n=step;const c=ctx.current;
-   if(stopped){void c?.suspend().catch(()=>{});return;}
-   void c?.resume().catch(()=>{});const t=setInterval(()=>note(n++%8,true),1350);return()=>clearInterval(t);
- },[enabled,step,stopped,note]);
- return {enabled,toggle,chime:()=>{if(enabled)[0,2,4].forEach((n,i)=>note(n,false,i*.105));},accent:(index:number)=>{if(enabled)note(index);}};
+import { useEffect, useRef, useState } from 'react';
+
+// Eighth-note grid; '-' holds the preceding note. No sampled audio or MIDI library.
+const phrase = ['E-E-E---','E-E-E---','E-G-C-D-','E-------'];
+const refrain = [...phrase,'F-F-F-F-','F-E-E-EE','E-D-D-E-','D---g---',
+  ...phrase,'F-F-F-F-','F-E-E-EE','G-G-F-D-','C-------'].join('');
+const pitch:Record<string,number>={C:72,D:74,E:76,F:77,G:79,g:67};
+const bass=[48,48,48,48,53,48,55,55,48,48,48,48,53,48,55,48];
+const tickSeconds=60/148/2;
+const key='wechatdaily-film-muted';
+export function filmMuted(){try{return sessionStorage.getItem(key)==='1';}catch{return false;}}
+function hz(midi:number){return 440*2**((midi-69)/12);}
+function voice(c:AudioContext,type:OscillatorType){
+  const osc=c.createOscillator(),gain=c.createGain();
+  osc.type=type;gain.gain.value=0;osc.connect(gain);gain.connect(c.destination);osc.start();
+  return {
+    play(midi:number,t:number,length:number,level:number){
+      osc.frequency.setValueAtTime(hz(midi),t);
+      gain.gain.setValueAtTime(0,t);gain.gain.linearRampToValueAtTime(level,t+.008);
+      gain.gain.exponentialRampToValueAtTime(.0001,t+length);gain.gain.setValueAtTime(0,t+length+.001);
+    },
+    dispose(){osc.stop();osc.disconnect();gain.disconnect();}
+  };
+}
+export type FilmAudioBus={current:AudioContext|null};
+// Called by the actual play/unmute click, before React mounts the player.
+export function unlockFilmAudio(bus:FilmAudioBus) {
+  try {
+    const C=window.AudioContext||(window as Window & {webkitAudioContext?:typeof AudioContext}).webkitAudioContext;
+    if(!C)return null;
+    const c=bus.current??(bus.current=new C());
+    if(c.state!=='running')void c.resume().catch(()=>{});
+    return c;
+  }catch{return null;}
+}
+export function useFilmAudio(bus:FilmAudioBus,stopped:boolean){
+  const cursor=useRef(0);
+  const [enabled,setEnabled]=useState(()=>!filmMuted()&&!!bus.current);
+  useEffect(()=>{
+    const c=bus.current;if(!c)return;
+    if(!enabled||stopped){void c.suspend().catch(()=>{});return;}
+    const lead=voice(c,'square'),low=voice(c,'triangle');
+    void c.resume().catch(()=>{});
+    let next=c.currentTime+.035;
+    function schedule(){
+      if(!c||c.state!=='running'||document.hidden)return;
+      next=Math.max(c.currentTime+.008,next);
+      while(next<c.currentTime+.16){
+        const i=cursor.current,n=pitch[refrain[i]];
+        if(n){let length=1;while(refrain[i+length]==='-')length++;
+          lead.play(n,next,tickSeconds*length*.84,.026);}
+        if(i%4===0)low.play(bass[Math.floor(i/8)]+(i%8===4?7:0),next,tickSeconds*2.5,.065);
+        cursor.current=(i+1)%refrain.length;next+=tickSeconds;
+      }
+    }
+    schedule();const timer=setInterval(schedule,75);
+    return ()=>{clearInterval(timer);lead.dispose();low.dispose();};
+  },[bus,enabled,stopped]);
+  function toggle(){
+    const on=!enabled;
+    if(on&&!unlockFilmAudio(bus))return;
+    setEnabled(on);try{sessionStorage.setItem(key,on?'0':'1');}catch{/* storage is optional */}
+  }
+  function accent(i:number,delay=0){
+    const c=bus.current;if(!enabled||!c||c.state!=='running'||document.hidden)return;
+    const v=voice(c,'triangle');v.play([72,76,79,84][i%4],c.currentTime+.008+delay,.16,.04);
+    window.setTimeout(()=>{v.dispose();},240+delay*1000);
+  }
+  return {enabled,toggle,accent,chime:()=>{[0,1,2].forEach((n,i)=>accent(n,i*.085));}};
 }

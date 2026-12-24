@@ -6,11 +6,11 @@ import { YearFilmScenes } from './YearFilmScenes';
 import { PeopleFlight } from './PeopleFlight';
 import { FLIGHT_CAPACITY, flightPeriod } from '@/lib/group/portraitShapes';
 import { ChorusOverlay,type Overlay } from './ChorusOverlay';
-import { useFilmAudio } from './useFilmAudio';
+import { useFilmAudio,type FilmAudioBus } from './useFilmAudio';
 import { usePageGestures } from './usePageGestures';
 
-export function YearFilmPlayer({stats,members,name,year,years,selectYear,demo,initialPerson}:{
- initialPerson:number|null;stats:FilmStats;members:FilmMember[];name:string;year:string;years:string[];selectYear:(y:string)=>void;demo:boolean;
+export function YearFilmPlayer({audio,stats,members,name,year,years,selectYear,demo,initialPerson}:{
+ audio:FilmAudioBus;initialPerson:number|null;stats:FilmStats;members:FilmMember[];name:string;year:string;years:string[];selectYear:(y:string)=>void;demo:boolean;
 }){
  const [run,setRun]=useState(()=>({letters:assignWishes(members),broadcast:drawBroadcast()}));
  const [step,setStep]=useState(0),[overlay,setOverlay]=useState<Overlay|null>(initialPerson===null?null:{kind:'member',index:initialPerson});
@@ -22,7 +22,7 @@ export function YearFilmPlayer({stats,members,name,year,years,selectYear,demo,in
  const [sharing,setSharing]=useState(false);
  const [reading,setReading]=useState(false);
  const stopped=menu||sharing||paused||hidden||!!overlay,clock=useRef({step:-1,remaining:0});
- const sound=useFilmAudio(step,stopped);
+ const sound=useFilmAudio(audio,stopped);
  function go(n:number){const s=Math.min(5,Math.max(0,n));if(s===step)return;setReading(false);setStep(s);sound.accent(s);}
  function turn(d:number){if(overlay||sharing||menu)return;setHint(false);if(step===5&&d>0){setRun({letters:assignWishes(members),broadcast:drawBroadcast()});go(0);}else go(step+d);}
  const ref=usePageGestures(turn);

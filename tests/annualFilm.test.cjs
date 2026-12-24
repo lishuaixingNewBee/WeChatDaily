@@ -57,3 +57,13 @@ for(const count of [0,1,20,500,2000]){
   if(count){const moved=start.filter((s,i)=>Math.hypot(s.x-dots[i].x,s.y-dots[i].y)>8);
     assert(moved.length>.85*dots.length);assert.notDeepEqual(start,scatterFrames(dots,1213));}
 }
+
+// Merge report/day duplicates by evidenced dates. A cross-year roster may not leak into this year.
+const wallPeople=[{id:'m'},{id:'n'},{id:'old'}];
+const wallEvidence=[{...msg('a','2026-03-01 09:00:00'),memberId:'m'},
+ {...msg('b','2026-03-02 12:00:00','image'),memberId:'n'},{...msg('old','2025-11-02 10:00:00'),memberId:'old'}];
+const item=(id,title,refs,memberIds)=>({id,title,evidenceIds:refs,memberIds,summary:title+'的回忆',keywords:[]});
+const wallReport={members:wallPeople,evidence:wallEvidence,topics:[item('t','聚餐',['a','old'],['old','m']),item('u','散步',['a'],['m','n'])],
+ extensions:{dailyReports:[{date:'2026-03-01',topics:[item('1','聚餐',['a'],['m'])]},{date:'2026-03-02',topics:[item('2','聚餐',['b'],['n'])]}]}};
+const wallTopics=filmStats(wallReport,indexFilm(wallReport),'2026').topics;
+assert.deepEqual(wallTopics.map(t=>[t.title,t.count,t.days,t.people]),[['聚餐',2,2,[0,1]],['散步',1,1,[0,1]]]);
