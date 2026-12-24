@@ -82,12 +82,27 @@ export function assignWishes(members: FilmMember[], random = Math.random) {
 }
 export type Letter = ReturnType<typeof assignWishes>[number];
 
-export const chapters = ['开场', '第一声', '声浪', '合影', '寄语', '片尾'] as const;
-export function makeFrames(size: number) {
-  // 镜头数随名单扩展，包含零发言成员；空名单也有片尾。
-  const pages = [1, 1, 1, Math.max(1, Math.ceil(size / 9)), Math.max(1, Math.ceil(size / 3)), 1];
+export const chapters = ['序幕', '信号', '声场', '群像', '共祝', '片尾'] as const;
+export function wallLayout(width: number, height: number, size: number) {
+  const compact = width < 650;
+  const columns = Math.max(2, Math.min(size > 60 ? 12 : 9, Math.floor((width - (compact ? 32 : 80)) / (compact ? 57 : 68))));
+  const rows = Math.max(1, Math.min(6, Math.floor((height - (compact ? 175 : 150)) / (compact ? 65 : 74))));
+  return { columns, rows, capacity: columns * rows };
+}
+export function makeFrames(size: number, capacity: number) {
+  const pages = [1, 1, 1, Math.max(1, Math.ceil(size / Math.max(1,capacity))), 2, 1];
   return pages.flatMap((total, chapter) => Array.from({ length: total }, (_, page) => ({
-    chapter, page, total, duration: [5800, 8500, 9500, 5500, 8500, 0][chapter],
+    chapter, page, total, duration: [6500, 7400, 9200, size > 100 ? 3600 : 5100, 8700, 0][chapter],
   })));
 }
 export type FilmFrame = ReturnType<typeof makeFrames>[number];
+export function drawBroadcast(random = Math.random): string[] {
+  // 长祝词保留原文；片中署名统一为「我们」，全员同看，成员不是发信人。
+  return [wishes[2 + Math.floor(random() * (wishes.length - 2))], wishes[Math.floor(random() * 2)]];
+}
+
+export function chorusLine(text: string) {
+  if(text===wishes[0]) return '山高路远，愿大家去往各自喜欢的地方，也总有人等你们相聚。';
+  if(text===wishes[1]) return '祝全群家人身体健康，朝朝暮暮有人疼，顺风顺水顺财神！';
+  return text.replace(/^(愿|祝)你/, '$1大家');
+}

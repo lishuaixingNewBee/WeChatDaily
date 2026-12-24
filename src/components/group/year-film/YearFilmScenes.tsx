@@ -1,53 +1,42 @@
-import type { CSSProperties } from 'react';
-import { Mail, MessageCircle, Ticket } from 'lucide-react';
-import type { FilmFrame, FilmStats, Letter } from '@/lib/group/annualFilm';
+import { ArrowUpRight, Search } from 'lucide-react';
+import { type CSSProperties } from 'react';
+import { chorusLine, type FilmFrame, type FilmStats, type Letter } from '@/lib/group/annualFilm';
 import { Avatar } from '../shared';
-import { FilmLandscape } from './FilmLandscape';
+import { SignalCanvas } from './SignalCanvas';
 
-const pad = (n: number) => String(n).padStart(2, '0');
-const order = (i: number) => ({ '--order': i } as CSSProperties);
-const head = (n: string, label: string) => <div className="yf-kicker"><span>{n}</span> / {label}</div>;
-export function YearFilmScenes({ frame, stats, letters, name, year, demo, read }: {
-  frame: FilmFrame; stats: FilmStats; letters: Letter[]; name: string; year: string; demo: boolean; read: (l: Letter) => void;
-}) {
-  const { chapter, page, total } = frame;
-  const { first, hours, peaks, peakCount } = stats;
-  const span = stats.days ? (stats.start === stats.end ? stats.start : stats.start + ' 至 ' + stats.end) : '无可归年消息';
-  const member = first && letters.find(l=>l.member.id===first.msg.memberId)?.member;
-  if (chapter === 0 || chapter === 5) return <section className="yf-poster">
-    <FilmLandscape/>
-    <div className="yf-poster-copy">{head(chapter===0?'PROLOGUE':'FIN','群聊放映室')}
-      <h2>{chapter===0?'我们，同乘一程。':'到站了，常联系。'}</h2>
-      <p>{chapter===0?name+' · '+(year?year+' 年度短片':'群友纪念短片'):'下次看到有趣的事，记得往群里发。'}</p>
-    </div>
-    <div className="yf-caption"><Ticket size={16}/><span>{chapter===0?(demo?'虚构示例 · ':'')+'本报告记录：'+span:'献给'+name+'的每一位群友'}</span></div>
-  </section>;
-  if (chapter === 1) return <section className="yf-scene yf-first">
-    {head('01','最早的一声')}<h2>{first?'群里亮起了第一盏灯。':'有些问候，没留下时间。'}</h2>
-    {first ? <div className="yf-clock-card"><span className="yf-clock-date">{first.stamp.slice(0,10).replaceAll('-',' / ')}</span>
-      <strong className="yf-clock">{first.stamp.slice(11,16)}</strong>
-      <div className="yf-origin"><MessageCircle size={16}/><span>{member?.name || '一位群友'} 发出了本年记录里的第一条消息。</span></div>
-    </div> : <p>这份报告没有可归到某一年的消息。我们把镜头留给群里的人。</p>}
-    <p className="yf-footnote">片中统计仅来自本报告内有时间的非系统消息。</p>
-  </section>;
-  if (chapter === 2) return <section className="yf-scene yf-pulse">
-    {head('02','群里的声浪')}<h2>{peakCount?'热闹，也有自己的钟点。':'这段声轨，留给下一次。'}</h2>
-    {peakCount>0 ? <><p className="yf-peak"><b>{pad(peaks[0])}:00–{pad((peaks[0]+1)%24)}:00</b> · {peakCount} 条{peaks.length>1?'（并列高峰之一）':''}</p>
-      <div className="yf-bars" aria-label="24 小时消息分布">{hours.map((n,i)=><i key={i} className={peaks.includes(i)?'peak':''} title={pad(i)+':00 · '+n+' 条'} style={{...order(i),height:(n/peakCount*94+4)+'%'}}/>)}</div>
-      <div className="yf-axis"><span>00:00</span><span>12:00</span><span>23:00</span></div></> : <p>目前没有足够的时间记录来判断高峰。</p>}
-    <div className="yf-topics"><small>话题回放</small>{stats.topics.length?stats.topics.map((t,i)=><span key={i}>{t.title}</span>):<span>这份记录还没有可回放的话题</span>}</div>
-    <p className="yf-footnote">{stats.days} 个有记录的日子 · {stats.count} 条消息</p>
-  </section>;
-  if (chapter === 3) return <section className="yf-scene yf-cast">
-    {head('03','全员合影')}<h2>往中间靠靠，都入镜。</h2>
-    <p>爱接话的、安静看着的，都是这张合影里的人。</p>
-    <div className="yf-faces">{letters.slice(page*9,page*9+9).map(({member:m},i)=><div key={m.id} style={order(i)}><Avatar member={m}/><span>{m.name}</span></div>)}</div>
-    <p className="yf-footnote">{letters.length?'名册共 '+letters.length+' 位 · 合影 '+(page+1)+' / '+total:'这份报告没有提供成员名册。'}</p>
-  </section>;
-  return <section className="yf-scene yf-mail">
-    {head('04','祝福投递中')}<h2>有你的信，请签收。</h2><p>给每位群友抽了一句祝福。轻点信笺，可以慢慢读。</p>
-    <div className="yf-letters">{letters.slice(page*3,page*3+3).map((l,i)=><button key={l.member.id} style={order(i)} onClick={()=>read(l)} aria-label={'读给'+l.member.name+'的完整祝福'}>
-      <Avatar member={l.member} size="small"/><span><b>致 {l.member.name}</b><em>{l.text}</em></span><Mail size={16}/></button>)}</div>
-    <p className="yf-footnote">{letters.length?'本批 '+(page+1)+' / '+total+' · 共 '+letters.length+' 封':'这一封送给屏幕前的你：愿你和想念的人常见面。'}</p>
-  </section>;
+const pad=(n:number)=>String(n).padStart(2,'0');
+type Props={frame:FilmFrame;stats:FilmStats;letters:Letter[];name:string;year:string;demo:boolean;paused:boolean;
+  columns:number;capacity:number;highlight:number|null;broadcast:string[];search:()=>void;panorama:()=>void;wishes:()=>void;inspect:(index:number)=>void};
+export function YearFilmScenes({frame:f,stats:s,letters,name,year,demo,paused,columns,capacity,highlight,broadcast,search,panorama,wishes,inspect}:Props){
+ const prefix=(n:string,label:string)=><div className="yf-label"><i/>{n}<span>/ {label}</span></div>;
+ const coverage=s.days?(s.start===s.end?s.start:s.start+' — '+s.end):'暂无可归年的消息';
+ const begin=f.page*capacity, cast=letters.slice(begin,begin+capacity),first=s.first,peak=s.peaks[0];
+ switch(f.chapter){
+ case 0:return <section className="yf-stage yf-overture"><SignalCanvas paused={paused}/>
+   <div className="yf-hero-copy">{prefix('PROLOGUE','序幕')}<h2>我们<br/><em>在场。</em></h2><p>{name} · {year||'群聊'}影像志</p></div>
+   <div className="yf-foot">{demo?'虚构示例 · ':''}本报告记录 / {coverage}</div>
+   <div className="yf-office" aria-hidden="true"><small>群聊档案　/　内部放映</small><h3>{year} 群聊情况汇报</h3><p>记录天数：{s.days} 天<br/>消息数量：{s.count} 条<br/>名册人数：{letters.length} 位</p><b>01 / 01</b></div></section>;
+ case 1:return <section className="yf-stage yf-beacon"><SignalCanvas mode="beacon" paused={paused}/>
+   <div className="yf-hero-copy">{prefix('01','第一束信号')}<h2>{first?first.stamp.slice(11,16):'未标时'}</h2><p>{first?(letters.find(l=>l.member.id===first.msg.memberId)?.member.name||'一位群友')+' 放出了第一束信号。':'有些问候，没有留下时间。'}</p></div>
+   <div className="yf-foot">{first?first.stamp.slice(0,10)+' / 本年度记录中最早的非系统消息':'此处不推测消息发生的日期'}</div></section>;
+ case 2:return <section className="yf-stage yf-waves"><SignalCanvas mode="waves" hours={s.hours} paused={paused}/>
+   <div className="yf-wave-copy">{prefix('02','24 小时声场')}<h2>{s.peakCount?pad(peak)+':00':'声场留白'}</h2>
+   <p>{s.peakCount?'到 '+pad((peak+1)%24)+':00，群里留下 '+s.peakCount+' 条消息。'+(s.peaks.length>1?'这是并列高峰之一。':'这是最热闹的一小时。'):'记录中没有可统计的时段。'}</p></div>
+   <div className="yf-wave-bottom">{s.topics.length>0&&<div className="yf-topics"><small>那时聊过</small>{s.topics.map((t,i)=><span key={i}>{t.title}</span>)}</div>}
+   <div className="yf-axis"><span>00:00</span><span>12:00</span><span>24:00</span></div></div></section>;
+ case 3:return <section className="yf-stage yf-gallery">
+   <div className="yf-gallery-head"><div>{prefix('03','合影底片')}<h2>全员在场<span> / {letters.length}</span></h2></div>
+     {!!letters.length&&<div className="yf-wall-tools"><button className="yf-link" onClick={panorama}>全员同框</button><button className="yf-link" onClick={search}><Search size={14}/> 找群友</button></div>}</div>
+   {letters.length?<div className="yf-wall" style={{'--cols':Math.min(columns,cast.length)} as CSSProperties}>
+    {cast.map(({member:m},i)=><button className="yf-person" data-highlight={highlight===begin+i||undefined} key={m.id} aria-label={'查看 '+m.name+' 的合影位置'} title={m.name} onClick={()=>inspect(begin+i)}
+      style={{'--n':Math.min(i,24),'--swatch':(begin+i)*47%360} as CSSProperties}><Avatar member={m}/><span>{m.name}</span></button>)}</div>:<p>这份报告没有提供成员名册。</p>}
+   <div className="yf-wall-foot"><span>{letters.length?'名册 '+(begin+1)+'–'+(begin+cast.length)+' / '+letters.length:'名册为空'}</span><span>底片 {pad(f.page+1)} / {pad(f.total)}</span></div></section>;
+ case 4:return <section className="yf-stage yf-chorus"><SignalCanvas mode="sunrise" paused={paused}/>
+   <div className="yf-chorus-copy">{prefix('04','集体祝词')}<p className="yf-address">我们想对全体群友说——</p><h2>{chorusLine(broadcast[f.page])}</h2>
+   <button className="yf-link" onClick={wishes}>展开祝词全文 <ArrowUpRight size={14}/></button></div>
+   <div className="yf-foot">我们　→　「{name}」全体群友</div></section>;
+ default:return <section className="yf-stage yf-end">{prefix('END','全体群友共同出演')}
+   <div><p>献给「{name}」的每一位</p><h2>明年，<br/>群里见<span>。</span></h2></div>
+   <div className="yf-end-rule"><span>{year||'年度'} / END CREDITS</span><span>●</span></div></section>;
+ }
 }
