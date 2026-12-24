@@ -1,5 +1,5 @@
 const assert = require('node:assert/strict');
-const { indexFilm, filmStats, assignWishes, wishes, makeFrames, wallLayout, drawBroadcast, chorusLine } = require('../.cache/group-schema/annualFilm.js');
+const { indexFilm, filmStats, assignWishes, wishes, liftView, FLOOR_HEIGHT, drawBroadcast, chorusLine } = require('../.cache/group-schema/annualFilm.js');
 const msg = (id,time,type='text')=>({id,time,type});
 const report={evidence:[msg('later','2026-04-09 20:00:00'),msg('first','2025-12-31T18:02:00Z'),msg('outside','2025-12-20 11:00:00'),msg('system','2027-01-01 10:00:00','system'),msg('missing',null)],
   topics:[{title:'往事',evidenceIds:['outside']},{title:'春天',evidenceIds:['later','first','later']}]};
@@ -14,10 +14,15 @@ for(const size of [0,1,9,20,57,500,501,2000]){
   const letters=assignWishes(members,()=>0.25);
   assert.deepEqual(letters.map(l=>l.member.id),members.map(m=>m.id));
   for(const [w,h] of [[320,430],[390,680],[1040,600],[728,216]]){
-    const {capacity}=wallLayout(w,h,size),frames=makeFrames(size,capacity);
-    assert.deepEqual(frames.filter(f=>f.chapter===3).flatMap(f=>members.slice(f.page*capacity,(f.page+1)*capacity)),members);
-    assert.equal(frames.filter(f=>f.chapter===4).length,2);
-    assert.equal(frames.at(-1).duration,0);
+    const initial=liftView(size,w,h,0),seen=new Set();
+    for(let row=0;row<initial.floors;row++) {
+      const v=liftView(size,w,h,row*FLOOR_HEIGHT);
+      assert(v.to-v.from<=Math.ceil(h/FLOOR_HEIGHT)+4);
+      members.slice(v.from*v.columns,v.to*v.columns).forEach(m=>seen.add(m.id));
+    }
+    assert.equal(seen.size,size);
+    const last=liftView(size,w,h,Math.max(0,initial.floors*FLOOR_HEIGHT-h));
+    assert.equal(last.to,last.floors);
   }
 }
 assert.deepEqual(drawBroadcast(()=>0),[wishes[2],wishes[0]]);

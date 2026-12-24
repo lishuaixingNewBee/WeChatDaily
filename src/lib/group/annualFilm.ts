@@ -82,20 +82,16 @@ export function assignWishes(members: FilmMember[], random = Math.random) {
 }
 export type Letter = ReturnType<typeof assignWishes>[number];
 
-export const chapters = ['序幕', '信号', '声场', '群像', '共祝', '片尾'] as const;
-export function wallLayout(width: number, height: number, size: number) {
-  const compact = width < 650;
-  const columns = Math.max(2, Math.min(size > 60 ? 12 : 9, Math.floor((width - (compact ? 32 : 80)) / (compact ? 57 : 68))));
-  const rows = Math.max(1, Math.min(6, Math.floor((height - (compact ? 175 : 150)) / (compact ? 65 : 74))));
-  return { columns, rows, capacity: columns * rows };
+export const chapters = ['赴约', '亮屏', '到站', '上楼', '合照', '背面'] as const;
+// 电梯井是一条连续滚动的名册。多渲染上下各两层，快速拖动时不会出现白边。
+export const FLOOR_HEIGHT = 96;
+export function liftView(size: number, width: number, height: number, top: number) {
+  const columns = Math.max(2,Math.min(7,Math.floor((width-40)/67)));
+  const floors = Math.ceil(size/columns);
+  const active = Math.max(0,Math.min(floors-1,Math.floor(top/FLOOR_HEIGHT)));
+  return {columns,floors,active,from:Math.max(0,active-2),
+    to:Math.min(floors,Math.ceil((top+height)/FLOOR_HEIGHT)+2)};
 }
-export function makeFrames(size: number, capacity: number) {
-  const pages = [1, 1, 1, Math.max(1, Math.ceil(size / Math.max(1,capacity))), 2, 1];
-  return pages.flatMap((total, chapter) => Array.from({ length: total }, (_, page) => ({
-    chapter, page, total, duration: [6500, 7400, 9200, size > 100 ? 3600 : 5100, 8700, 0][chapter],
-  })));
-}
-export type FilmFrame = ReturnType<typeof makeFrames>[number];
 export function drawBroadcast(random = Math.random): string[] {
   // 长祝词保留原文；片中署名统一为「我们」，全员同看，成员不是发信人。
   return [wishes[2 + Math.floor(random() * (wishes.length - 2))], wishes[Math.floor(random() * 2)]];
