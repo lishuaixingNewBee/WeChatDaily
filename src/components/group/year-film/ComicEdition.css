@@ -57,3 +57,22 @@
  .roof-train,.holiday-ball .pa-smile .pa-tile,.holiday-ball .pa-smile .pa-tile:after,.holiday-ball .ornament-ink{animation:none!important}
  .holiday-ball .pa-smile .pa-tile{transform:none}
 }
+
+/* The export action stays visible beside the film controls. */
+.yf-dialog button.pa-export,.yf-dialog .ws-tools button.pa-export{
+  display:inline-flex;justify-content:center;align-items:center;gap:5px;width:auto;height:auto;min-height:35px;
+  padding:6px 10px;white-space:nowrap;border-radius:9px;border:1px solid #e4c885;
+  background:#f4d89e;color:#283f39;box-shadow:0 2px 0 #70523666;font:700 11px/1.15 system-ui,sans-serif;
+}
+.yf-dialog button.pa-export:hover{background:#ffe8b5}
+.yf-dialog button.pa-export:focus-visible{outline:2px solid #ffedc7;outline-offset:3px}
+.yf-dialog button.pa-export svg{width:15px;height:15px}
+.pa-opening .ad-stat-strip{margin-right:100px}
+.ws-sky header>div:first-child{margin-right:161px}
+.pa-smile .pa-tile{border-radius:50%}
+.pa-smile .pa-tile:after{opacity:var(--opacity,.14)}
+.pa-smile .pa-tile .member-avatar{border:1px solid #ffefab70}
+@container(max-width:330px){.yf-dialog .ws-tools button.pa-export span{display:none}.yf-dialog .ws-tools button.pa-export{padding-inline:8px}.ws-sky header>div:first-child{margin-right:111px}}
+.capture-assembled-smile .ornament-ink,.capture-assembled-smile .pa-tile:after{animation:none!important}
+.capture-assembled-smile .ornament-ink{opacity:1}
+@media(max-width:350px){.yf-dialog .pa-cover button.pa-export{padding-inline:8px}.pa-cover button.pa-export span{display:none}}

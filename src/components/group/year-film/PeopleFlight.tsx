@@ -1,9 +1,10 @@
 import {useEffect,useRef,useState,type CSSProperties} from 'react';
-import {Heart,Images,Radio} from 'lucide-react';
+import {Heart,Radio} from 'lucide-react';
 import {Avatar} from '../shared';
 import type {Letter,FilmStats} from '@/lib/group/annualFilm';
 import {FLIGHT_LANES,FLIGHT_CAPACITY,flyerIndex,flightPeriod} from '@/lib/group/portraitShapes';
 import {ChristmasBackdrop} from './StageSet';
+import {SharePicture} from './SharePicture';
 type Cast={letters:Letter[];s:FilmStats;inspect:(i:number)=>void};
 
 function Bullet({slot,letters,s,inspect,start}:{slot:number;start:number}&Cast){
@@ -15,14 +16,15 @@ function Bullet({slot,letters,s,inspect,start}:{slot:number;start:number}&Cast){
  onClick={()=>inspect(index)} onAnimationIteration={e=>{if(e.target===e.currentTarget)setLap(l=>l+1);}}>
  <Avatar member={m}/><span className="comic-dialogue"><b>{m.name}</b>{p?<em data-kind="repeat">“{p.text}”</em>:sample?<span className="live-sample" data-quote-id={sample.id}>{sample.text}</span>:<small>在这张合影里</small>}</span></button>;
 }
-export function PeopleFlight({letters,s,inspect,wide}:{wide:()=>void}&Cast){
+export function PeopleFlight({letters,s,inspect,name,year,onSharing}:{name:string;year:string;onSharing:(v:boolean)=>void}&Cast){
+ const scene=useRef<HTMLElement>(null);
  const [page,setPage]=useState(0),[hearts,setHearts]=useState<number[]>([]),serial=useRef(0),timers=useRef<ReturnType<typeof setTimeout>[]>([]);
  useEffect(()=>()=>{timers.current.forEach(clearTimeout);},[]);
  function react(){const id=++serial.current;setHearts(old=>[...old.slice(-7),id]);const t=setTimeout(()=>{setHearts(old=>old.filter(v=>v!==id));timers.current=timers.current.filter(x=>x!==t);},2100);timers.current.push(t);}
- return <section className="ad-page pa-sky live-room"><ChristmasBackdrop/><div className="ad-kicker"><i/>第 04 格 · 群友弹幕</div><header className="live-head"><div className="live-badge"><Radio size={13}/> 对白回放</div><h2>我们，<br/><em>一个不少。</em></h2><div className="live-meta"><span className="live-heads">{letters.slice(0,4).map(({member})=><Avatar key={member.id} member={member}/>)}</span><small>{letters.length} 位群友同框</small></div></header>
+ return <section ref={scene} className="ad-page pa-sky live-room"><ChristmasBackdrop/><div className="ad-kicker"><i/>第 04 格 · 群友弹幕</div><header className="live-head"><div className="live-badge"><Radio size={13}/> 对白回放</div><h2>我们，<br/><em>一个不少。</em></h2><div className="live-meta"><span className="live-heads">{letters.slice(0,4).map(({member})=><Avatar key={member.id} member={member}/>)}</span><small>{letters.length} 位群友同框</small></div></header>
  <div className="pa-airspace cast-stream live-stream">{letters.slice(0,FLIGHT_LANES).map((_,row)=><div className="cast-track" key={row}>
  {[row,row+FLIGHT_LANES].filter(slot=>slot<letters.length).map(slot=><Bullet key={slot} start={page} slot={slot} letters={letters} s={s} inspect={inspect}/>)}</div>)}{!letters.length&&<span>报告中没有成员名册。</span>}</div>
  <div className="live-dock"><span className="live-on"><i/> 群聊回放中</span><button className="cast-static-next film-action" onClick={()=>setPage(p=>p+1)} disabled={letters.length<=FLIGHT_CAPACITY}>换一批</button>
- <button className="film-round" onClick={wide} disabled={!letters.length} aria-label="查看 2027 全员合影" title="全员合影"><Images/></button>
+ <SharePicture label="保存群友弹幕截屏" onChange={onSharing} snapshot={()=>({kind:'flight',name,year,scene:scene.current!})}/>
  <button className="film-round live-like" aria-label="送一颗心" title="送一颗心" onClick={react}><Heart/></button></div><div className="live-hearts" aria-hidden="true">{hearts.map(i=><span key={i} className="comic-pop" style={{'--sway':((i*29)%54-27)+'px'} as CSSProperties}><Heart/>扑通！</span>)}</div></section>;
 }

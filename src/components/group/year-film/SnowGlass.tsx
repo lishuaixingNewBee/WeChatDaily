@@ -7,8 +7,9 @@ import './SnowGlass.css';
 
 type Point={x:number;y:number};
 const step=1/30;
-export function SnowGlass({paused=false}:{paused?:boolean}){
-  const ref=useRef<HTMLCanvasElement>(null),frozen=useRef(paused),wake=useRef<()=>void>(()=>{});
+export function SnowGlass({paused=false,onWipe}:{paused?:boolean;onWipe:()=>void}){
+  const ref=useRef<HTMLCanvasElement>(null),frozen=useRef(paused),wipe=useRef(onWipe),wake=useRef<()=>void>(()=>{});
+  wipe.current=onWipe;
   useEffect(()=>{frozen.current=paused;wake.current();},[paused]);
   useEffect(()=>{
     const canvas=ref.current,scene=canvas?.closest<HTMLElement>('.pa-opening'),tree=scene?.querySelector<HTMLElement>('.pa-tree');
@@ -69,7 +70,10 @@ export function SnowGlass({paused=false}:{paused?:boolean}){
     }
     function move(e:PointerEvent){
       if(!drag||e.pointerId!==drag.id)return;
-      drag.axis??=dragAxis(e.clientX-drag.origin.x,e.clientY-drag.origin.y);
+      if(!drag.axis){
+        drag.axis=dragAxis(e.clientX-drag.origin.x,e.clientY-drag.origin.y);
+        if(drag.axis==='local')wipe.current();
+      }
       if(drag.axis!=='local')return;
       const p=point(e),a=drag.prev;
       sim.wipe(a.x,a.y,p.x,p.y,Math.max(17,Math.min(34,sim.w*.074)));drag.prev=p;paint();

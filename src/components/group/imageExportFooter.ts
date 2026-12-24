@@ -25,7 +25,7 @@ import { AUTHOR_WATERMARK } from './AuthorWatermark';
 
 const SITE_URL = 'https://gordanlee.cn/ai/WeChatDaily';
 const BASE_WIDTH = 720;
-const FOOTER_HEIGHT = 112;
+const FOOTER_HEIGHT = 128;
 const CJK_FONT = '"PingFang SC", "Microsoft YaHei", system-ui, sans-serif';
 
 export function imageExportFooterHeight(width: number) {
@@ -46,7 +46,7 @@ export async function drawImageExportFooter(ctx: CanvasRenderingContext2D, top: 
   qr.make();
   const modules = qr.getModuleCount();
   const quietZone = 4;
-  const moduleSize = Math.max(1, Math.floor(height * 0.76 / (modules + 2 * quietZone)));
+  const moduleSize = Math.max(1, Math.floor(height * 0.92 / (modules + 2 * quietZone)));
   const qrSize = (modules + 2 * quietZone) * moduleSize;
   const qrX = width - margin - qrSize + quietZone * moduleSize;
   const qrY = top + Math.floor((height - qrSize) / 2) + quietZone * moduleSize;
@@ -61,7 +61,9 @@ export async function drawImageExportFooter(ctx: CanvasRenderingContext2D, top: 
     }
   }
 
-  const logoSize = 64 * scale;
+  const brandScale = scale * 0.9;
+  const brandCenter = top + height / 2;
+  const logoSize = 64 * brandScale;
   const logoScale = logoSize / Math.max(logo.naturalWidth, logo.naturalHeight);
   const logoWidth = logo.naturalWidth * logoScale;
   const logoHeight = logo.naturalHeight * logoScale;
@@ -69,20 +71,20 @@ export async function drawImageExportFooter(ctx: CanvasRenderingContext2D, top: 
 
   ctx.textAlign = 'left';
   ctx.textBaseline = 'alphabetic';
-  const textX = margin + logoSize + 13 * scale;
+  const textX = margin + logoSize + 13 * brandScale;
   const name = 'Lee大本事群聊助手';
-  ctx.font = `750 ${23 * scale}px ${CJK_FONT}`;
+  ctx.font = `750 ${23 * brandScale}px ${CJK_FONT}`;
   ctx.fillStyle = '#241c35';
-  ctx.fillText(name, textX, top + 42 * scale);
-  const betaX = textX + ctx.measureText(name).width + 7 * scale;
-  ctx.font = `700 ${13 * scale}px ${CJK_FONT}`;
+  ctx.fillText(name, textX, brandCenter - 14 * brandScale);
+  const betaX = textX + ctx.measureText(name).width + 7 * brandScale;
+  ctx.font = `700 ${13 * brandScale}px ${CJK_FONT}`;
   ctx.fillStyle = '#79579d';
-  ctx.fillText('beta', betaX, top + 42 * scale);
-  ctx.font = `500 ${16 * scale}px ${CJK_FONT}`;
+  ctx.fillText('beta', betaX, brandCenter - 14 * brandScale);
+  ctx.font = `500 ${16 * brandScale}px ${CJK_FONT}`;
   ctx.fillStyle = '#554a63';
-  ctx.fillText('本事不大，理群一把好手', textX, top + 66 * scale);
-  ctx.font = `400 ${13 * scale}px ${CJK_FONT}`;
+  ctx.fillText('本事不大，理群一把好手', textX, brandCenter + 10 * brandScale);
+  ctx.font = `400 ${13 * brandScale}px ${CJK_FONT}`;
   ctx.fillStyle = '#675c74';
-  ctx.fillText(AUTHOR_WATERMARK, textX, top + 86 * scale);
+  ctx.fillText(AUTHOR_WATERMARK, textX, brandCenter + 30 * brandScale);
   ctx.restore();
 }

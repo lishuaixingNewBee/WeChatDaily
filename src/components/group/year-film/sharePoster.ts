@@ -44,7 +44,7 @@ export async function makePoster(p:Poster){
    c.save();circle(c,x,y,r);c.shadowColor='#f8ca72';c.shadowBlur=12;c.fillStyle=gold;c.fill();c.shadowBlur=0;c.clip();
    if(avatar)c.drawImage(avatar,x-r,y-r,2*r,2*r);else{c.fillStyle='#8eae98';c.fillRect(x-r,y-r,2*r,2*r);c.fillStyle='#153f3b';c.font='bold '+r+'px sans-serif';c.textAlign='center';c.fillText(Array.from(person.name)[0]||'·',x,y+r*.32);}
    c.restore();circle(c,x,y,r);c.lineWidth=3;c.strokeStyle=gold;c.stroke();}
-  c.fillStyle=cream;c.font='bold 44px serif';c.fillText('把我们挂上同一棵树。',72,1268);
+  c.fillStyle=cream;c.font='bold 44px serif';c.fillText('岁末将至 喜乐平安',72,1268);
  }else{
   const colors=[cream,'#f7bca8','#b5e5cc','#ffdc98','#d7cff9','#c0dcf6'];
   const decorURL=URL.createObjectURL(new Blob([p.art],{type:'image/svg+xml;charset=utf-8'}));

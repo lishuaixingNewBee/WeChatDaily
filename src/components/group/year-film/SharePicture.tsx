@@ -2,20 +2,23 @@ import * as Dialog from '@radix-ui/react-dialog';
 import { ImageDown,Share2,X } from 'lucide-react';
 import {useEffect,useRef,useState} from 'react';
 import {makePoster,type Poster} from './sharePoster';
+import {captureFilmFrame} from './captureFilmFrame';
 
-export function SharePicture({snapshot,label,onChange}:{snapshot:()=>Poster;label:string;onChange?:(v:boolean)=>void}){
+export type ScenePoster = {kind:'flight'|'smile';name:string;year:string;scene:HTMLElement};
+
+export function SharePicture({snapshot,label,onChange}:{snapshot:()=>Poster|ScenePoster;label:string;onChange?:(v:boolean)=>void}){
  const [open,setOpen]=useState(false),[picture,setPicture]=useState<(Awaited<ReturnType<typeof makePoster>>&{url:string})|null>(null),[error,setError]=useState('');
  const seq=useRef(0),urlRef=useRef('');
  function release(){seq.current++;if(urlRef.current){URL.revokeObjectURL(urlRef.current);urlRef.current='';}}
  useEffect(()=>()=>release(),[]);
  async function create(){
   release();const turn=seq.current;setPicture(null);setError('');setOpen(true);onChange?.(true);
-  try{const poster=await makePoster(snapshot());if(turn!==seq.current)return;urlRef.current=URL.createObjectURL(poster.file);setPicture({...poster,url:urlRef.current});}
+  try{const source=snapshot();const poster=await ('scene' in source?captureFilmFrame(source)():makePoster(source));if(turn!==seq.current)return;urlRef.current=URL.createObjectURL(poster.file);setPicture({...poster,url:urlRef.current});}
   catch{if(turn===seq.current)setError('这次没有生成图片，可以再试一次。');}
  }
  function close(){setOpen(false);release();setPicture(null);onChange?.(false);}
  const shareable=!!picture&&typeof navigator.canShare==='function'&&navigator.canShare({files:[picture.file]});
- return <><button type="button" className="ad-inline pa-export" aria-label={label} title={label} onClick={e=>{e.stopPropagation();void create();}}><ImageDown size={17}/><span className="sr-only">保存分享图</span></button>
+ return <><button type="button" className="ad-inline pa-export" aria-label={label} title={label} onClick={e=>{e.stopPropagation();void create();}}><ImageDown size={17}/><span>保存图片</span></button>
  <Dialog.Root open={open} onOpenChange={v=>{if(!v)close();}}><Dialog.Portal><Dialog.Overlay className="pa-export-shade"/><Dialog.Content className="yf-dialog pa-export-dialog" aria-describedby={undefined}
  onClick={e=>e.stopPropagation()} onKeyDown={e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft')e.stopPropagation();}}>
  <Dialog.Close className="yf-x yf-dismiss" aria-label="关闭图片预览"><X size={18}/></Dialog.Close><Dialog.Title>{label}</Dialog.Title>

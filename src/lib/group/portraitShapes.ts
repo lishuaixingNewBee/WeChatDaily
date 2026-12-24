@@ -54,8 +54,10 @@ export function smilePortraits(n:number):Dot[]{
   // Eyes and the upturned mouth have their own portrait runs, with clear paper
   // between features so a multicolour avatar cannot erase the expression.
   for(const cx of [37,63])for(let i=0;i<eyeDots;i++){
-    const cols=Math.max(1,Math.round(Math.sqrt(eyeDots*.49))),rows=Math.ceil(eyeDots/cols),r=Math.floor(i/cols),w=Math.min(cols,eyeDots-r*cols);
-    add(cx+(i%cols-(w-1)/2)*4.4/cols,33.5+(r-(rows-1)/2)*8.6/rows,Math.min(4.4/cols,8.6/rows)*.94);
+    const cols=Math.max(2,Math.ceil(Math.sqrt(eyeDots*2))),rows=Math.ceil(eyeDots/cols);
+    const row=Math.floor(i/cols), items=Math.min(cols,eyeDots-row*cols);
+    const t=(i%cols+.5)/items, x=cx+(t-.5)*13.4;
+    add(x,35-Math.sin(Math.PI*t)*5+(row-(rows-1)/2)*2.2,Math.min(12.8/items,2.1));
   }
   const mouthRows=Math.max(1,Math.round(Math.sqrt(mouthDots*.10)));
   for(let row=0;row<mouthRows;row++){const start=Math.floor(row*mouthDots/mouthRows),num=Math.floor((row+1)*mouthDots/mouthRows)-start;
@@ -65,7 +67,7 @@ export function smilePortraits(n:number):Dot[]{
 }
 export function faceInk(x:number,y:number){
  if(y>82)return 'numeral';
- if(y>27&&y<40&&[37,63].some(cx=>Math.abs(x-cx)<3.5))return 'eye';
+ if(y>26&&y<38&&[37,63].some(cx=>Math.abs(x-cx)<7))return 'eye';
  if(y>=48&&x>=30&&x<=70&&Math.hypot(x-50,y-41)<29.6)return 'smile';
  return 'gold';
 }
