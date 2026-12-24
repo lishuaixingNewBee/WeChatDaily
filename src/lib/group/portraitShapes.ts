@@ -37,8 +37,8 @@ export function smilePortraits(n:number):Dot[]{
   if(!n)return [];
   // A regular honeycomb clipped to a medallion. Continuous artwork below the tiny
   // portraits preserves the eyes and smile even when viewed from across the room.
-  const total=Math.max(760,n), numberCount=Math.max(inkCells.length*4,Math.round(total*.29)), faceCount=total-numberCount;
-  const points:{x:number;y:number}[]=[];let pitch=2.85;
+  const total=Math.max(180,n), numberCount=Math.max(inkCells.length,Math.round(total*.25)), faceCount=total-numberCount;
+  const points:{x:number;y:number}[]=[];let pitch=Math.sqrt(Math.PI*37.7**2/(.87*faceCount))*1.02;
   do{points.length=0;for(let r=0;3+r*pitch*.87<=80;r++)for(let col=0;10+col*pitch<=90;col++){
     const x=10+(col+(r%2)/2)*pitch,y=3+r*pitch*.87;if((x-50)**2+(y-41)**2<=37.7**2)points.push({x,y});
   }if(points.length>=faceCount)break;pitch*=.94;}while(pitch>.03);

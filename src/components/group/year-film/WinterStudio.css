@@ -16,3 +16,67 @@
 .yf-dialog :is(.film-action,.ad-inline:not(.pa-export),.ad-cover-instruction,.pa-file-actions a,.pa-file-actions button,.yf-result-nav button){display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid #a8957166;border-radius:22px;min-height:35px;padding:6px 13px;background:#fcf0d8;color:#314a40;font:650 12px/1.35 system-ui;box-shadow:0 2px 0 #6d5b3b29;transition:background .18s,transform .18s,box-shadow .18s}.yf-dialog :is(.film-action.is-primary,.pa-wish-launch,.ad-cover-instruction,.pa-file-actions a){background:#f0cc8c;color:#3e402e;border-color:#f1d9a6}.yf-dialog :is(.film-action,.ad-inline,.ad-cover-instruction,.film-round,.film-corner>button,.ws-tools button,.yf-dismiss):active{transform:translateY(1px)}.yf-dialog :is(.film-action,.ad-inline,.ad-cover-instruction,.film-round):hover{box-shadow:0 3px 10px #332a2924}.yf-dialog :is(.film-corner>button,.ws-tools button,.yf-dismiss,.pa-export,.film-round){display:inline-grid;place-items:center;border-radius:50%;cursor:pointer}.yf-dialog .film-round{width:37px;height:37px;border:1px solid #cfdbc16b;color:#f7ebd0;background:#3a5450}.film-round svg{width:16px}.yf-dialog .film-round.live-like{background:#6a4449;color:#ffd5bd}.film-action svg,.ad-inline svg{height:15px;width:15px;flex:none}.yf-dialog .film-action:disabled,.yf-dialog .ad-inline:disabled{opacity:.45;box-shadow:none}.yf-dialog .cast-static-next.film-action{display:none}.yf-cinema[data-paused=true] :is(.mb-card-in,.mb-window i,.mb-snippet,.mb-hour-readout){animation:none!important}
 @media(prefers-reduced-motion:reduce){.yf-dialog .cast-static-next.film-action{display:inline-flex}.live-stream .cast-track{display:flex;align-items:center;gap:4px;justify-content:space-evenly}.live-stream .live-bullet{position:static;translate:none;max-width:48%;margin:0}.mb-card-turn{transition:none}.live-hearts{display:none}}
 @container(max-height:490px){.mb-heading,.live-head{margin-top:8px}.ad-page .mb-heading h2,.ad-page.live-room h2{font-size:27px}.mb-heading h2 br,.holiday-ball h2 br{display:none}.mb-face{height:190px;padding:10px 13px;gap:4px}.mb-postmark{height:22px}.mb-mail-actions{padding-top:9px}.mb-street{padding-top:14px;margin-top:10px}.mb-window{min-height:25px}.mb-window i{height:7px}.mb-hour-readout{margin:6px 0}.live-stream .live-bullet{height:30px}.yf-screen .ad-page.holiday-ball{padding-top:20px}.holiday-ball .pa-smile{width:min(72%,54cqh)}}
+
+/* The shadow and button stay planted while the snowman greets passing readers. */
+.entry-sway{transform-origin:37px 70px;animation:entry-sway 2.8s ease-in-out infinite}
+.pa-snow-entry .pa-sign{animation:entry-sign 2.8s ease-in-out infinite}
+.pa-snow-entry:hover>svg{transform:none}
+@keyframes entry-sway{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg) translateY(-1.3px)}}
+@keyframes entry-sign{0%,100%{transform:translateY(0)}50%{transform:translateY(-3.5px)}}
+@media(prefers-reduced-motion:reduce){.entry-sway,.pa-snow-entry .pa-sign{animation:none}.pa-snow-entry .pa-sign{box-shadow:0 0 0 2px #d9aa5880}}
+
+.holiday-ball .pa-smile .pa-tile{animation:ensemble-arrive 1.7s ease-out calc(1.35s + var(--delay)) both}
+.holiday-ball .pa-smile .pa-tile[data-close-up]{z-index:2;animation:portrait-home 4.6s cubic-bezier(.35,0,.2,1) both}
+.pa-smile .pa-tile[data-close-up]:after{animation:portrait-tone 4.6s ease-in-out both}
+.holiday-ball .ornament-ink{animation:ensemble-arrive 1.8s ease-out 1.05s both}
+@keyframes portrait-home{
+ 0%,27%{transform:translate(var(--dx),var(--dy)) scale(var(--zoom));border-radius:50%;box-shadow:0 0 0 .3px #ffdfa8}
+ 100%{transform:translate(0,0) scale(1);border-radius:38%;box-shadow:0 0 0 0 transparent}
+}
+@keyframes portrait-tone{0%,35%{opacity:0}100%{opacity:var(--opacity)}}
+@keyframes ensemble-arrive{from{opacity:0}to{opacity:1}}
+.christmas-backdrop{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;isolation:isolate}
+.christmas-backdrop .festive-set{background:radial-gradient(ellipse at 70% 63%,#8b645547,transparent 46%),linear-gradient(160deg,#142d30,#244d49 65%,#5a7868)}
+.christmas-backdrop .festive-foot{height:9%}
+.christmas-backdrop .ws-landscape{z-index:0;height:38%}
+.christmas-backdrop .ws-scenery{height:100%;bottom:0}
+.live-room .christmas-backdrop .ws-landscape{height:29%}
+.live-room .live-dock,.ws-sky footer{background:linear-gradient(90deg,#183c37eb,#193d38e8);border-radius:18px;padding:5px 9px}
+.live-room .ad-kicker{position:relative;color:#fff0cb}
+.ws-sky>header{top:max(34px,env(safe-area-inset-top))}
+.ws-sky footer{display:flex;align-items:center;gap:10px;justify-content:space-between;border-radius:0;padding:8px 12px max(8px,env(safe-area-inset-bottom))}
+.ws-sky footer button{background:#fae8c1;border:1px solid #edcc93;border-radius:24px;padding:7px 13px;color:#294539;font-weight:650;white-space:nowrap;min-height:35px}
+.ws-sky footer span{font-size:11px;line-height:1.5}
+.ws-sky .ws-field[hidden]{display:none}
+.ws-reading{position:absolute;inset:clamp(110px,17%,150px) 12px 60px;overflow:auto;overscroll-behavior:contain}
+.keepsake-letters{position:relative;display:grid;gap:10px;margin:12px 0 16px}
+.keepsake-letters article{padding:14px 16px 16px;background:#fbf1d9;color:#29453d;border:1px solid #d7c49e;border-left:3px solid #ba6e54;border-radius:4px}
+.keepsake-letters article:nth-child(2){border-left-color:#537d67}
+.keepsake-letters article>header{display:flex;position:static;align-items:center;gap:9px;padding:0;border-bottom:1px solid #d6c6a2;padding-bottom:7px;margin-bottom:8px}
+.keepsake-letters article>header span{font:10px/1.4 ui-monospace,monospace;color:#85533e}
+.keepsake-letters h3{font:700 20px/1.25 Georgia,"Songti SC",serif;margin:0;color:#23483b}
+.keepsake-letters header i{margin-left:auto;color:#a66f40;font-style:normal}
+.keepsake-letters article p{font:15px/1.85 Georgia,"Songti SC",serif;color:#30453a;margin:0;text-align:start}
+
+/* Printed winter comics: dialogue belongs to the pictured speaker; square
+   captions belong to the collective narrator. Both move on the existing lanes. */
+.live-room .live-stream .live-bullet{padding:0 3px 3px 0;background:none;border:none;border-radius:0;box-shadow:none;gap:9px;height:auto;max-width:64%}
+.live-room .live-stream .live-bullet>.member-avatar{width:clamp(32px,9cqw,44px);height:auto;aspect-ratio:1;border:2px solid #fdf2ce;outline:1.5px solid #203233;border-radius:50%;box-shadow:2px 2px #142c2e}
+.live-bullet .comic-dialogue{position:relative;padding:3px 10px 5px;border:2px solid #233437;border-radius:13px 16px 13px 5px;background:#fff3d6;box-shadow:2px 3px #182c2d;isolation:isolate}
+.live-bullet .comic-dialogue:before{content:"";position:absolute;left:-5px;bottom:8px;width:8px;height:8px;transform:skewX(-18deg) rotate(45deg);background:inherit;border:solid #233437;border-width:0 0 2px 2px;z-index:-1}
+.live-stream .cast-track:nth-child(3n+2) .comic-dialogue{background:#e0efe1}
+.live-stream .cast-track:nth-child(3n) .comic-dialogue{background:#ffe2cf}
+.live-stream .live-bullet .comic-dialogue b{color:#79523f;font:700 10px/1.25 system-ui}
+.live-stream .comic-dialogue :is(em,.live-sample,small){color:#233437;font:650 13px/1.45 system-ui;padding:0}
+.live-stream .live-bullet[data-quiet] .comic-dialogue{border-style:dashed}
+.christmas-backdrop:after{content:"";position:absolute;inset:0;background:radial-gradient(circle,#dfebc865 .7px,transparent 1px) 0 0/5px 5px;opacity:.36;mask-image:linear-gradient(115deg,#000,transparent 28%,transparent 70%,#000)}
+.ws-sky .ws-field{inset:clamp(106px,17%,155px) 0 max(72px,13%)}
+.ws-sky .ws-ribbon{max-width:82%;width:max-content;white-space:normal;text-shadow:none;color:#263535;font-family:system-ui,sans-serif;font-weight:650}
+.comic-caption{position:relative;display:block;width:fit-content;max-width:100%;border:2px solid #1d3234;border-left:5px solid #263b38;background:var(--tone,#ffe8c6);box-shadow:3px 3px #162c2e;border-radius:1px 6px 2px 3px;padding:4px 12px 6px 10px;text-align:left;color:#223532}
+.comic-caption small{display:block;font:750 9px/1.3 system-ui;letter-spacing:.12em;color:#5a5043;}
+.comic-caption strong{display:block;font:700 clamp(13px,3.8cqw,17px)/1.4 system-ui,sans-serif;overflow-wrap:anywhere}
+.ws-field.is-static{display:flex;flex-direction:column;align-items:stretch;justify-content:safe center;gap:6px;padding:3px 4% 8px}
+.ws-field.is-static p{margin:0}.ws-field.is-static p:nth-child(even) .comic-caption{margin-left:auto}
+@container(max-height:660px){.ws-sky .ws-field{inset:91px 0 50px}.comic-caption{padding:2px 8px 3px}.comic-caption strong{font-size:13px}}
+@container(max-height:490px){.ws-sky>header{top:8px}.ws-sky .ws-field{inset:62px 0 44px}.comic-caption small{display:none}.comic-caption strong{font-size:12px}.ws-sky .ws-ribbon{max-width:none;white-space:nowrap}}
+@media(prefers-reduced-motion:reduce){.live-room .live-stream .live-bullet{max-width:48%}}

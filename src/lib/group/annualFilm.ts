@@ -124,12 +124,28 @@ export type Letter = ReturnType<typeof assignWishes>[number];
 
 export const chapters = ['年度扉页', '群友原声', '同频时刻', '每一位群友', '全员合影', '给大家的祝福'] as const;
 export function drawBroadcast(random = Math.random): string[] {
-  // 长祝词保留原文；片中署名统一为「我们」，全员同看，成员不是发信人。
-  return [wishes[2 + Math.floor(random() * (wishes.length - 2))], wishes[Math.floor(random() * 2)]];
+  const count=wishes.length-2, first=Math.floor(random()*count);
+  return [wishes[first+2],wishes[2+(first+1+Math.floor(random()*(count-1)))%count]];
+}
+
+export const originalLetters = [
+  {title:'山高路远',text:wishes[0]},
+  {title:'最美的家人',text:wishes[1]},
+] as const;
+
+// Keep punctuation (including spaces) when a letter crosses several ribbons.
+export function letterFragments(text:string){
+  const pieces=text.match(/[^，。！？；、…]+[，。！？；、…]*\s*/gu)??[text];
+  const result:string[]=[];let line='';
+  for(const piece of pieces){
+    if(line.length>=16 && line.length+piece.length>34){result.push(line);line='';}
+    line+=piece;
+  }
+  if(line)result.push(line);
+  return result;
 }
 
 export function chorusLine(text: string) {
-  if(text===wishes[0]) return '山高路远，愿大家去往各自喜欢的地方，也总有人等你们相聚。';
-  if(text===wishes[1]) return '祝全群家人身体健康，朝朝暮暮有人疼，顺风顺水顺财神！';
+  if(originalLetters.some(letter=>letter.text===text))return text;
   return text.replace(/^(愿|祝)你/, '$1大家');
 }

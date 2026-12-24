@@ -4,6 +4,7 @@ import { chorusLine,type FilmStats,type Letter } from '@/lib/group/annualFilm';
 import {VoiceMail,LitWindows} from './MemoryBroadcast';
 import {FestiveFrame} from './StageSet';
 import { NewYearPrint } from './HolidayPaper';
+import {OriginalLetters} from './OriginalLetters';
 import { PaperFold } from './PaperFold';
 import { PortraitTree,PortraitSmile } from './PortraitArt';
 import {useMemo} from 'react';
@@ -26,6 +27,7 @@ export function YearFilmScenes({onSharing,step,s,letters,name,year,demo,broadcas
  return <section className="ad-page ad-wishes">{label('06','写给每一位群友')}<h2>新的一年，<br/>常有好消息。</h2><PaperFold variant="evening"/>
    <div className="ad-wish-paper"><small>我们写给「{name}」全体群友</small><p>{chorusLine(broadcast[burst%broadcast.length])}</p>
    <div className="ad-inline-row"><button className="ad-inline pa-wish-launch" onClick={()=>{tone();words(broadcast[burst%broadcast.length]);}}><Sparkles size={15}/>我们给全体群友的祝福</button><button className="ad-inline" onClick={()=>{setBurst(b=>b+1);tone();}}>换一句</button></div></div>
+   <OriginalLetters/>
    <NewYearPrint year={year} onLight={chime}/>
    <div key={burst} className="ad-confetti" aria-hidden="true">{Array.from({length:20},(_,i)=><i key={i} style={{'--lag':(i%5*24)+'ms','--x':((i*37)%112-54)+'cqw','--h':(-20-i%5*9)+'cqh','--c':['#d67854','#558e7f','#e4b558'][i%3]} as CSSProperties}/>)}</div>
    </section>;

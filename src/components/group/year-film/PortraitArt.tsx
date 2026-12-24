@@ -7,8 +7,8 @@ import {WinterDrawing} from './WinterDrawing';
 import {PaperSnow} from './HolidayPaper';
 type People={members:FilmMember[];inspect:(i:number)=>void};
 const style=(vars:Record<string,string|number>)=>vars as CSSProperties;
-function Tile({m,d,i,w,h,onPick,extra={}}:{m:FilmMember;d:Dot;i:number;w:number;h:number;onPick:()=>void;extra?:Record<string,string|number>}){
- return <button type="button" className="pa-tile" data-member={d.member} aria-label={'查看'+m.name+'的 AI 总结'} title={m.name} onClick={onPick}
+function Tile({m,d,i,w,h,onPick,extra={},closeUp=false}:{m:FilmMember;d:Dot;i:number;w:number;h:number;onPick:()=>void;closeUp?:boolean;extra?:Record<string,string|number>}){
+ return <button type="button" className="pa-tile" data-close-up={closeUp||undefined} data-member={d.member} aria-label={'查看'+m.name+'的 AI 总结'} title={m.name} onClick={onPick}
    style={style({left:d.x/w*100+'%',top:d.y/h*100+'%',width:d.size/w*100+'%','--tint':['#f8cf6b','#eb9f83','#b3e1b7','#fff3c7'][i%4],...extra})}><Avatar member={m}/></button>;
 }
 export function PortraitTree({members,inspect,stopped=false,name,year,onSharing}:{stopped?:boolean;name:string;year:string;onSharing?:(v:boolean)=>void}&People){
@@ -30,8 +30,14 @@ export function PortraitYear({members,inspect}:People){
 }
 export function PortraitSmile({members,inspect,cycle}:People&{cycle:number}){
  const dots=useMemo(()=>smilePortraits(members.length),[members.length]);
+ // Give the close-ups distinct marks on the stage and rotate the cast on replay.
+ const anchors=[[20,19],[50,15],[80,21],[21,49],[51,45],[81,51]],leading=new Map<number,number[]>(),seen=new Set<number>();
+ for(let j=0;j<dots.length&&leading.size<anchors.length;j++){
+   const i=(cycle*anchors.length+j)%dots.length,id=dots[i].member;
+   if(!seen.has(id)){seen.add(id);leading.set(i,anchors[leading.size]);}
+ }
  return <div key={cycle} className="pa-smile" aria-label={'由 '+members.length+' 位群友拼成的笑脸和 2027'}>
  <svg className="ornament-ink" viewBox="0 0 100 118" aria-hidden="true"><path d="M50 -5V3m-4.5.4h9v4h-9z" stroke="#e0c58a" fill="#bd9a55" strokeWidth=".5"/><circle cx="50" cy="41" r="38.7" fill="#e5aa4f" stroke="#ffe9a9" strokeWidth=".8"/><circle cx="50" cy="41" r="37.4" fill="#f4c766"/><g fill="#472e30"><ellipse cx="35" cy="32" rx="4.5" ry="6"/><ellipse cx="65" cy="32" rx="4.5" ry="6"/><path d="M28 47Q50 57.4 72 47Q50 79 28 47"/></g><g fill="#dc876d"><ellipse cx="26" cy="44" rx="5.1" ry="3"/><ellipse cx="74" cy="44" rx="5.1" ry="3"/></g><g transform="translate(3 80) scale(3.76 3.95)" fill="#9bc7b4">{inkCells.map(c=><rect key={c.x+':'+c.y} x={c.x} y={c.y} width="1" height="1" rx=".09"/>)}</g></svg>{!members.length&&<p>暂无群友头像</p>}
- {dots.map((d,i)=>{const a=i*2.39996,r=16+((i*73)%41),ink=faceInk(d.x,d.y);return <Tile key={i} d={d} w={100} h={118} i={i} m={members[d.member]} onPick={()=>inspect(d.member)}
- extra={{'--wash':{gold:'#ffd167',smile:'#281c29',eye:'#281c29',cheek:'#f49a85',numeral:'#c7e4cb'}[ink],'--opacity':(ink==='eye'||ink==='smile'?.88:ink==='cheek'?.69:.49),'--dx':(50+Math.cos(a)*r-d.x)+'cqw','--dy':(50+Math.sin(a)*r-d.y)+'cqw','--r':(i%2?-65:75)+'deg','--delay':(i*157%1250)+'ms'}}/>;})}</div>;
+ {dots.map((d,i)=>{const anchor=leading.get(i),ink=faceInk(d.x,d.y);return <Tile closeUp={!!anchor} key={i} d={d} w={100} h={118} i={i} m={members[d.member]} onPick={()=>inspect(d.member)}
+ extra={{'--wash':{gold:'#ffd167',smile:'#281c29',eye:'#281c29',cheek:'#f49a85',numeral:'#c7e4cb'}[ink],'--opacity':(ink==='eye'||ink==='smile'?.78:ink==='cheek'?.46:.17),'--dx':((anchor?.[0]??d.x)-d.x)+'cqw','--dy':((anchor?.[1]??d.y)-d.y)+'cqw','--zoom':21/d.size,'--delay':(i*137%580)+'ms'}}/>;})}</div>;
 }

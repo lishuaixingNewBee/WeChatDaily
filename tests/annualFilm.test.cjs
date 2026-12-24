@@ -1,5 +1,5 @@
 const assert = require('node:assert/strict');
-const { indexFilm, filmStats, assignWishes, wishes, drawBroadcast, chorusLine } = require('../.cache/group-schema/annualFilm.js');
+const { indexFilm, filmStats, assignWishes, wishes, drawBroadcast, chorusLine, letterFragments, originalLetters } = require('../.cache/group-schema/annualFilm.js');
 const { yearPortraits, inkCells, treePortraits, smilePortraits, FLIGHT_CAPACITY, flyerIndex } = require('../.cache/group-schema/portraitShapes.js');
 const msg = (id,time,type='text')=>({id,time,type});
 const report={members:[],evidence:[msg('later','2026-04-09 20:00:00'),msg('first','2025-12-31T18:02:00Z'),msg('outside','2025-12-20 11:00:00'),msg('system','2027-01-01 10:00:00','system'),msg('missing',null)],
@@ -21,9 +21,14 @@ for(const size of [0,1,9,20,57,500,501,2000]){
   assert.equal(tree.length,size?21:0);assert.equal(new Set(tree.map(p=>p.member)).size,Math.min(21,size));
   const flown=new Set();for(let lap=0;lap<Math.ceil(size/FLIGHT_CAPACITY);lap++)for(let lane=0;lane<Math.min(size,FLIGHT_CAPACITY);lane++)flown.add(flyerIndex(size,lane,lap));assert.equal(flown.size,size);
 }
-assert.deepEqual(drawBroadcast(()=>0),[wishes[2],wishes[0]]);
-assert.equal(drawBroadcast(()=>.999)[1],wishes[1]);
-assert(chorusLine(wishes[0]).includes('大家'));assert(chorusLine(wishes[1]).includes('全群'));
+assert.equal(new Set(drawBroadcast(()=>0)).size,2);
+assert(drawBroadcast(()=>.999).every(t=>wishes.slice(2).includes(t)));
+assert.deepEqual(originalLetters.map(l=>l.text),wishes.slice(0,2));
+for(const {text} of originalLetters){
+  assert.equal(chorusLine(text),text);
+  const lines=letterFragments(text);assert.equal(lines.join(''),text);
+  assert(lines.length>1&&lines[0].length>=16&&lines.every(s=>s.length<=44));
+}
 console.log('年度群像通过：分年统计、不同画幅、0–2000 人名册无遗漏、两段长祝词和全群祝福。');
 
 const sample={members:[{id:'a',name:'同名'},{id:'b',name:'同名'},{id:'c',name:'静静'}],topics:[],evidence:[
@@ -43,4 +48,4 @@ const phraseReport={members:sample.members,topics:[],evidence:[
  {...msg('p4','2025-01-02 13:00:00'),memberId:'b',text:'早点回家。'}]};
 const phrases=filmStats(phraseReport,indexFilm(phraseReport),'2026').phrases;
 assert.deepEqual(phrases.get(0),{text:'早点回家',count:2});assert(!phrases.has(1)&&!phrases.has(2));
-const mosaic=smilePortraits(20);assert(mosaic.length>=400&&mosaic.some(d=>d.y>82)&&mosaic.some(d=>d.y<35));
+const mosaic=smilePortraits(20);assert(mosaic.length===180&&mosaic[0].size>=5&&mosaic.some(d=>d.y>82)&&mosaic.some(d=>d.y<35));

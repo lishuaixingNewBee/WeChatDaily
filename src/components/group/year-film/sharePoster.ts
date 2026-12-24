@@ -48,11 +48,18 @@ export async function makePoster(p:Poster):Promise<File>{
   const colors=[cream,'#f7bca8','#b5e5cc','#ffdc98','#d7cff9','#c0dcf6'];
   const decorURL=URL.createObjectURL(new Blob([p.art],{type:'image/svg+xml;charset=utf-8'}));
   try{const decor=await image(decorURL);if(decor){c.save();c.globalAlpha=.91;c.drawImage(decor,70,550,940,750);c.restore();}}finally{URL.revokeObjectURL(decorURL);}
-  const top=head+100,slot=(1035-top)/Math.max(1,p.lines.length);
-  p.lines.forEach((s,i)=>{const x=i%2?115:76;let size=40,rows:string[]=[];
-   do{c.font='600 '+size+'px serif';rows=wrap(c,s,930-x+55);if(rows.length*(size*1.32)<=slot-18||size<=20)break;size-=2;}while(size>=18);
-   c.fillStyle=colors[i%colors.length];c.font='17px monospace';c.fillText('✧  '+String(i+1).padStart(2,'0'),x,top+i*slot-12);c.font='600 '+size+'px serif';
-   rows.forEach((t,j)=>c.fillText(t,x,top+i*slot+size+j*size*1.32));});
+  const top=head+96,slot=(1050-top)/Math.max(1,p.lines.length);
+  // Each message gets its own printed panel, including the two unabridged letters.
+  p.lines.forEach((s,i)=>{
+   const x=i%2?145:75,y=top+i*slot,maxWidth=860;let size=37,rows:string[]=[];
+   do{c.font='600 '+size+'px sans-serif';rows=wrap(c,s,maxWidth-48);
+     if(rows.length*size*1.32+32<=slot-14||size<=19)break;size-=1;
+   }while(size>=19);
+   const w=Math.min(maxWidth,Math.max(215,...rows.map(t=>c.measureText(t).width+48))),h=rows.length*size*1.32+25;
+   c.save();c.translate(x,y);c.fillStyle='#142e32';c.fillRect(6,7,w,h);c.fillStyle=colors[i%colors.length];c.fillRect(0,0,w,h);
+   c.strokeStyle='#203337';c.lineWidth=4;c.strokeRect(0,0,w,h);c.fillStyle='#29443c';c.fillRect(0,0,7,h);
+   c.fillStyle='#1d332e';rows.forEach((t,j)=>c.fillText(t,24,10+size+j*size*1.32));c.restore();
+  });
  }
  c.strokeStyle='#c7b37c';c.beginPath();c.moveTo(72,1317);c.lineTo(1008,1317);c.stroke();
  c.fillStyle=cream;c.font='24px sans-serif';c.fillText(p.kind==='tree'?'全群 '+p.members.length+' 位群友 · 圣诞留影':'来自我们 · 写给全体群友',72,1370);
