@@ -1,34 +1,19 @@
 # 用一句话生成微信群 AI 报告
 
-Skill 名称：`wechat-daily`。仓库内已有可被 Codex 等 Agent Skills 客户端扫描的目录：
-
-```text
-.agents/skills/wechat-daily/
-├─ SKILL.md
-├─ scripts/render_report.cjs      # 校验 / HTML + JSON 生成
-├─ scripts/report_runtime.cjs
-├─ assets/report-template.html
-└─ references/
-```
-
-也可以下载 `releases/wechat-daily.zip`，解压到用户技能目录使用。
-
-在支持 Skill 的 AI 工具中安装并启用该目录，按当前客户端的 Skill 安装入口或用户技能目录配置。需要文件读写和 Node.js 20.19+ 执行能力，普通聊天模式未必支持运行脚本。
-
-取数需要本机安装并初始化 [wechat-cli](https://github.com/huohuoer/wechat-cli)（支持 Windows / macOS / Linux）：
-
-```bash
-pip install wechat-cli
-wechat-cli init   # 保持微信运行，必要时用有足够权限的终端
-```
-
-复制以下提示词到 AI 工具，两种方式任选一种：
+把下面任一句提示词发给支持 Agent Skills 的 AI 工具，把群名和日期换成自己的。工具直接使用[仓库内的 wechat-daily Skill](../.agents/skills/wechat-daily/SKILL.md)。
 
 > 请使用 wechat-daily Skill(地址：https://github.com/lishuaixingNewBee/WeChatDaily )，生成微信群【相亲相爱一家人】今天的群聊AI总结网页。
 
 > 请使用 wechat-daily Skill(地址：https://github.com/lishuaixingNewBee/WeChatDaily )，生成微信群【相亲相爱一家人】今天的群聊JSON文件，用于导入 WeChatDaily。
 
 前者只输出可直接打开、已内嵌报告数据的 HTML 群报；后者只输出可下载、可导入 WeChatDaily 的 `GroupChatAnalysis v2.0.0` JSON 文件。需要哪种就生成哪种，JSON 模式必须交付可下载的文件，不能只在对话中输出文本。
+
+AI 工具需要能读写文件并运行 Node.js 20.19+。如需读取本机微信记录，先安装并初始化 [wechat-cli](https://github.com/huohuoer/wechat-cli)（支持 Windows / macOS / Linux）：
+
+```bash
+pip install wechat-cli
+wechat-cli init   # 保持微信运行，必要时用有足够权限的终端
+```
 
 Skill 会先查看本机 `wechat-cli` 的帮助，按其实际用法取回指定群的全部记录，并由 Agent 根据实际输出自行解析、生成 `GroupChatAnalysis v2.0.0` JSON；随后用网站同款校验器校验，输出 HTML 或 JSON。
 
@@ -61,4 +46,4 @@ pnpm test:skill
 
 校验同时检查多日日报是否覆盖全部已知消息日期，以及最终 JSON 文件是否符合网站 10 MB 上限；接近上限时自动改用紧凑排版。时间未知的消息保留原状，并通过 `undatedCount` 提示，不补造日期。
 
-已安装的 Skill 包含模板快照，生成前应获取 GitHub `main` 最新资源。`render` 核对模板摘要，在命令结果的 `templateVersion` 和 HTML 元信息中记录构建来源与摘要，便于确认使用了哪一版。获取失败时可使用本地版本，但应说明版本来源。已有 HTML 不会随网站更新，需要重新生成。
+`render` 核对模板摘要，在命令结果的 `templateVersion` 和 HTML 元信息中记录构建来源与摘要。获取 `main` 最新资源失败时可使用本地版本，但应说明版本来源。已有 HTML 不会随网站更新，需要重新生成。
