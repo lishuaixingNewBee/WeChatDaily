@@ -75,6 +75,7 @@ export function IdentityCard({ report, member, onClose }: { report: GroupReport;
 }
 type CardData = { member: GroupMember; group: string; period: string; title: string; description: string; quote: string; mode: EvaluationMode };
 async function renderIdentity(data: CardData) {
+  const { drawImageExportFooter, imageExportFooterHeight } = await import('./imageExportFooter');
   const canvas = document.createElement('canvas'); canvas.width = 720;
   const ctx = canvas.getContext('2d'); if (!ctx) throw new Error('Canvas unavailable');
   const font = (size: number, weight = 400) => { ctx.font = `${weight} ${size}px system-ui, sans-serif`; };
@@ -92,11 +93,12 @@ async function renderIdentity(data: CardData) {
   font(34, 650); const name = lines(data.member.name, 464);
   font(18); const meta = lines(`${data.group} · ${data.period}`, 464);
   const headExtra = Math.max(0, name.length - 1) * 40 + Math.max(0, meta.length - 1) * 24;
-  canvas.height = 520 + headExtra + title.length * 44 + desc.length * 38 + (quote.length ? 40 + quote.length * 36 : 0);
-  const gradient = ctx.createLinearGradient(0, 0, 720, canvas.height);
+  const bodyHeight = 520 + headExtra + title.length * 44 + desc.length * 38 + (quote.length ? 40 + quote.length * 36 : 0);
+  canvas.height = bodyHeight + imageExportFooterHeight(canvas.width);
+  const gradient = ctx.createLinearGradient(0, 0, 720, bodyHeight);
   gradient.addColorStop(0, '#eee9ff'); gradient.addColorStop(.5, '#faf7ff'); gradient.addColorStop(1, data.mode === 'roast' ? '#fcece9' : '#e8f2f1');
-  ctx.fillStyle = gradient; ctx.fillRect(0, 0, 720, canvas.height);
-  ctx.fillStyle = '#ffffffa8'; ctx.beginPath(); ctx.roundRect(26, 26, 668, canvas.height - 52, 28); ctx.fill();
+  ctx.fillStyle = gradient; ctx.fillRect(0, 0, 720, bodyHeight);
+  ctx.fillStyle = '#ffffffa8'; ctx.beginPath(); ctx.roundRect(26, 26, 668, bodyHeight - 52, 28); ctx.fill();
   ctx.fillStyle = '#927aaf'; font(20, 600); ctx.fillText('群聊身份证 · Lee大本事', 62, 82);
   let avatar: HTMLImageElement | null = null;
   if (data.member.avatar) avatar = await new Promise<HTMLImageElement | null>(resolve => {
@@ -123,8 +125,9 @@ async function renderIdentity(data: CardData) {
     ctx.fillStyle = '#80689b'; font(30, 650); ctx.fillText(String(value), 62 + i * 200, y);
     ctx.fillStyle = '#9c8aad'; font(18); ctx.fillText(['条发言', '次引用', '次被回复'][i], 62 + i * 200, y + 29);
   }
-  ctx.fillStyle = '#a293b1'; font(17); ctx.fillText(`${data.mode === 'roast' ? '毒舌版' : '客观版'} · 本次群聊限定`, 62, canvas.height - 56);
+  ctx.fillStyle = '#a293b1'; font(17); ctx.fillText(`${data.mode === 'roast' ? '毒舌版' : '客观版'} · 本次群聊限定`, 62, bodyHeight - 56);
   ctx.fillStyle = 'rgba(121,130,146,.4)'; font(15); ctx.textAlign = 'right';
-  ctx.fillText(AUTHOR_WATERMARK, 658, canvas.height - 42);
+  ctx.fillText(AUTHOR_WATERMARK, 658, bodyHeight - 42);
+  await drawImageExportFooter(ctx, bodyHeight);
   return canvas;
 }

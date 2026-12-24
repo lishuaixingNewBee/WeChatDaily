@@ -7,12 +7,14 @@ export type EvaluationMode = 'objective' | 'roast';
 export function EvaluationSwitch({
   mode,
   onMode,
+  neutral = false,
 }: {
   mode: EvaluationMode;
   onMode: (mode: EvaluationMode) => void;
+  neutral?: boolean;
 }) {
   return (
-    <div className="evaluation-control" data-mode={mode}>
+    <div className="evaluation-control" data-mode={neutral ? undefined : mode}>
       <div className="evaluation-switch g-tabs" aria-label="评价方式">
         <button
           type="button"
@@ -28,7 +30,7 @@ export function EvaluationSwitch({
           type="button"
           data-mode="roast"
           aria-pressed={mode === 'roast'}
-          className={mode === 'roast' ? 'active roast-active' : ''}
+          className={mode === 'roast' ? (neutral ? 'active' : 'active roast-active') : ''}
           onClick={() => onMode('roast')}
         >
           <Flame size={14} />
