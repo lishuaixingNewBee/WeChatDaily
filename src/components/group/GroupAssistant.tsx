@@ -41,6 +41,7 @@ import {
   useState,
 } from 'react';
 import { AvatarManager } from './AvatarManager';
+import { YearFilmEntry } from './year-film/YearFilmEntry';
 import { EntryGuide } from './EntryGuide';
 import { EvaluationScene, type EvaluationSceneChange } from './EvaluationScene';
 import { EvidenceDialog, MemberDialog } from './GroupDialogs';
@@ -86,9 +87,9 @@ export default function GroupAssistant({
     skipGuide,
   } = useReportCollection(initialReport, embedded);
   const [selectedDate, setSelectedDate] = useState<string | null>(initialDate);
-  const [guide, setGuide] = useState(!skipGuide && !embedded);
   const sessionWarning = useRef(false);
   const { view, navigationView, changeView, turn } = useWheelNavigation();
+  const [guide, setGuide] = useState(!skipGuide && !embedded && view !== 'daily');
   const [settingsSection, setSettingsSection] = useState('about');
   const [evaluationMode, setEvaluationMode] =
     useState<EvaluationMode>('objective');
@@ -514,6 +515,12 @@ export default function GroupAssistant({
           </DialogContent>
         </Dialog>
       )}
+      <YearFilmEntry
+        key={JSON.stringify([report.group.id, report.reportId, report === initialReport])}
+        identity={JSON.stringify([report.group.id, report.reportId, report === initialReport])}
+        report={fullReport} home={view === 'daily'}
+        blocked={guide || importOpen || avatarsOpen || !!member || !!evidence || !!evaluationScene}
+      />
       <EntryGuide
         open={guide}
         onOpenChange={setGuide}

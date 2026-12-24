@@ -30,7 +30,7 @@ try {
   assert(!/<link[^>]*rel=["']stylesheet/i.test(html.split('</head>')[0]));
   const payload = html.match(/<script id="wechat-report-data" type="application\/json">([\s\S]*?)<\/script>/)[1];
   assert.deepEqual(JSON.parse(payload), sample);
-  assert.deepEqual(JSON.parse(fs.readFileSync(info.json, 'utf8')), sample);
+  assert(!fs.existsSync(output.replace(/\.html$/, '.json')), '网页模式只生成 HTML');
   const jsonOnly = path.join(temp, 'import-to-wechatdaily.json');
   result = call('json', '--input', input, '--output', jsonOnly, '--expected-count', String(sample.messages.length), '--group-id', sample.group.id, '--start', sample.period.start, '--end', sample.period.end);
   assert.equal(result.status, 0, result.stderr);
@@ -122,12 +122,12 @@ try {
   assert(fs.statSync(largeJson).size <= REPORT_FILE_LIMIT);
   assert.deepEqual(JSON.parse(fs.readFileSync(largeJson, 'utf8')), large);
   assert.doesNotThrow(() => parseReportText(fs.readFileSync(largeJson, 'utf8')));
-  result = call('render', '--input', input, '--output', path.join(temp, 'large.html'));
+  result = call('render', '--input', input, '--output', path.join(temp, 'large-web.html'));
   assert.equal(result.status, 0, result.stderr);
   const largeInfo = JSON.parse(result.stdout);
-  assert(fs.statSync(largeInfo.json).size <= REPORT_FILE_LIMIT);
+  assert(!fs.existsSync(largeInfo.html.replace(/\.html$/, '.json')));
   const largePayload = fs.readFileSync(largeInfo.html, 'utf8').match(/<script id="wechat-report-data" type="application\/json">([\s\S]*?)<\/script>/)[1];
-  assert.deepEqual(JSON.parse(largePayload), JSON.parse(fs.readFileSync(largeInfo.json, 'utf8')));
+  assert.deepEqual(JSON.parse(largePayload), JSON.parse(fs.readFileSync(largeJson, 'utf8')));
 
   const version = JSON.parse(fs.readFileSync(path.join(skill, 'references/template-version.json'), 'utf8'));
   for (const [file, expected] of Object.entries(version.files)) {
