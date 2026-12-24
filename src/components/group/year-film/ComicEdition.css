@@ -65,14 +65,8 @@
 .pa-opening .ad-stat-strip{margin-right:100px}
 .ws-sky header>div:first-child{margin-right:161px}
 .pa-smile .pa-tile{border-radius:50%}
-.yf-screen .ad-page.holiday-ball{
-  background:#273e49;
-}
-.holiday-ball .paint-ball{z-index:-1}
-.holiday-ball .paint-ball::after{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,#2436458c 0%,#2436454d 30%,#152f3c72 66%,#162f3e9c 100%);
-}
+.yf-screen .ad-page.holiday-ball{background:#213f3e}
+.photo-studio svg{display:block;width:100%;height:100%}
 .holiday-ball.pa-cast>h2{color:#fff3d7;text-shadow:0 2px #112a2c}
 .pa-smile .pa-tile:after{display:none}
 .holiday-ball .pa-smile .pa-tile .member-avatar{
