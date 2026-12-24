@@ -47,3 +47,8 @@
 .post-reader .wish-page,.ws-sky .is-still-page .wish-page{padding:6px 0}
 @container(max-height:520px){.yf-screen .ad-page.winter-post{padding:12px 14px 8px;gap:3px;grid-template-rows:auto minmax(32px,1fr) minmax(91px,40%) auto}.ad-page.winter-post h2{font-size:24px;margin:1px 0}.post-ticket{padding:4px 10px}.post-ticket .post-serial{font-size:9px;padding-bottom:2px}.post-draw b{font-size:10px;padding:2px 8px}.post-draw>span{height:calc(100% - 19px)}.wish-page .wish-print{font-size:14px;line-height:1.35}.wish-page{gap:1px}.post-launch{min-height:29px;padding:3px 11px}.ws-sky .post-reader,.ws-sky .ws-field.is-still-page{inset:67px 4% 50px;padding:7px 12px}}
 @media(prefers-reduced-motion:reduce){.post-envelope,.post-ticket{animation:none}}
+
+.pa-tree .print-landscape{display:none} /* the self-contained exported SVG retains its scenery */
+.yf-screen .ad-page.winter-post[data-brief=true]{grid-template-rows:auto minmax(41px,1fr) minmax(106px,25%) auto}
+.post-draw .postbox-art{overflow:visible}
+@container(max-height:520px){.yf-screen .ad-page.winter-post[data-brief=true]{grid-template-rows:auto minmax(32px,1fr) minmax(91px,36%) auto}}

@@ -43,7 +43,7 @@ export function PortraitSmile({members,inspect,cycle}:People&{cycle:number}){
  <g fill="#ee9474"><ellipse cx="28" cy="44.2" rx="4.8" ry="2.9"/><ellipse cx="72" cy="44.2" rx="4.8" ry="2.9"/></g>
  <path d="M28 46.5Q50 54 72 46.5C70 59.5 60 66.5 50 67C39 67 29.5 57.5 28 46.5Z" fill="#492b33"/>
  <path d="M31 48.4Q50 54.1 69 48.4L66.8 52.2Q49 57.5 33 51.5Z" fill="#fff6d9"/>
- <path d="M38 61Q47 57.2 51 60Q59 58.4 63 61C57.4 66.3 46.8 69 38 61Z" fill="#e99986"/></g><g transform="translate(3 80) scale(3.76 3.95)" fill="#9bc7b4">{inkCells.map(c=><rect key={c.x+':'+c.y} x={c.x} y={c.y} width="1" height="1" rx=".09"/>)}</g></svg>{!members.length&&<p>暂无群友头像</p>}
+ <path d="M38 61Q47 57.2 51 60Q59 58.4 63 61C57.4 66.3 46.8 69 38 61Z" fill="#e99986"/></g><rect x="2" y="82" width="96" height="34" rx="4" fill="#24463e"/><rect x="3" y="83" width="94" height="32" rx="3" fill="none" stroke="#b9ac7a" strokeWidth=".35"/><g transform="translate(3 80) scale(3.76 3.95)" fill="#9bc7b4">{inkCells.map(c=><rect key={c.x+':'+c.y} x={c.x} y={c.y} width="1" height="1" rx=".09"/>)}</g></svg>{!members.length&&<p>暂无群友头像</p>}
  {dots.map((d,i)=>{const anchor=leading.get(i),ink=faceInk(d.x,d.y);return <Tile closeUp={!!anchor} key={i} d={d} w={100} h={118} i={i} m={members[d.member]} onPick={()=>inspect(d.member)}
  extra={{'--wash':{gold:'#ffd167',smile:'#5d333a',eye:'#322430',numeral:'#c7e4cb'}[ink],'--opacity':(ink==='eye'?.88:ink==='smile'?.77:ink==='numeral'?.30:.06),'--dx':((anchor?.[0]??d.x)-d.x)+'cqw','--dy':((anchor?.[1]??d.y)-d.y)+'cqw','--zoom':21/d.size,'--delay':(i*137%580)+'ms'}}/>;})}</div>;
 }

@@ -19,7 +19,8 @@ export function PaintedScenery({world}:{world:World}){
  <g>{Array.from({length:12},(_,i)=>{const x=i*33-7,y=420+((i+3)*67)%100;return <g key={i}><path d={`M${x} ${y}h28v210h-28z`} fill={i%2?'#303e51':'#354454'}/>{Array.from({length:12},(_,j)=><rect key={j} x={x+4+j%3*8} y={y+10+Math.floor(j/3)*12} width="4" height="5" fill={(i+j)%4?'#71817e':'#ecbd82'}/>)}</g>})}</g>
  {world==='detective'?<g stroke="#292a3c" fill="none" strokeWidth="4"><path d="M0 196q130 52 360-20M16 141v230m-14-216h31"/><g strokeWidth="1.7">{[49,82,159,240,297].map((x,i)=><path key={x} d={`m${x} ${i===4?197:209} 6-3 5 2`}/>)}</g></g>:<g fill="#293646"><path d="M0 590h360v7H0zm20 8h8v62h-8zm114 0h8v62h-8zm135 0h8v62h-8z"/><path fill="#bba782" d="M0 585h360v2H0z"/></g>}</>:
  <><circle cx="282" cy={post?99:124} r="27" fill="#e3c47f" opacity=".14"/><circle cx="282" cy={post?99:124} r="18" fill="#f4db9f"/>
- <path d="M0 366 56 321l32 18 67-58 49 52 39-24 78 47 39-23v195H0" fill="#688288" opacity=".65"/>
+ {post&&<path d="M0 470h360v190H0z" fill="#c6d3c6"/>}
+ <g transform={post?'translate(0 -141)':undefined}><path d="M0 366 56 321l32 18 67-58 49 52 39-24 78 47 39-23v195H0" fill="#688288" opacity=".65"/>
  <path d="m105 45 27-21 37 37-15-6-10 2-12-13-10 6-8-2z" transform="translate(23 257)" fill="#d4dcca" opacity=".7"/>
  <path d="M0 430q76-60 149-27t211-45v190H0" fill="#496b70"/>
  {Array.from({length:18},(_,i)=><FirLine key={i} x={i*23-9} y={423+(i*19)%27} k={.48+(i%4)*.12} color={i%2?'#47686b':'#365960'}/>)}
@@ -28,7 +29,7 @@ export function PaintedScenery({world}:{world:World}){
  <path d="M0 512q67-29 125-12t119-5q53-23 116-12v177H0" fill={post?'#b6c5be':'#cfdbca'}/>
  <path d="M212 487q-125 30-47 43t-27 39q-78 21-86 91h82q-6-55 44-76 91-40 21-56t13-41z" fill="#aabbb0"/>
  {[[4,536,1.33],[29,539,.79],[342,522,1.16],[358,540,1.39]].map(([x,y,k],i)=><FirLine key={i} x={x} y={y} k={k} color={i%2?'#345b54':'#244d4c'}/>)}
- <path d="M0 591q63-30 113-14t119 0q78-34 128-12v95H0" fill="#c5d3c5" opacity=".9"/>
+ <path d="M0 591q63-30 113-14t119 0q78-34 128-12v95H0" fill="#c5d3c5"/></g>
  {world==='ball'&&<g fill="none" stroke="#e7c68b" opacity=".78"><path d="M0 25q177 65 360-10"/>{[30,80,269,316].map((x,i)=><g key={x}><path d={`M${x} ${i%2?39:32}v${18+i*5}`}/><circle cx={x} cy={i%2?61+i*5:54+i*5} r={4+i%2*2} fill={i%2?'#c7836f':'#c0bd83'}/></g>)}</g>}</>}
  </svg>;
 }

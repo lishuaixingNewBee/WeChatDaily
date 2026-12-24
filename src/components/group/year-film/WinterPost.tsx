@@ -12,7 +12,7 @@ export function WinterPost({broadcast,name,year,words,chime}:{broadcast:string[]
   if(next===deck.length){deck=drawBroadcast();if(deck[0]===raw)[deck[0],deck[1]]=[deck[1],deck[0]];}
   setHand({deck,index:next===hand.deck.length?0:next,turn:hand.turn+1});chime();
  }
- return <section className="ad-page ad-wishes winter-post">
+ return <section className="ad-page ad-wishes winter-post" data-brief={text.length<45}>
  <PaintedScenery world="post"/><PaperSnow/>
  <header className="post-head"><small>06　/　年末投递</small><h2>新年邮局</h2><p>致「{name}」的每一位群友</p></header>
  <button type="button" className="post-draw" onClick={deliver} aria-label="从全词库随机抽一封祝福"><span key={hand.turn}><MailboxArt/></span><b><MailOpen size={14}/> 再抽一封</b></button>

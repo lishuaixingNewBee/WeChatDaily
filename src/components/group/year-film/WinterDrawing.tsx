@@ -25,11 +25,12 @@ function SnowFriend({x,y,k=1}:{x:number;y:number;k?:number}){
 }
 export function WinterDrawing({portrait=false}:{portrait?:boolean}){
  return <svg viewBox="0 0 100 100" className={portrait?'pine-print':'ws-scenery'} aria-hidden="true" preserveAspectRatio={portrait?'xMidYMid meet':'xMidYMax meet'}>
- <g fill="#f5e5b0">{Array.from({length:33},(_,i)=><circle key={i} cx={(i*29+7)%100} cy={(i*37+5)%77} r={i%4===0?.48:.24} opacity={.34+i%3*.19}/>)}</g>
+ <g className={portrait?'print-landscape':undefined}><g fill="#f5e5b0">{Array.from({length:33},(_,i)=><circle key={i} cx={(i*29+7)%100} cy={(i*37+5)%77} r={i%4===0?.48:.24} opacity={.34+i%3*.19}/>)}</g>
  <g className="pine-village"><path d="m0 72 14-13 9 6 14-15 22 17 15-12 26 13v14H0z" fill="#527b7d"/><path d="m29 59 8-9 10 9-8-4-2 3-2-2z" fill="#b6cccc"/>
  {[[-2,71],[9,70],[69,67],[86,65],[96,68]].map(([x,y],i)=><g key={x} transform={`translate(${x} ${y})`}><path d="M0 1 4-3 9 1v5H0" fill="#526a6d"/><path d="m-1 1 5-5 6 5-1 1-5-4-4 4z" fill="#dbe4cf"/><path d="M1.5 2h1.8v2H1.5zm4.2 0h1.8v2H5.7z" fill={i%2?'#f4d193':'#fbe7bc'}/></g>)}</g>
  <path d="M0 84q15-13 33-8t33-1q18-9 34-3v20H0z" fill="#548277"/><path d="M0 87q21-11 42-6t58-4v13q-55-2-100 3z" fill="#aacac0"/>
- <path d="M0 89q30-5 50-3t50-2v9q-27 6-56 3T0 94z" fill="#dce7d4"/><path d="M2 93q21-2 34 1t32 0" fill="none" stroke="#bbd5ca" strokeWidth=".6"/>
+ <path d="M0 89q30-5 50-3t50-2v9q-27 6-56 3T0 94z" fill="#dce7d4"/><path d="M2 93q21-2 34 1t32 0" fill="none" stroke="#bbd5ca" strokeWidth=".6"/></g>
+ {portrait&&<ellipse cx="41" cy="92.5" rx="13" ry="1.3" fill="#729485" opacity=".45"/>}
  {portrait?<><Fir x={80} y={65} k={.21}/><Fir x={41} y={11} k={.98} decorated/><SnowFriend x={81} y={91} k={1.08}/></>:
  <><Fir x={9} y={43} k={.59} decorated/><Fir x={28} y={68} k={.23}/><Fir x={92} y={56} k={.37}/><SnowFriend x={78} y={92} k={.86}/></>}
  </svg>;
