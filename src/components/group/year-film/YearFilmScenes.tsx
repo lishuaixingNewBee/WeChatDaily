@@ -20,7 +20,7 @@ export function YearFilmScenes({onSharing,step,s,letters,name,year,demo,broadcas
    <SnowGlass paused={stopped} onWipe={onWipe}/><div className="ad-stat-strip"><span><b>{s.count}</b> 条消息</span><span><b>{s.counts.filter(Boolean).length}</b> 位发言群友</span><small>{demo?'示例数据 · ':''}记录范围：{range}</small></div></section>;
  if(step===1)return <DinnerComic members={members} name={name} year={year} onSharing={onSharing} inspect={inspect}/>;
  if(step===2)return <TopicWall topics={s.topics} members={members} year={year} stop={stop} inspect={inspect} tone={tone}/>;
- if(step===4)return <section ref={smile} className="ad-page ad-cast pa-cast holiday-ball">{label('05','全员合影')}<h2>人都到齐，<br/>笑一个！</h2>
+ if(step===4)return <section ref={smile} className="ad-page ad-cast pa-cast holiday-ball"><PaintedScenery world="ball"/>{label('05','全员合影')}<h2>人都到齐，<br/>笑一个！</h2>
    <PortraitSmile members={members} inspect={inspect} cycle={cycle}/>
    <div className="pa-cast-actions"><button className="ad-inline" onClick={()=>{setCycle(n=>n+1);tone();}} disabled={!letters.length}><RotateCcw size={14}/>打散再拼</button><SharePicture label="保存笑脸合影" onChange={onSharing} snapshot={()=>({kind:'smile',name,year,scene:smile.current!})}/></div></section>;
  return <WinterPost paused={stopped} broadcast={broadcast} name={name} year={year} words={words} chime={chime}/>;

@@ -63,7 +63,7 @@ export async function drawImageExportFooter(ctx: CanvasRenderingContext2D, top: 
 
   const brandScale = scale * 0.9;
   const brandCenter = top + height / 2;
-  const logoSize = 64 * brandScale;
+  const logoSize = 60 * brandScale;
   const logoScale = logoSize / Math.max(logo.naturalWidth, logo.naturalHeight);
   const logoWidth = logo.naturalWidth * logoScale;
   const logoHeight = logo.naturalHeight * logoScale;
@@ -71,20 +71,24 @@ export async function drawImageExportFooter(ctx: CanvasRenderingContext2D, top: 
 
   ctx.textAlign = 'left';
   ctx.textBaseline = 'alphabetic';
-  const textX = margin + logoSize + 13 * brandScale;
+  const textX = margin + logoSize + 16 * brandScale;
   const name = 'Lee大本事群聊助手';
-  ctx.font = `750 ${23 * brandScale}px ${CJK_FONT}`;
+  const titleY = brandCenter - 17 * brandScale;
+  ctx.font = `700 ${21 * brandScale}px ${CJK_FONT}`;
   ctx.fillStyle = '#241c35';
-  ctx.fillText(name, textX, brandCenter - 14 * brandScale);
-  const betaX = textX + ctx.measureText(name).width + 7 * brandScale;
-  ctx.font = `700 ${13 * brandScale}px ${CJK_FONT}`;
-  ctx.fillStyle = '#79579d';
-  ctx.fillText('beta', betaX, brandCenter - 14 * brandScale);
-  ctx.font = `500 ${16 * brandScale}px ${CJK_FONT}`;
+  ctx.fillText(name, textX, titleY);
+  const betaX = textX + ctx.measureText(name).width + 10 * brandScale;
+  ctx.font = `650 ${10 * brandScale}px ${CJK_FONT}`;
+  const badgeWidth = ctx.measureText('beta').width + 10 * brandScale;
+  ctx.fillStyle = '#f0e9f7';
+  ctx.fillRect(betaX, titleY - 12 * brandScale, badgeWidth, 15 * brandScale);
+  ctx.fillStyle = '#6b5180';
+  ctx.fillText('beta', betaX + 5 * brandScale, titleY - 1 * brandScale);
+  ctx.font = `500 ${14 * brandScale}px ${CJK_FONT}`;
   ctx.fillStyle = '#554a63';
-  ctx.fillText('本事不大，理群一把好手', textX, brandCenter + 10 * brandScale);
-  ctx.font = `400 ${13 * brandScale}px ${CJK_FONT}`;
-  ctx.fillStyle = '#675c74';
-  ctx.fillText(AUTHOR_WATERMARK, textX, brandCenter + 30 * brandScale);
+  ctx.fillText('本事不大，理群一把好手', textX, brandCenter + 8 * brandScale);
+  ctx.font = `400 ${10.5 * brandScale}px ${CJK_FONT}`;
+  ctx.fillStyle = '#756b83';
+  ctx.fillText(AUTHOR_WATERMARK, textX, brandCenter + 29 * brandScale);
   ctx.restore();
 }

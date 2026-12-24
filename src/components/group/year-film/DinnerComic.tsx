@@ -30,7 +30,7 @@ export function DinnerComic({ members, name, year, onSharing, inspect }: {
     <header><small>02 / 群友小剧场</small><h2>下次一起吃饭</h2></header>
     <ol className="dc-strip">{beats.map((b,i) => <li key={i}>
       <div className={'dc-panel dc-p'+i}>
-        <div className="dc-lines"><small>0{i+1} · {b.tag}</small><strong>{b.line}</strong><em>{b.reply}</em></div>
+        <div className="dc-lines"><small><span>0{i+1} · {b.tag}</span></small><strong><span>{b.line}</span></strong><em><span>{b.reply}</span></em></div>
         <DinnerProp beat={i}/><div className="dc-faces">{Array.from({length:Math.min(i===2?4:2,members.length)},(_,j)=>{
           const k=(i+j)%members.length;
           return <button key={members[k].id} type="button" title={members[k].name} aria-label={'查看'+members[k].name+'的印象'} onClick={()=>inspect(k)}><Avatar member={members[k]}/></button>;

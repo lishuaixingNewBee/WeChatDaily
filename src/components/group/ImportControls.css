@@ -25,10 +25,22 @@
   outline: 2px solid #ab6e17;
   outline-offset: 3px;
 }
-.prompt-step-copy a {
+.prompt-step-copy .prompt-workbuddy-link {
+  display: inline-block;
+  color: #6f438f;
   text-decoration: underline;
   text-underline-offset: .16em;
   font-weight: 700;
+}
+@media (forced-colors: none) {
+  @supports (background-clip: text) or (-webkit-background-clip: text) {
+    .prompt-workbuddy-link > span {
+      background: linear-gradient(105deg, #b3265c, #9e5811 28%, #14734c 49%, #195da4 71%, #833993);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+  }
 }
 /* Keep the sheen inside the button face, behind its text and border star. */
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {

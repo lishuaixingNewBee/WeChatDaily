@@ -3,7 +3,7 @@ import type { ScenePoster } from './SharePicture';
 const frameItems = '.live-bullet, .live-hearts .comic-pop, .ad-snow i, .roof-train, .pa-smile .pa-tile, .festive-lamp';
 
 export function captureFilmFrame({ scene, kind, name, year }: ScenePoster) {
-  // Read animation positions before opening the dialog pauses the film.
+  // The live parade is a snapshot; the portrait mosaic is always fully assembled.
   const poses = [...scene.querySelectorAll<HTMLElement | SVGElement>(frameItems)].map(item => {
     const style = getComputedStyle(item);
     const translate = style.translate === 'none' ? '' : `translate(${style.translate.trim().split(/\s+/).slice(0, 2).join(',')})`;
@@ -14,7 +14,7 @@ export function captureFilmFrame({ scene, kind, name, year }: ScenePoster) {
     };
   });
   const width = scene.clientWidth;
-  const height = Math.max(scene.clientHeight, scene.scrollHeight);
+  const height = kind === 'dinner' ? Math.max(scene.clientHeight, scene.scrollHeight) : scene.clientHeight;
   return async () => {
     const [{ default: render }, { drawImageExportFooter, imageExportFooterHeight }] = await Promise.all([
       import('html2canvas'), import('../imageExportFooter'),
@@ -25,20 +25,39 @@ export function captureFilmFrame({ scene, kind, name, year }: ScenePoster) {
       logging: false,
       useCORS: true,
       imageTimeout: 3000,
-      height: kind === 'dinner' ? height : undefined,
-      ignoreElements: element => element.matches('.pa-export, .live-like, .cast-static-next, .pa-cast-actions button'),
-      onclone: (_doc, copy) => {
-        copy.style.setProperty('animation', 'none', 'important');
+      width,
+      height,
+      onclone: (doc, copy) => {
+        // Freeze the export copy before html2canvas measures it. Removing a
+        // button would reflow the comic footer and shift adjacent panels.
+        copy.dataset.exportFrame = '';
+        const style = doc.createElement('style');
+        style.textContent = `
+          [data-export-frame], [data-export-frame] *,
+          [data-export-frame] *::before, [data-export-frame] *::after {
+            animation: none !important;
+            transition: none !important;
+          }
+          [data-export-frame] :is(.pa-export, .live-like, .cast-static-next, .pa-cast-actions button) {
+            visibility: hidden !important;
+          }
+          [data-export-frame].dinner-comic .dc-panel {
+            opacity: 1 !important;
+            transform: none !important;
+          }
+          [data-export-frame].dinner-comic .dc-lines span {
+            position: relative;
+            top: -.17em;
+          }`;
+        doc.head.append(style);
         if (kind === 'dinner') {
-          copy.style.height = height + 'px';
-          copy.style.overflow = 'visible';
+          copy.style.height = `${height}px`;
+          copy.style.overflow = 'clip';
           copy.scrollTop = 0;
-          copy.querySelectorAll<HTMLElement>('.dc-panel').forEach(panel => panel.style.animation = 'none');
         }
         copy.querySelectorAll<HTMLElement | SVGElement>(frameItems).forEach((item, i) => {
           const pose = poses[i];
           if (!pose) return;
-          item.style.setProperty('animation', 'none', 'important');
           item.style.setProperty('translate', 'none', 'important');
           item.style.transform = pose.transform;
           item.style.opacity = pose.opacity;

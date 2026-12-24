@@ -41,7 +41,7 @@
 .roof-train{animation:comic-rail 18s linear infinite}
 @keyframes comic-rail{0%{transform:translate(-190px,13px)}100%{transform:translate(405px,-26px)}}
 
-/* The portraits gather into the outline with no illustration behind them. */
+/* Only portraits draw the outline and numerals. */
 .holiday-ball .pa-smile .pa-tile{animation:cast-gather 4.25s var(--delay) both;box-shadow:none;opacity:1}
 @keyframes cast-gather{
  0%,19%{transform:translate(var(--dx),var(--dy)) rotate(var(--tilt)) scale(var(--zoom));animation-timing-function:cubic-bezier(.44,.02,.72,.65)}
@@ -66,7 +66,12 @@
 .ws-sky header>div:first-child{margin-right:161px}
 .pa-smile .pa-tile{border-radius:50%}
 .yf-screen .ad-page.holiday-ball{
-  background:#1e393a url(./groupPhotoBackdrop.webp) center/100% 100% no-repeat;
+  background:#273e49;
+}
+.holiday-ball .paint-ball{z-index:-1}
+.holiday-ball .paint-ball::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,#2436458c 0%,#2436454d 30%,#152f3c72 66%,#162f3e9c 100%);
 }
 .holiday-ball.pa-cast>h2{color:#fff3d7;text-shadow:0 2px #112a2c}
 .pa-smile .pa-tile:after{display:none}

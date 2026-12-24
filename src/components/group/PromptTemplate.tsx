@@ -106,8 +106,8 @@ export function PromptTemplate({
           <span className="prompt-output-note">
             <span className="import-flow-number">1</span>
             <span className="prompt-step-copy">
-              复制提示词到豆包、千问、<a href="https://www.workbuddy.cn/share/asset?shareCode=AZ7dtbFHrMVnEpo65CDhiz&sig=XPbWU-bonkeBsssE"
-                target="_blank" rel="noopener noreferrer">WorkBuddy</a>、CodeX 等工具，
+              复制提示词到豆包、千问、<a className="prompt-workbuddy-link" href="https://www.workbuddy.cn/share/asset?shareCode=AZ7dtbFHrMVnEpo65CDhiz&sig=XPbWU-bonkeBsssE"
+                target="_blank" rel="noopener noreferrer"><span>WorkBuddy</span></a>、CodeX 等工具，
               {website ? '生成网页后直接打开即可' : '生成并下载 JSON 文件'}
             </span>
           </span>

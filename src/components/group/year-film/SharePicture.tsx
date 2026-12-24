@@ -12,9 +12,14 @@ export function SharePicture({snapshot,label,onChange}:{snapshot:()=>Poster|Scen
  function release(){seq.current++;if(urlRef.current){URL.revokeObjectURL(urlRef.current);urlRef.current='';}}
  useEffect(()=>()=>release(),[]);
  async function create(){
-  release();const turn=seq.current;setPicture(null);setError('');setOpen(true);onChange?.(true);
-  try{const source=snapshot();const poster=await ('scene' in source?captureFilmFrame(source)():makePoster(source));if(turn!==seq.current)return;urlRef.current=URL.createObjectURL(poster.file);setPicture({...poster,url:urlRef.current});}
-  catch{if(turn===seq.current)setError('这次没有生成图片，可以再试一次。');}
+  release();const turn=seq.current;setPicture(null);setError('');
+  try{
+   // Take the frame before the preview pauses playback or moves focus.
+   const source=snapshot();const frame='scene' in source?captureFilmFrame(source):()=>makePoster(source);
+   setOpen(true);onChange?.(true);
+   const poster=await frame();if(turn!==seq.current)return;urlRef.current=URL.createObjectURL(poster.file);setPicture({...poster,url:urlRef.current});
+  }
+  catch{if(turn===seq.current){setOpen(true);setError('这次没有生成图片，可以再试一次。');}}
  }
  function close(){setOpen(false);release();setPicture(null);onChange?.(false);}
  const shareable=!!picture&&typeof navigator.canShare==='function'&&navigator.canShare({files:[picture.file]});
