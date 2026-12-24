@@ -1,4 +1,4 @@
-import { Ellipsis,Hand,Pause,Play,Search,Volume2,VolumeX,X } from 'lucide-react';
+import { Ellipsis,MoveHorizontal,Pause,Play,Search,Volume2,VolumeX,X } from 'lucide-react';
 import * as Dialog from '@radix-ui/react-dialog';
 import { useEffect,useRef,useState } from 'react';
 import { assignWishes,chapters,drawBroadcast,type FilmStats,type FilmMember } from '@/lib/group/annualFilm';
@@ -22,7 +22,7 @@ export function YearFilmPlayer({audio,stats,members,name,year,years,selectYear,d
  const [sharing,setSharing]=useState(false);
  const [reading,setReading]=useState(false);
  const stopped=menu||sharing||paused||hidden||!!overlay,clock=useRef({step:-1,remaining:0});
- const sound=useFilmAudio(audio,menu||sharing||paused||hidden||(!!overlay&&overlay.kind!=='words'),step===5?'post':'film');
+ const sound=useFilmAudio(audio,menu||sharing||paused||hidden||(!!overlay&&overlay.kind!=='words'));
  function go(n:number){const s=Math.min(5,Math.max(0,n));if(s===step)return;setReading(false);setStep(s);sound.accent(s);}
  function turn(d:number){if(overlay||sharing||menu)return;setHint(false);if(step===5&&d>0){setRun({letters:assignWishes(members),broadcast:drawBroadcast()});go(0);}else go(step+d);}
  const ref=usePageGestures(turn);
@@ -51,7 +51,7 @@ export function YearFilmPlayer({audio,stats,members,name,year,years,selectYear,d
     {step===3?<PeopleFlight s={stats} letters={run.letters} wide={wide} inspect={inspect}/>:
     <YearFilmScenes onSharing={setSharing} key={step} step={step} s={stats} letters={run.letters} name={name} year={year} demo={demo} broadcast={run.broadcast} stopped={stopped||reading} stop={stop} next={()=>go(step+1)} wide={wide} words={active=>setOverlay({kind:'words',active})} inspect={inspect} tone={()=>sound.accent(step+1)} chime={sound.chime}/>}
    </div>
-   {hint&&step===0&&!overlay&&<div className="film-gesture"><Hand size={18}/> 滑动擦雪</div>}
+   {hint&&step===0&&!overlay&&<div className="film-gesture"><MoveHorizontal size={17}/> 左右切剧情 · 上下擦雪</div>}
    {overlay&&<ChorusOverlay host={canvas.current?.parentElement??undefined} key={overlay.kind} overlay={overlay} year={year} letters={run.letters} name={name} close={()=>{setOverlay(back.current);back.current=null;}} locate={i=>{back.current=overlay;inspect(i);}}/>}
  </div>;
 }

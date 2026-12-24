@@ -98,3 +98,56 @@ html.comic-theme .g-dialog.member-dialog {
   .g-dialog.member-dialog .member-dialog-scroll p { font-size: 14px; }
   .g-dialog.member-dialog .member-dialog-heading p[id] { font-size: 11px !important; }
 }
+
+/* The dossier uses the same blue / violet family as glass, and the comic palette in comic mode. */
+.g-dialog.member-dialog {
+  --profile-accent: #514384;
+  --profile-rule: #d9d8ee;
+  --profile-wash: #efedfb;
+  --profile-card: #f8f8fe;
+  --profile-fresh: #edf3fb;
+  --profile-radius: 13px;
+}
+html.comic-theme .g-dialog.member-dialog {
+  --profile-accent: #53357c;
+  --profile-rule: #a99abe;
+  --profile-wash: #f1e9ff;
+  --profile-card: var(--comic-white);
+  --profile-fresh: #edf4e4;
+  --profile-radius: 8px;
+}
+.g-dialog.member-dialog .member-dialog-heading { padding-bottom: 9px; border-bottom: 1px solid var(--profile-rule); }
+.g-dialog.member-dialog .member-dialog-heading h2[id] { color: var(--profile-accent) !important; letter-spacing: .045em; }
+.g-dialog.member-dialog .member-identity-action { background: var(--profile-wash); border: 1px solid var(--profile-rule); }
+.g-dialog.member-dialog .member-dialog-hero { background: linear-gradient(112deg,var(--profile-wash),var(--profile-fresh)); border-color: var(--profile-rule); }
+.g-dialog.member-dialog .member-dialog-hero .member-avatar.large { box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--profile-rule); }
+.g-dialog.member-dialog .member-dialog-stats { gap: 6px; border: 0; padding-bottom: 0; }
+.g-dialog.member-dialog .member-dialog-stats > div {
+  border: 1px solid var(--profile-rule); border-radius: var(--profile-radius); background: var(--profile-card); min-width: 0; padding: 4px 3px;
+}
+.g-dialog.member-dialog .member-dialog-stats strong { font-variant-numeric: tabular-nums; color: var(--profile-accent); }
+.g-dialog.member-dialog .member-profile-side { border: 0; padding-inline-start: 0; }
+.g-dialog.member-dialog .member-dialog-scroll { padding: 1px 5px 5px 1px; }
+.g-dialog.member-dialog :is(.profile-description,.profile-community,.profile-traits article,.play-connections,.profile-recent,.profile-insufficient) {
+  padding: 12px; border: 1px solid var(--profile-rule); border-radius: var(--profile-radius); background: var(--profile-card);
+}
+.g-dialog.member-dialog .profile-description {
+  background: var(--profile-wash); border-inline-start: 3px solid var(--profile-accent);
+}
+.g-dialog.member-dialog .profile-community { background: var(--profile-fresh); }
+.g-dialog.member-dialog .member-dialog-scroll h3 { color: var(--profile-accent); }
+.g-dialog.member-dialog .profile-description h3 { display: flex; flex-wrap: wrap; gap: 3px 6px; }
+.g-dialog.member-dialog .profile-description h3 small { margin-inline-start: auto; padding: 0 5px; border-radius: 5px; background: var(--profile-card); }
+.g-dialog.member-dialog .profile-recent h3 { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 6px; }
+.g-dialog.member-dialog .profile-recent article { border-color: var(--profile-rule); }
+.g-dialog.member-dialog .profile-recent article > span { font-variant-numeric: tabular-nums; }
+.g-dialog.member-dialog .profile-tags { display: grid; grid-template-columns: 1fr 1fr; }
+.g-dialog.member-dialog .profile-tags > div { padding: 8px; border-radius: var(--profile-radius); background: var(--profile-card); }
+html.comic-theme .g-dialog.member-dialog :is(.profile-description,.play-connections,.profile-recent) { box-shadow: 2px 2px 0 var(--profile-rule); }
+html.comic-theme .g-dialog.member-dialog .member-dialog-heading h2[id] { width: fit-content; padding-inline: 5px; border-radius: 4px; background: var(--comic-yellow); color: var(--comic-ink) !important; }
+@media(max-width:700px) {
+  .g-dialog.member-dialog .member-dialog-heading { padding-bottom: 5px; }
+  .g-dialog.member-dialog .member-dialog-stats strong { font-size: 17px; }
+  .g-dialog.member-dialog .member-dialog-stats > div { gap: 0; }
+  .g-dialog.member-dialog .member-profile-side { padding-top: 0; }
+}

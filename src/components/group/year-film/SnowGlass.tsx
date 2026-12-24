@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { GrainSnow } from './grainSnow';
 import {snowAtlas,paintGrain} from '@/lib/weather/flurries';
 import {paintPack,surface,type SnowSurface} from '@/lib/weather/snowpack';
+import {dragAxis,ignoreSwipe,type DragAxis} from './usePageGestures';
 import './SnowGlass.css';
 
 type Point={x:number;y:number};
@@ -15,7 +16,7 @@ export function SnowGlass({paused=false}:{paused?:boolean}){
     const g=canvas.getContext('2d');if(!g)return;
     const sprites=snowAtlas(),motion=matchMedia('(prefers-reduced-motion: reduce)');
     let sim:GrainSnow,scale=1,raf=0,last=0,carry=0,swallow=0;
-    let drag:{id:number;start:Point;prev:Point;moved:boolean}|null=null;
+    let drag:{id:number;origin:Point;prev:Point;axis:DragAxis|null}|null=null;
     function paint(){
       g!.globalAlpha=1;g!.clearRect(0,0,sim.w,sim.h);
       for(const s of sim.surfaces)paintPack(g!,s);
@@ -61,14 +62,19 @@ export function SnowGlass({paused=false}:{paused?:boolean}){
     function restart(){cancelAnimationFrame(raf);last=carry=0;if(sim&&!frozen.current&&!document.hidden&&!motion.matches)raf=requestAnimationFrame(tick);}
     wake.current=restart;
     function point(e:PointerEvent){const r=canvas!.getBoundingClientRect();return {x:(e.clientX-r.x)*sim.w/r.width,y:(e.clientY-r.y)*sim.h/r.height};}
-    function down(e:PointerEvent){if(!sim||!e.isPrimary||e.button!==0||(e.target as Element).closest('.snow-next,.pa-export'))return;
-      const p=point(e);drag={id:e.pointerId,start:p,prev:p,moved:false};}
-    function move(e:PointerEvent){
-      if(!drag||e.pointerId!==drag.id)return;const p=point(e),a=drag.prev;
-      if(!drag.moved&&Math.hypot(p.x-drag.start.x,p.y-drag.start.y)<5)return;
-      sim.wipe(a.x,a.y,p.x,p.y,Math.max(17,Math.min(34,sim.w*.074)));drag.moved=true;drag.prev=p;paint();
+    function down(e:PointerEvent){
+      if(!sim||!e.isPrimary||e.button!==0||ignoreSwipe(e.target))return;
+      swallow=0;
+      drag={id:e.pointerId,origin:{x:e.clientX,y:e.clientY},prev:point(e),axis:null};
     }
-    function end(e:PointerEvent){if(drag?.id!==e.pointerId)return;if(drag.moved)swallow=performance.now()+350;drag=null;}
+    function move(e:PointerEvent){
+      if(!drag||e.pointerId!==drag.id)return;
+      drag.axis??=dragAxis(e.clientX-drag.origin.x,e.clientY-drag.origin.y);
+      if(drag.axis!=='local')return;
+      const p=point(e),a=drag.prev;
+      sim.wipe(a.x,a.y,p.x,p.y,Math.max(17,Math.min(34,sim.w*.074)));drag.prev=p;paint();
+    }
+    function end(e:PointerEvent){if(drag?.id!==e.pointerId)return;if(drag.axis==='local')swallow=performance.now()+350;drag=null;}
     function click(e:MouseEvent){if(e.detail&&performance.now()<swallow){e.preventDefault();e.stopImmediatePropagation();}}
     function afterEntry(e:AnimationEvent){if(e.target===scene)geometry();}
     function changeMotion(){if(motion.matches && sim){sim.air.length=0;paint();}restart();}
