@@ -55,7 +55,7 @@ export function YearFilmPlayer({audio,stats,members,name,year,years,selectYear,d
    <div className="ad-progress" aria-hidden="true">{chapters.map((c,i)=><i key={c} data-active={i<=step}/>)}</div>
    <div className="yf-screen ad-screen" ref={ref} data-step={step} tabIndex={0} aria-label={step===lastChapter?'年度总结最后一页，继续左滑或按右方向键退出，右滑或按左方向键返回上一页':'年度总结画面，左右滑动或用方向键翻页'}>
     {step===3?<PeopleFlight s={stats} letters={run.letters} name={name} year={year} onSharing={setSharing} inspect={inspect}/>:
-    <YearFilmScenes onSharing={setSharing} key={step} step={step} s={stats} letters={run.letters} name={name} year={year} demo={demo} broadcast={run.broadcast} stopped={stopped||reading} stop={stop} onWipe={()=>setHint(false)} words={active=>setOverlay({kind:'words',active})} inspect={inspect} tone={()=>sound.accent(step+1)} chime={sound.chime}/>}
+    <YearFilmScenes onSharing={setSharing} key={step} step={step} s={stats} letters={run.letters} name={name} year={year} demo={demo} broadcast={run.broadcast} stopped={stopped||reading} paused={stopped} stop={stop} onWipe={()=>setHint(false)} words={active=>setOverlay({kind:'words',active})} inspect={inspect} tone={()=>sound.accent(step+1)} chime={sound.chime}/>}
    </div>
    {hint&&step===0&&!overlay&&!sharing&&!menu&&<div className="film-gesture"><MoveHorizontal size={17}/> 左右切剧情 · 上下擦雪</div>}
    {overlay&&<ChorusOverlay host={canvas.current?.parentElement??undefined} key={overlay.kind} overlay={overlay} year={year} letters={run.letters} name={name} close={()=>{setOverlay(back.current);back.current=null;}} locate={i=>{back.current=overlay;inspect(i);}}/>}

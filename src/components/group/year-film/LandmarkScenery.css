@@ -1,0 +1,19 @@
+/* Signs are props in the same printed palette as the scenery. */
+.fanshen-prop{display:flex;align-items:center;justify-content:flex-end;margin:0 5px 1px;flex:none;padding-bottom:6px;pointer-events:none}
+.fanshen-sign{position:relative;display:flex;gap:6px;align-items:center;padding:3px 8px 3px 5px;color:#fff0d0;background:#325956;border:1.5px solid #243d40;border-radius:2px;box-shadow:2px 2px #30413f;font:770 13px/1.05 system-ui}
+.fanshen-sign:after{content:"";position:absolute;width:3px;height:7px;bottom:-8px;right:13px;background:#3d5451;box-shadow:1px 0 #aab79d}
+.fanshen-sign svg{width:26px;height:26px;padding:4px;background:#edd8a9;border-radius:1px;color:#2b504e}
+.fanshen-sign small{display:block;color:#e9dab7;margin-top:2px;font:650 8px/1.1 ui-monospace,monospace;letter-spacing:.06em}
+.park-backdrop .valley-paper{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.valley-sign{position:relative;align-self:center;display:grid;justify-items:center;margin:4px 0 0;padding:3px 21px 5px;color:#fbe6b4;background:#963e3e;border:2px solid #e2af6e;border-radius:12px 12px 4px 4px;box-shadow:0 0 0 2px #3c4842,2px 3px #243d3c;white-space:nowrap;flex:none}
+.valley-sign:before,.valley-sign:after{position:absolute;top:62%;width:5px;height:5px;content:"";border-radius:50%;background:#ebbc75}
+.valley-sign:before{left:7px}.valley-sign:after{right:7px}
+.valley-sign span{font:650 8px/1.15 system-ui;letter-spacing:.09em}
+.valley-sign strong{font:850 clamp(15px,5cqw,22px)/1.1 Georgia,"Songti SC",serif;letter-spacing:.1em}
+@container(min-height:660px){.holiday-ball .pa-smile{top:-12px}}
+@container(max-height:530px){
+ .fanshen-prop{padding-bottom:4px}.fanshen-sign{padding-block:2px}.fanshen-sign svg{width:20px;height:20px}
+ .holiday-ball .valley-sign{margin:2px 0 0;padding-block:2px}
+ .yf-screen .holiday-ball .pa-smile{width:min(95%,49cqh)}
+}
+@container(max-height:390px){.yf-screen .holiday-ball .pa-smile{width:min(85%,43cqh)}}

@@ -27,6 +27,12 @@ export function PeopleFlight({letters,s,inspect,name,year,onSharing}:{name:strin
  return <section ref={scene} className="ad-page pa-sky live-room"><ChristmasBackdrop/><div className="ad-kicker"><i/>第 04 格 · 群友弹幕</div><header className="live-head"><div className="live-badge"><Radio size={13}/> 对白回放</div><h2>我们，<br/><em>一个不少。</em></h2><div className="live-meta"><span className="live-heads">{slots.slice(0,4).map((i,k)=><Avatar key={k} member={letters[i].member}/>)}</span><small>{letters.length} 位群友同框</small></div></header>
  <div className="pa-airspace cast-stream live-stream">{slots.slice(0,FLIGHT_LANES).map((_,row)=><div className="cast-track" key={row}>
  {[row,row+FLIGHT_LANES].map(slot=><Bullet key={slot} start={page} slot={slot} slots={slots} letters={letters} s={s} inspect={inspect}/>)}</div>)}{!letters.length&&<span>报告中没有成员名册。</span>}</div>
+ <div className="fanshen-prop"><span className="fanshen-sign">
+  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+   <rect x="4" y="2" width="12" height="12" rx="3"/><path d="M4 8h12M7 14l-3 4m9-4 3 4M7 11h.1m5.9 0h.1"/>
+  </svg>
+  <span>翻身站<small>Fanshen</small></span>
+ </span></div>
  <div className="live-dock"><span className="live-on"><i/> 群聊回放中</span><button className="cast-static-next film-action" onClick={()=>setPage(p=>p+1)} disabled={letters.length<=FLIGHT_CAPACITY}>换一批</button>
  <SharePicture label="保存群友弹幕截屏" onChange={onSharing} snapshot={()=>({kind:'flight',name,year,scene:scene.current!})}/>
  <button className="film-round live-like" aria-label="送一颗心" title="送一颗心" onClick={react}><Heart/></button></div><div className="live-hearts" aria-hidden="true">{hearts.map(i=><span key={i} className="comic-pop" style={{'--sway':((i*29)%54-27)+'px'} as CSSProperties}><Heart/>扑通！</span>)}</div></section>;

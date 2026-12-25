@@ -4,6 +4,7 @@ const frameItems = '.live-bullet, .live-hearts .comic-pop, .ad-snow i, .roof-tra
 
 export function captureFilmFrame({ scene, kind, name, year }: ScenePoster) {
   // The live parade is a snapshot; the portrait mosaic is always fully assembled.
+  const coasterPoses = [...scene.querySelectorAll('.valley-car')].map(car => car.getAttribute('transform'));
   const poses = [...scene.querySelectorAll<HTMLElement | SVGElement>(frameItems)].map(item => {
     const style = getComputedStyle(item);
     const translate = style.translate === 'none' ? '' : `translate(${style.translate.trim().split(/\s+/).slice(0, 2).join(',')})`;
@@ -55,6 +56,10 @@ export function captureFilmFrame({ scene, kind, name, year }: ScenePoster) {
           copy.style.overflow = 'clip';
           copy.scrollTop = 0;
         }
+        copy.querySelectorAll('.valley-car').forEach((car, i) => {
+          const pose = coasterPoses[i];
+          if (pose) car.setAttribute('transform', pose);
+        });
         copy.querySelectorAll<HTMLElement | SVGElement>(frameItems).forEach((item, i) => {
           const pose = poses[i];
           if (!pose) return;
