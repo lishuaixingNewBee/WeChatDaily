@@ -74,7 +74,7 @@ export function captureFilmFrame({ scene, kind, name, year }: ScenePoster) {
     body.width = body.height = 1;
     const blob = await new Promise<Blob>((resolve, reject) => canvas.toBlob(result =>
       result ? resolve(result) : reject(new Error('图片生成失败')), 'image/png'));
-    const subject = { flight: '群友弹幕截屏', smile: '笑脸合影', dinner: '饭局漫画' };
+    const subject = { flight: '群友弹幕截屏', smile: '群友合影', dinner: '饭局漫画' };
     const title = [name, year, subject[kind]]
       .filter(Boolean).join('-').replace(/[\\/:*?"<>|\u0000-\u001f]/g, '_');
     return { file: new File([blob], title + '.png', { type: 'image/png' }), width: canvas.width, height: canvas.height };

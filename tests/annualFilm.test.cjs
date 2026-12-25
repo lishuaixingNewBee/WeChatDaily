@@ -1,6 +1,8 @@
 const assert = require('node:assert/strict');
 const { indexFilm, filmStats, assignWishes, wishes, drawBroadcast, chorusLine, letterFragments, originalLetters } = require('../.cache/group-schema/annualFilm.js');
-const { yearPortraits, inkCells, treePortraits, smilePortraits, scatterFrames, FLIGHT_CAPACITY, flyerIndex } = require('../.cache/group-schema/portraitShapes.js');
+const { yearPortraits, inkCells, treePortraits, themePortraits, portraitThemes, drawPortraitThemes,
+  fillAvatarSlots, seededRandom, scatterFrames, FLIGHT_CAPACITY, flyerIndex } = require('../.cache/group-schema/portraitShapes.js');
+const smilePortraits = n => themePortraits(n, 'smile', seededRandom(100));
 const msg = (id,time,type='text')=>({id,time,type});
 const report={members:[],evidence:[msg('later','2026-04-09 20:00:00'),msg('first','2025-12-31T18:02:00Z'),msg('outside','2025-12-20 11:00:00'),msg('system','2027-01-01 10:00:00','system'),msg('missing',null)],
   topics:[{title:'往事',evidenceIds:['outside']},{title:'春天',evidenceIds:['later','first','later']}]};
@@ -49,6 +51,34 @@ const phraseReport={members:sample.members,topics:[],evidence:[
 const phrases=filmStats(phraseReport,indexFilm(phraseReport),'2026').phrases;
 assert.deepEqual(phrases.get(0),{text:'早点回家',count:2});assert(!phrases.has(1)&&!phrases.has(2));
 const mosaic=smilePortraits(20);assert(mosaic.length===150&&mosaic[0].size>=4&&mosaic.some(d=>d.y>82)&&mosaic.some(d=>d.y<35));
+
+assert.deepEqual(fillAvatarSlots([], 12), []);
+assert.deepEqual(fillAvatarSlots([8], 5), [8,8,8,8,8]);
+const pool=[1,3,7], filled=fillAvatarSlots(pool, 16, seededRandom(714));
+assert.equal(filled.length,16);
+assert.deepEqual(filled.slice(0,3),pool);
+for(let i=3;i+3<=filled.length;i+=3)assert.deepEqual([...filled.slice(i,i+3)].sort(),pool);
+assert(filled.every((person,i)=>!i||filled[i-1]!==person));
+assert.notDeepEqual(filled,fillAvatarSlots(pool,16,seededRandom(371)));
+const deck=drawPortraitThemes(undefined,seededRandom(50));
+assert.deepEqual(new Set(deck),new Set(portraitThemes));
+assert.notEqual(drawPortraitThemes(deck[0],seededRandom(50))[0],deck[0]);
+const patterns=[];
+for(const theme of portraitThemes){
+  assert.deepEqual(themePortraits(0,theme.shape),[]);
+  for(const count of [1,3,1200]){
+    const dots=themePortraits(count,theme.shape,seededRandom(8));
+    assert.equal(new Set(dots.map(dot=>dot.member)).size,count);
+    assert(dots.every(({x,y,size})=>x-size/2>=0&&x+size/2<=100&&y-size/2>=0&&y+size/2<=118));
+    const digits=dots.filter(d=>d.part==='year'), main=dots.filter(d=>d.part!=='year');
+    assert(main.every(d=>d.y+d.size/2<digits[0].y));
+    const top=theme.shape==='smile'?81:73;
+    assert.deepEqual(new Set(digits.map(d=>Math.floor((d.x-3)/3.76)+':'+Math.floor((d.y-top)/3.95))),
+      new Set(inkCells.map(d=>d.x+':'+d.y)));
+    if(count===1)patterns.push(JSON.stringify(main.map(({x,y})=>[x,y])));
+  }
+}
+assert.equal(new Set(patterns).size,5);
 
 for(const count of [0,1,20,500,2000]){
   const dots=smilePortraits(count),start=scatterFrames(dots,1212);

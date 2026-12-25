@@ -63,7 +63,7 @@ export async function makePoster(p:Poster){
   });
  }
  c.strokeStyle='#c7b37c';c.beginPath();c.moveTo(72,1317);c.lineTo(1008,1317);c.stroke();
- c.fillStyle=cream;c.font='24px sans-serif';c.fillText(p.kind==='tree'?'全群 '+p.members.length+' 位群友 · 圣诞留影':'来自我们 · 写给全体群友',72,1370);
+ c.fillStyle=cream;c.font='24px sans-serif';c.fillText(p.kind==='tree'?'话痨群友·圣诞留影':'来自我们 · 写给全体群友',72,1370);
  c.font='20px monospace';c.textAlign='right';c.fillStyle=gold;c.fillText('WECHAT DAILY',1008,1370);
  await drawImageExportFooter(c,H);
  const blob=await new Promise<Blob>((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('图片生成失败')),'image/png'));

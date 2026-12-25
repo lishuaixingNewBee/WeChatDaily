@@ -1,7 +1,7 @@
 import {useEffect,useMemo,useRef,useState,type CSSProperties} from 'react';
 import {Avatar} from '../shared';
 import type {FilmMember} from '@/lib/group/annualFilm';
-import {scatterFrames,treePortraits,smilePortraits,TREE_SLOTS,type Dot} from '@/lib/group/portraitShapes';
+import {scatterFrames,treePortraits,themePortraits,seededRandom,TREE_SLOTS,type Dot,type PortraitTheme} from '@/lib/group/portraitShapes';
 import {SharePicture} from './SharePicture';
 import {WinterDrawing} from './WinterDrawing';
 import {PaperSnow} from './HolidayPaper';
@@ -13,18 +13,19 @@ function Tile({m,d,i,w,h,onPick,extra={}}:{m:FilmMember;d:Dot;i:number;w:number;
 }
 export function PortraitTree({members,inspect,stopped=false,name,year,onSharing}:{stopped?:boolean;name:string;year:string;onSharing?:(v:boolean)=>void}&People){
  const [offset,setOffset]=useState(0),[sharing,setSharing]=useState(false);const tree=useRef<HTMLDivElement>(null);
+ const [seed]=useState(()=>Math.floor(Math.random()*0xffffffff));
  useEffect(()=>{if(stopped||sharing||members.length<=TREE_SLOTS||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
    const t=setInterval(()=>{if(!document.hidden)setOffset(o=>(o+TREE_SLOTS)%members.length);},5200);return()=>clearInterval(t);
  },[members.length,stopped,sharing]);
- const dots=treePortraits(members.length,offset);
+ const dots=useMemo(()=>treePortraits(members.length,offset,seededRandom(seed)),[members.length,offset,seed]);
  return <><div ref={tree} className="pa-tree" aria-label="群友头像圣诞树"><WinterDrawing portrait/>{dots.map((d,i)=><Tile key={i} m={members[d.member]} i={i} d={d} w={100} h={100} onPick={()=>inspect(d.member)}/>)}<PaperSnow/></div><SharePicture label="保存圣诞树分享图" onChange={v=>{setSharing(v);onSharing?.(v);}} snapshot={()=>({kind:'tree',year,name,members,dots,art:new XMLSerializer().serializeToString(tree.current!.querySelector('svg')!)})}/></>;
 }
-export function PortraitSmile({members,inspect,cycle}:People&{cycle:number}){
- const dots=useMemo(()=>smilePortraits(members.length),[members.length]);
+export function PortraitMosaic({members,inspect,cycle,theme}:People&{cycle:number;theme:PortraitTheme}){
  const [seed]=useState(()=>Math.floor(Math.random()*0xffffffff));
+ const dots=useMemo(()=>themePortraits(members.length,theme.shape,seededRandom(seed+cycle)),[members.length,theme.shape,cycle,seed]);
  const scatter=useMemo(()=>scatterFrames(dots,seed+cycle*2654435761),[dots,cycle,seed]);
- return <div key={cycle} className="pa-smile" aria-label={'由 '+members.length+' 位群友拼成的笑脸和 2027'}>
+ return <div key={cycle} className="pa-smile" aria-label={'由群友头像拼成的'+(theme.shape==='smile'?'笑脸':theme.shape)+'和 2027'}>
  {!members.length&&<p>暂无群友头像</p>}
  {dots.map((d,i)=>{const f=scatter[i];return <Tile key={i} d={d} w={100} h={118} i={i} m={members[d.member]} onPick={()=>inspect(d.member)}
- extra={{'--tint':{outline:'#f6c96b',eye:'#b9e8d7',mouth:'#f9a290',year:'#d2e8ff'}[d.part],'--rim-width':d.size*.11+'cqw','--dx':(f.x-d.x)+'cqw','--dy':(f.y-d.y)+'cqw','--mx':(f.mx-d.x)+'cqw','--my':(f.my-d.y)+'cqw','--zoom':f.size/d.size,'--tilt':f.angle+'deg','--delay':f.delay+'ms'}}/>;})}</div>;
+ extra={{'--tint':{outline:theme.tint,word:theme.tint,eye:'#b9e8d7',mouth:'#f9a290',year:'#d2e8ff'}[d.part],'--rim-width':d.size*(d.part==='word'?.19:.11)+'cqw','--dx':(f.x-d.x)+'cqw','--dy':(f.y-d.y)+'cqw','--mx':(f.mx-d.x)+'cqw','--my':(f.my-d.y)+'cqw','--zoom':f.size/d.size,'--tilt':f.angle+'deg','--delay':f.delay+'ms'}}/>;})}</div>;
 }

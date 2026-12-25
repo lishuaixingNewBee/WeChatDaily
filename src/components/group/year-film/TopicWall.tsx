@@ -1,7 +1,8 @@
-import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
+import { useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import type { FilmMember } from '@/lib/group/annualFilm';
 import type { WallTopic } from '@/lib/group/yearWallTopics';
+import { fillAvatarSlots } from '@/lib/group/portraitShapes';
 import { Avatar } from '../shared';
 import './TopicWall.css';
 
@@ -25,11 +26,12 @@ function Scenery({index}:{index:number}){
 }
 function Card({topic,index,slot,members,onPick,register}:{topic:WallTopic;index:number;slot:number;members:FilmMember[];onPick:()=>void;register:(b:HTMLButtonElement|null)=>void}){
   const max=slot===0?5:3;
+  const portraits=useMemo(()=>fillAvatarSlots(topic.people,max),[topic.people,max]);
   return <button ref={register} className={'tw-card tw-slot-'+slot} style={{'--order':slot} as CSSProperties} onClick={onPick}
     aria-label={'查看话题：'+topic.title+'，'+topic.people.length+'位参与者'}>
     <i className="tw-pin" aria-hidden="true"/><span className="tw-print">
       <Scenery index={index}/><small className="tw-neg">MEMORY / {serial(index)}</small>
-      <span className="tw-faces" aria-hidden="true">{topic.people.slice(0,max).map(i=><Avatar key={members[i].id} member={members[i]}/>)}</span>
+      <span className="tw-faces" aria-hidden="true">{portraits.map((i,k)=><Avatar key={k} member={members[i]}/>)}</span>
     </span>
     <span className="tw-caption"><strong>{topic.title}</strong><small>{topic.firstDay.slice(5).replace('-','.')} 起 · {topic.people.length?topic.people.length+' 人聊过':'未署名'}<span aria-hidden="true"> ↗</span></small></span>
   </button>;
