@@ -133,7 +133,7 @@ export function EntryGuide({
               <FileJson size={20} />
             </span>
             <span className="welcome-action-copy">
-              <strong>导入我的群聊</strong>
+              <strong>AI一键分析</strong>
               <small>复制提示词 → AI 分析 → 导入 JSON</small>
             </span>
             <ArrowRight size={17} />

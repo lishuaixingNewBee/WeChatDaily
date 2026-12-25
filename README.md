@@ -6,7 +6,7 @@
 
 ## 一键接入
 
-复制提示词到豆包、千问、[WorkBuddy](https://www.workbuddy.cn/share/asset?shareCode=AZ7dtbFHrMVnEpo65CDhiz&sig=XPbWU-bonkeBsssE)、CodeX 等工具，生成网页后直接打开即可：
+复制提示词到电脑版豆包、千问、[WorkBuddy](https://www.workbuddy.cn/share/asset?shareCode=AZ7dtbFHrMVnEpo65CDhiz&sig=XPbWU-bonkeBsssE)、CodeX 等工具，生成网页后直接打开即可：
 
 ```text
 请使用 github.com/lishuaixingNewBee/WeChatDaily 对应skill，为微信群【相亲相爱一家人】生成今天的 AI 群聊总结网页。
