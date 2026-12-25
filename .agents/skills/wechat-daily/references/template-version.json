@@ -1,10 +1,10 @@
 {
   "formatVersion": 1,
-  "sourceCommit": "d5e4f9de64bf434a303492f1a123e0489f3bc964",
+  "sourceCommit": "1eb6b3683c408372e9a0ad14521cc91d67b156f0",
   "files": {
     "assets/report-template.html": {
-      "bytes": 1764826,
-      "sha256": "dbf58fa14ea3484dceca81c4e18445380deb3418577d4b5698ab81e0058f5cc4"
+      "bytes": 1764848,
+      "sha256": "cd2ce47d373d66fbcf27fb178af106b80e0b94204eca9849c9e2af525beb4363"
     },
     "scripts/report_runtime.cjs": {
       "bytes": 114013,
