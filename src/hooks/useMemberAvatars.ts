@@ -8,12 +8,14 @@ const NAME_STORAGE = 'lidabenshi-member-names-v1';
 export function useMemberAvatars(
   report: GroupReport,
   notify: (text: string) => void,
+  restoreOverrides = true,
 ) {
   const reportKey = JSON.stringify([report.group.id, report.reportId]);
   const [avatarMap, setAvatarMap] = useState<
     Record<string, Record<string, string>>
   >({});
   const [groupAvatarMap, setGroupAvatarMap] = useState(() => {
+    if (!restoreOverrides) return {};
     try { return loadGroupAvatars(window.sessionStorage, reportKey); }
     catch { return {}; }
   });
@@ -21,6 +23,7 @@ export function useMemberAvatars(
     Record<string, Record<string, string>>
   >({});
   useEffect(() => {
+    if (!restoreOverrides) return;
     try {
       const saved: unknown = JSON.parse(
         sessionStorage.getItem(NAME_STORAGE) || '{}',
@@ -45,8 +48,9 @@ export function useMemberAvatars(
     } catch {
       /* 存储不可用时仍可修改当前报告。 */
     }
-  }, []);
+  }, [restoreOverrides]);
   useEffect(() => {
+    if (!restoreOverrides) return;
     try {
       const saved: unknown = JSON.parse(sessionStorage.getItem(STORAGE) || '{}');
       if (saved && typeof saved === 'object' && !Array.isArray(saved)) {
@@ -64,7 +68,7 @@ export function useMemberAvatars(
     } catch {
       /* 头像存储不可用时，仍支持当前会话。 */
     }
-  }, []);
+  }, [restoreOverrides]);
   const overrides = avatarMap[reportKey] || {};
   const visibleReport = useMemo(
     () => ({

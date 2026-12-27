@@ -32,13 +32,14 @@ DialogOverlay.displayName = DialogPrimitive.Overlay.displayName
 
 const DialogContent = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Content>,
-  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content>
->(({ className, children, ...props }, ref) => {
+  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content> & { overlayContent?: React.ReactNode }
+>(({ className, children, overlayContent, ...props }, ref) => {
   const snowId = React.useId()
   const daily = className?.split(/\s+/).includes("g-dialog")
   return <DialogPortal>
     <DialogOverlay data-report-snow-overlay={daily ? "" : undefined}>
       {daily && <ReportSnowfall />}
+      {overlayContent}
     </DialogOverlay>
     <DialogPrimitive.Content
       data-report-snow-panel={daily ? snowId : undefined}

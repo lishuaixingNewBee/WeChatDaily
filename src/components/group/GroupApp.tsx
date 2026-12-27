@@ -10,6 +10,8 @@ import { SharedReportGate } from './SharedReportGate';
 import './PanelOrbit.css';
 import './ComicTheme.css';
 
+const demoReportFile = './相亲相爱一家人.json';
+
 function exitSharedReport() {
   const url = sharedReportPage(new URL(window.location.href), null);
   window.history.replaceState(window.history.state, '', url);
@@ -22,10 +24,26 @@ export default function GroupApp() {
   const [unlocked, setUnlocked] = useState(false);
   const shared = reportKey !== null;
   const locked = shared && !unlocked;
+  const [previewReport, setPreviewReport] = useState<GroupReport | null>(null);
   const [report, setReport] = useState<GroupReport | null>(null);
   const [error, setError] = useState('');
   const [attempt, setAttempt] = useState(0);
   const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    if (!locked) return;
+    const controller = new AbortController();
+    void fetch(new URL(demoReportFile, window.location.href), { signal: controller.signal })
+      .then(async response => {
+        if (!response.ok) return;
+        const value = parseReportText(await response.text());
+        if (!controller.signal.aborted) setPreviewReport(value);
+      })
+      .catch(() => {
+        // The verification dialog remains usable when the public demo is unavailable.
+      });
+    return () => controller.abort();
+  }, [locked]);
+
   useEffect(() => {
     const sharedFile = reportKey === null ? null : sharedReportFile(reportKey);
     if (shared && !sharedFile) {
@@ -42,7 +60,7 @@ export default function GroupApp() {
       if (shared) exitSharedReport();
       else setError('加载时间较长，请检查网络后重新加载。');
     }, 30000);
-    const url = sharedFile ?? new URL('./相亲相爱一家人.json', window.location.href);
+    const url = sharedFile ?? new URL(demoReportFile, window.location.href);
     void fetch(url, {
       signal: controller.signal,
       ...(shared ? { credentials: 'omit', cache: 'no-store' } : {}),
@@ -74,9 +92,14 @@ export default function GroupApp() {
       clearTimeout(timeout);
     };
   }, [attempt, locked, reportKey, shared]);
-  if (locked) return <div className="group-app">
-    <SharedReportGate onUnlock={() => setUnlocked(true)} onExit={exitSharedReport} />
-  </div>;
+  if (locked) return (
+    <>
+      {previewReport
+        ? <GroupAssistant key="share-preview" initialReport={previewReport} skin={skin} onSkin={setSkin} backgroundPreview />
+        : <div className="group-app" />}
+      <SharedReportGate onUnlock={() => setUnlocked(true)} onExit={exitSharedReport} />
+    </>
+  );
   if (report)
     return (
       <GroupAssistant initialReport={report} skin={skin} onSkin={setSkin}

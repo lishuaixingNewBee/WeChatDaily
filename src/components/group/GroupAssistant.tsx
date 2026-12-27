@@ -78,8 +78,9 @@ export default function GroupAssistant({
   onSkin,
   embedded = false,
   onExitShared,
-}: { initialReport: GroupReport; skin: Skin; onSkin: (skin: Skin) => void; embedded?: boolean; onExitShared?: () => void }) {
-  const serviceWorker = useServiceWorker(!embedded);
+  backgroundPreview = false,
+}: { initialReport: GroupReport; skin: Skin; onSkin: (skin: Skin) => void; embedded?: boolean; onExitShared?: () => void; backgroundPreview?: boolean }) {
+  const serviceWorker = useServiceWorker(!embedded && !backgroundPreview);
   const {
     report,
     setReport,
@@ -88,11 +89,11 @@ export default function GroupAssistant({
     importReport,
     initialDate,
     skipGuide,
-  } = useReportCollection(initialReport, embedded || !!onExitShared);
+  } = useReportCollection(initialReport, embedded || !!onExitShared || backgroundPreview);
   const [selectedDate, setSelectedDate] = useState<string | null>(initialDate);
   const sessionWarning = useRef(false);
   const { view, navigationView, changeView, turn } = useWheelNavigation();
-  const { guide, importOpen, busy: entryBusy, request, afterExit } = useEntryDialogs(!embedded && !onExitShared && !skipGuide);
+  const { guide, importOpen, busy: entryBusy, request, afterExit } = useEntryDialogs(!embedded && !onExitShared && !backgroundPreview && !skipGuide);
   const [settingsSection, setSettingsSection] = useState('about');
   const [evaluationMode, setEvaluationMode] =
     useState<EvaluationMode>('objective');
@@ -135,6 +136,7 @@ export default function GroupAssistant({
   const danmakuSequence = useRef(0);
 
   useEffect(() => {
+    if (backgroundPreview) return;
     document.title = 'Lee大本事群聊助手';
     const transitionLogo = new Image();
     transitionLogo.src = codexLogo;
@@ -146,7 +148,7 @@ export default function GroupAssistant({
     return () => {
       if (toastTimer.current) clearTimeout(toastTimer.current);
     };
-  }, []);
+  }, [backgroundPreview]);
   function notify(message: string) {
     setToast(message);
     if (toastTimer.current) clearTimeout(toastTimer.current);
@@ -158,7 +160,7 @@ export default function GroupAssistant({
     updateAvatar,
     updateGroupAvatar,
     updateNickname,
-  } = useMemberAvatars(report, notify);
+  } = useMemberAvatars(report, notify, !backgroundPreview);
   const visibleReport = useMemo(
     () => reportForDate(fullReport, selectedDate),
     [fullReport, selectedDate],
@@ -273,7 +275,7 @@ export default function GroupAssistant({
     serviceWorker.refresh();
   }
   return (
-    <div className="group-app">
+    <div className="group-app" inert={backgroundPreview || undefined}>
       {serviceWorker.available && <ServiceWorkerNotice
         refreshing={serviceWorker.refreshing} error={serviceWorker.error}
         onRefresh={refreshForUpdate} onLater={serviceWorker.dismiss}
@@ -516,12 +518,12 @@ export default function GroupAssistant({
           </DialogContent>
         </Dialog>
       )}
-      <YearFilmEntry
+      {!backgroundPreview ? <YearFilmEntry
         key={JSON.stringify([report.group.id, report.reportId, report === initialReport])}
         identity={(embedded ? 'skill:' : '') + JSON.stringify([report.group.id, report.reportId, report === initialReport])}
         report={fullReport} autoInvite={embedded || view === 'daily'}
         blocked={entryBusy || avatarsOpen || !!member || !!evidence || !!evaluationScene}
-      />
+      /> : null}
       <EntryGuide
         open={guide}
         onOpenChange={open => request(open ? 'guide' : null)}

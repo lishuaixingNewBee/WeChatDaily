@@ -1,5 +1,5 @@
 import * as Dialog from '@radix-ui/react-dialog';
-import { DialogDescription, DialogTitle } from '@/components/ui/dialog';
+import { DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
 import React, { useRef, useState, type CSSProperties } from 'react';
 import './SharedReportGate.css';
 
@@ -26,9 +26,15 @@ export function SharedReportGate({ onUnlock, onExit }: {
   const [incorrect, setIncorrect] = useState(false);
   const field = useRef<HTMLInputElement>(null);
   return (
-    <Dialog.Root open>
-      <Dialog.Portal>
-        <Dialog.Overlay className="shared-report-overlay">
+    <Dialog.Root open onOpenChange={open => { if (!open) onExit(); }}>
+        <DialogContent className="g-dialog shared-report-dialog"
+          onOpenAutoFocus={event => {
+            if (window.matchMedia('(pointer: coarse)').matches && event.target instanceof HTMLElement) {
+              event.preventDefault();
+              event.target.focus({ preventScroll: true });
+            }
+          }}
+          overlayContent={(
           <div className="shared-report-rain" aria-hidden="true">
             {rainStreams.map(({ id, style, characters }) => (
               <span key={id} className="shared-report-stream" style={style}>
@@ -37,15 +43,7 @@ export function SharedReportGate({ onUnlock, onExit }: {
               </span>
             ))}
           </div>
-        </Dialog.Overlay>
-        <Dialog.Content className="g-dialog shared-report-dialog" onEscapeKeyDown={event => event.preventDefault()}
-          onPointerDownOutside={event => event.preventDefault()}
-          onOpenAutoFocus={event => {
-            if (window.matchMedia('(pointer: coarse)').matches && event.target instanceof HTMLElement) {
-              event.preventDefault();
-              event.target.focus({ preventScroll: true });
-            }
-          }}>
+          )}>
           <div className="shared-report-heading">
             <div>
               <DialogTitle>查看群聊报告</DialogTitle>
@@ -81,8 +79,7 @@ export function SharedReportGate({ onUnlock, onExit }: {
               <button type="submit" className="g-primary-button">查看报告</button>
             </div>
           </form>
-        </Dialog.Content>
-      </Dialog.Portal>
+        </DialogContent>
     </Dialog.Root>
   );
 }
