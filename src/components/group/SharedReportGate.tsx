@@ -40,12 +40,26 @@ export function SharedReportGate({ onUnlock, onExit }: {
         </Dialog.Overlay>
         <Dialog.Content className="shared-report-dialog" onEscapeKeyDown={event => event.preventDefault()}
           onPointerDownOutside={event => event.preventDefault()}>
-          <div className="shared-report-terminal" aria-hidden="true">
-            <span className="shared-report-icon"><LockKeyhole size={19} strokeWidth={1.5} /></span>
-            <span>WECHATDAILY <i>/</i> ARCHIVE</span>
+          <div className="shared-report-heading">
+            <div>
+              <div className="shared-report-terminal" aria-hidden="true">
+                <span className="shared-report-icon"><LockKeyhole size={19} strokeWidth={1.5} /></span>
+                <span>WECHATDAILY <i>/</i> ARCHIVE</span>
+              </div>
+              <Dialog.Title>查看群聊报告</Dialog.Title>
+              <Dialog.Description>请输入查看验证码，解锁这份分享群报。</Dialog.Description>
+            </div>
+            <div className="shared-report-dog-frame" aria-hidden="true">
+              <div className="shared-report-dog">
+                <span className="shared-report-dog-ear" />
+                <span className="shared-report-dog-ear shared-report-dog-ear-right" />
+                <span className="shared-report-dog-head" />
+                <span className="shared-report-dog-muzzle" />
+                <span className="shared-report-dog-eye" />
+                <span className="shared-report-dog-eye shared-report-dog-eye-right" />
+              </div>
+            </div>
           </div>
-          <Dialog.Title>查看群聊报告</Dialog.Title>
-          <Dialog.Description>请输入查看验证码，解锁这份分享群报。</Dialog.Description>
           <form onSubmit={event => {
             event.preventDefault();
             if (field.current?.value.trim() === '0796') onUnlock();
