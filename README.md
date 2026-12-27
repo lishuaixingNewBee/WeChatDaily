@@ -53,7 +53,7 @@ pnpm preview
 
 本项目使用 GitHub Pages 发布，当前部署的是 main 分支里的 dist 目录，在线入口为 https://lishuaixingnewbee.github.io/WeChatDaily/dist/ 。修改源码后执行 pnpm build，提交并推送 main 分支即可更新线上页面。
 
-在网页版地址中加上 `?score=report-id#/daily`，即可在输入查看验证码后加载 `https://gordanlee.cn/ai/WeChatDaily/report-id.json`。文件必须是符合群报协议的 JSON。文件不可用或校验失败时，页面会移除 `score` 并重新加载。若页面部署在其他域名，需要 JSON 文件所在服务器允许该来源的跨域请求。查看验证码仅控制网页界面的显示，静态 JSON 文件本身需另行配置访问权限才能保密。
+在网页版地址中加上 `?source=report-id#/daily`，即可在输入查看验证码后加载 `https://gordanlee.cn/ai/WeChatDaily/report-id.json`。文件必须是符合群报协议的 JSON。文件不可用或校验失败时，页面会移除 `source` 并重新加载。若页面部署在其他域名，需要 JSON 文件所在服务器允许该来源的跨域请求。查看验证码仅控制网页界面的显示，静态 JSON 文件本身需另行配置访问权限才能保密。
 
 ## Agent Skill
 

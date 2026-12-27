@@ -18,16 +18,16 @@ function exitSharedReport() {
 
 export default function GroupApp() {
   const { skin, setSkin } = useSkin();
-  const [score] = useState(() => sharedReportKey(new URL(window.location.href)));
+  const [reportKey] = useState(() => sharedReportKey(new URL(window.location.href)));
   const [unlocked, setUnlocked] = useState(false);
-  const shared = score !== null;
+  const shared = reportKey !== null;
   const locked = shared && !unlocked;
   const [report, setReport] = useState<GroupReport | null>(null);
   const [error, setError] = useState('');
   const [attempt, setAttempt] = useState(0);
   const [slow, setSlow] = useState(false);
   useEffect(() => {
-    const sharedFile = score === null ? null : sharedReportFile(score);
+    const sharedFile = reportKey === null ? null : sharedReportFile(reportKey);
     if (shared && !sharedFile) {
       exitSharedReport();
       return;
@@ -52,8 +52,8 @@ export default function GroupApp() {
           throw new Error('示例文件加载失败，请确认部署了完整 dist 目录。');
         const value = parseReportText(await response.text());
         if (controller.signal.aborted) return;
-        if (score !== null) {
-          const link = sharedReportPage(new URL(window.location.href), score);
+        if (reportKey !== null) {
+          const link = sharedReportPage(new URL(window.location.href), reportKey);
           if (link.href !== window.location.href)
             window.history.replaceState(window.history.state, '', link);
         }
@@ -73,7 +73,7 @@ export default function GroupApp() {
       clearTimeout(slowTimer);
       clearTimeout(timeout);
     };
-  }, [attempt, locked, score, shared]);
+  }, [attempt, locked, reportKey, shared]);
   if (locked) return <div className="group-app">
     <SharedReportGate onUnlock={() => setUnlocked(true)} onExit={exitSharedReport} />
   </div>;
