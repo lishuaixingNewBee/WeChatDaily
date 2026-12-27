@@ -49,7 +49,7 @@ export function SharedReportGate({ onUnlock, onExit }: {
           <div className="shared-report-heading">
             <div>
               <DialogTitle>查看群聊报告</DialogTitle>
-              <DialogDescription>请输入查看验证码，解锁这份分享群报。</DialogDescription>
+              <DialogDescription>输入 4 位验证码后，即可查看这份分享报告。</DialogDescription>
             </div>
             <div className="shared-report-dog-frame" aria-hidden="true">
               <div className="shared-report-dog">
@@ -72,7 +72,7 @@ export function SharedReportGate({ onUnlock, onExit }: {
           }}>
             <label htmlFor="shared-report-code">查看验证码</label>
             <input id="shared-report-code" ref={field} type="password" inputMode="numeric" maxLength={4}
-              placeholder="输入 4 位验证码" required autoComplete="off"
+              placeholder="输入验证码" required autoComplete="off"
               aria-invalid={incorrect || undefined} aria-describedby={incorrect ? 'shared-report-error' : undefined}
               onChange={() => setIncorrect(false)} />
             {incorrect ? <p id="shared-report-error" role="alert">验证码不正确，请重新输入。</p> : null}
