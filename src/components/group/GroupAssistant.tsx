@@ -22,6 +22,7 @@ import {
 } from '@/lib/group/reportSchema';
 import {
   clearLegacyReportStorage,
+  rememberReportView,
   saveReportSession,
 } from '@/lib/group/reportSession';
 import {
@@ -76,7 +77,8 @@ export default function GroupAssistant({
   skin,
   onSkin,
   embedded = false,
-}: { initialReport: GroupReport; skin: Skin; onSkin: (skin: Skin) => void; embedded?: boolean }) {
+  onExitShared,
+}: { initialReport: GroupReport; skin: Skin; onSkin: (skin: Skin) => void; embedded?: boolean; onExitShared?: () => void }) {
   const serviceWorker = useServiceWorker(!embedded);
   const {
     report,
@@ -86,11 +88,11 @@ export default function GroupAssistant({
     importReport,
     initialDate,
     skipGuide,
-  } = useReportCollection(initialReport, embedded);
+  } = useReportCollection(initialReport, embedded || !!onExitShared);
   const [selectedDate, setSelectedDate] = useState<string | null>(initialDate);
   const sessionWarning = useRef(false);
   const { view, navigationView, changeView, turn } = useWheelNavigation();
-  const { guide, importOpen, busy: entryBusy, request, afterExit } = useEntryDialogs(!embedded && !skipGuide);
+  const { guide, importOpen, busy: entryBusy, request, afterExit } = useEntryDialogs(!embedded && !onExitShared && !skipGuide);
   const [settingsSection, setSettingsSection] = useState('about');
   const [evaluationMode, setEvaluationMode] =
     useState<EvaluationMode>('objective');
@@ -525,6 +527,12 @@ export default function GroupAssistant({
         onOpenChange={open => request(open ? 'guide' : null)}
         onAfterClose={() => afterExit('guide')}
         onPreview={() => {
+          if (onExitShared) {
+            try { rememberReportView(window.sessionStorage, true); }
+            catch { /* 仍可退出分享链接。 */ }
+            onExitShared();
+            return;
+          }
           setReport(initialReport);
           setSelectedDate(null);
           setMember(null);
