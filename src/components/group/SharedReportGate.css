@@ -135,35 +135,51 @@
 
 .shared-report-dog-eye-right { right: 1.18em; left: auto; }
 
-.shared-report-dog-eye::before,
-.shared-report-dog-eye::after {
-  position: absolute;
-  content: '';
-  transition: opacity .16s ease, transform .16s ease;
-}
-
 .shared-report-dog-eye::before {
+  position: absolute;
   inset: 0 .09em;
   border-radius: 50%;
   background: radial-gradient(circle at 58% 27%, #fff7ea 0 .085em, #4e3629 .11em);
+  content: '';
 }
 
-.shared-report-dog-eye::after {
-  inset: .22em 0 .04em;
-  border-top: .14em solid #593b2d;
-  border-radius: 55% 55% 0 0;
-  opacity: 0;
-  transform: translateY(.1em);
+.shared-report-dog-paw {
+  position: absolute;
+  top: 3.86em;
+  left: .83em;
+  width: 1.2em;
+  height: 1.3em;
+  border: .11em solid #be814d;
+  border-radius: 48% 48% 39% 43%;
+  background: linear-gradient(#fff9ec, #f4dec4 70%, #e8b889);
+  transform: rotate(-22deg);
+  transition: transform .24s cubic-bezier(.2,.8,.3,1);
 }
 
-.shared-report-dialog:has(#shared-report-code:not(:placeholder-shown)) .shared-report-dog-eye::before {
-  opacity: 0;
-  transform: scaleY(.15);
+.shared-report-dog-paw::before {
+  position: absolute;
+  top: .19em;
+  left: .23em;
+  width: .11em;
+  height: .33em;
+  border-radius: 1em;
+  background: #bf8d67;
+  box-shadow: .31em 0 #bf8d67;
+  content: '';
 }
 
-.shared-report-dialog:has(#shared-report-code:not(:placeholder-shown)) .shared-report-dog-eye::after {
-  opacity: 1;
-  transform: translateY(0);
+.shared-report-dog-paw-right {
+  right: .83em;
+  left: auto;
+  transform: rotate(22deg);
+}
+
+.shared-report-dog[data-covering=true] .shared-report-dog-paw {
+  transform: translate(.14em, -1.52em) rotate(-9deg);
+}
+
+.shared-report-dog[data-covering=true] .shared-report-dog-paw-right {
+  transform: translate(-.14em, -1.52em) rotate(9deg);
 }
 
 .g-dialog .shared-report-heading h2[id] {
@@ -192,21 +208,44 @@
 
 .shared-report-dialog label { font-size: 13px; font-weight: 650; }
 
-.shared-report-dialog input {
-  width: 100%;
-  min-height: 44px;
-  padding: 0 12px;
-  border: 1px solid #d8e3f1;
-  border-radius: 10px;
-  background: #f8fafd;
-  color: #273247;
-  font-size: 16px;
+.shared-report-code {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(8px, 3vw, 12px);
 }
 
-.shared-report-dialog input::placeholder { color: #6f7f94; }
-.shared-report-dialog input[aria-invalid=true] { border-color: #c55560; }
+.shared-report-code input {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  font-size: 16px;
+  opacity: 0;
+}
+
+.shared-report-code-slot {
+  display: grid;
+  min-height: 51px;
+  place-items: center;
+  border: 1px solid #d8e3f1;
+  border-radius: 11px;
+  background: #f8fafd;
+  color: #273247;
+  font-size: 25px;
+  line-height: 1;
+}
+
+.shared-report-code:focus-within .shared-report-code-slot[data-active=true] {
+  border-color: #498adf;
+  background: #fff;
+  box-shadow: 0 0 0 2px #498adf33;
+}
+
+.shared-report-code[data-invalid=true] .shared-report-code-slot { border-color: #c55560; }
 .shared-report-dialog p[role=alert] { margin: 0; color: #a62d3f; font-size: 13px; }
-.shared-report-dialog :is(input, button):focus-visible { outline: 2px solid #498adf; outline-offset: 2px; }
+.shared-report-dialog button:focus-visible { outline: 2px solid #498adf; outline-offset: 2px; }
 
 .shared-report-actions {
   display: flex;
@@ -232,6 +271,5 @@
 
 @media (prefers-reduced-motion: reduce) {
   .shared-report-stream { animation: none; transform: translateY(var(--rain-rest)); }
-  .shared-report-dog-eye::before,
-  .shared-report-dog-eye::after { transition: none; }
+  .shared-report-dog-paw { transition: none; }
 }
