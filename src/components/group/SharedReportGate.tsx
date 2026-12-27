@@ -1,5 +1,5 @@
 import * as Dialog from '@radix-ui/react-dialog';
-import { ArrowLeft, ArrowRight, LockKeyhole } from 'lucide-react';
+import { DialogDescription, DialogTitle } from '@/components/ui/dialog';
 import React, { useRef, useState, type CSSProperties } from 'react';
 import './SharedReportGate.css';
 
@@ -38,16 +38,18 @@ export function SharedReportGate({ onUnlock, onExit }: {
             ))}
           </div>
         </Dialog.Overlay>
-        <Dialog.Content className="shared-report-dialog" onEscapeKeyDown={event => event.preventDefault()}
-          onPointerDownOutside={event => event.preventDefault()}>
+        <Dialog.Content className="g-dialog shared-report-dialog" onEscapeKeyDown={event => event.preventDefault()}
+          onPointerDownOutside={event => event.preventDefault()}
+          onOpenAutoFocus={event => {
+            if (window.matchMedia('(pointer: coarse)').matches && event.target instanceof HTMLElement) {
+              event.preventDefault();
+              event.target.focus({ preventScroll: true });
+            }
+          }}>
           <div className="shared-report-heading">
             <div>
-              <div className="shared-report-terminal" aria-hidden="true">
-                <span className="shared-report-icon"><LockKeyhole size={19} strokeWidth={1.5} /></span>
-                <span>WECHATDAILY <i>/</i> ARCHIVE</span>
-              </div>
-              <Dialog.Title>查看群聊报告</Dialog.Title>
-              <Dialog.Description>请输入查看验证码，解锁这份分享群报。</Dialog.Description>
+              <DialogTitle>查看群聊报告</DialogTitle>
+              <DialogDescription>请输入查看验证码，解锁这份分享群报。</DialogDescription>
             </div>
             <div className="shared-report-dog-frame" aria-hidden="true">
               <div className="shared-report-dog">
@@ -74,8 +76,10 @@ export function SharedReportGate({ onUnlock, onExit }: {
               aria-invalid={incorrect || undefined} aria-describedby={incorrect ? 'shared-report-error' : undefined}
               onChange={() => setIncorrect(false)} />
             {incorrect ? <p id="shared-report-error" role="alert">验证码不正确，请重新输入。</p> : null}
-            <button type="submit" className="shared-report-submit">查看报告 <ArrowRight size={17} aria-hidden="true" /></button>
-            <button type="button" className="shared-report-exit" onClick={onExit}><ArrowLeft size={15} aria-hidden="true" /> 返回首页</button>
+            <div className="shared-report-actions">
+              <button type="button" className="g-secondary-button" onClick={onExit}>返回首页</button>
+              <button type="submit" className="g-primary-button">查看报告</button>
+            </div>
           </form>
         </Dialog.Content>
       </Dialog.Portal>
